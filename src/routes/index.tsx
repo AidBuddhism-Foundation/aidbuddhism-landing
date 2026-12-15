@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Mail,
   Phone,
@@ -102,6 +102,12 @@ function Index() {
               <p className="text-lg font-semibold leading-tight">AidBuddhism Foundation</p>
             </div>
           </div>
+          <Link
+            to="/vmc"
+            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Video Meditation Course
+          </Link>
         </div>
       </header>
 
