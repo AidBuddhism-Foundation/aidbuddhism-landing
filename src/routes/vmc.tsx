@@ -136,6 +136,7 @@ function OldDonorTable() {
     return q ? donations2018to2020.filter((d) => d.name.toLowerCase().includes(q)) : donations2018to2020;
   }, [query]);
   const total = donations2018to2020.reduce((s, d) => s + d.kyat, 0);
+  const totalUsd = donations2018to2020.reduce((s, d) => s + d.usd, 0);
   return (
     <div>
       <label className="relative block max-w-sm">
@@ -160,6 +161,7 @@ function OldDonorTable() {
               <th className="px-3 py-2 font-medium">Donor</th>
               <th className="px-3 py-2 text-right font-medium">Original amount</th>
               <th className="px-3 py-2 text-right font-medium">Kyat</th>
+              <th className="px-3 py-2 text-right font-medium">≈ USD</th>
             </tr>
           </thead>
           <tbody>
@@ -169,6 +171,7 @@ function OldDonorTable() {
                 <td className={`px-3 py-1.5 ${mm}`}>{d.name}</td>
                 <td className="whitespace-nowrap px-3 py-1.5 text-right">{d.original}</td>
                 <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">{formatNumber(d.kyat)}</td>
+                <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">{formatNumber(d.usd)}</td>
               </tr>
             ))}
           </tbody>
@@ -179,6 +182,7 @@ function OldDonorTable() {
                   Total, March 2018 to November 2020
                 </td>
                 <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{formatNumber(total)}</td>
+                <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{formatNumber(totalUsd)}</td>
               </tr>
             </tfoot>
           )}
@@ -390,7 +394,9 @@ function VmcPage() {
 
           <h3 className="pt-4 text-lg font-semibold">Myanmar and other countries, 2018 to 2020</h3>
           <p className="text-sm text-muted-foreground">
-            As recorded at the time. Gifts in other currencies were changed into kyat on the day they arrived.
+            As recorded at the time. Gifts in other currencies were changed into kyat on the day they arrived. The
+            dollar column shows the original amount for gifts made in US dollars; for the others it is an estimate
+            at about 1,400 kyat per dollar (2018 and 2020) and 1,520 (2019).
           </p>
           <OldDonorTable />
         </Section>
