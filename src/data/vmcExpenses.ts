@@ -5,22 +5,22 @@ export type Expense = { date: string; what: string; category: string; kyat: numb
 
 export const expenses2019to2022: Expense[] = [
  {
-  "date": "2021 or 2022",
-  "what": "Director-editor's pay after he moved to Australia (Ko Pyinnyar), USD 3,000 a month: the rest of the 2018–2020 gifts",
+  "date": "2021",
+  "what": "Editing by Ko Pyinnyar after he moved to Australia: about 2 months at USD 3,000 (the rest of the 2018–2020 gifts)",
   "category": "Directing, production and editing",
   "kyat": 8447478,
-  "usd": null
+  "usd": 6000
  },
  {
   "date": "2020-11-30",
-  "what": "Director-editor and producer, November (Ko Pyinnyar and Ma Khin Khin Hsu)",
+  "what": "Director and producer-editor, November (Ko Pyinnyar and Ma Khin Khin Hsu)",
   "category": "Directing, production and editing",
   "kyat": 1500000,
   "usd": 1071
  },
  {
   "date": "2020-10-30",
-  "what": "Director-editor and producer, October (Ko Pyinnyar and Ma Khin Khin Hsu)",
+  "what": "Director and producer-editor, October (Ko Pyinnyar and Ma Khin Khin Hsu)",
   "category": "Directing, production and editing",
   "kyat": 1500000,
   "usd": 1071
@@ -62,7 +62,7 @@ export const expenses2019to2022: Expense[] = [
  },
  {
   "date": "2020-10-02",
-  "what": "Director-editor and producer, September (Ko Pyinnyar and Ma Khin Khin Hsu)",
+  "what": "Director and producer-editor, September (Ko Pyinnyar and Ma Khin Khin Hsu)",
   "category": "Directing, production and editing",
   "kyat": 1500000,
   "usd": 1071
@@ -104,14 +104,14 @@ export const expenses2019to2022: Expense[] = [
  },
  {
   "date": "2020-08-31",
-  "what": "Director-editor and producer, August (Ko Pyinnyar and Ma Khin Khin Hsu)",
+  "what": "Director and producer-editor, August (Ko Pyinnyar and Ma Khin Khin Hsu)",
   "category": "Directing, production and editing",
   "kyat": 1500000,
   "usd": 1071
  },
  {
   "date": "2020-08-30",
-  "what": "Director-editor and producer, July (Ko Pyinnyar and Ma Khin Khin Hsu)",
+  "what": "Director and producer-editor, July (Ko Pyinnyar and Ma Khin Khin Hsu)",
   "category": "Directing, production and editing",
   "kyat": 800000,
   "usd": 571
@@ -258,7 +258,7 @@ export const expenses2019to2022: Expense[] = [
  },
  {
   "date": "2020-07-25",
-  "what": "Director-editor and producer, July (Ko Pyinnyar and Ma Khin Khin Hsu)",
+  "what": "Director and producer-editor, July (Ko Pyinnyar and Ma Khin Khin Hsu)",
   "category": "Directing, production and editing",
   "kyat": 400000,
   "usd": 286
@@ -363,7 +363,7 @@ export const expenses2019to2022: Expense[] = [
  },
  {
   "date": "2020-06-17",
-  "what": "Director-editor and producer, June (Ko Pyinnyar and Ma Khin Khin Hsu)",
+  "what": "Director and producer-editor, June (Ko Pyinnyar and Ma Khin Khin Hsu)",
   "category": "Directing, production and editing",
   "kyat": 1300000,
   "usd": 929
