@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ArrowLeft, CalendarDays, HandHeart, Leaf, ShieldAlert, Search } from "lucide-react";
 import { donations2018to2020, donations2025Vietnam } from "../data/vmcDonors";
+import { expenses2019to2022 } from "../data/vmcExpenses";
 
 const TITLE = "Video Meditation Course — AidBuddhism Foundation";
 const DESCRIPTION =
@@ -78,8 +79,83 @@ const history = [
   },
 ];
 
+const VN_RECEIVED_USD = 1101.21;
+
 function formatNumber(n: number) {
   return n.toLocaleString("en-US");
+}
+
+function formatUsd(n: number) {
+  return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function formatDate(iso: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+  const [y = 0, m = 1, d = 1] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+function ExpenseTable() {
+  const totalKyat = expenses2019to2022.reduce((s, e) => s + e.kyat, 0);
+  const totalUsd = expenses2019to2022.reduce((s, e) => s + (e.usd ?? 0), 0);
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border-2 border-primary bg-secondary px-4 py-3">
+        <span className="font-semibold">Remaining on {UPDATED}</span>
+        <span className="text-lg font-bold tabular-nums text-primary">USD {formatUsd(VN_RECEIVED_USD)}</span>
+      </div>
+      <div className="max-h-[36rem] overflow-auto rounded-xl border border-border">
+        <table className="w-full text-left text-sm">
+          <thead className="sticky top-0 bg-primary text-primary-foreground">
+            <tr>
+              <th className="px-3 py-2 font-medium">Date</th>
+              <th className="px-3 py-2 font-medium">What it paid for</th>
+              <th className="px-3 py-2 text-right font-medium">Kyat</th>
+              <th className="px-3 py-2 text-right font-medium">≈ USD</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr className="border-b border-border/70 bg-card">
+              <td className="whitespace-nowrap px-3 py-1.5 text-muted-foreground">2026</td>
+              <td className="px-3 py-1.5">Nothing spent yet from the gifts received in April 2026</td>
+              <td className="px-3 py-1.5 text-right">—</td>
+              <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">0.00</td>
+            </tr>
+            {expenses2019to2022.map((e, i) => (
+              <tr key={i} className="border-b border-border/70 align-top odd:bg-card even:bg-muted/40">
+                <td className="whitespace-nowrap px-3 py-1.5 text-muted-foreground">{formatDate(e.date)}</td>
+                <td className="px-3 py-1.5">
+                  {e.what}
+                  <span className="block text-xs text-muted-foreground">{e.category}</span>
+                </td>
+                <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">{formatNumber(e.kyat)}</td>
+                <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">{e.usd === null ? "—" : formatNumber(e.usd)}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr className="bg-secondary font-semibold">
+              <td className="px-3 py-2" colSpan={2}>
+                Total spent, 2018 to 2022
+              </td>
+              <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{formatNumber(totalKyat)}</td>
+              <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{formatNumber(totalUsd)}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p className="text-sm text-muted-foreground">
+        From the project's expense records. Costs up to 26 July 2019 were recorded only as totals by kind. The dollar
+        column shows the original amount for payments made in dollars; for the others it is an estimate at about
+        1,520 kyat per dollar (2019) and 1,400 (2020).
+      </p>
+    </div>
+  );
 }
 
 function LectureDots() {
@@ -309,13 +385,12 @@ function VmcPage() {
             </p>
             <p className="mt-2">
               A gift is not a condition for continuing; it only helps to finish sooner, with more pictures and moving
-              scenes. Every gift for the course is used only for the course. Nobody, including Hsaya Jansen, is paid
-              from donations, and every expense is shown on this page.
+              scenes. Every gift for the course is used only for the course. Hsaya Jansen has never taken any money from the
+            donations, and every expense is shown on this page.
             </p>
           </div>
           <p>
-            <strong>How to give:</strong> write your wish in the comments under Hsaya Jansen's Facebook post about
-            the course, or write to{" "}
+            <strong>How to give:</strong> write to{" "}
             <a className="text-primary underline" href="mailto:help@aidbuddhism.com">
               help@aidbuddhism.com
             </a>
@@ -329,27 +404,14 @@ function VmcPage() {
               first.
             </span>
           </p>
+        </Section>
 
-          <h3 className="pt-4 text-lg font-semibold">Money held for the course</h3>
-          <div className="overflow-hidden rounded-xl border border-border">
-            <table className="w-full text-left text-sm">
-              <tbody>
-                <tr className="border-b border-border/70">
-                  <td className="px-4 py-2.5">Received from the donors in Vietnam (April 2026)</td>
-                  <td className="whitespace-nowrap px-4 py-2.5 text-right tabular-nums">USD 1,101.21</td>
-                </tr>
-                <tr className="border-b border-border/70">
-                  <td className="px-4 py-2.5">Spent on the course so far</td>
-                  <td className="whitespace-nowrap px-4 py-2.5 text-right tabular-nums">USD 0.00</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="text-sm text-muted-foreground">
-            As of {UPDATED}. The gift of one donor who cannot be reached (1,000,000 VND) is kept apart and will be
-            used only for AI work on Pāḷi texts, the purpose for which it was given. Each expense will be added here
-            with its date and purpose.
+        <Section id="expenses" title="Expenses">
+          <p>
+            Every expense of the course is listed here, newest first. The gifts of 2018 to 2020 paid for directing, production,
+            filming, sound recording, editing, paintings, animations, equipment and software, and they have been spent.
           </p>
+          <ExpenseTable />
         </Section>
 
         <Section id="donors" title="Donors">
@@ -359,7 +421,7 @@ function VmcPage() {
             <a className="text-primary underline" href="mailto:help@aidbuddhism.com">
               help@aidbuddhism.com
             </a>{" "}
-            or comment under the Facebook post, and it will be corrected at once.
+            and it will be corrected at once.
           </p>
 
           <h3 className="pt-2 text-lg font-semibold">Vietnam, 2025</h3>
@@ -370,6 +432,7 @@ function VmcPage() {
                   <th className="px-3 py-2 font-medium">Date</th>
                   <th className="px-3 py-2 font-medium">Donor</th>
                   <th className="px-3 py-2 text-right font-medium">VND</th>
+                  <th className="px-3 py-2 text-right font-medium">≈ USD</th>
                 </tr>
               </thead>
               <tbody>
@@ -378,19 +441,29 @@ function VmcPage() {
                     <td className="whitespace-nowrap px-3 py-1.5 text-muted-foreground">{d.date}</td>
                     <td className="px-3 py-1.5">{d.name}</td>
                     <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">{formatNumber(d.vnd)}</td>
+                    <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">
+                      {formatUsd((d.vnd * VN_RECEIVED_USD) / vnTotal)}
+                    </td>
                   </tr>
                 ))}
               </tbody>
               <tfoot>
                 <tr className="bg-secondary font-semibold">
                   <td className="px-3 py-2" colSpan={2}>
-                    Total (received as USD 1,101.21)
+                    Total
                   </td>
                   <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{formatNumber(vnTotal)}</td>
+                  <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{formatUsd(VN_RECEIVED_USD)}</td>
                 </tr>
               </tfoot>
             </table>
           </div>
+
+          <p className="text-sm text-muted-foreground">
+            The Foundation received these gifts as USD 1,101.21 in April 2026; the dollar column shows each gift's
+            share of that amount. They will be used for this course. One gift of 1,000,000 VND will be used for
+            AI-based processing of Pāḷi texts, the purpose for which it was given.
+          </p>
 
           <h3 className="pt-4 text-lg font-semibold">Myanmar and other countries, 2018 to 2020</h3>
           <p className="text-sm text-muted-foreground">
