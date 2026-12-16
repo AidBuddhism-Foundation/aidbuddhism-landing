@@ -1,0 +1,285 @@
+import { useEffect, useRef, useState } from "react";
+import { Maximize2, Minimize2, Play, Square, X } from "lucide-react";
+import { expand, highlights, type CourseLanguage } from "../../data/vmcCourse";
+
+type Block = { h?: string; p?: string };
+const TABS = ["Document", "Video", "Highlights", "Expand", "Discussion"] as const;
+export type Tab = (typeof TABS)[number];
+
+const MYANMAR = ["my", "shn"];
+export const scriptClass = (code: string) =>
+  MYANMAR.includes(code) ? "font-['Noto_Sans_Myanmar','Myanmar_Text','Padauk',sans-serif] leading-[1.9]" : "";
+
+/* The device's own voices. For English an American voice is chosen first. */
+function pickVoice(code: string): SpeechSynthesisVoice | null {
+  if (typeof window === "undefined" || !window.speechSynthesis) return null;
+  const want = code.toLowerCase();
+  const pre = want.split("-")[0] ?? want;
+  const voices = window.speechSynthesis
+    .getVoices()
+    .filter((v) => v.lang.replace("_", "-").toLowerCase().startsWith(pre));
+  const score = (v: SpeechSynthesisVoice) =>
+    (v.lang.replace("_", "-").toLowerCase() === want ? 2 : 0) + (/natural|online|google/i.test(v.name) ? 1 : 0);
+  return voices.sort((a, b) => score(b) - score(a))[0] ?? null;
+}
+
+export function LectureViewer({
+  lang,
+  n,
+  initialTab = "Document",
+  onClose,
+}: {
+  lang: CourseLanguage;
+  n: number;
+  initialTab?: Tab;
+  onClose: () => void;
+}) {
+  const [tab, setTab] = useState<Tab>(initialTab);
+  const [blocks, setBlocks] = useState<Block[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [height, setHeight] = useState(0.8); // share of the screen height, phones only
+  const [reading, setReading] = useState<number | null>(null);
+  const [voiceMsg, setVoiceMsg] = useState("");
+  const [rate, setRate] = useState(1);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ y: number; h: number; moved: boolean } | null>(null);
+  const stopFlag = useRef(false);
+  const title = lang.titles[n - 1];
+
+  useEffect(() => {
+    setBlocks(null);
+    setFailed(false);
+    fetch(`/vmc/text/${lang.code}/${n}.json`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((b: Block[]) => setBlocks(b))
+      .catch(() => setFailed(true));
+  }, [lang.code, n]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.speechSynthesis?.getVoices();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+      stopReading();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    bodyRef.current?.scrollTo({ top: 0 });
+    stopReading();
+  }, [tab]);
+
+  function close() {
+    stopReading();
+    onClose();
+  }
+
+  function stopReading() {
+    stopFlag.current = true;
+    window.speechSynthesis?.cancel();
+    setReading(null);
+  }
+
+  function readFrom(i: number, voice: SpeechSynthesisVoice) {
+    const paras = blocks?.map((b) => b.p ?? b.h ?? "") ?? [];
+    if (i >= paras.length || stopFlag.current) {
+      setReading(null);
+      return;
+    }
+    setReading(i);
+    document.getElementById(`vmc-para-${i}`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    const u = new SpeechSynthesisUtterance(paras[i]);
+    u.voice = voice;
+    u.lang = voice.lang;
+    u.rate = rate;
+    u.onend = () => readFrom(i + 1, voice);
+    window.speechSynthesis.speak(u);
+  }
+
+  function listen() {
+    if (!window.speechSynthesis) {
+      setVoiceMsg("This browser cannot read aloud.");
+      return;
+    }
+    const voice = pickVoice(lang.speech);
+    if (!voice) {
+      setVoiceMsg(`This device has no ${lang.name} voice for reading aloud.`);
+      return;
+    }
+    setVoiceMsg(`Voice: ${voice.name}`);
+    window.speechSynthesis.cancel();
+    stopFlag.current = false;
+    readFrom(reading ?? 0, voice);
+  }
+
+  function onPointerDown(e: React.PointerEvent) {
+    drag.current = { y: e.clientY, h: height, moved: false };
+    (e.target as HTMLElement).setPointerCapture(e.pointerId);
+  }
+  function onPointerMove(e: React.PointerEvent) {
+    if (!drag.current) return;
+    const dy = drag.current.y - e.clientY;
+    if (Math.abs(dy) > 4) drag.current.moved = true;
+    setHeight(Math.max(0.3, Math.min(0.97, drag.current.h + dy / window.innerHeight)));
+  }
+  function onPointerUp() {
+    if (!drag.current) return;
+    const { moved } = drag.current;
+    drag.current = null;
+    if (!moved) return setHeight((h) => (h > 0.9 ? 0.8 : 0.97));
+    if (height < 0.35) return close();
+    setHeight([0.5, 0.8, 0.97].reduce((a, b) => (Math.abs(b - height) < Math.abs(a - height) ? b : a)));
+  }
+
+  const sc = scriptClass(lang.code);
+
+  return (
+    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={`Lecture ${n}: ${title}`}>
+      <button className="absolute inset-0 h-full w-full cursor-default bg-black/40" aria-label="Close" onClick={close} />
+      <div
+        className="absolute inset-x-0 bottom-0 flex flex-col rounded-t-2xl bg-card shadow-2xl md:inset-y-4 md:left-auto md:right-4 md:!h-auto md:w-[min(820px,calc(100vw-2rem))] md:rounded-2xl h-[var(--vmc-h)]"
+        style={{ "--vmc-h": `${height * 100}dvh` } as React.CSSProperties}
+      >
+        <button
+          className="flex h-7 w-full flex-none touch-none cursor-grab items-center justify-center md:hidden"
+          aria-label="Drag up or down to change the height"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowUp") setHeight((h) => Math.min(0.97, h + 0.1));
+            if (e.key === "ArrowDown") setHeight((h) => Math.max(0.3, h - 0.1));
+          }}
+        >
+          <span className="h-1.5 w-14 rounded-full bg-border" />
+        </button>
+        <div className="flex-none border-b border-border px-4 pb-2 md:pt-4">
+          <div className="flex items-start gap-2">
+            <div className="min-w-0 flex-1">
+              <p className="text-xs text-muted-foreground">
+                <span className={sc}>{lang.native}</span> · {n}
+              </p>
+              <h2 className={`text-lg font-semibold leading-snug ${sc}`}>{title}</h2>
+            </div>
+            <button
+              className="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-border md:hidden"
+              aria-label={height > 0.9 ? "Make the panel smaller" : "Make the panel full height"}
+              onClick={() => setHeight((h) => (h > 0.9 ? 0.8 : 0.97))}
+            >
+              {height > 0.9 ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+            </button>
+            <button
+              className="flex h-10 flex-none items-center gap-1 rounded-lg border border-border px-3 text-sm"
+              onClick={close}
+            >
+              <X className="h-4 w-4" aria-hidden="true" /> Close
+            </button>
+          </div>
+          <div className="mt-2 grid grid-cols-5 gap-1" role="tablist">
+            {TABS.map((t) => (
+              <button
+                key={t}
+                role="tab"
+                aria-selected={tab === t}
+                onClick={() => setTab(t)}
+                className={
+                  "min-h-10 rounded-lg border px-0.5 text-[11.5px] tracking-tight sm:text-sm " +
+                  (tab === t ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card")
+                }
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div ref={bodyRef} className="flex-1 overflow-y-auto px-4 pb-8 pt-3 text-[15.5px] leading-relaxed sm:px-6">
+          {tab === "Document" && (
+            <>
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <button
+                  onClick={listen}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground"
+                >
+                  <Play className="h-4 w-4" aria-hidden="true" /> Listen
+                </button>
+                <button
+                  onClick={stopReading}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-primary px-4 text-sm font-semibold text-primary"
+                >
+                  <Square className="h-3.5 w-3.5" aria-hidden="true" /> Stop
+                </button>
+                <select
+                  aria-label="Reading speed"
+                  value={rate}
+                  onChange={(e) => setRate(Number(e.target.value))}
+                  className="min-h-10 rounded-lg border border-border bg-card px-2 text-sm"
+                >
+                  <option value={0.8}>Slow</option>
+                  <option value={1}>Normal</option>
+                  <option value={1.2}>Fast</option>
+                </select>
+                {voiceMsg && <span className="text-xs text-muted-foreground">{voiceMsg}</span>}
+              </div>
+              {failed && <p>This text could not be loaded. Please try again later.</p>}
+              {!blocks && !failed && <p className="text-muted-foreground">Loading…</p>}
+              <div className={sc} lang={lang.code}>
+                {blocks?.map((b, i) =>
+                  b.h ? (
+                    <h3 id={`vmc-para-${i}`} key={i} className={"mb-1 mt-5 text-base font-semibold " + (reading === i ? "rounded bg-amber-100 dark:bg-amber-900/40" : "")}>
+                      {b.h}
+                    </h3>
+                  ) : (
+                    <p id={`vmc-para-${i}`} key={i} className={"mb-3 " + (reading === i ? "rounded bg-amber-100 ring-4 ring-amber-100 dark:bg-amber-900/40 dark:ring-amber-900/40" : "")}>
+                      {b.p}
+                    </p>
+                  ),
+                )}
+              </div>
+            </>
+          )}
+          {tab === "Video" && (
+            <div className="space-y-3">
+              <p>
+                The video of lecture {n} will be shown here. Lectures 1 to 4 are already on YouTube; lectures 5 to 10 are
+                being finished.
+              </p>
+            </div>
+          )}
+          {tab === "Highlights" &&
+            (highlights[n] ? (
+              <div className="vmc-notes">
+                <p className="text-xs text-muted-foreground">The main points, from the study notes of the course volunteers.</p>
+                <div dangerouslySetInnerHTML={{ __html: highlights[n] }} />
+              </div>
+            ) : (
+              <p>The main points of lecture {n} will appear here.</p>
+            ))}
+          {tab === "Expand" &&
+            (expand[n] ? (
+              <div className="vmc-notes" dangerouslySetInnerHTML={{ __html: expand[n] }} />
+            ) : (
+              <p>
+                Hsaya Jansen’s further notes for lecture {n} will appear here: knowledge and wisdom on this subject that
+                did not fit into the lecture.
+              </p>
+            ))}
+          {tab === "Discussion" && (
+            <p>
+              The discussion for each lecture will open soon. Until then, please write your questions and comments to{" "}
+              <a className="text-primary underline" href="mailto:help@aidbuddhism.com">
+                help@aidbuddhism.com
+              </a>
+              .
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

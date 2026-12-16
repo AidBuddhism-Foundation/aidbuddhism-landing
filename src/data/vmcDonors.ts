@@ -101,7 +101,7 @@ export const donations2018to2020: OldDonation[] = [
  },
  {
   "date": "2018-03-01",
-  "name": "Quach Thi Hai Anh, Date of birth: 27Nov 2005, Residence: 16/120 Nguyen Huu Tue, Gia Vien - Ngo Quyen - HP, Student of Class 7C8 Tran Phu, Secondary School - Hai Phong",
+  "name": "Quach Thi Hai Anh",
   "original": "VND 500,000",
   "kyat": 29156,
   "usd": 21
