@@ -691,110 +691,53 @@ export const courseLanguages: CourseLanguage[] = [
    "Részvétel egy meditációs elvonuláson",
    "Meditáció a mindennapi életben"
   ]
- },
- {
-  "code": "shn",
-  "name": "Shan",
-  "native": "တႆး",
-  "speech": "shn-MM",
-  "lectures": [],
-  "titles": [
-   "ၽၢဝ်ႇၼႃပဵၼ်သင်? ၵွပ်ႈသင်လူဝ်ႇၽၢဝ်ႇၼႃ?",
-   "ႁၢၵ်ႈငဝ်ႈၽၢဝ်ႇၼႃ: ၸႂ်ဢၼ်မၢၼ်ႇမႅၼ်ႈ လႄႈ သီလ",
-   "သမ္မာဝါယာမ လႄႈ ၵၢၼ်ၸတ်းၵၢၼ်ႁႅင်း",
-   "သတိ ၼႂ်းဢိရိယာပထ 4 ပိူင်",
-   "သတိ ၼႂ်းၵၢၼ်ႁဵတ်းၵူႈဝၼ်း",
-   "သပ္ပါယ 7 ပိူင် လႄႈ ပလိဗောဓ 10 ပိူင်",
-   "ၵၢၼ်ပိုတ်ႇတူၺ်း လႄႈ ၵၢၼ်ၵႄႈလိတ်ႈ ၼီဝရၼ 5 ပိူင်",
-   "မႅတ္တာၽၢဝ်ႇၼႃ",
-   "ၵရုၼႃ၊ မုတိတႃ လႄႈ ဢုပႅၵ္ၶႃ",
-   "ဢိတ္ထိပႃတ 4 ပိူင် လႄႈ ဢိၼ်ၼြီႇ 5 ပိူင်",
-   "ဢႃၵၢၼ် 32 လႄႈ ထၢတ်ႈ 4 ပိူင်",
-   "ဢႃၼႃပႃၼသတိ (လူမ်းၶဝ်ႈ လူမ်းဢွၵ်ႇ)",
-   "မရၼၼုသတိ",
-   "ဢၼိၸ္ၸ ၶွင်ၶိင်း",
-   "ၸႃၵ၊ သီလ၊ တေဝတႃ လႄႈ ဢုပသမ",
-   "ၵုၼ်းရတၼ 3 ပိူင်",
-   "ၵသိၼ: သီ လႄႈ ထၢတ်ႈ",
-   "ၽွၼ်းၵၢၼ် သမထ",
-   "ၸိတ်ႈ 16 ပိူင်",
-   "ၶၼ်ႉ 5 ပိူင်",
-   "ပေႃၸ်ၸင်ႇ 7 ပိူင်",
-   "ၵၢၼ်ၶိုၼ်ႈယႂ်ႇ ဝိပႆသၼႃ",
-   "ၼိၵ်ႈပၢၼ်ပဵၼ်သင်?",
-   "ၵၢၼ်ၶဝ်ႈၸၼ်ႇ ၽၢဝ်ႇၼႃ",
-   "ၽၢဝ်ႇၼႃ ၼႂ်းၸီဝိတ်ႈၵူႈဝၼ်း"
-  ]
- },
- {
-  "code": "pt",
-  "name": "Portuguese",
-  "native": "Português",
-  "speech": "pt-PT",
-  "lectures": [],
-  "titles": [
-   "O que é meditação? Por que meditar? (Alguns apontamentos históricos: introdução à história da meditação; as realizações do Buda; a natureza da mente e as quatro nobres verdades)",
-   "Os fundamentos da meditação: atitude correta e Ética",
-   "O impulso: esforço correto e gerenciamento de energia",
-   "Mindfulness e posturas de meditação",
-   "Mindfulness nas atividades diárias (espécies de compreensão clara; meditação durante a alimentação)",
-   "As sete condições para a boa prática e os dez impedimentos",
-   "Contemplando e lidando com os cinco obstáculos",
-   "Meditação da bondade amorosa",
-   "Compaixão, alegria mútua e equanimidade",
-   "As quatro bases do sucesso espiritual e as cinco faculdades controladoras",
-   "Concentração vs observação das partes do corpo e seus quatro elementos (32 partes do corpo, 4 elementos, Ajjhatta/Bahiddhā)",
-   "Concentrando-se e observando a respiração",
-   "Meditação sobre a morte",
-   "Concentração vs observação da impermanência do estado mortal",
-   "Meditação sobre a generosidade, as virtudes, as deidades e a paz",
-   "Meditação sobre as qualidades das três jóias",
-   "Kasinas (objetos de meditação) – cores e elementos naturais",
-   "As realizações na prática da concentração (cinco tipos de alegria, cinco fatores de Jhāna, Jhānas mais elevados e a controvérsia relacionada ao tema, poderes psíquicos e estados imateriais)",
-   "Observando os dezesseis estados mentais",
-   "Observando os cinco agregados",
-   "Observando os sete fatores da iluminação",
-   "O progresso do discernimento (insight)",
-   "O que é iluminação? (Ilústres Arahants)",
-   "Participando de um retiro de meditação (como sobreviver em um ambiente estrangeiro)",
-   "Meditação na vida diária"
-  ]
- },
- {
-  "code": "ko",
-  "name": "Korean",
-  "native": "한국어",
-  "speech": "ko-KR",
-  "lectures": [],
-  "titles": [
-   "왜 수행을 해야 되는 것인가?",
-   "명상의 기본, 올바른 지혜와 집중",
-   "마음의 힘, 올바른 노력과 힘을 키우기",
-   "의식과 수행 규칙들",
-   "일상생활에서 지켜야 하는 의식",
-   "조화로움(땁빠야 가르침) 7가지와 방해(빠리버다) 10가지",
-   "막음(니와라나 가르침) 5가지를 관찰하기 및 해결하기",
-   "사랑 베풀기 수행법 훈련",
-   "동정심, 뿌듯함, 무시 수행법 훈련",
-   "특별한 능력 4가지와 5가지의 힘",
-   "신체의 부분과 4가지 성질 인식하기(사마타)와 관찰하기",
-   "들숨과 날숨을 집중하기 (사마타)와 관찰하여 기억하기",
-   "죽음을 지혜로 판단하기",
-   "신체의 영원하지 않음을 집중하기와 관찰하기",
-   "의지, 천계인물들과 평화 수행법",
-   "삼대보물의 가치를 인식하기",
-   "까따잉 수행법 - 색깔과 성질을 인식하는 수행법",
-   "사마타 성과들",
-   "16 가지의 마음을 관찰하기",
-   "5가지의 신체를 관찰하기",
-   "일곱 가지 깨달음의 요소(칠각지)를 관찰하기",
-   "위빠사나에 증가하기",
-   "열반은 무엇인가?",
-   "명상센터에 들어가기",
-   "일상생활에서 수행하기"
-  ]
  }
 ];
+
+export type Video = { id: string; title: string };
+
+export const videos: Record<number, Video[]> = {
+ "1": [
+  {
+   "id": "nobGjfiWrIM",
+   "title": "Lecture 1A: Why Meditate? History & The True Purpose"
+  },
+  {
+   "id": "h3hPrk3Fqc8",
+   "title": "Lecture 1B: Why You Are Unhappy (The Buddha’s Diagnosis & Cure)"
+  }
+ ],
+ "2": [
+  {
+   "id": "xPD0gR5a9j0",
+   "title": "Lecture 2A: Why You Need a \"Mental Shower\" Every Day"
+  },
+  {
+   "id": "7TprhqZZyKI",
+   "title": "Lecture 2B: The \"File of Blind Men\": Why You Must Test Truth for Yourself"
+  }
+ ],
+ "3": [
+  {
+   "id": "JaykCaC3kXU",
+   "title": "Lecture 3A: Stop Forcing Your Meditation: The Buddha's \"Harp Simile\" Explained"
+  },
+  {
+   "id": "BVYJ3uxZ46Y",
+   "title": "Lecture 3B: Meditation is a Mental Detox: Why You Must \"Let Go\""
+  },
+  {
+   "id": "xzeCNkMwW-c",
+   "title": "Lecture 3C: Stop Falling Asleep in Meditation: The Buddha’s 7 Hacks for Energy"
+  }
+ ],
+ "4": [
+  {
+   "id": "EJKxVh9ly4E",
+   "title": "Lecture 4A: The Gradual Training: From Moral Discipline to Mindfulness of the Body"
+  }
+ ]
+};
 
 export const highlights: Record<number, string> = {
  "1": "<p class=\"note\">Page numbers refer to the lecture text.</p>\n<h4>The four parts of this lecture</h4><ol><li>The history of meditation</li><li>The attainments of the Buddha</li><li>The nature of the mind</li><li>The Four Noble Truths</li></ol>\n<h4>What meditation is</h4><ul><li>“Meditation is the development, practice, and improvement of skillful mental states.” (p. 3)</li><li>Psychology studies the mind and medicine the body, to cure what is abnormal. Meditation starts from the fact that suffering is a normal part of life: it looks into the nature of one’s own life and the root of suffering, and offers mental purification as a reliable solution. (pp. 4–6)</li><li>Meditation brings many good effects for body and mind, but they are by-products. The true goal is wisdom and Enlightenment. (p. 6)</li><li>The Buddha taught a large variety of practices, suited to people of different temperaments, positions, surroundings and attitudes. (pp. 6–7)</li></ul>\n<h4>The oldest evidence of meditation</h4><ul><li>A terracotta seal showing an ascetic in a meditation posture, from about the second millennium BCE, found in India by Sir John Marshall at the beginning of the 20th century. (p. 7)</li></ul>\n<h4>The Buddha’s path to Enlightenment</h4><ul><li>As a child of seven, the prince attained the first jhāna. At 29 he left the palace, having understood that old age, sickness and death cannot be avoided. (p. 8)</li><li>He trained in concentration with Āḷāra Kālāma and Udaka Rāmaputta, then practised self-mortification for six years. Neither ended suffering. (pp. 8–9)</li><li>Concentrating on the breath with a purified mind, he recalled his previous lives, saw the births and deaths of other beings, and understood the Four Noble Truths. (pp. 9–10)</li></ul>\n<h4>The nature of the mind</h4><ul><li>When the mind is attached, it suffers, because everything is constantly changing. (p. 11)</li><li>When wisdom is present, the ability to see reality as it is, the mind stays peaceful whatever the outcome. (p. 12)</li><li>Weaker craving means a freer and happier mind. (p. 13)</li></ul>\n<h4>The Four Noble Truths</h4><ul><li>Suffering; its origin in craving; its cessation; and the path to its cessation. (pp. 10–14)</li></ul>",

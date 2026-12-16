@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Maximize2, Minimize2, Play, Square, X } from "lucide-react";
-import { expand, highlights, type CourseLanguage } from "../../data/vmcCourse";
+import { expand, highlights, videos, type CourseLanguage } from "../../data/vmcCourse";
 
 type Block = { h?: string; p?: string };
 const TABS = ["Document", "Video", "Highlights", "Expand", "Discussion"] as const;
@@ -244,11 +244,35 @@ export function LectureViewer({
             </>
           )}
           {tab === "Video" && (
-            <div className="space-y-3">
-              <p>
-                The video of lecture {n} will be shown here. Lectures 1 to 4 are already on YouTube; lectures 5 to 10 are
-                being finished.
-              </p>
+            <div className="space-y-5">
+              {videos[n]?.length ? (
+                videos[n].map((v) => (
+                  <div key={v.id}>
+                    <h3 className="mb-2 font-semibold">{v.title}</h3>
+                    <div className="aspect-video overflow-hidden rounded-xl bg-muted">
+                      <iframe
+                        className="h-full w-full"
+                        src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0`}
+                        title={v.title}
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <p>The video of lecture {n} will be shown here as soon as it is finished.</p>
+              )}
+              {videos[n]?.length ? (
+                <p className="text-sm text-muted-foreground">
+                  The videos are in English. All lectures of the course are on the YouTube channel{" "}
+                  <a className="text-primary underline" href="https://www.youtube.com/playlist?list=PLzEjkwQSgcADmNfg5TM-hzQN9c65fwpvb" target="_blank" rel="noreferrer">
+                    Video Meditation Course Series
+                  </a>
+                  .
+                </p>
+              ) : null}
             </div>
           )}
           {tab === "Highlights" &&
@@ -265,8 +289,11 @@ export function LectureViewer({
               <div className="vmc-notes" dangerouslySetInnerHTML={{ __html: expand[n] }} />
             ) : (
               <p>
-                Hsaya Jansen’s further notes for lecture {n} will appear here: knowledge and wisdom on this subject that
-                did not fit into the lecture.
+                If you would like to know more about this lecture, please ask Hsaya Jansen at{" "}
+                <a className="text-primary underline" href="mailto:help@aidbuddhism.com">
+                  help@aidbuddhism.com
+                </a>
+                . His answers will be added here.
               </p>
             ))}
           {tab === "Discussion" && (

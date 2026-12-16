@@ -1690,42 +1690,42 @@ export const donations2018to2020: OldDonation[] = [
  },
  {
   "date": "2020-05-18",
-  "name": "Ma Khin Ma (USD 300) - nun monastery",
+  "name": "Ma Khin Ma (USD 300)",
   "original": "",
   "kyat": 420000,
   "usd": 300
  },
  {
   "date": "2020-05-18",
-  "name": "San San Leong Arsenescu (USD 100) - nun monastery",
+  "name": "San San Leong Arsenescu (USD 100)",
   "original": "",
   "kyat": 140000,
   "usd": 100
  },
  {
   "date": "2020-05-18",
-  "name": "Hla Hla Yee & Brian Chang (USD 100) - nun monastery",
+  "name": "Hla Hla Yee & Brian Chang (USD 100)",
   "original": "",
   "kyat": 140000,
   "usd": 100
  },
  {
   "date": "2020-05-18",
-  "name": "Maung Tan (USD 100) - nun monastery",
+  "name": "Maung Tan (USD 100)",
   "original": "",
   "kyat": 140000,
   "usd": 100
  },
  {
   "date": "2020-05-18",
-  "name": "U Richard (USD 100) - nun monastery",
+  "name": "U Richard (USD 100)",
   "original": "",
   "kyat": 140000,
   "usd": 100
  },
  {
   "date": "2020-05-18",
-  "name": "Ma Wai Ohn (USD 100) - nun monastery",
+  "name": "Ma Wai Ohn (USD 100)",
   "original": "",
   "kyat": 140000,
   "usd": 100
