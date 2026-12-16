@@ -11,6 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as VmcRouteImport } from './routes/vmc'
+import { Route as VmcIndexRouteImport } from './routes/vmc.index'
+import { Route as VmcCreditsRouteImport } from './routes/vmc.credits'
+import { Route as VmcDonationsRouteImport } from './routes/vmc.donations'
+import { Route as VmcUpdatesRouteImport } from './routes/vmc.updates'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +26,70 @@ const VmcRoute = VmcRouteImport.update({
   path: '/vmc',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VmcIndexRoute = VmcIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => VmcRoute,
+} as any)
+const VmcCreditsRoute = VmcCreditsRouteImport.update({
+  id: '/credits',
+  path: '/credits',
+  getParentRoute: () => VmcRoute,
+} as any)
+const VmcDonationsRoute = VmcDonationsRouteImport.update({
+  id: '/donations',
+  path: '/donations',
+  getParentRoute: () => VmcRoute,
+} as any)
+const VmcUpdatesRoute = VmcUpdatesRouteImport.update({
+  id: '/updates',
+  path: '/updates',
+  getParentRoute: () => VmcRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/vmc': typeof VmcRoute
+  '/vmc': typeof VmcRouteWithChildren
+  '/vmc/credits': typeof VmcCreditsRoute
+  '/vmc/donations': typeof VmcDonationsRoute
+  '/vmc/updates': typeof VmcUpdatesRoute
+  '/vmc/': typeof VmcIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/vmc': typeof VmcRoute
+  '/vmc/credits': typeof VmcCreditsRoute
+  '/vmc/donations': typeof VmcDonationsRoute
+  '/vmc/updates': typeof VmcUpdatesRoute
+  '/vmc': typeof VmcIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/vmc': typeof VmcRoute
+  '/vmc': typeof VmcRouteWithChildren
+  '/vmc/credits': typeof VmcCreditsRoute
+  '/vmc/donations': typeof VmcDonationsRoute
+  '/vmc/updates': typeof VmcUpdatesRoute
+  '/vmc/': typeof VmcIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/vmc'
+  fullPaths:
+    '/' | '/vmc' | '/vmc/credits' | '/vmc/donations' | '/vmc/updates' | '/vmc/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/vmc'
-  id: '__root__' | '/' | '/vmc'
+  to: '/' | '/vmc/credits' | '/vmc/donations' | '/vmc/updates' | '/vmc'
+  id:
+    | '__root__'
+    | '/'
+    | '/vmc'
+    | '/vmc/credits'
+    | '/vmc/donations'
+    | '/vmc/updates'
+    | '/vmc/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  VmcRoute: typeof VmcRoute
+  VmcRoute: typeof VmcRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +108,56 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VmcRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vmc/': {
+      id: '/vmc/'
+      path: '/'
+      fullPath: '/vmc/'
+      preLoaderRoute: typeof VmcIndexRouteImport
+      parentRoute: typeof VmcRoute
+    }
+    '/vmc/credits': {
+      id: '/vmc/credits'
+      path: '/credits'
+      fullPath: '/vmc/credits'
+      preLoaderRoute: typeof VmcCreditsRouteImport
+      parentRoute: typeof VmcRoute
+    }
+    '/vmc/donations': {
+      id: '/vmc/donations'
+      path: '/donations'
+      fullPath: '/vmc/donations'
+      preLoaderRoute: typeof VmcDonationsRouteImport
+      parentRoute: typeof VmcRoute
+    }
+    '/vmc/updates': {
+      id: '/vmc/updates'
+      path: '/updates'
+      fullPath: '/vmc/updates'
+      preLoaderRoute: typeof VmcUpdatesRouteImport
+      parentRoute: typeof VmcRoute
+    }
   }
 }
 
+interface VmcRouteChildren {
+  VmcCreditsRoute: typeof VmcCreditsRoute
+  VmcDonationsRoute: typeof VmcDonationsRoute
+  VmcUpdatesRoute: typeof VmcUpdatesRoute
+  VmcIndexRoute: typeof VmcIndexRoute
+}
+
+const VmcRouteChildren: VmcRouteChildren = {
+  VmcCreditsRoute: VmcCreditsRoute,
+  VmcDonationsRoute: VmcDonationsRoute,
+  VmcUpdatesRoute: VmcUpdatesRoute,
+  VmcIndexRoute: VmcIndexRoute,
+}
+
+const VmcRouteWithChildren = VmcRoute._addFileChildren(VmcRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  VmcRoute: VmcRoute,
+  VmcRoute: VmcRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

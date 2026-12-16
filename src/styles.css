@@ -137,3 +137,13 @@
 @utility text-balance {
   text-wrap: balance;
 }
+
+/* Highlights and Expand notes of the Video Meditation Course */
+.vmc-notes h4 { margin: 1rem 0 0.25rem; font-weight: 600; }
+.vmc-notes ul, .vmc-notes ol { margin: 0 0 0.5rem; padding-left: 1.25rem; }
+.vmc-notes ul { list-style: disc; }
+.vmc-notes ol { list-style: decimal; }
+.vmc-notes li { margin: 0.2rem 0; }
+.vmc-notes p { margin: 0.4rem 0; }
+.vmc-notes blockquote { margin: 0.5rem 0; padding-left: 0.75rem; border-left: 3px solid var(--border); }
+.vmc-notes .note, .vmc-notes .src { font-size: 0.8rem; color: var(--muted-foreground); }
