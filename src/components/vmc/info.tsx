@@ -7,7 +7,7 @@ export const UPDATED = "14 December 2026";
 export const mm = "font-['Myanmar_Text','Padauk','Noto_Sans_Myanmar',sans-serif]";
 
 const lectures = [
-  { range: "Lectures 1 to 4", state: "Finished and published on YouTube: five videos, almost two hours." },
+  { range: "Lectures 1 to 4", state: "Finished. On YouTube: lectures 1, 2 and 3 and the first part of lecture 4." },
   {
     range: "Lectures 5 to 10",
     state:
@@ -17,7 +17,7 @@ const lectures = [
   {
     range: "Texts and translations",
     state:
-      "Lectures 1 to 10 are written in English (about 93,000 words). They are translated completely or partly into 19 languages; Burmese is complete.",
+      "Lectures 1 to 10 are written in English (about 93,000 words). They are translated completely or partly into many languages; the Burmese, Czech, Japanese, Khmer, Marathi and Vietnamese translations are complete.",
   },
 ];
 

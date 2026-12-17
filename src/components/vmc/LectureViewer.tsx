@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Maximize2, Minimize2, Play, Square, X } from "lucide-react";
-import { expand, highlights, type CourseLanguage } from "../../data/vmcCourse";
+import { Discussion } from "./Discussion";
+import { expand, highlights, videos, voiceParts, type CourseLanguage } from "../../data/vmcCourse";
 
 type Block = { h?: string; p?: string };
 const TABS = ["Document", "Video", "Highlights", "Expand", "Discussion"] as const;
@@ -201,6 +202,17 @@ export function LectureViewer({
         <div ref={bodyRef} className="flex-1 overflow-y-auto px-4 pb-8 pt-3 text-[15.5px] leading-relaxed sm:px-6">
           {tab === "Document" && (
             <>
+              {lang.code === "en" && voiceParts[n] ? (
+                <div className="mb-4 rounded-xl bg-secondary p-3">
+                  <p className="mb-2 text-sm font-semibold">Listen to Hsaya Jansen reading this lecture</p>
+                  {voiceParts[n].map((v) => (
+                    <div key={v.src} className="mb-2 last:mb-0">
+                      <p className="text-xs text-muted-foreground">{v.label}</p>
+                      <audio controls preload="none" src={v.src} className="w-full" />
+                    </div>
+                  ))}
+                </div>
+              ) : (
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <button
                   onClick={listen}
@@ -226,6 +238,7 @@ export function LectureViewer({
                 </select>
                 {voiceMsg && <span className="text-xs text-muted-foreground">{voiceMsg}</span>}
               </div>
+              )}
               {failed && <p>This text could not be loaded. Please try again later.</p>}
               {!blocks && !failed && <p className="text-muted-foreground">Loading…</p>}
               <div className={sc} lang={lang.code}>
@@ -244,11 +257,35 @@ export function LectureViewer({
             </>
           )}
           {tab === "Video" && (
-            <div className="space-y-3">
-              <p>
-                The video of lecture {n} will be shown here. Lectures 1 to 4 are already on YouTube; lectures 5 to 10 are
-                being finished.
-              </p>
+            <div className="space-y-5">
+              {videos[n]?.length ? (
+                videos[n].map((v) => (
+                  <div key={v.id}>
+                    <h3 className="mb-2 font-semibold">{v.title}</h3>
+                    <div className="aspect-video overflow-hidden rounded-xl bg-muted">
+                      <iframe
+                        className="h-full w-full"
+                        src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0`}
+                        title={v.title}
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <p>The video of lecture {n} will be shown here as soon as it is finished.</p>
+              )}
+              {videos[n]?.length ? (
+                <p className="text-sm text-muted-foreground">
+                  The videos are in English. All lectures of the course are on the YouTube channel{" "}
+                  <a className="text-primary underline" href="https://www.youtube.com/playlist?list=PLzEjkwQSgcADmNfg5TM-hzQN9c65fwpvb" target="_blank" rel="noreferrer">
+                    Video Meditation Course Series
+                  </a>
+                  .
+                </p>
+              ) : null}
             </div>
           )}
           {tab === "Highlights" &&
@@ -260,24 +297,19 @@ export function LectureViewer({
             ) : (
               <p>The main points of lecture {n} will appear here.</p>
             ))}
-          {tab === "Expand" &&
-            (expand[n] ? (
-              <div className="vmc-notes" dangerouslySetInnerHTML={{ __html: expand[n] }} />
-            ) : (
-              <p>
-                Hsaya Jansen’s further notes for lecture {n} will appear here: knowledge and wisdom on this subject that
-                did not fit into the lecture.
+          {tab === "Expand" && (
+            <div className="vmc-notes">
+              <p className="mb-3 rounded-xl bg-secondary p-3 text-sm">
+                If you would like to know more about this lecture, please ask Hsaya Jansen at{" "}
+                <a className="text-primary underline" href="mailto:help@aidbuddhism.com">
+                  help@aidbuddhism.com
+                </a>
+                . His answers will be added here.
               </p>
-            ))}
-          {tab === "Discussion" && (
-            <p>
-              The discussion for each lecture will open soon. Until then, please write your questions and comments to{" "}
-              <a className="text-primary underline" href="mailto:help@aidbuddhism.com">
-                help@aidbuddhism.com
-              </a>
-              .
-            </p>
+              {expand[n] && <div dangerouslySetInnerHTML={{ __html: expand[n] }} />}
+            </div>
           )}
+          {tab === "Discussion" && <Discussion lecture={n} lang={lang.code} />}
         </div>
       </div>
     </div>

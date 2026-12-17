@@ -2,14 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { VmcShell } from "../components/vmc/shell";
 import { CourseBrowser } from "../components/vmc/CourseBrowser";
 import { mm } from "../components/vmc/info";
-import { courseLanguages } from "../data/vmcCourse";
 
 export const Route = createFileRoute("/vmc/")({
   component: CoursePage,
 });
 
 function CoursePage() {
-  const withText = courseLanguages.filter((l) => l.lectures.length > 0).length;
   return (
     <VmcShell>
       <section className="border-b border-border bg-card px-4 py-6 sm:px-6 md:py-10">
@@ -31,10 +29,9 @@ function CoursePage() {
               tradition for 15 years.
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5 text-xs sm:text-sm">
-              <span className="rounded-full bg-secondary px-3 py-1">Lectures 1–4 on YouTube</span>
+              <span className="rounded-full bg-secondary px-3 py-1">Lectures 1–4 finished</span>
               <span className="rounded-full bg-secondary px-3 py-1">5–10 being finished</span>
               <span className="rounded-full bg-secondary px-3 py-1">11–25 in 2027</span>
-              <span className="rounded-full bg-secondary px-3 py-1">Texts in {withText} languages</span>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-2 sm:flex">
               <Link to="/vmc/donations" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">

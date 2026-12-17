@@ -147,3 +147,6 @@
 .vmc-notes p { margin: 0.4rem 0; }
 .vmc-notes blockquote { margin: 0.5rem 0; padding-left: 0.75rem; border-left: 3px solid var(--border); }
 .vmc-notes .note, .vmc-notes .src { font-size: 0.8rem; color: var(--muted-foreground); }
+.vmc-notes table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.85rem; margin: 0.5rem 0; }
+.vmc-notes td, .vmc-notes th { border: 1px solid var(--border); padding: 0.35rem 0.5rem; vertical-align: top; min-width: 7rem; }
+.vmc-notes a { color: var(--primary); text-decoration: underline; }
