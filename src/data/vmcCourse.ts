@@ -776,6 +776,12 @@ export const voiceParts: Record<number, VoicePart[]> = {
    "label": "Part C",
    "src": "/vmc/audio/en/3C.m4a"
   }
+ ],
+ "4": [
+  {
+   "label": "Part A",
+   "src": "/vmc/audio/en/4A.m4a"
+  }
  ]
 };
 
