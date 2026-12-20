@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Maximize2, Minimize2, Play, Square, X } from "lucide-react";
 import { Discussion } from "./Discussion";
-import { expand, highlights, videos, voiceParts, type CourseLanguage } from "../../data/vmcCourse";
+import { expand, highlights, readings, videos, voiceParts, type CourseLanguage } from "../../data/vmcCourse";
 
 type Block = { h?: string; p?: string };
 const TABS = ["Document", "Video", "Highlights", "Expand", "Discussion"] as const;
@@ -138,6 +138,7 @@ export function LectureViewer({
   }
 
   const sc = scriptClass(lang.code);
+  const rec = readings[lang.code]?.[n];
 
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={`Lecture ${n}: ${title}`}>
@@ -213,6 +214,16 @@ export function LectureViewer({
                   ))}
                 </div>
               ) : (
+              <>
+              {rec && (
+                <div className="mb-3 rounded-xl bg-secondary p-3">
+                  <p className="mb-2 text-sm font-semibold">Listen to this lecture</p>
+                  <audio controls preload="none" src={rec.src} className="w-full" onPlay={stopReading} />
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Read by computer voices ({rec.voices}, Microsoft Azure). You can also use your device&apos;s own voice below.
+                  </p>
+                </div>
+              )}
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <button
                   onClick={listen}
@@ -238,6 +249,7 @@ export function LectureViewer({
                 </select>
                 {voiceMsg && <span className="text-xs text-muted-foreground">{voiceMsg}</span>}
               </div>
+              </>
               )}
               {failed && <p>This text could not be loaded. Please try again later.</p>}
               {!blocks && !failed && <p className="text-muted-foreground">Loading…</p>}
