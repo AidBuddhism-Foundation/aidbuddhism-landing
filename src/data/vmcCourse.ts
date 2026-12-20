@@ -741,6 +741,13 @@ export const videos: Record<number, Video[]> = {
 
 export type VoicePart = { label: string; src: string };
 
+/* Recorded computer-voice readings of the lecture texts (Microsoft Azure neural voices), by language and lecture.
+   Burmese: Thiha and Nilar take turns by paragraph, Thiha first. Lectures without a recording use the device's own voice. */
+export type Reading = { src: string; voices: string };
+export const readings: Record<string, Record<number, Reading>> = {
+ my: {},
+};
+
 /* Hsaya Jansen's own voice from the published videos (English only). */
 export const voiceParts: Record<number, VoicePart[]> = {
  "1": [
@@ -782,8 +789,72 @@ export const voiceParts: Record<number, VoicePart[]> = {
    "label": "Part A",
    "src": "/vmc/audio/en/4A.m4a"
   }
+ ],
+ "5": [
+  {
+   "label": "Part A",
+   "src": "/vmc/audio/en/5A.m4a"
+  },
+  {
+   "label": "Part B",
+   "src": "/vmc/audio/en/5B.m4a"
+  }
+ ],
+ "6": [
+  {
+   "label": "Whole lecture",
+   "src": "/vmc/audio/en/6.m4a"
+  }
+ ],
+ "7": [
+  {
+   "label": "Part A",
+   "src": "/vmc/audio/en/7A.m4a"
+  },
+  {
+   "label": "Part B",
+   "src": "/vmc/audio/en/7B.m4a"
+  }
+ ],
+ "8": [
+  {
+   "label": "Part A",
+   "src": "/vmc/audio/en/8A.m4a"
+  },
+  {
+   "label": "Part B",
+   "src": "/vmc/audio/en/8B.m4a"
+  },
+  {
+   "label": "Part C",
+   "src": "/vmc/audio/en/8C.m4a"
+  }
+ ],
+ "9": [
+  {
+   "label": "Part A",
+   "src": "/vmc/audio/en/9A.m4a"
+  },
+  {
+   "label": "Part B",
+   "src": "/vmc/audio/en/9B.m4a"
+  },
+  {
+   "label": "Part C",
+   "src": "/vmc/audio/en/9C.m4a"
+  }
+ ],
+ "10": [
+  {
+   "label": "Part A",
+   "src": "/vmc/audio/en/10A.m4a"
+  },
+  {
+   "label": "Part B",
+   "src": "/vmc/audio/en/10B.m4a"
+  }
  ]
-};
+}
 
 export const highlights: Record<number, string> = {
  "1": "<p>(glimpses of the history of meditation) (the introduction to the history of meditation, the attainments of the Buddha, the nature of the mind, and the Four Noble Truths)</p>\n<p>Course content:</p>\n<ul><li>\n<p>Meditation methods based on ancient texts of Theravāda Buddhism, believed as the direct teachings of Gotama Buddha (p. 7)</p>\n</li><li>\n<p>Introducing the key elements of the statement that explains what is meditation (meditation, development, practice, improvement, skillful, and mental states) (p. 3)</p>\n</li><li>\n<p>Opening the Burmese understanding of meditation practices to the general public and clarify difficult points in the meditation practice. (p. 3)</p>\n</li></ul>\n<p>Course instructor: monk Sarana (p. 3)</p>\n<ol><li>\n<p>What is meditation ? (p. 3)</p>\n</li><ul><li>\n<p>Meditation is the development, practice, and improvement of skillful mental states.</p>\n</li></ul><li>\n<p>Differences between meditation and medical norms: (p. 4-6)</p>\n</li><ul><li>\n<p>While psychology and medicine assume that an ordinary human being is healthy and suffering is abnormal, meditation is the ultimate cure in respond to the fact that suffering is a normal part of life (p. 4)</p>\n</li><li>\n<p>/Psychology is to understand the characteristics and abnormalities of the mind, and provide solutions to any discomforts and diseases that afflict it. In medicine, the purpose is to understand the characteristics and abnormalities of the body, and provide cures for any diseases or injuries that afflict it.Meditation, then, is to research the intrinsic nature of one's own life, and examines the root of human suffering =&gt; Find a reliable solution in the form of mental purification./ (p. 5-6)</p>\n</li></ul><li>\n<p>Aim of meditation:</p>\n</li><ul><li>\n<p>/Meditation keens on discovering the truth behind our sufferings, our cravings, our misunderstandings, and opens ourselves to the possibilities of genuine happiness, unconditional love, boundless patience, and the purity of our intentions.It thereby helps the practitioner find a reliable solution in the form of mental purification./ (p.5-6)</p>\n</li><li>\n<p>The practice of meditation leads us to observe the fact that the mind is changing (impermanence), that the environment is changing, and the hopeless situation where, in the ultimate sense, there is nobody (no-self) who would be attached, and nothing to attach to (p. 13)</p>\n</li><li>\n<p>Meditation can bring us many positive traits in body and mind, however most of them are just by-product as one working toward the true goal → acquiring wisdom or enlightenment (p. 6)</p>\n</li></ul><li>\n<p>Meditation technique: In the teachings of the Buddha, the meditator par excellence, we can learn about a large variety of meditation practices, each tailored to different persons of different temperaments, social positions, environments, and attitudes.  (p.6-7)</p>\n</li><li>\n<p>The history of meditation:  (p. 7)</p>\n</li><ul><li>\n<p>The earliest, tangible evidence of meditation was found in the northeastern area of the Indian peninsula by Sir John Hubert Marshall, the Director General of the Archaeological Survey of India, in the beginning of 20th century.</p>\n</li><li>\n<p>The archaeological evidence was a terracotta seal with figure of an ascetic in meditative posture that dates from around the second millennium BCE</p>\n</li></ul><li>\n<p>The journey toward enlightenment of Gotama Buddha: (p. 8-10)</p>\n</li><ul><li>\n<p>/Siddhattha Gotama was born in a royal family in Ancient India./ (p. 8)</p>\n</li><li>\n<p>/His first idea of meditation arose, he tried it out and attained 1st jhāna when he was 7./ (p .8)</p>\n</li><li>\n<p>/Years later the prince recognized the nature of the human life, namely the inevitability [iNƏvitability] of old age, sickness, and death =&gt; left the palace life at the age of 29 =&gt; cutting his hair and donning an ascetic's robes =&gt; searching for the liberation from those perils of human life./ (p. 8)</p>\n</li><li>\n<p>/Gotama first trained in developing one-pointed concentration as instructed by the great ascetics Āḷāra Kālāma and Udaka Rāmaputta =&gt; Attaining deep stages of concentration but still can't cease suffering =&gt; Left teachers/ (p. 8)</p>\n</li><li>\n<p>/He then practised self- mortification for 6 years =&gt; yearning nothing except pain =&gt; renouncing the extreme of ascetic practices/ (p. 9)</p>\n</li><li>\n<p>/Concentrating on the breath with a genuinely purified mind, Gotama gradually attained deeper and deeper stages of concentration=&gt; exited stages of concentration=&gt;applied his mind to understanding the reality of his inner world./ (p. 9)</p>\n</li><li>\n<p>/His first attainment: recollect his own, numerous, previous lives in minute detail. His 2nd attainment: know the births and deaths of other living beings. He understood the Four Noble Truths as his final goal =&gt;  freed His mind from all mental defilements =&gt; became the Sammā Sambuddha, the Rightly and Fully Enlightened One./ (p. 9-10)</p>\n</li></ul><li>\n<p>The nature of mind: (p. 11-13)</p>\n</li><ul><li>\n<p>Whenever there is sensual desire, ill-will, laziness, worry or doubt, the mind is attached to an object of one's senses/ one's views or one's ego and sense of self. (p. 11)</p>\n</li><li>\n<p>When the mind is attached =&gt; suffering, because everything is in a state of flux (p. 11)</p>\n</li><li>\n<p>/If we carefully observe the mind, we can see that it's constantly changing ,so does everything  =&gt;constantly changing mind and body can't sync with other changing beings or environment.=&gt; there is bound to be disappointment sooner or later =&gt; any attachment is just an illusion =&gt; if the mind perceives reality correctly, it may flow in harmony...for a time./ (p. 11-12)</p>\n</li><li>\n<p>/Weaken attachment, craving =&gt; freer mind =&gt; Happier/ (p. 13)</p>\n</li><li>\n<p>If wisdom( the ability to recognize the reality as it is) is present, the mind stay peaceful regardless to the outcome. (p. 12)</p>\n</li><li>\n<p>Because of the nature of the mind, it can always learn something new, it is not stuck at a single moment. (p. 13)</p>\n</li></ul><li>\n<p>Four Noble Truths: (p. 10-14)</p>\n</li><ol><li>\n<p>The Truth of Suffering  (p. 10)</p>\n</li><ul><li>\n<p>Birth, old age, sickness, and death</p>\n</li><li>\n<p>Separation from what we want and being bound to what we don't want</p>\n</li><li>\n<p>Grief, despair, lamentation, impermanence, and failure</p>\n</li><li>\n<p>Inescapable as long as you live</p>\n</li></ul><li>\n<p>The Truth of Origin [of Suffering] (p. 11-12)</p>\n</li><ul><li>\n<p>Caused by craving</p>\n</li><li>\n<p>Suffering is the result of attachment to one's self</p>\n</li><li>\n<p>In the ultimate sense, there is nobody who would be attached, and nothing to attach to.</p>\n</li></ul><li>\n<p>The Truth of Cessation  (p. 13-14)</p>\n</li><ul><li>\n<p>The solutions to ending suffering all lie inside oneself – that ending one's craving</p>\n</li><li>\n<p>/ignorance [avijjā] → craving → suffering/</p>\n</li></ul><li>\n<p>The Truth of the Path (the Noble Eightfold Path) (p. 14)</p>\n</li><ul><li>\n<p>The Noble Eightfold Path is the essence of Buddhist meditation practices, and the Buddhist meditation practices – in terms of observing reality as it is – are the very essence of the Noble Eightfold Path.</p>\n</li></ul></ol></ol>\n<p>\u0000</p>",
