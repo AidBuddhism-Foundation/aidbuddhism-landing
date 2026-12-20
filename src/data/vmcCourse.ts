@@ -745,7 +745,17 @@ export type VoicePart = { label: string; src: string };
    Burmese: Thiha and Nilar take turns by paragraph, Thiha first. Lectures without a recording use the device's own voice. */
 export type Reading = { src: string; voices: string };
 export const readings: Record<string, Record<number, Reading>> = {
- my: {},
+ my: {
+  1: { src: "/vmc/audio/my/1.m4a", voices: "Thiha and Nilar" },
+  2: { src: "/vmc/audio/my/2.m4a", voices: "Thiha and Nilar" },
+  3: { src: "/vmc/audio/my/3.m4a", voices: "Thiha and Nilar" },
+  4: { src: "/vmc/audio/my/4.m4a", voices: "Thiha and Nilar" },
+  5: { src: "/vmc/audio/my/5.m4a", voices: "Thiha and Nilar" },
+  6: { src: "/vmc/audio/my/6.m4a", voices: "Thiha and Nilar" },
+  7: { src: "/vmc/audio/my/7.m4a", voices: "Thiha and Nilar" },
+  8: { src: "/vmc/audio/my/8.m4a", voices: "Thiha and Nilar" },
+  9: { src: "/vmc/audio/my/9.m4a", voices: "Thiha and Nilar" },
+ },
 };
 
 /* Hsaya Jansen's own voice from the published videos (English only). */
