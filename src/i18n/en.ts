@@ -19,7 +19,7 @@ export const en = {
     "Dedicated to authentic, accessible, and inclusive Theravāda Buddhist education and counseling for people everywhere.",
   home_official: "Official Organizational Information",
   home_official_sub: "This information is provided for verification, transparency, and official reference.",
-  home_legal_status: "Legal Status",
+  home_legal_status: "Legal status",
   home_legal_status_value: "Registered 501(c)(3) Nonprofit Organization",
   home_ein: "Employer Identification Number (EIN)",
   home_address: "Registered Address",
@@ -33,7 +33,7 @@ export const en = {
   act1_title: "Online Dhamma Teachings",
   act1_text:
     "Live and recorded Dhamma talks, guided meditation sessions, and structured courses rooted in classical Pali sources.",
-  act2_title: "Buddhist Children's Academy",
+  act2_title: "Online Children’s Buddhist Academy",
   act2_text:
     "OCBA offers age-appropriate Buddhist values, ethics, and mindfulness education for young learners and families.",
   act3_title: "One-on-One Dhamma Consultations",
@@ -42,6 +42,30 @@ export const en = {
   act4_title: "Translation & Publishing",
   act4_text:
     "Making essential Buddhist texts, resources, and teachings available in multiple languages for global accessibility.",
+  // the lotus pond, its cards and the footer
+  pond_consult: "One-on-One Consultations",
+  sub_vmc: "62 kinds of meditation",
+  sub_teach: "Talks, meditation, courses",
+  sub_consult: "Personal guidance",
+  sub_trans: "Dhamma and Sangha",
+  nissaya_title: "Nissaya Verbatim Translations",
+  nissaya_sub: "Ancient Burmese Insights",
+  nissaya_text:
+    "The Pāḷi commentaries and sub-commentaries with their ancient Burmese word-by-word translations (nissaya), which show how the great Burmese masters understood each Pāḷi word.",
+  vmc_short:
+    "All 62 kinds of meditation taught in Theravāda Buddhism, explained step by step, from the very first steps to jhāna, insight and Enlightenment.",
+  under_construction: "Under construction",
+  uc_text: "This program’s page is under construction. To ask about it, write to {email}.",
+  open_course: "Open the course",
+  open_reader: "Open the reader",
+  programs: "Programs",
+  label_email: "Email",
+  label_phone: "Phone",
+  mailing_address: "Mailing address",
+  support: "Support our work",
+  support_text:
+    "All programs are free or donation-based. To give, write to {email}; a volunteer will explain how to send a gift to the Foundation’s US bank account.",
+  support_note: "Our volunteers write only to people who asked first. Please send nothing to anyone who contacts you first.",
   home_benefit: "Public Benefit",
   home_benefit_text:
     "We provide clear, structured, non-sectarian Buddhist education to underserved communities worldwide. All services are accessible online, multilingual where possible, and grounded in classical Pali sources. All programs are free or donation-based.",
