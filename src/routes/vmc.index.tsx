@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { VmcShell } from "../components/vmc/shell";
 import { CourseBrowser } from "../components/vmc/CourseBrowser";
 import { mm } from "../components/vmc/info";
@@ -33,14 +33,6 @@ function CoursePage() {
               <span className="rounded-full bg-secondary px-3 py-1">{t("badge_1_4")}</span>
               <span className="rounded-full bg-secondary px-3 py-1">{t("badge_5_10")}</span>
               <span className="rounded-full bg-secondary px-3 py-1">{t("badge_11_25")}</span>
-            </div>
-            <div className="mt-4 grid grid-cols-2 gap-2 sm:flex">
-              <Link to="/vmc/donations" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">
-                {t("nav_donations")}
-              </Link>
-              <Link to="/vmc/updates" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-primary px-4 text-sm font-semibold text-primary">
-                {t("nav_updates")}
-              </Link>
             </div>
           </div>
           <div className="hidden gap-3 md:flex">

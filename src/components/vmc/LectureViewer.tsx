@@ -63,9 +63,10 @@ export function LectureViewer({
   const [reading, setReading] = useState<number | null>(null);
   const [voiceMsg, setVoiceMsg] = useState("");
   const [rate, setRate] = useState(1);
+  const rateRef = useRef(1);
   const bodyRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ y: number; h: number; moved: boolean } | null>(null);
-  const stopFlag = useRef(false);
+  const session = useRef(0); // each start, stop or speed change begins a new read-aloud session; old sentences then end quietly
   const title = lang.titles[n - 1];
   const aiText = lang.ai?.includes(n) ?? false;
 
@@ -153,14 +154,15 @@ export function LectureViewer({
   }
 
   function stopReading() {
-    stopFlag.current = true;
+    session.current++;
     window.speechSynthesis?.cancel();
     setReading(null);
   }
 
-  function readFrom(i: number, voice: SpeechSynthesisVoice) {
+  function readFrom(i: number, voice: SpeechSynthesisVoice, sid: number) {
     const paras = blocks?.map((b) => b.p ?? b.h ?? "") ?? [];
-    if (i >= paras.length || stopFlag.current) {
+    if (sid !== session.current) return;
+    if (i >= paras.length) {
       setReading(null);
       return;
     }
@@ -169,10 +171,42 @@ export function LectureViewer({
     const u = new SpeechSynthesisUtterance(paras[i]);
     u.voice = voice;
     u.lang = voice.lang;
-    u.rate = rate;
-    u.onend = () => readFrom(i + 1, voice);
+    u.rate = rateRef.current;
+    u.onend = () => readFrom(i + 1, voice, sid);
     window.speechSynthesis.speak(u);
   }
+
+  /* Slow / Normal / Fast: works at once on the recordings and on read-aloud (Jansen, 21 Dec 2026). */
+  function changeRate(r: number) {
+    setRate(r);
+    rateRef.current = r;
+    bodyRef.current?.querySelectorAll("audio").forEach((a) => (a.playbackRate = r));
+    if (reading !== null) {
+      const voice = pickVoice(lang.speech);
+      if (voice) {
+        const sid = ++session.current;
+        window.speechSynthesis.cancel();
+        readFrom(reading, voice, sid);
+      }
+    }
+  }
+  const speedButtons = (
+    <div className="mt-2 flex gap-1" role="group" aria-label={t("reading_speed")}>
+      {([[0.8, "slow"], [1, "normal"], [1.25, "fast"]] as const).map(([r, k]) => (
+        <button
+          key={k}
+          aria-pressed={rate === r}
+          onClick={() => changeRate(r)}
+          className={
+            "min-h-10 flex-1 rounded-lg border px-3 text-sm " +
+            (rate === r ? "border-primary bg-primary font-semibold text-primary-foreground" : "border-border bg-card")
+          }
+        >
+          {t(k)}
+        </button>
+      ))}
+    </div>
+  );
 
   function listen() {
     if (!window.speechSynthesis) {
@@ -185,9 +219,9 @@ export function LectureViewer({
       return;
     }
     setVoiceMsg(t("voice_name", { name: voice.name }));
+    const sid = ++session.current;
     window.speechSynthesis.cancel();
-    stopFlag.current = false;
-    readFrom(reading ?? 0, voice);
+    readFrom(reading ?? 0, voice, sid);
   }
 
   function onPointerDown(e: React.PointerEvent) {
@@ -284,46 +318,36 @@ export function LectureViewer({
                       <p className="text-xs text-muted-foreground">
                         {v.label.startsWith("Part ") ? t("part_x", { x: v.label.slice(5) }) : t("whole_lecture")}
                       </p>
-                      <audio controls preload="none" src={v.src} className="w-full" />
+                      <audio controls preload="none" src={v.src} className="w-full" onPlay={(e) => (e.currentTarget.playbackRate = rateRef.current)} />
                     </div>
                   ))}
+                  {speedButtons}
                 </div>
               ) : (
               <>
               {rec && (
                 <div className="mb-3 rounded-xl bg-secondary p-3">
                   <p className="mb-2 text-sm font-semibold">{t("listen_lecture")}</p>
-                  <audio controls preload="none" src={rec.src} className="w-full" onPlay={stopReading} />
+                  <audio controls preload="none" src={rec.src} className="w-full" onPlay={(e) => { stopReading(); e.currentTarget.playbackRate = rateRef.current; }} />
+                  {speedButtons}
                   <p className="mt-1 text-xs text-muted-foreground">
                     {t("recorded_note", { voices: rec.voices })}
                   </p>
                 </div>
               )}
-              <div className="mb-3 flex flex-wrap items-center gap-2">
-                <button
-                  onClick={listen}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground"
-                >
-                  <Play className="h-4 w-4" aria-hidden="true" /> {t("listen")}
-                </button>
-                <button
-                  onClick={stopReading}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-primary px-4 text-sm font-semibold text-primary"
-                >
-                  <Square className="h-3.5 w-3.5" aria-hidden="true" /> {t("stop")}
-                </button>
-                <select
-                  aria-label={t("reading_speed")}
-                  value={rate}
-                  onChange={(e) => setRate(Number(e.target.value))}
-                  className="min-h-10 rounded-lg border border-border bg-card px-2 text-sm"
-                >
-                  <option value={0.8}>{t("slow")}</option>
-                  <option value={1}>{t("normal")}</option>
-                  <option value={1.2}>{t("fast")}</option>
-                </select>
-                {voiceMsg && <span className="text-xs text-muted-foreground">{voiceMsg}</span>}
-              </div>
+              {!rec && (
+                <div className="mb-3">
+                  <button
+                    onClick={reading === null ? listen : stopReading}
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground"
+                  >
+                    {reading === null ? <Play className="h-4 w-4" aria-hidden="true" /> : <Square className="h-3.5 w-3.5" aria-hidden="true" />}
+                    {reading === null ? t("listen") : t("stop")}
+                  </button>
+                  {voiceMsg && <span className="ml-2 text-xs text-muted-foreground">{voiceMsg}</span>}
+                  {speedButtons}
+                </div>
+              )}
               </>
               )}
               {failed && <p>{t("text_failed")}</p>}
