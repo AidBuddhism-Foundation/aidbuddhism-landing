@@ -761,7 +761,7 @@ export const videos: Record<number, Video[]> = {
 export type VoicePart = { label: string; src: string };
 
 /* Recorded computer-voice readings of the lecture texts (Microsoft Azure neural voices), by language and lecture.
-   Burmese: Thiha and Nilar take turns by paragraph, Thiha first. Lectures without a recording use the device's own voice. */
+   Burmese: Thiha and Nilar take turns by paragraph, Thiha first. Czech: Antonín and Vlasta take turns every few sentences. Lectures without a recording use the device's own voice. */
 export type Reading = { src: string; voices: string };
 export const readings: Record<string, Record<number, Reading>> = {
  my: {
@@ -774,6 +774,9 @@ export const readings: Record<string, Record<number, Reading>> = {
   7: { src: "/vmc/audio/my/7.m4a", voices: "Thiha and Nilar" },
   8: { src: "/vmc/audio/my/8.m4a", voices: "Thiha and Nilar" },
   9: { src: "/vmc/audio/my/9.m4a", voices: "Thiha and Nilar" },
+ },
+ cs: {
+  2: { src: "/vmc/audio/cs/2.m4a", voices: "Antonín a Vlasta" },
  },
 };
 
