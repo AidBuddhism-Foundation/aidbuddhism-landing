@@ -449,6 +449,17 @@ html:is(
   z-index: 2;
   pointer-events: none;
 }
+/* the leaf belongs to the link too: an invisible oval over the leaf catches the pointer (Jansen, 21 Dec 2026) */
+.hm-hit {
+  position: absolute;
+  left: calc(50% + var(--nudge, 0px));
+  top: calc(100% + var(--lift));
+  width: calc(var(--w) * var(--padS) * 0.96);
+  height: calc(var(--w) * var(--padS) * var(--padR) * 0.92);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 4;
+}
 .hm-pad img {
   display: block;
   width: 100%;
