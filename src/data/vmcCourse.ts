@@ -573,7 +573,15 @@ export const courseLanguages: CourseLanguage[] = [
   "native": "Français",
   "speech": "fr-FR",
   "lectures": [
-   1
+   1,
+   2,
+   3,
+   4
+  ],
+  "ai": [
+   2,
+   3,
+   4
   ],
   "titles": [
    "Quelle est la méditation ? Pourquoi-t-on médite",
@@ -645,7 +653,15 @@ export const courseLanguages: CourseLanguage[] = [
   "native": "Русский",
   "speech": "ru-RU",
   "lectures": [
-   1
+   1,
+   2,
+   3,
+   4
+  ],
+  "ai": [
+   2,
+   3,
+   4
   ],
   "titles": [
    "Что такое Медитация? Зачем Медитировать",
