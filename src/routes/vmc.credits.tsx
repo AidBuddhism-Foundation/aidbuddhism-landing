@@ -9,6 +9,8 @@ export const Route = createFileRoute("/vmc/credits")({
   component: CreditsPage,
 });
 
+const ANON = "and an editor who prefers to remain anonymous";
+
 /* Roles as shown in the credits at the end of the lectures. */
 const roles: { role: string; names: string[] }[] = [
   { role: "Director", names: ["Pyin Nyar Zeya"] },
@@ -97,7 +99,7 @@ function CreditsPage() {
           {roles.map((r) => (
             <div key={r.role}>
               <dt className="text-sm font-semibold text-primary">{t(`role:${r.role}` as Key)}</dt>
-              <dd>{r.names.join(", ")}</dd>
+              <dd>{r.names.map((x) => (x === ANON ? t("anon_editor") : x)).join(", ")}</dd>
             </div>
           ))}
         </dl>

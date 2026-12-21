@@ -204,5 +204,15 @@
  "special_thanks": "Zvláštní poděkování",
  "thanks1": "Dr. Tin Maung Chit: díky němu jsme získali první snímky rukopisů na palmových listech.",
  "thanks2": "Ctihodný sayadaw z Wakhemy, který nám poradil požádat opata kláštera Sāsanā Wun Hsaung v Hmawbi: díky němu jsme získali mnoho snímků rukopisů na palmových listech.",
- "credits_donors": "S vděčností každému dárci ({n} jmen). Noví dárci sem přibývají, jakmile jejich dary dorazí. Pokud vaše jméno chybí nebo je napsáno špatně, nebo pokud si nepřejete, aby bylo uvedeno, napište prosím na {email}."
+ "credits_donors": "S vděčností každému dárci ({n} jmen). Noví dárci sem přibývají, jakmile jejich dary dorazí. Pokud vaše jméno chybí nebo je napsáno špatně, nebo pokud si nepřejete, aby bylo uvedeno, napište prosím na {email}.",
+ "anon_editor": "a redaktor, který si přeje zůstat v anonymitě",
+ "panel_drag": "Táhněte nahoru nebo dolů pro změnu výšky",
+ "panel_smaller": "Zmenšit panel",
+ "panel_full": "Zvětšit panel na celou výšku",
+ "nf_title": "Stránka nenalezena",
+ "nf_text": "Stránka, kterou hledáte, neexistuje nebo byla přesunuta.",
+ "go_home": "Na úvodní stránku",
+ "err_title": "Tuto stránku se nepodařilo načíst",
+ "err_text": "Na naší straně se něco pokazilo. Zkuste stránku obnovit nebo se vraťte na úvodní stránku.",
+ "try_again": "Zkusit znovu"
 }

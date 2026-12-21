@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { addComment, listComments, type VmcComment } from "../../lib/vmcComments";
-import { mailLink, rich, useT } from "../../i18n";
+import { mailLink, rich, useTIn } from "../../i18n";
 
 const MAX = 10000;
 
 export function Discussion({ lecture, lang }: { lecture: number; lang: string }) {
-  const t = useT();
+  const t = useTIn(lang);
   const [comments, setComments] = useState<VmcComment[] | null>(null);
   const [available, setAvailable] = useState(true);
   const [name, setName] = useState("");

@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Maximize2, Minimize2, Play, Square, X } from "lucide-react";
 import { Discussion } from "./Discussion";
-import { mailLink, rich, useLang, useT, useTIn } from "../../i18n";
+import { mailLink, rich, useTIn } from "../../i18n";
 import type { Key } from "../../i18n/en";
 import { expand, highlights, readings, videos, voiceParts, type CourseLanguage } from "../../data/vmcCourse";
+import { translatedNotes } from "../../data/vmcNotes";
+
+type Notes = { highlights?: string; expand?: string };
 
 type Block = { h?: string; p?: string };
 const TABS = ["Document", "Video", "Highlights", "Expand", "Discussion"] as const;
@@ -44,8 +47,8 @@ export function LectureViewer({
   initialTab?: Tab;
   onClose: () => void;
 }) {
-  const t = useT();
-  const uiLang = useLang();
+  /* The whole panel (the five buttons included) speaks the lecture's own language, whatever the site language is. */
+  const t = useTIn(lang.code);
   const [tab, setTab] = useState<Tab>(initialTab);
   const [blocks, setBlocks] = useState<Block[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -57,7 +60,6 @@ export function LectureViewer({
   const drag = useRef<{ y: number; h: number; moved: boolean } | null>(null);
   const stopFlag = useRef(false);
   const title = lang.titles[n - 1];
-  const tLecture = useTIn(lang.code);
   const aiText = lang.ai?.includes(n) ?? false;
 
   useEffect(() => {
@@ -68,6 +70,27 @@ export function LectureViewer({
       .then((b: Block[]) => setBlocks(b))
       .catch(() => setFailed(true));
   }, [lang.code, n]);
+
+  const notesAi = lang.code !== "en" && (translatedNotes[lang.code]?.includes(n) ?? false);
+  const [notes, setNotes] = useState<Notes | null>(null);
+  useEffect(() => {
+    setNotes(null);
+    if (!notesAi) return;
+    fetch(`/vmc/notes/${lang.code}/${n}.json`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((x: Notes) => setNotes(x))
+      .catch(() => setNotes(null));
+  }, [lang.code, n, notesAi]);
+  const hl = notes?.highlights ?? highlights[n];
+  const ex = notes?.expand ?? expand[n];
+  const notesNote =
+    lang.code === "en" ? null : notes ? (
+      <p className={"mb-2 rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs " + scriptClass(lang.code)} lang={lang.code}>
+        {rich(t("ai_note"), { vmcmail: mailLink("vmc@aidbuddhism.com") })}
+      </p>
+    ) : (
+      <p className="text-xs text-muted-foreground">{t("notes_in_english")}</p>
+    );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
@@ -155,14 +178,14 @@ export function LectureViewer({
 
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={`Lecture ${n}: ${title}`}>
-      <button className="absolute inset-0 h-full w-full cursor-default bg-black/40" aria-label="Close" onClick={close} />
+      <button className="absolute inset-0 h-full w-full cursor-default bg-black/40" aria-label={t("close")} onClick={close} />
       <div
         className="absolute inset-x-0 bottom-0 flex flex-col rounded-t-2xl bg-card shadow-2xl md:inset-y-4 md:left-auto md:right-4 md:!h-auto md:w-[min(820px,calc(100vw-2rem))] md:rounded-2xl h-[var(--vmc-h)]"
         style={{ "--vmc-h": `${height * 100}dvh` } as React.CSSProperties}
       >
         <button
           className="flex h-7 w-full flex-none touch-none cursor-grab items-center justify-center md:hidden"
-          aria-label="Drag up or down to change the height"
+          aria-label={t("panel_drag")}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -183,7 +206,7 @@ export function LectureViewer({
             </div>
             <button
               className="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-border md:hidden"
-              aria-label={height > 0.9 ? "Make the panel smaller" : "Make the panel full height"}
+              aria-label={height > 0.9 ? t("panel_smaller") : t("panel_full")}
               onClick={() => setHeight((h) => (h > 0.9 ? 0.8 : 0.97))}
             >
               {height > 0.9 ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
@@ -270,7 +293,7 @@ export function LectureViewer({
               {!blocks && !failed && <p className="text-muted-foreground">{t("loading")}</p>}
               {aiText && blocks && (
                 <p className={"mb-3 rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground " + sc} lang={lang.code}>
-                  {rich(tLecture("ai_note"), { vmcmail: mailLink("vmc@aidbuddhism.com") })}
+                  {rich(t("ai_note"), { vmcmail: mailLink("vmc@aidbuddhism.com") })}
                 </p>
               )}
               <div className={sc} lang={lang.code}>
@@ -323,11 +346,11 @@ export function LectureViewer({
             </div>
           )}
           {tab === "Highlights" &&
-            (highlights[n] ? (
+            (hl ? (
               <div className="vmc-notes">
                 <p className="text-xs text-muted-foreground">{t("highlights_note")}</p>
-                {uiLang !== "en" && <p className="text-xs text-muted-foreground">{t("notes_in_english")}</p>}
-                <div dangerouslySetInnerHTML={{ __html: highlights[n] }} />
+                {notesNote}
+                <div className={sc} lang={notes?.highlights ? lang.code : "en"} dangerouslySetInnerHTML={{ __html: hl }} />
               </div>
             ) : (
               <p>{t("highlights_soon", { n })}</p>
@@ -337,8 +360,8 @@ export function LectureViewer({
               <p className="mb-3 rounded-xl bg-secondary p-3 text-sm">
                 {rich(t("expand_note"), { email: mailLink("help@aidbuddhism.com") })}
               </p>
-              {uiLang !== "en" && expand[n] && <p className="mb-2 text-xs text-muted-foreground">{t("notes_in_english")}</p>}
-              {expand[n] && <div dangerouslySetInnerHTML={{ __html: expand[n] }} />}
+              {ex && notesNote}
+              {ex && <div className={sc} lang={notes?.expand ? lang.code : "en"} dangerouslySetInnerHTML={{ __html: ex }} />}
             </div>
           )}
           {tab === "Discussion" && <Discussion lecture={n} lang={lang.code} />}

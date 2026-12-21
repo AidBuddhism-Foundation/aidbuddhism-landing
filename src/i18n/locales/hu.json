@@ -204,5 +204,15 @@
  "special_thanks": "Külön köszönet",
  "thanks1": "Dr. Tin Maung Chit: neki köszönhetően kaptuk meg az első pálmalevél-kéziratokról készült képeinket.",
  "thanks2": "Wakhema tiszteletreméltó szajadója, aki azt tanácsolta, hogy forduljunk a hmawbi Sāsanā Wun Hsaung kolostor apátjához: neki köszönhetően kaptunk sok képet pálmalevél-kéziratokról.",
- "credits_donors": "Hálával minden adományozónak ({n} név). Az új adományozók neve akkor kerül ide, amikor adományuk megérkezik. Ha az Ön neve hiányzik vagy hibásan szerepel, vagy ha nem szeretné, hogy megjelenjen, kérjük, írjon a {email} címre."
+ "credits_donors": "Hálával minden adományozónak ({n} név). Az új adományozók neve akkor kerül ide, amikor adományuk megérkezik. Ha az Ön neve hiányzik vagy hibásan szerepel, vagy ha nem szeretné, hogy megjelenjen, kérjük, írjon a {email} címre.",
+ "anon_editor": "és egy szerkesztő, aki névtelen kíván maradni",
+ "panel_drag": "Húzza fel vagy le a magasság módosításához",
+ "panel_smaller": "Panel kisebbítése",
+ "panel_full": "Panel teljes magasságra",
+ "nf_title": "Az oldal nem található",
+ "nf_text": "A keresett oldal nem létezik, vagy áthelyezték.",
+ "go_home": "Vissza a főoldalra",
+ "err_title": "Ez az oldal nem töltődött be",
+ "err_text": "Hiba történt nálunk. Próbálja frissíteni az oldalt, vagy térjen vissza a főoldalra.",
+ "try_again": "Újra"
 }

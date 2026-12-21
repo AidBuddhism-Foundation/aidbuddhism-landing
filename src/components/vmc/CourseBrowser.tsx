@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { courseLanguages, readings, voiceParts, type CourseLanguage } from "../../data/vmcCourse";
+import { courseLanguages, readings, videos, voiceParts, type CourseLanguage } from "../../data/vmcCourse";
 import { useLang, useT } from "../../i18n";
 import { LectureViewer, scriptClass } from "./LectureViewer";
 
@@ -10,16 +10,18 @@ const ALL = Array.from({ length: 25 }, (_, i) => i + 1);
 const DEVICE_VOICE = new Set(["en", "cs", "ja", "vi", "de", "it", "hi", "fr", "ru"]);
 
 type Who = "original" | "volunteers" | "ai";
-type Status = { reading: "recorded" | "device" | "edge"; who: Who; subtitles: boolean };
+type Status = { reading: "recorded" | "device" | "edge"; who: Who; video: boolean; subtitles: boolean };
 
 /* Design 1 (Jansen's choice, 19 Dec 2026). The third part is the subtitles in the video: the lecture text is the
-   subtitles, so it is ready whenever the text is (all lectures 1-10 are filmed). Lectures without a video will lack it. */
+   subtitles. Jansen's rule (20 Dec 2026): subtitles exist only inside a published video, so a lecture without a
+   published video shows neither video nor subtitles as available. */
 function status(l: CourseLanguage, n: number): Status {
   const recorded = (l.code === "en" && !!voiceParts[n]) || !!readings[l.code]?.[n];
   return {
     reading: recorded ? "recorded" : DEVICE_VOICE.has(l.code) ? "device" : "edge",
     who: l.code === "en" ? "original" : l.ai?.includes(n) ? "ai" : "volunteers",
-    subtitles: n <= 10,
+    video: !!videos[n]?.length,
+    subtitles: !!videos[n]?.length,
   };
 }
 
@@ -49,7 +51,7 @@ export function Ring({ s, size = 30 }: { s: Status; size?: number }) {
 
 function Legend() {
   const t = useT();
-  const sample = (who: Who) => <Ring s={{ reading: "recorded", who, subtitles: true }} size={20} />;
+  const sample = (who: Who) => <Ring s={{ reading: "recorded", who, video: true, subtitles: true }} size={20} />;
   return (
     <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-muted-foreground">
       <span className="inline-flex items-center gap-1.5">

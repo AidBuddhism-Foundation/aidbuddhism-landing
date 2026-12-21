@@ -252,6 +252,17 @@ export const en = {
     "The Venerable Sayadaw of Wakhema, who advised us to ask the abbot of the Sāsanā Wun Hsaung monastery in Hmawbi: thanks to him we got many palm-leaf manuscript pictures.",
   credits_donors:
     "With gratitude to every donor ({n} names). New donors are added here as their gifts arrive. If your name is missing or written wrongly, or if you prefer that it is not shown, please write to {email}.",
+  // page frame: panel labels for screen readers, error pages, credits
+  anon_editor: "and an editor who prefers to remain anonymous",
+  panel_drag: "Drag up or down to change the height",
+  panel_smaller: "Make the panel smaller",
+  panel_full: "Make the panel full height",
+  nf_title: "Page not found",
+  nf_text: "The page you're looking for doesn't exist or has been moved.",
+  go_home: "Go home",
+  err_title: "This page didn't load",
+  err_text: "Something went wrong on our end. You can try refreshing or head back home.",
+  try_again: "Try again",
 } as const;
 
 export type Key = keyof typeof en;

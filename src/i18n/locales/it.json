@@ -204,5 +204,15 @@
  "special_thanks": "Ringraziamenti speciali",
  "thanks1": "Dr. Tin Maung Chit: grazie a lui abbiamo avuto le prime immagini di manoscritti su foglie di palma.",
  "thanks2": "Il venerabile Sayadaw di Wakhema, che ci consigliò di chiedere all’abate del monastero Sāsanā Wun Hsaung a Hmawbi: grazie a lui abbiamo avuto molte immagini di manoscritti su foglie di palma.",
- "credits_donors": "Con gratitudine a ogni donatore ({n} nomi). I nuovi donatori vengono aggiunti qui appena arrivano i loro doni. Se il tuo nome manca o è scritto in modo errato, o se preferisci che non sia mostrato, scrivi a {email}."
+ "credits_donors": "Con gratitudine a ogni donatore ({n} nomi). I nuovi donatori vengono aggiunti qui appena arrivano i loro doni. Se il tuo nome manca o è scritto in modo errato, o se preferisci che non sia mostrato, scrivi a {email}.",
+ "anon_editor": "e una persona addetta alla revisione che preferisce restare anonima",
+ "panel_drag": "Trascina su o giù per cambiare l’altezza",
+ "panel_smaller": "Riduci il pannello",
+ "panel_full": "Porta il pannello a tutta altezza",
+ "nf_title": "Pagina non trovata",
+ "nf_text": "La pagina che cerchi non esiste o è stata spostata.",
+ "go_home": "Torna alla home",
+ "err_title": "Questa pagina non si è caricata",
+ "err_text": "Qualcosa è andato storto da parte nostra. Prova ad aggiornare la pagina o torna alla home.",
+ "try_again": "Riprova"
 }
