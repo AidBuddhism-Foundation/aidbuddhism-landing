@@ -1,4 +1,4 @@
-import { Fragment, useSyncExternalStore, type ReactNode } from "react";
+import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Globe } from "lucide-react";
 import { courseLanguages } from "../data/vmcCourse";
 import { en, type Key } from "./en";
@@ -66,6 +66,17 @@ function fill(s: string, vars?: Record<string, string | number>) {
 export function useT() {
   const lang = useLang();
   const d = dicts[lang] ?? en;
+  return (k: Key, vars?: Record<string, string | number>) => fill(d[k] ?? en[k], vars);
+}
+
+/* tIn(code)("key"): the text in one fixed language, whatever the site language is
+   (used for the AI note above an AI-translated lecture, in that lecture's language). */
+export function useTIn(code: string) {
+  const [, bump] = useState(0);
+  useEffect(() => {
+    if (!dicts[code]) void load(code).then((ok) => ok && bump((x) => x + 1));
+  }, [code]);
+  const d = dicts[code] ?? en;
   return (k: Key, vars?: Record<string, string | number>) => fill(d[k] ?? en[k], vars);
 }
 

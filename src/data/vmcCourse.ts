@@ -339,7 +339,17 @@ export const courseLanguages: CourseLanguage[] = [
    3,
    4,
    5,
-   6
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "ai": [
+   7,
+   8,
+   9,
+   10
   ],
   "titles": [
    "Was ist Meditation? Warum meditieren",
