@@ -464,7 +464,11 @@ export const courseLanguages: CourseLanguage[] = [
   "lectures": [
    1,
    2,
-   3
+   3,
+   4
+  ],
+  "ai": [
+   4
   ],
   "titles": [
    "Che cos’è la meditazione? Perché meditare? Alcuni cenni storici",
@@ -537,7 +541,13 @@ export const courseLanguages: CourseLanguage[] = [
   "native": "हिन्दी",
   "speech": "hi-IN",
   "lectures": [
-   1
+   1,
+   2,
+   3
+  ],
+  "ai": [
+   2,
+   3
   ],
   "titles": [
    "ध्यान क्या है? ध्यान क्यों करें?",
@@ -697,7 +707,15 @@ export const courseLanguages: CourseLanguage[] = [
   "native": "Magyar",
   "speech": "hu-HU",
   "lectures": [
-   1
+   1,
+   2,
+   3,
+   4
+  ],
+  "ai": [
+   2,
+   3,
+   4
   ],
   "titles": [
    "Mi a meditáció? Miért meditáljunk?",
