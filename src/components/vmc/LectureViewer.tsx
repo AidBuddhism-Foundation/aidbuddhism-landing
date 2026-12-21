@@ -5,7 +5,7 @@ import { mailLink, rich, useTIn } from "../../i18n";
 import type { Key } from "../../i18n/en";
 import { expand, highlights, readings, videos, voiceParts, type CourseLanguage } from "../../data/vmcCourse";
 import { translatedNotes } from "../../data/vmcNotes";
-import { partsToCome } from "../../data/vmcVideoParts";
+import { hasSubtitles, partsToCome } from "../../data/vmcVideoParts";
 
 /* The chosen tab is blue when people made its content and a calm dark purple when AI made it (Jansen, 20 Dec 2026). */
 const AI_PURPLE = "#5d3a96";
@@ -387,7 +387,10 @@ export function LectureViewer({
                     <div className="aspect-video overflow-hidden rounded-xl bg-muted">
                       <iframe
                         className="h-full w-full"
-                        src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0`}
+                        /* the page's language for the player; subtitles in it switch on by themselves when the video has them */
+                        src={`https://www.youtube-nocookie.com/embed/${v.id}?rel=0&hl=${lang.code}${
+                          lang.code !== "en" && hasSubtitles(v.id, lang.code) ? `&cc_lang_pref=${lang.code}&cc_load_policy=1` : ""
+                        }`}
                         title={v.title}
                         loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

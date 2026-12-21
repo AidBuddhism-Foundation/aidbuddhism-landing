@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, FileText, MonitorPlay, Volume2 } from "lucide-react";
 import { courseLanguages, readings, voiceParts, type CourseLanguage } from "../../data/vmcCourse";
-import { videoShare } from "../../data/vmcVideoParts";
+import { subtitleShare, videoShare } from "../../data/vmcVideoParts";
 import { useLang, useT } from "../../i18n";
 import { LectureViewer, scriptClass } from "./LectureViewer";
 
@@ -14,16 +14,15 @@ type Who = "original" | "volunteers" | "ai";
 type Share = 0 | 0.5 | 1;
 type Status = { reading: "recorded" | "device" | "edge"; who: Who; video: Share; subtitles: Share };
 
-/* Design 1 (Jansen's choice, 19 Dec 2026). The third part is the subtitles in the video: the lecture text is the
-   subtitles. Jansen's rule (20 Dec 2026): subtitles exist only inside a published video, so a lecture without a
-   published video shows neither video nor subtitles as available. */
+/* Design 1 (Jansen's choice, 19 Dec 2026). The fourth part is the subtitles in the video. Jansen's rule
+   (21 Dec 2026): green only where the published video on YouTube really has our subtitles in that language. */
 function status(l: CourseLanguage, n: number): Status {
   const recorded = (l.code === "en" && !!voiceParts[n]) || !!readings[l.code]?.[n];
   return {
     reading: recorded ? "recorded" : DEVICE_VOICE.has(l.code) ? "device" : "edge",
     who: l.code === "en" ? "original" : l.ai?.includes(n) ? "ai" : "volunteers",
     video: videoShare(n),
-    subtitles: videoShare(n),
+    subtitles: subtitleShare(n, l.code),
   };
 }
 
@@ -104,7 +103,7 @@ function Details({ l, n, onOpen }: { l: CourseLanguage; n: number; onOpen: () =>
         s.reading === "recorded" ? t("pop_reading_recorded") : s.reading === "device" ? t("pop_reading_device") : t("pop_reading_edge"),
       )}
       {row(s.video > 0, s.video === 0.5 ? t("pop_video_part") : t("pop_video"))}
-      {row(s.subtitles > 0, t("pop_subtitles"))}
+      {row(s.subtitles > 0, t("pop_subtitles") + (s.subtitles === 0.5 ? " (½)" : ""))}
       <p className="mt-1.5 text-xs font-semibold" style={{ color: s.who === "ai" ? AI : HUMAN }}>
         {s.who === "original" ? t("who_original") : s.who === "ai" ? t("who_ai") : t("who_volunteers")}
       </p>
