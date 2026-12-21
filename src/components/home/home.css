@@ -427,9 +427,9 @@ html:is(
   outline: none;
   left: calc(50% + var(--c) * var(--rx) - var(--nudge) - var(--w) / 2);
   top: calc(var(--cy) + var(--s) * var(--ry) - var(--lift) - var(--w) * var(--asp));
-  --fx: calc(var(--s) * var(--rx) * -0.0175);
-  --fy: calc(var(--c) * var(--ry) * 0.0175);
-  animation: hm-drift 40s ease-in-out infinite;
+  --fx: calc(var(--s) * var(--rx) * -0.03);
+  --fy: calc(var(--c) * var(--ry) * 0.03);
+  animation: hm-drift 22s ease-in-out infinite;
 }
 @keyframes hm-drift {
   0%,
@@ -558,7 +558,7 @@ html:is(
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 /* narrow windows and phones: a small pond (layout A, Jansen's choice, 21 Dec 2026).
-   The same ring, smaller; VMC at 11 o'clock and Nissaya at 1, the others clockwise. The lotuses drift a little more. */
+   The same ring, smaller; VMC at 11 o'clock and Nissaya at 1, the others clockwise. The lotuses (flower and leaf together) drift a little more. */
 @container (max-width:719px) {
   .hm-pond {
     --ry: clamp(190px, 40cqw, 230px);
@@ -572,9 +572,9 @@ html:is(
     --s: var(--s2);
     --w: var(--w2);
     --lift: calc(var(--w) * 0.336);
-    --fx: calc(var(--s) * var(--rx) * -0.045);
-    --fy: calc(var(--c) * var(--ry) * 0.045);
-    animation-duration: 28s;
+    --fx: calc(var(--s) * var(--rx) * -0.07);
+    --fy: calc(var(--c) * var(--ry) * 0.07);
+    animation-duration: 18s;
   }
   .hm .hm-core {
     --w: clamp(116px, 27cqw, 170px);
