@@ -269,7 +269,7 @@ export const en = {
   pop_video: "Video",
   pop_video_part: "Video: some parts published",
   coming_soon: "Coming soon 🌞",
-  authors_line: "The first 10 lectures were written by Venerable Ashin Sarana. Lectures 11 and further were written by Jansen Stovicek.",
+  authors_line: "The first 10 lectures were written by Venerable Ashin Sarana. Lectures 11 and further were written by Jansen Stovicek with help of AI.",
   proofreading_in: "Proofreading in",
   thanks_translator: "We are most thankful to our translator for their most meritorious hard work on this project.",
   // privacy page (translated 20 Dec 2026; no 'English is binding' line, per Jansen)
