@@ -107,7 +107,7 @@ export function useDate() {
   };
 }
 
-/* The language switch at the top of every page, and the AI note under it for translated pages. */
+/* The language switch at the top of every page. (The general AI note was removed on 21 Dec 2026: the whole site is written with AI.) */
 /* Flag shown beside each language (Jansen, 20 Dec 2026). Images, because Windows shows flag emoji as two letters.
    Flags from flag-icons (MIT), public/flags. Tamil uses India's flag, where most Tamil speakers live. */
 export const FLAG: Record<string, string> = {
@@ -168,7 +168,7 @@ export function LanguageSwitch({ className = "" }: { className?: string }) {
         <ul
           role="listbox"
           aria-label={t("language")}
-          className="absolute right-0 top-[calc(100%+6px)] z-50 max-h-[70vh] w-64 overflow-auto rounded-xl border border-border bg-card py-1 shadow-xl"
+          className="absolute right-0 top-[calc(100%+6px)] z-50 max-h-[70vh] w-64 overflow-auto rounded-xl border border-border bg-card py-1 text-foreground shadow-xl"
         >
           {SORTED.map((l) => (
             <li key={l.code} role="option" aria-selected={l.code === lang}>
@@ -193,22 +193,5 @@ export function LanguageSwitch({ className = "" }: { className?: string }) {
         </ul>
       )}
     </div>
-  );
-}
-
-export function AiNote() {
-  const lang = useLang();
-  const t = useT();
-  if (lang === "en") return null;
-  return (
-    <p className="mx-auto max-w-6xl px-4 py-1 text-center text-xs text-muted-foreground sm:px-6">
-      {rich(t("ai_note"), {
-        vmcmail: (
-          <a className="underline" href="mailto:vmc@aidbuddhism.com">
-            vmc@aidbuddhism.com
-          </a>
-        ),
-      })}
-    </p>
   );
 }
