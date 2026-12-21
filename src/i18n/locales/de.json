@@ -204,5 +204,15 @@
  "special_thanks": "Besonderer Dank",
  "thanks1": "Dr. Tin Maung Chit: Dank ihm erhielten wir unsere ersten Bilder von Palmblatt-Manuskripten.",
  "thanks2": "Der ehrwürdige Sayadaw von Wakhema, der uns riet, den Abt des Klosters Sāsanā Wun Hsaung in Hmawbi zu fragen: Dank ihm erhielten wir viele Bilder von Palmblatt-Manuskripten.",
- "credits_donors": "Mit Dankbarkeit an jeden Spender ({n} Namen). Neue Spender werden hier ergänzt, sobald ihre Spenden eintreffen. Wenn Ihr Name fehlt oder falsch geschrieben ist oder Sie nicht genannt werden möchten, schreiben Sie bitte an {email}."
+ "credits_donors": "Mit Dankbarkeit an jeden Spender ({n} Namen). Neue Spender werden hier ergänzt, sobald ihre Spenden eintreffen. Wenn Ihr Name fehlt oder falsch geschrieben ist oder Sie nicht genannt werden möchten, schreiben Sie bitte an {email}.",
+ "anon_editor": "und eine Lektorin oder ein Lektor, die oder der anonym bleiben möchte",
+ "panel_drag": "Nach oben oder unten ziehen, um die Höhe zu ändern",
+ "panel_smaller": "Bereich verkleinern",
+ "panel_full": "Bereich auf volle Höhe vergrößern",
+ "nf_title": "Seite nicht gefunden",
+ "nf_text": "Die gesuchte Seite gibt es nicht oder sie wurde verschoben.",
+ "go_home": "Zur Startseite",
+ "err_title": "Diese Seite wurde nicht geladen",
+ "err_text": "Bei uns ist etwas schiefgelaufen. Laden Sie die Seite neu oder kehren Sie zur Startseite zurück.",
+ "try_again": "Erneut versuchen"
 }

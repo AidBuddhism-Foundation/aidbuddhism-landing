@@ -204,5 +204,15 @@
  "special_thanks": "Lời cảm ơn đặc biệt",
  "thanks1": "Dr. Tin Maung Chit: nhờ ông mà chúng tôi có được những bức ảnh đầu tiên về bản kinh lá bối.",
  "thanks2": "Ngài Sayadaw đáng kính của Wakhema, người đã khuyên chúng tôi hỏi vị trụ trì tu viện Sāsanā Wun Hsaung ở Hmawbi: nhờ ngài mà chúng tôi có được nhiều bức ảnh về bản kinh lá bối.",
- "credits_donors": "Với lòng biết ơn đến mọi nhà hảo tâm ({n} tên). Các nhà hảo tâm mới sẽ được thêm vào đây khi khoản cúng dường của họ đến. Nếu tên của bạn bị thiếu hoặc viết sai, hoặc nếu bạn không muốn tên mình được hiển thị, xin vui lòng viết về {email}."
+ "credits_donors": "Với lòng biết ơn đến mọi nhà hảo tâm ({n} tên). Các nhà hảo tâm mới sẽ được thêm vào đây khi khoản cúng dường của họ đến. Nếu tên của bạn bị thiếu hoặc viết sai, hoặc nếu bạn không muốn tên mình được hiển thị, xin vui lòng viết về {email}.",
+ "anon_editor": "và một biên tập viên muốn giữ ẩn danh",
+ "panel_drag": "Kéo lên hoặc xuống để thay đổi chiều cao",
+ "panel_smaller": "Thu nhỏ khung",
+ "panel_full": "Mở khung toàn màn hình",
+ "nf_title": "Không tìm thấy trang",
+ "nf_text": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
+ "go_home": "Về trang chủ",
+ "err_title": "Trang này không tải được",
+ "err_text": "Đã có lỗi từ phía chúng tôi. Bạn có thể tải lại trang hoặc quay về trang chủ.",
+ "try_again": "Thử lại"
 }
