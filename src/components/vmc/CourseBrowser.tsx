@@ -43,9 +43,10 @@ function arc(a0: number, a1: number) {
 export function Ring({ s, size = 30 }: { s: Status; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 26 26" aria-hidden="true" className="block">
-      {/* four parts, clockwise from the top: text, reading aloud, video, subtitles; half green = some parts published */}
+      {/* four parts, clockwise from the top: text, reading aloud, video, subtitles; half green = some parts published.
+          Reading aloud is green only for a recorded reading (Jansen, 21 Dec 2026): a device voice is not on every device. */}
       <path d={arc(4, 86)} stroke={READY} strokeWidth="4" fill="none" />
-      <path d={arc(94, 176)} stroke={s.reading === "edge" ? NOT_READY : READY} strokeWidth="4" fill="none" />
+      <path d={arc(94, 176)} stroke={s.reading === "recorded" ? READY : NOT_READY} strokeWidth="4" fill="none" />
       <Part a0={184} a1={266} share={s.video} />
       <Part a0={274} a1={356} share={s.subtitles} />
       <circle cx="13" cy="13" r="5" fill={s.who === "ai" ? AI : HUMAN} />
@@ -99,7 +100,7 @@ function Details({ l, n, onOpen }: { l: CourseLanguage; n: number; onOpen: () =>
       <p className={"mb-1.5 text-xs text-muted-foreground " + scriptClass(l.code)}>{l.titles[n - 1]}</p>
       {row(true, t("pop_text"))}
       {row(
-        s.reading !== "edge",
+        s.reading === "recorded",
         s.reading === "recorded" ? t("pop_reading_recorded") : s.reading === "device" ? t("pop_reading_device") : t("pop_reading_edge"),
       )}
       {row(s.video > 0, s.video === 0.5 ? t("pop_video_part") : t("pop_video"))}
@@ -123,7 +124,7 @@ function Pairs({ s }: { s: Status }) {
     <span className="ml-10 flex w-full items-center gap-2" aria-hidden="true">
       <span className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-green-300 bg-green-50 px-1.5 py-0.5">
         <FileText className={"h-[18px] w-[18px] " + ok(true)} />
-        <Volume2 className={"h-[18px] w-[18px] " + ok(s.reading !== "edge")} />
+        <Volume2 className={"h-[18px] w-[18px] " + ok(s.reading === "recorded")} />
       </span>
       <span
         className={
@@ -168,7 +169,7 @@ function Counts({ l }: { l: CourseLanguage }) {
   return (
     <span className="flex flex-wrap justify-end gap-1">
       <span className={cell}><FileText className="h-3.5 w-3.5" aria-hidden="true" />{l.lectures.length}</span>
-      <span className={cell}><Volume2 className="h-3.5 w-3.5" aria-hidden="true" />{sum((s) => (s.reading !== "edge" ? 1 : 0))}</span>
+      <span className={cell}><Volume2 className="h-3.5 w-3.5" aria-hidden="true" />{sum((s) => (s.reading === "recorded" ? 1 : 0))}</span>
       <span className={cell}><MonitorPlay className="h-3.5 w-3.5" aria-hidden="true" />{sum((s) => s.video)} · CC {sum((s) => s.subtitles)}</span>
     </span>
   );

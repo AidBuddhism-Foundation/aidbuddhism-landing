@@ -226,6 +226,7 @@ function Index() {
                   <span className="hm-pad">
                     <img src={`/home/leaf_${i + 1}.webp`} alt="" width={640} height={230} />
                   </span>
+                  <span className="hm-hit" aria-hidden="true" />
                   <span className="hm-stem" />
                   <span className="hm-fw">
                     <img src={`/home/lotus_${p.id}.webp`} alt="" width={560} height={348} />
