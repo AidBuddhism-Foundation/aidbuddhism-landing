@@ -19,3 +19,26 @@ export function partsToCome(n: number): string[] {
   const done = videos[n]?.length ?? 0;
   return (videoParts[n] ?? [""]).slice(done);
 }
+
+/* Subtitle tracks that each published video really has on YouTube (uploaded files, not YouTube's automatic ones).
+   Checked 21 Dec 2026 with F:/Projects/VMCweb/build/yt_caps.py: run it again after every upload and update this list.
+   The table and the player's default subtitle language both follow it. */
+export const videoSubtitles: Record<string, string[]> = {
+  "nobGjfiWrIM": ["en", "vi"],
+  "h3hPrk3Fqc8": ["en", "vi"],
+  "xPD0gR5a9j0": ["en", "vi"],
+  "7TprhqZZyKI": ["en"],
+  "JaykCaC3kXU": ["en"],
+  "BVYJ3uxZ46Y": ["en"],
+  "xzeCNkMwW-c": ["en"],
+  "EJKxVh9ly4E": [],
+};
+
+export const hasSubtitles = (videoId: string, lang: string) => !!videoSubtitles[videoId]?.includes(lang);
+
+/** Share of the lecture's video that has subtitles in this language: 0, 0.5 (some parts) or 1 (all parts). */
+export function subtitleShare(n: number, lang: string): 0 | 0.5 | 1 {
+  const done = (videos[n] ?? []).filter((v) => hasSubtitles(v.id, lang)).length;
+  const all = videoParts[n]?.length ?? 1;
+  return done === 0 ? 0 : done >= all ? 1 : 0.5;
+}
