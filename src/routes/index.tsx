@@ -286,6 +286,11 @@ function Index() {
           <p className="mt-2">
             Registered 501(c)(3) nonprofit organization · EIN 41-3195559
           </p>
+          <p className="mt-2">
+            <Link to="/privacy" className="underline hover:text-foreground">
+              Privacy
+            </Link>
+          </p>
         </div>
       </footer>
     </div>

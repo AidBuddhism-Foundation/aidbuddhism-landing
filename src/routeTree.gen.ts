@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as VmcRouteImport } from './routes/vmc'
 import { Route as VmcIndexRouteImport } from './routes/vmc.index'
 import { Route as VmcCreditsRouteImport } from './routes/vmc.credits'
@@ -19,6 +20,11 @@ import { Route as VmcUpdatesRouteImport } from './routes/vmc.updates'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VmcRoute = VmcRouteImport.update({
@@ -49,6 +55,7 @@ const VmcUpdatesRoute = VmcUpdatesRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/privacy': typeof PrivacyRoute
   '/vmc': typeof VmcRouteWithChildren
   '/vmc/credits': typeof VmcCreditsRoute
   '/vmc/donations': typeof VmcDonationsRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/privacy': typeof PrivacyRoute
   '/vmc/credits': typeof VmcCreditsRoute
   '/vmc/donations': typeof VmcDonationsRoute
   '/vmc/updates': typeof VmcUpdatesRoute
@@ -65,6 +73,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/privacy': typeof PrivacyRoute
   '/vmc': typeof VmcRouteWithChildren
   '/vmc/credits': typeof VmcCreditsRoute
   '/vmc/donations': typeof VmcDonationsRoute
@@ -74,12 +83,25 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/vmc' | '/vmc/credits' | '/vmc/donations' | '/vmc/updates' | '/vmc/'
+    | '/'
+    | '/privacy'
+    | '/vmc'
+    | '/vmc/credits'
+    | '/vmc/donations'
+    | '/vmc/updates'
+    | '/vmc/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/vmc/credits' | '/vmc/donations' | '/vmc/updates' | '/vmc'
+  to:
+    | '/'
+    | '/privacy'
+    | '/vmc/credits'
+    | '/vmc/donations'
+    | '/vmc/updates'
+    | '/vmc'
   id:
     | '__root__'
     | '/'
+    | '/privacy'
     | '/vmc'
     | '/vmc/credits'
     | '/vmc/donations'
@@ -89,6 +111,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PrivacyRoute: typeof PrivacyRoute
   VmcRoute: typeof VmcRouteWithChildren
 }
 
@@ -99,6 +122,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vmc': {
@@ -157,6 +187,7 @@ const VmcRouteWithChildren = VmcRoute._addFileChildren(VmcRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PrivacyRoute: PrivacyRoute,
   VmcRoute: VmcRouteWithChildren,
 }
 export const routeTree = rootRouteImport
