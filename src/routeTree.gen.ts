@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as VmcRouteImport } from './routes/vmc'
 import { Route as VmcIndexRouteImport } from './routes/vmc.index'
+import { Route as VmcAboutRouteImport } from './routes/vmc.about'
 import { Route as VmcCreditsRouteImport } from './routes/vmc.credits'
 import { Route as VmcDonationsRouteImport } from './routes/vmc.donations'
 import { Route as VmcUpdatesRouteImport } from './routes/vmc.updates'
@@ -37,6 +38,11 @@ const VmcIndexRoute = VmcIndexRouteImport.update({
   path: '/',
   getParentRoute: () => VmcRoute,
 } as any)
+const VmcAboutRoute = VmcAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => VmcRoute,
+} as any)
 const VmcCreditsRoute = VmcCreditsRouteImport.update({
   id: '/credits',
   path: '/credits',
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/privacy': typeof PrivacyRoute
   '/vmc': typeof VmcRouteWithChildren
+  '/vmc/about': typeof VmcAboutRoute
   '/vmc/credits': typeof VmcCreditsRoute
   '/vmc/donations': typeof VmcDonationsRoute
   '/vmc/updates': typeof VmcUpdatesRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/privacy': typeof PrivacyRoute
+  '/vmc/about': typeof VmcAboutRoute
   '/vmc/credits': typeof VmcCreditsRoute
   '/vmc/donations': typeof VmcDonationsRoute
   '/vmc/updates': typeof VmcUpdatesRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/privacy': typeof PrivacyRoute
   '/vmc': typeof VmcRouteWithChildren
+  '/vmc/about': typeof VmcAboutRoute
   '/vmc/credits': typeof VmcCreditsRoute
   '/vmc/donations': typeof VmcDonationsRoute
   '/vmc/updates': typeof VmcUpdatesRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
     | '/'
     | '/privacy'
     | '/vmc'
+    | '/vmc/about'
     | '/vmc/credits'
     | '/vmc/donations'
     | '/vmc/updates'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/privacy'
+    | '/vmc/about'
     | '/vmc/credits'
     | '/vmc/donations'
     | '/vmc/updates'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
     | '/'
     | '/privacy'
     | '/vmc'
+    | '/vmc/about'
     | '/vmc/credits'
     | '/vmc/donations'
     | '/vmc/updates'
@@ -145,6 +157,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VmcIndexRouteImport
       parentRoute: typeof VmcRoute
     }
+    '/vmc/about': {
+      id: '/vmc/about'
+      path: '/about'
+      fullPath: '/vmc/about'
+      preLoaderRoute: typeof VmcAboutRouteImport
+      parentRoute: typeof VmcRoute
+    }
     '/vmc/credits': {
       id: '/vmc/credits'
       path: '/credits'
@@ -170,6 +189,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface VmcRouteChildren {
+  VmcAboutRoute: typeof VmcAboutRoute
   VmcCreditsRoute: typeof VmcCreditsRoute
   VmcDonationsRoute: typeof VmcDonationsRoute
   VmcUpdatesRoute: typeof VmcUpdatesRoute
@@ -177,6 +197,7 @@ interface VmcRouteChildren {
 }
 
 const VmcRouteChildren: VmcRouteChildren = {
+  VmcAboutRoute: VmcAboutRoute,
   VmcCreditsRoute: VmcCreditsRoute,
   VmcDonationsRoute: VmcDonationsRoute,
   VmcUpdatesRoute: VmcUpdatesRoute,

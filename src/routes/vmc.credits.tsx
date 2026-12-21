@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageTitle, VmcShell } from "../components/vmc/shell";
-import { Section, mm } from "../components/vmc/info";
-import { donations2018to2020, donations2025Vietnam } from "../data/vmcDonors";
+import { DonorsContent, Section } from "../components/vmc/info";
 import { useEffect, useState } from "react";
-import { Flag, SITE_LANGS, mailLink, rich, useLang, useT } from "../i18n";
+import { Flag, SITE_LANGS, useLang, useT } from "../i18n";
 import type { Key } from "../i18n/en";
 import { proofreadersByLang } from "../data/vmcProofreaders";
 
@@ -62,34 +61,6 @@ const roles: { role: string; names: string[] }[] = [
   },
 ];
 
-/* Donor names without amounts or notes about the gift, each name once. */
-function cleanName(raw: string): string {
-  return raw
-    .replace(/\(\s*(USD|US\$)?\s*[\d.,]+\s*(USD)?\s*\)?/gi, "")
-    .replace(/\s*-\s*(nun monastery|for recording Studio).*$/i, "")
-    .replace(/\s+for Laptop$/i, "")
-    .replace(/,?\s*Transfere?d by .*$/i, "")
-    .replace(/^Headphone donation From\s+/i, "")
-    .replace(/\(\s*[\d\s x+]+\)/g, "")
-    .replace(/\(\s*လေယာဉ်.*\)/, "")
-    .replace(/\s{2,}/g, " ")
-    .replace(/[\s,;၊]+$/, "")
-    .trim();
-}
-
-function allDonors(): string[] {
-  const seen = new Set<string>();
-  const out: string[] = [];
-  for (const d of [...donations2018to2020, ...donations2025Vietnam]) {
-    const n = cleanName(d.name);
-    const key = n.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-    if (!n || /^anonymous/i.test(n) || seen.has(key)) continue;
-    seen.add(key);
-    out.push(n);
-  }
-  return out;
-}
-
 /* "Proofreading in [language]" (Jansen, 20 Dec 2026): the list follows the site language, and anyone can pick another.
    A language without names (Tamil, Hungarian so far) shows the thanks to the translator. */
 const PROOF_EN = "English Version Proofreading";
@@ -128,7 +99,6 @@ function Proofreading() {
 
 function CreditsPage() {
   const t = useT();
-  const donors = allDonors();
   return (
     <VmcShell>
       <PageTitle title={t("nav_credits")}>{t("credits_sub")}</PageTitle>
@@ -147,10 +117,7 @@ function CreditsPage() {
         <p>{t("thanks1")}</p>
         <p>{t("thanks2")}</p>
       </Section>
-      <Section title={t("donors")}>
-        <p>{rich(t("credits_donors", { n: donors.length }), { email: mailLink("help@aidbuddhism.com") })}</p>
-        <p className={`text-sm leading-relaxed ${mm}`}>{donors.join(" · ")}</p>
-      </Section>
+      <DonorsContent />
     </VmcShell>
   );
 }

@@ -329,6 +329,17 @@ export function DonationsContent() {
         <ExpenseTable />
       </Section>
 
+    </>
+  );
+}
+
+/* The full donor list (moved from Donations to Credits and Donors, Jansen 21 Dec 2026). */
+export function DonorsContent() {
+  const t = useT();
+  const vnTotal = donations2025Vietnam.reduce((s, d) => s + d.vnd, 0);
+  const help = mailLink("help@aidbuddhism.com");
+  return (
+    <>
       <Section id="donors" title={t("donors")}>
         <p>{rich(t("donors_intro"), { email: help })}</p>
 
