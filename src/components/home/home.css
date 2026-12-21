@@ -531,6 +531,18 @@ html:is(
   opacity: 0.9;
   font-size: 0.88em;
 }
+/* the name wraps: the subline follows on in the same line, and the lines get about the same length */
+.hm-lab.hm-flow {
+  text-wrap: balance;
+}
+.hm-lab.hm-flow b,
+.hm-lab.hm-flow small {
+  display: inline;
+}
+.hm-lab.hm-flow .hm-ucpill {
+  display: table;
+  margin-inline: auto;
+}
 .hm .hm-acr {
   font-weight: 400;
   white-space: nowrap;
