@@ -93,7 +93,7 @@
   <div class="vsep only-reader"></div>
   <div class="tool only-reader"><span class="ctl-label">Text size</span><div class="fsz"><button data-r="font-dec" title="Smaller text">A−</button><button data-r="font-inc" title="Larger text">A+</button></div></div>
   <div class="grow"></div>
-  <a class="bar-btn" style="text-decoration:none" href="mailto:help@aidbuddhism.com?subject=Nissaya%20Reader%20feedback">✎ Feedback</a>
+  <button class="bar-btn" data-r="feedback-open">✎ Feedback</button>
   <button class="bar-btn solid" data-r="guide-open">? Help</button>
 </header>
 <div class="progress" title="How far you are in this text"><i id="prog"></i></div>
@@ -121,7 +121,17 @@
 <div data-r="toast"></div>
 <div data-r="guide"><div class="guide-card"><div data-r="guide-body"></div>
   <div class="guide-foot solo"><button data-r="guide-close">Close</button></div></div></div>
-
+<div data-r="feedback"><form class="fb-card" data-r="fb-form" novalidate>
+  <h2>Feedback</h2><p class="lead">Found a mistake, or have an idea? No login needed. Messages go to help@aidbuddhism.com.</p>
+  <div data-r="fb-about" hidden></div>
+  <label>Name <small>(required; any name is fine)</small><input type="text" data-r="fb-name" maxlength="100" autocomplete="name"></label>
+  <label>Email <small>(optional, only if you would like a reply)</small><input type="email" data-r="fb-email" maxlength="200" autocomplete="email"></label>
+  <label>Message<textarea data-r="fb-msg" maxlength="3000"></textarea></label>
+  <div class="fb-row"><label class="chk"><input type="checkbox" data-r="fb-ctx" checked> Add where I am reading: <span data-r="fb-ctx-text"></span></label><span data-r="fb-count"></span></div>
+  <input type="text" data-r="fb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div data-r="fb-status"></div>
+  <div class="fb-foot"><button type="button" data-r="fb-close">Close</button><button type="submit">Send</button></div>
+</form></div>
 
 <script src="data/mn100.js"></script>
 <script src="data/catalog.js"></script>
@@ -129,7 +139,8 @@
 <script src="js/picker.js"></script>
 <script>
   let PK = null;
-  const R = NissayaReader.init({ key: 'R4', interlinear: true, help: true, scopeDefault: 'paragraph', noOwnBadge: true, pageHeadPath: true,
+  const R = NissayaReader.init({ key: 'R4', interlinear: true, help: true, scopeDefault: 'paragraph', reportByMode: true, noOwnBadge: true, pageHeadPath: true,
+    feedbackEndpoint: 'https://script.google.com/macros/s/AKfycbwsW5wqqgxXTQxdGbQot2vHT81vGgtTrje2MesoF0tNtBxGoAqVhePFWWuugVuUSH-Wsg/exec',
     onRender: s => { const t = NISSAYA_TEXTS[s.text]; document.getElementById('prog').style.width = ((s.page + 1) / t.pages.length * 100) + '%'; if (PK) PK.draw(); } });
   PK = NissayaPicker.mount(document.getElementById('picker'), { style: 'tiles', reader: R });
 </script>
