@@ -2,7 +2,7 @@ import { useRef, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AtSign, Check, Mail, Phone } from "lucide-react";
 import homeCss from "../components/home/home.css?url";
-import { AiNote, LanguageSwitch, rich, useLang, useT } from "../i18n";
+import { LanguageSwitch, rich, useLang, useT } from "../i18n";
 import type { Key } from "../i18n/en";
 
 const TITLE = "AidBuddhism Foundation";
@@ -35,18 +35,10 @@ type Program = {
   href?: string;
   open?: Key;
 };
+/* Order of development, clockwise round the pond from 1 o'clock (Jansen, 21 Dec 2026):
+   VMC, Nissaya, OCBA, Dhamma teaching, translation and publishing, one-on-one. Phone, cards and footer follow it too. */
 const PROGRAMS: Program[] = [
   { id: "vmc", title: "vmc", sub: "sub_vmc", text: "vmc_short", to: "/vmc", open: "open_course" },
-  { id: "teach", title: "act1_title", sub: "sub_teach", text: "act1_text" },
-  { id: "kids", title: "act2_title", text: "act2_text", acronym: "OCBA" },
-  {
-    id: "consult",
-    title: "act3_title",
-    pond: "pond_consult",
-    sub: "sub_consult",
-    text: "act3_text",
-  },
-  { id: "trans", title: "act4_title", sub: "sub_trans", text: "act4_text" },
   {
     id: "nissaya",
     title: "nissaya_title",
@@ -55,18 +47,28 @@ const PROGRAMS: Program[] = [
     href: "/nissaya/",
     open: "open_reader",
   },
+  { id: "kids", title: "act2_title", text: "act2_text", acronym: "OCBA" },
+  { id: "teach", title: "act1_title", sub: "sub_teach", text: "act1_text" },
+  { id: "trans", title: "act4_title", sub: "sub_trans", text: "act4_text" },
+  {
+    id: "consult",
+    title: "act3_title",
+    pond: "pond_consult",
+    sub: "sub_consult",
+    text: "act3_text",
+  },
 ];
 
-/* The first lotus stands at 48° on the ring, the others follow every 60°.
+/* The first lotus stands at 288° on the ring (1 o'clock), the others follow every 60° clockwise.
    PDX moves each leaf a little sideways, so the leaves do not all line up the same way. */
 const PDX = [-0.05, 0.06, -0.035, 0.05, -0.06, 0.03];
 const PLACES = PROGRAMS.map((_, i) => {
-  const a = ((48 + i * 60) * Math.PI) / 180;
+  const a = ((288 + i * 60) * Math.PI) / 180;
   return { c: Math.cos(a).toFixed(4), s: Math.sin(a).toFixed(4) };
 });
 const swayStyle = (i: number) => ({
-  "--sp": `${(8.5 + ((i * 1.37) % 3)).toFixed(2)}s`,
-  "--sd": `${(-(i * 2.3) % 9).toFixed(2)}s`,
+  "--sp": `${(17 + ((i * 2.74) % 6)).toFixed(2)}s`,
+  "--sd": `${(-(i * 4.6) % 18).toFixed(2)}s`,
 });
 
 const DIRECTORS: { name: string; initials: string; role: Key }[] = [
@@ -145,9 +147,6 @@ function Index() {
             </Link>
             <LanguageSwitch />
           </header>
-          <div className="hm-ai">
-            <AiNote />
-          </div>
           <div className="hm-wrap hm-txt">
             <span className="hm-badge">
               <Check strokeWidth={2.6} aria-hidden="true" />
@@ -187,7 +186,7 @@ function Index() {
                 <ProgramLink
                   key={p.id}
                   p={p}
-                  className="hm-lo hm-sat"
+                  className={"hm-lo hm-sat" + (isOpen(p) ? "" : " hm-closed")}
                   style={style}
                   onClosed={showClosed}
                 >

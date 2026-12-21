@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Leaf } from "lucide-react";
-import { AiNote, LanguageSwitch, useT } from "../../i18n";
+import { LanguageSwitch, useT } from "../../i18n";
 import type { Key } from "../../i18n/en";
 
 const nav: readonly { to: "/vmc" | "/vmc/updates" | "/vmc/donations" | "/vmc/credits"; label: Key }[] = [
@@ -40,7 +40,6 @@ export function VmcShell({ children }: { children: React.ReactNode }) {
             ))}
           </ul>
         </nav>
-        <AiNote />
       </header>
       <main>{children}</main>
       <footer className="border-t border-border px-6 py-8 text-center text-sm text-muted-foreground">
