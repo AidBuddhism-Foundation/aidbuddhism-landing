@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { courseLanguages, readings, videos, voiceParts, type CourseLanguage } from "../../data/vmcCourse";
+import { ChevronLeft, ChevronRight, FileText, MonitorPlay, Volume2 } from "lucide-react";
+import { courseLanguages, readings, voiceParts, type CourseLanguage } from "../../data/vmcCourse";
+import { videoShare } from "../../data/vmcVideoParts";
 import { useLang, useT } from "../../i18n";
 import { LectureViewer, scriptClass } from "./LectureViewer";
 
@@ -10,7 +11,8 @@ const ALL = Array.from({ length: 25 }, (_, i) => i + 1);
 const DEVICE_VOICE = new Set(["en", "cs", "ja", "vi", "de", "it", "hi", "fr", "ru"]);
 
 type Who = "original" | "volunteers" | "ai";
-type Status = { reading: "recorded" | "device" | "edge"; who: Who; video: boolean; subtitles: boolean };
+type Share = 0 | 0.5 | 1;
+type Status = { reading: "recorded" | "device" | "edge"; who: Who; video: Share; subtitles: Share };
 
 /* Design 1 (Jansen's choice, 19 Dec 2026). The third part is the subtitles in the video: the lecture text is the
    subtitles. Jansen's rule (20 Dec 2026): subtitles exist only inside a published video, so a lecture without a
@@ -20,15 +22,16 @@ function status(l: CourseLanguage, n: number): Status {
   return {
     reading: recorded ? "recorded" : DEVICE_VOICE.has(l.code) ? "device" : "edge",
     who: l.code === "en" ? "original" : l.ai?.includes(n) ? "ai" : "volunteers",
-    video: !!videos[n]?.length,
-    subtitles: !!videos[n]?.length,
+    video: videoShare(n),
+    subtitles: videoShare(n),
   };
 }
 
 const READY = "#16a34a";
 const NOT_READY = "#d1d5db";
-const HUMAN = "#2563eb";
-const AI = "#7c3aed";
+/* Blue for work made by people, a calm dark purple for work made by AI (Jansen, 20 Dec 2026). */
+export const HUMAN = "#2563eb";
+export const AI = "#5d3a96";
 
 function arc(a0: number, a1: number) {
   const r = 11;
@@ -41,22 +44,36 @@ function arc(a0: number, a1: number) {
 export function Ring({ s, size = 30 }: { s: Status; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 26 26" aria-hidden="true" className="block">
-      <path d={arc(4, 116)} stroke={READY} strokeWidth="4" fill="none" />
-      <path d={arc(124, 236)} stroke={s.reading === "edge" ? NOT_READY : READY} strokeWidth="4" fill="none" />
-      <path d={arc(244, 356)} stroke={s.subtitles ? READY : NOT_READY} strokeWidth="4" fill="none" />
+      {/* four parts, clockwise from the top: text, reading aloud, video, subtitles; half green = some parts published */}
+      <path d={arc(4, 86)} stroke={READY} strokeWidth="4" fill="none" />
+      <path d={arc(94, 176)} stroke={s.reading === "edge" ? NOT_READY : READY} strokeWidth="4" fill="none" />
+      <Part a0={184} a1={266} share={s.video} />
+      <Part a0={274} a1={356} share={s.subtitles} />
       <circle cx="13" cy="13" r="5" fill={s.who === "ai" ? AI : HUMAN} />
     </svg>
   );
 }
 
+function Part({ a0, a1, share }: { a0: number; a1: number; share: Share }) {
+  const mid = (a0 + a1) / 2;
+  return share === 0.5 ? (
+    <>
+      <path d={arc(a0, mid)} stroke={READY} strokeWidth="4" fill="none" />
+      <path d={arc(mid, a1)} stroke={NOT_READY} strokeWidth="4" fill="none" />
+    </>
+  ) : (
+    <path d={arc(a0, a1)} stroke={share ? READY : NOT_READY} strokeWidth="4" fill="none" />
+  );
+}
+
 function Legend() {
   const t = useT();
-  const sample = (who: Who) => <Ring s={{ reading: "recorded", who, video: true, subtitles: true }} size={20} />;
+  const sample = (who: Who) => <Ring s={{ reading: "recorded", who, video: 1, subtitles: 1 }} size={20} />;
   return (
     <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-muted-foreground">
       <span className="inline-flex items-center gap-1.5">
-        {sample("volunteers")} {t("legend_ring")} 1 {t("legend_text")} · 2 {t("legend_reading")} · 3 {t("legend_subtitles")}.{" "}
-        {t("legend_ready")}
+        {sample("volunteers")} {t("legend_ring")} 1 {t("legend_text")} · 2 {t("legend_reading")} · 3 {t("legend_video")} · 4 {t("legend_subtitles")}.{" "}
+        {t("legend_ready")} {t("legend_half")}
       </span>
       <span className="inline-flex items-center gap-1.5">
         {t("legend_centre")}
@@ -86,7 +103,8 @@ function Details({ l, n, onOpen }: { l: CourseLanguage; n: number; onOpen: () =>
         s.reading !== "edge",
         s.reading === "recorded" ? t("pop_reading_recorded") : s.reading === "device" ? t("pop_reading_device") : t("pop_reading_edge"),
       )}
-      {row(s.subtitles, t("pop_subtitles"))}
+      {row(s.video > 0, s.video === 0.5 ? t("pop_video_part") : t("pop_video"))}
+      {row(s.subtitles > 0, t("pop_subtitles"))}
       <p className="mt-1.5 text-xs font-semibold" style={{ color: s.who === "ai" ? AI : HUMAN }}>
         {s.who === "original" ? t("who_original") : s.who === "ai" ? t("who_ai") : t("who_volunteers")}
       </p>
@@ -94,6 +112,66 @@ function Details({ l, n, onOpen }: { l: CourseLanguage; n: number; onOpen: () =>
         {t("open_lecture")}
       </button>
     </div>
+  );
+}
+
+/* Phones, "Symbols 2" (Jansen's choice, 20 Dec 2026): two pairs, read and listen | watch; the CC badge sits on the
+   video symbol, because subtitles exist only inside a published video. */
+const ok = (on: boolean | number) => (on ? "text-green-600" : "text-gray-300");
+function Pairs({ s }: { s: Status }) {
+  const t = useT();
+  return (
+    <span className="ml-10 flex w-full items-center gap-2" aria-hidden="true">
+      <span className="inline-flex items-center gap-1 rounded-lg border-[1.5px] border-green-300 bg-green-50 px-1.5 py-0.5">
+        <FileText className={"h-[18px] w-[18px] " + ok(true)} />
+        <Volume2 className={"h-[18px] w-[18px] " + ok(s.reading !== "edge")} />
+      </span>
+      <span
+        className={
+          "relative inline-flex items-center gap-1 rounded-lg border-[1.5px] px-1.5 py-0.5 " +
+          (s.video ? "border-green-300 bg-green-50" : "border-gray-200 bg-gray-50")
+        }
+      >
+        <MonitorPlay className={"h-[18px] w-[18px] " + ok(s.video)} />
+        <span className={"rounded-[3px] border px-[2px] text-[8.5px] leading-tight font-extrabold " + (s.subtitles ? "border-green-600 text-green-600" : "border-gray-300 text-gray-300")}>
+          CC
+        </span>
+        {s.video === 0.5 && <span className="text-[10px] font-semibold text-green-700">½</span>}
+      </span>
+      <span className="sr-only">{t("legend_ready")}</span>
+    </span>
+  );
+}
+
+function PhoneLegend() {
+  const t = useT();
+  return (
+    <div className="mb-3 rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="inline-flex items-center gap-1"><FileText className="h-4 w-4 text-green-600" aria-hidden="true" />{t("legend_text")}</span>
+        <span className="inline-flex items-center gap-1"><Volume2 className="h-4 w-4 text-green-600" aria-hidden="true" />{t("legend_reading")}</span>
+        <span className="inline-flex items-center gap-1"><MonitorPlay className="h-4 w-4 text-green-600" aria-hidden="true" />{t("legend_video")}</span>
+        <span className="inline-flex items-center gap-1"><span className="rounded-[3px] border border-green-600 px-[2px] text-[8.5px] font-extrabold text-green-600">CC</span>{t("legend_cc")}</span>
+      </p>
+      <p className="mt-1">{t("legend_ready")} {t("legend_half")}</p>
+    </div>
+  );
+}
+
+/* Counts on the phone language list: text, reading aloud, video and subtitles (a half-published video counts .5). */
+function Counts({ l }: { l: CourseLanguage }) {
+  const ss = l.lectures.map((n) => status(l, n));
+  const sum = (f: (s: Status) => number) => {
+    const v = ss.reduce((a, s) => a + f(s), 0);
+    return Number.isInteger(v) ? String(v) : v.toFixed(1);
+  };
+  const cell = "inline-flex items-center gap-0.5 rounded-md bg-primary-foreground/15 px-1.5 py-0.5 text-xs";
+  return (
+    <span className="flex flex-wrap justify-end gap-1">
+      <span className={cell}><FileText className="h-3.5 w-3.5" aria-hidden="true" />{l.lectures.length}</span>
+      <span className={cell}><Volume2 className="h-3.5 w-3.5" aria-hidden="true" />{sum((s) => (s.reading !== "edge" ? 1 : 0))}</span>
+      <span className={cell}><MonitorPlay className="h-3.5 w-3.5" aria-hidden="true" />{sum((s) => s.video)} · CC {sum((s) => s.subtitles)}</span>
+    </span>
   );
 }
 
@@ -219,7 +297,7 @@ export function CourseBrowser() {
                     {l.native !== l.name && <span className="ml-1.5 text-xs opacity-75">· {l.name}</span>}
                   </span>
                   <span className="flex items-center gap-1 text-sm opacity-90">
-                    {l.lectures.length}/10 <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    <Counts l={l} /> <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </button>
               </li>
@@ -234,7 +312,7 @@ export function CourseBrowser() {
               <ChevronLeft className="h-4 w-4" aria-hidden="true" /> {t("all_languages")}
             </button>
             <h3 className={"mb-2 text-xl font-semibold " + scriptClass(phoneLang.code)}>{phoneLang.native}</h3>
-            <Legend />
+            <PhoneLegend />
             <ul className="overflow-hidden rounded-xl border border-border bg-card">
               {ALL.map((n) => {
                 const has = phoneLang.lectures.includes(n);
@@ -243,16 +321,22 @@ export function CourseBrowser() {
                     <button
                       disabled={!has}
                       onClick={() => setOpen({ lang: phoneLang, n })}
-                      className="flex min-h-13 w-full items-start gap-3 px-3 py-2.5 text-left disabled:opacity-50"
+                      className="flex min-h-13 w-full flex-wrap items-start gap-x-3 gap-y-1.5 px-3 py-2.5 text-left disabled:opacity-50"
+                      style={phoneLang.ai?.includes(n) ? { boxShadow: `inset 3px 0 0 ${AI}` } : undefined}
                     >
                       <span className="mt-0.5 inline-flex h-7 w-7 flex-none items-center justify-center rounded-full bg-secondary text-xs font-semibold">
                         {n}
                       </span>
                       <span className={"flex-1 " + scriptClass(phoneLang.code)}>
                         {phoneLang.titles[n - 1]}
+                        {phoneLang.ai?.includes(n) && (
+                          <span className="ml-1.5 inline-block rounded-full px-1.5 align-[1px] text-[10px] font-bold text-white" style={{ background: AI }}>
+                            AI
+                          </span>
+                        )}
                         {n > 10 && <span className="ml-1 text-xs text-muted-foreground">· 2027</span>}
                       </span>
-                      {has && <Ring s={status(phoneLang, n)} size={26} />}
+                      {has && <Pairs s={status(phoneLang, n)} />}
                     </button>
                   </li>
                 );

@@ -1,5 +1,4 @@
 import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
-import { Globe } from "lucide-react";
 import { courseLanguages } from "../data/vmcCourse";
 import { en, type Key } from "./en";
 
@@ -109,26 +108,91 @@ export function useDate() {
 }
 
 /* The language switch at the top of every page, and the AI note under it for translated pages. */
+/* Flag shown beside each language (Jansen, 20 Dec 2026). Images, because Windows shows flag emoji as two letters.
+   Flags from flag-icons (MIT), public/flags. Tamil uses India's flag, where most Tamil speakers live. */
+export const FLAG: Record<string, string> = {
+  en: "us", my: "mm", cs: "cz", ja: "jp", km: "kh", mr: "in", vi: "vn", de: "de",
+  bn: "bd", si: "lk", it: "it", ta: "in", hi: "in", fr: "fr", th: "th", ru: "ru", hu: "hu",
+};
+export function Flag({ code, className = "" }: { code: string; className?: string }) {
+  return (
+    <img
+      src={`/flags/${FLAG[code] ?? "us"}.svg`}
+      alt=""
+      width={20}
+      height={15}
+      className={"inline-block h-[15px] w-5 flex-none rounded-[2px] object-cover shadow-[0_0_0_1px_rgba(0,0,0,0.12)] " + className}
+    />
+  );
+}
+/* Alphabetical by the English name, so every visitor finds the same order. */
+const SORTED = [...SITE_LANGS].sort((a, b) => a.name.localeCompare(b.name, "en"));
+
+/* Design 1, the clear pill (Jansen's choice, 20 Dec 2026): flag, language in its own script, small arrow. */
 export function LanguageSwitch({ className = "" }: { className?: string }) {
   const lang = useLang();
   const t = useT();
+  const [open, setOpen] = useState(false);
+  const cur = SITE_LANGS.find((l) => l.code === lang) ?? { code: "en", native: "English", name: "English" };
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !(e.target as HTMLElement).closest("[data-langswitch]")) setOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [open]);
+  const choose = (code: string) => {
+    setOpen(false);
+    void setLang(code);
+  };
   return (
-    <label className={"inline-flex items-center gap-1.5 text-sm " + className}>
-      <Globe className="h-4 w-4 flex-none text-muted-foreground" aria-hidden="true" />
-      <span className="sr-only">{t("language")}</span>
-      <select
-        value={lang}
-        onChange={(e) => void setLang(e.target.value)}
-        className="min-h-10 max-w-[9.5rem] rounded-lg border border-border bg-card px-2 text-sm text-foreground"
+    <div data-langswitch className={"relative flex-none " + className}>
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`${t("language")}: ${cur.native}`}
+        onClick={() => setOpen((o) => !o)}
+        className="inline-flex min-h-10 items-center gap-2 rounded-full border-2 border-primary bg-card px-3.5 text-sm font-semibold text-primary hover:bg-primary/5"
       >
-        {SITE_LANGS.map((l) => (
-          <option key={l.code} value={l.code}>
-            {l.native}
-            {l.native !== l.name ? ` · ${l.name}` : ""}
-          </option>
-        ))}
-      </select>
-    </label>
+        <Flag code={cur.code} />
+        <span className="max-w-[8.5rem] truncate">{cur.native}</span>
+        <span aria-hidden="true" className="text-[10px]">▼</span>
+      </button>
+      {open && (
+        <ul
+          role="listbox"
+          aria-label={t("language")}
+          className="absolute right-0 top-[calc(100%+6px)] z-50 max-h-[70vh] w-64 overflow-auto rounded-xl border border-border bg-card py-1 shadow-xl"
+        >
+          {SORTED.map((l) => (
+            <li key={l.code} role="option" aria-selected={l.code === lang}>
+              <button
+                type="button"
+                lang={l.code}
+                onClick={() => choose(l.code)}
+                className={
+                  "flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-sm hover:bg-muted " +
+                  (l.code === lang ? "bg-primary/10 font-semibold" : "")
+                }
+              >
+                <Flag code={l.code} />
+                <span className="flex-1">
+                  {l.native}
+                  {l.native !== l.name && <span className="ml-1.5 text-xs font-normal text-muted-foreground">{l.name}</span>}
+                </span>
+                {l.code === lang && <span aria-hidden="true" className="text-primary">✓</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
