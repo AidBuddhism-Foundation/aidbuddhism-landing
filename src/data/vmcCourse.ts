@@ -346,7 +346,6 @@ export const courseLanguages: CourseLanguage[] = [
    10
   ],
   "ai": [
-   7,
    8,
    9,
    10
