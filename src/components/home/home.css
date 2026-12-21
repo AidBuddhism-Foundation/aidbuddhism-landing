@@ -420,6 +420,8 @@ html:is(
 .hm .hm-sat {
   --w: 122px;
   --lift: 41px;
+  --c: var(--c1);
+  --s: var(--s1);
   --nudge: calc(var(--pdx) * var(--w) * var(--padS));
   cursor: pointer;
   outline: none;
@@ -555,43 +557,43 @@ html:is(
   font: 700 min(38px, 3.45cqi)/1.12 var(--fn);
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
-/* narrow windows: the centre lotus on top, the programs in rows below it */
+/* narrow windows and phones: a small pond (layout A, Jansen's choice, 21 Dec 2026).
+   The same ring, smaller; VMC at 11 o'clock and Nissaya at 1, the others clockwise. The lotuses drift a little more. */
 @container (max-width:719px) {
   .hm-pond {
-    height: auto;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px 8px;
-    padding: 20px 10px 30px;
-    justify-items: center;
-  }
-  .hm .hm-lo {
-    position: relative;
-    left: auto;
-    top: auto;
-    animation: none;
+    --ry: clamp(190px, 40cqw, 230px);
+    --rx: min(50cqw - var(--w2) * 0.9, 220px);
+    --cy: calc(var(--ry) + 92px);
+    --w2: clamp(74px, 17cqw, 100px);
+    height: calc(var(--ry) * 2 + 180px);
   }
   .hm .hm-sat {
-    margin-bottom: 178px;
+    --c: var(--c2);
+    --s: var(--s2);
+    --w: var(--w2);
+    --lift: calc(var(--w) * 0.336);
+    --fx: calc(var(--s) * var(--rx) * -0.045);
+    --fy: calc(var(--c) * var(--ry) * 0.045);
+    animation-duration: 28s;
   }
   .hm .hm-core {
-    grid-column: 1/-1;
-    margin-bottom: 100px;
+    --w: clamp(116px, 27cqw, 170px);
+    --lift: calc(var(--w) * -0.078);
   }
   .hm-corelab {
-    font-size: min(38px, 8cqi);
-  }
-  .hm-lab {
-    width: 180px;
-  }
-  .hm-orbit,
-  .hm-ripples {
     display: none;
   }
-}
-@container (max-width:579px) {
-  .hm-pond {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .hm-lab {
+    width: 118px;
+    font-size: 11.5px;
+    line-height: 1.22;
+  }
+  .hm-lab small {
+    display: none;
+  }
+  .hm-ucpill {
+    font-size: 9.5px;
+    padding: 1px 7px;
   }
 }
 

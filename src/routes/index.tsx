@@ -60,11 +60,18 @@ const PROGRAMS: Program[] = [
 ];
 
 /* The first lotus stands at 288° on the ring (1 o'clock), the others follow every 60° clockwise.
+   Phones show a small pond (Jansen chose layout A, 21 Dec 2026): there VMC stands at 11 o'clock (240°), Nissaya at 1.
    PDX moves each leaf a little sideways, so the leaves do not all line up the same way. */
 const PDX = [-0.05, 0.06, -0.035, 0.05, -0.06, 0.03];
 const PLACES = PROGRAMS.map((_, i) => {
   const a = ((288 + i * 60) * Math.PI) / 180;
-  return { c: Math.cos(a).toFixed(4), s: Math.sin(a).toFixed(4) };
+  const b = ((240 + i * 60) * Math.PI) / 180;
+  return {
+    c: Math.cos(a).toFixed(4),
+    s: Math.sin(a).toFixed(4),
+    c2: Math.cos(b).toFixed(4),
+    s2: Math.sin(b).toFixed(4),
+  };
 });
 const swayStyle = (i: number) => ({
   "--sp": `${(17 + ((i * 2.74) % 6)).toFixed(2)}s`,
@@ -174,10 +181,12 @@ function Index() {
               <span className="hm-corelab">AidBuddhism Foundation</span>
             </div>
             {PROGRAMS.map((p, i) => {
-              const { c, s } = PLACES[i]!;
+              const { c, s, c2, s2 } = PLACES[i]!;
               const style = {
-                "--c": c,
-                "--s": s,
+                "--c1": c,
+                "--s1": s,
+                "--c2": c2,
+                "--s2": s2,
                 "--pdx": PDX[i],
                 zIndex: 32 + Math.round(20 * Number(s)),
                 ...swayStyle(i + 1),
