@@ -13,6 +13,9 @@ const AI_PURPLE = "#5d3a96";
 type Notes = { highlights?: string; expand?: string };
 
 type Block = { h?: string; p?: string };
+/* Lecture pictures: one central store (public/vmc/pics), and per language a list of where each picture goes
+   (public/vmc/pics/place/<lang>/<n>.json, made by F:/Projects/VMCweb/build/make_pics.py). Texts stay untouched. */
+type Pic = { after: number; id: string; w: number; h: number; cap?: string };
 const TABS = ["Document", "Video", "Highlights", "Expand", "Discussion"] as const;
 const TAB_KEY: Record<(typeof TABS)[number], Key> = {
   Document: "tab_document",
@@ -74,6 +77,33 @@ export function LectureViewer({
       .then((b: Block[]) => setBlocks(b))
       .catch(() => setFailed(true));
   }, [lang.code, n]);
+
+  const [pics, setPics] = useState<Pic[]>([]);
+  useEffect(() => {
+    setPics([]);
+    fetch(`/vmc/pics/place/${lang.code}/${n}.json`)
+      .then((r) => (r.ok && r.headers.get("content-type")?.includes("json") ? r.json() : []))
+      .then((x: Pic[]) => setPics(Array.isArray(x) ? x : []))
+      .catch(() => setPics([]));
+  }, [lang.code, n]);
+  const picsAfter = (i: number) =>
+    pics
+      .filter((x) => x.after === i)
+      .map((x) => (
+        <figure key={x.id} className="my-4">
+          <img
+            src={`/vmc/pics/${x.id}-960.webp`}
+            srcSet={`/vmc/pics/${x.id}-960.webp 960w, /vmc/pics/${x.id}.webp 1920w`}
+            sizes="(min-width: 768px) 760px, 100vw"
+            width={x.w}
+            height={x.h}
+            loading="lazy"
+            alt={x.cap ?? ""}
+            className="mx-auto h-auto max-h-[80vh] w-auto max-w-full rounded-lg"
+          />
+          {x.cap && <figcaption className="mt-1 text-center text-xs text-muted-foreground" lang="en">{x.cap}</figcaption>}
+        </figure>
+      ));
 
   const notesAi = lang.code !== "en" && (translatedNotes[lang.code]?.includes(n) ?? false);
   const [notes, setNotes] = useState<Notes | null>(null);
@@ -304,7 +334,7 @@ export function LectureViewer({
                 </p>
               )}
               <div className={sc} lang={lang.code}>
-                {blocks?.map((b, i) =>
+                {blocks?.map((b, i) => [
                   b.h ? (
                     <h3 id={`vmc-para-${i}`} key={i} className={"mb-1 mt-5 text-base font-semibold " + (reading === i ? "rounded bg-amber-100 dark:bg-amber-900/40" : "")}>
                       {b.h}
@@ -314,7 +344,8 @@ export function LectureViewer({
                       {b.p}
                     </p>
                   ),
-                )}
+                  ...picsAfter(i),
+                ])}
               </div>
             </>
           )}
