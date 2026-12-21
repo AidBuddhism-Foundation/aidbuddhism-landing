@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AtSign, Check, Mail, Phone } from "lucide-react";
 import homeCss from "../components/home/home.css?url";
@@ -118,9 +118,33 @@ function ProgramLink({
   );
 }
 
+/* Pond labels (Jansen, 21 Dec 2026): name and subline stand on two lines while the name fits on one line.
+   When a translated name wraps, the subline follows on in the same line, like "Academy OCBA" (class hm-flow). */
+function flowLabels(pond: HTMLElement) {
+  const labels = [...pond.querySelectorAll<HTMLElement>(".hm-lab")];
+  labels.forEach((l) => l.classList.remove("hm-flow"));
+  const wraps = labels.map((l) => {
+    const name = l.querySelector("b");
+    return Boolean(name) && name!.offsetHeight > parseFloat(getComputedStyle(name!).lineHeight) * 1.5;
+  });
+  labels.forEach((l, i) => l.classList.toggle("hm-flow", wraps[i]));
+}
+
 function Index() {
   const t = useT();
   const lang = useLang();
+  const pond = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (pond.current) flowLabels(pond.current);
+  });
+  useEffect(() => {
+    const el = pond.current;
+    if (!el) return;
+    /* again whenever a label changes its size: window width, fonts or styles that arrive late */
+    const watch = new ResizeObserver(() => flowLabels(el));
+    el.querySelectorAll(".hm-lab").forEach((l) => watch.observe(l));
+    return () => watch.disconnect();
+  }, []);
   const uc = useRef<HTMLDialogElement>(null);
   const ucImg = useRef<HTMLImageElement>(null);
   const ucName = useRef<HTMLHeadingElement>(null);
@@ -163,7 +187,7 @@ function Index() {
             <p className="hm-sub">{t("home_tagline")}</p>
           </div>
 
-          <nav className="hm-pond" aria-label={t("programs")}>
+          <nav ref={pond} className="hm-pond" aria-label={t("programs")}>
             <div className="hm-ripples" aria-hidden="true">
               <i />
               <i />
@@ -208,7 +232,7 @@ function Index() {
                   </span>
                   <span className="hm-lab">
                     <b>{name(p, p.pond ?? p.title)}</b>
-                    {p.sub && <small>{t(p.sub)}</small>}
+                    {p.sub && <small> {t(p.sub)}</small>}
                     {!isOpen(p) && <em className="hm-ucpill">{t("under_construction")}</em>}
                   </span>
                 </ProgramLink>
