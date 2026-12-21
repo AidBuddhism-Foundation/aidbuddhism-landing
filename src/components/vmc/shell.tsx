@@ -3,8 +3,9 @@ import { Leaf } from "lucide-react";
 import { LanguageSwitch, useT } from "../../i18n";
 import type { Key } from "../../i18n/en";
 
-const nav: readonly { to: "/vmc" | "/vmc/updates" | "/vmc/donations" | "/vmc/credits"; label: Key }[] = [
+const nav: readonly { to: "/vmc" | "/vmc/about" | "/vmc/updates" | "/vmc/donations" | "/vmc/credits"; label: Key }[] = [
   { to: "/vmc", label: "nav_course" },
+  { to: "/vmc/about", label: "nav_about" },
   { to: "/vmc/updates", label: "nav_updates" },
   { to: "/vmc/donations", label: "nav_donations" },
   { to: "/vmc/credits", label: "nav_credits" },

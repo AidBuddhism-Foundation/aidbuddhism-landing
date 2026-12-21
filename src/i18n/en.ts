@@ -78,13 +78,29 @@ export const en = {
 
   // VMC menu and page titles
   nav_course: "Course",
+  nav_about: "About Project",
   nav_updates: "Updates and news",
-  nav_donations: "Donors and donations",
-  nav_credits: "Credits",
+  nav_donations: "Donations",
+  nav_credits: "Credits and Donors",
   updates_sub: "Where the course stands, the dates, the work being done now, and its history.",
-  donations_sub: "How to give, every expense of the course, and the full list of donors.",
-  credits_sub: "The people who made the Video Meditation Course possible.",
+  donations_sub: "How to give, and every expense of the course.",
+  credits_sub: "The people and the donors who made the Video Meditation Course possible.",
 
+  about_sub: "What the course is, who it is for and how to study it.",
+  about_what_h: "What the course is",
+  about_what: "The Video Meditation Course (VMC) teaches all 62 kinds of meditation of Theravāda Buddhism in 25 lectures, step by step, from the very first steps to jhāna, insight and Enlightenment. Lectures 1 to 10 are written; lectures 11 to 25 follow in 2027, and the whole course is to be complete by 31 December 2027.",
+  about_who_h: "Who it is for",
+  about_who: "For anyone who wants to meditate: complete beginners and experienced meditators, Buddhists and people of other faiths or of none. Nothing has to be believed in advance; every lecture invites you to try the practice and see for yourself whether it helps.",
+  about_how_h: "How to study it",
+  about_how: "Take the lectures in order, one at a time. Read the text or listen to it, watch the video when it is published, and read the main points. Then practise what the lecture teaches for some days before you go on. If a question comes up, write to {email}; the answers are added to the lecture.",
+  about_parts_h: "The parts of each lecture",
+  about_parts: "Text: the whole lecture with its pictures, which can also be read aloud. Video: the filmed lecture on YouTube. Highlights: the main points. Expand: more about the lecture, and answers to questions. Discussion: comments of other students.",
+  about_lang_h: "Languages",
+  about_lang: "The course is offered in 17 languages. Most translations were made by volunteers. Where no volunteer translation exists yet, the lecture was translated by AI, and this is marked in purple in the lecture table. The videos are in English.",
+  about_made_h: "Who made it",
+  about_made: "The course is taught by Hsaya Jansen, who lived as the monk Ashin Sarana in the Burmese tradition for 15 years. It was filmed, drawn and animated in Myanmar, paid for by donors in Myanmar and many other countries. AidBuddhism Foundation, a 501(c)(3) charity in the USA, runs the project. All names are on the page Credits and Donors.",
+  about_free_h: "Free for everyone",
+  about_free: "The whole course is free and without advertising. Gifts are welcome but never required; every gift is used only for the course, and every expense is shown on the page Donations.",
   // VMC course page
   course_intro:
     "All 62 kinds of meditation taught in Theravāda Buddhism, explained step by step, from the very first steps to jhāna, insight and Enlightenment. Taught by Hsaya Jansen, who lived as the monk Ashin Sarana in the Burmese tradition for 15 years.",
@@ -274,8 +290,6 @@ export const en = {
   thanks1: "Dr. Tin Maung Chit: thanks to him we got our first palm-leaf manuscript pictures.",
   thanks2:
     "The Venerable Sayadaw of Wakhema, who advised us to ask the abbot of the Sāsanā Wun Hsaung monastery in Hmawbi: thanks to him we got many palm-leaf manuscript pictures.",
-  credits_donors:
-    "With gratitude to every donor ({n} names). New donors are added here as their gifts arrive. If your name is missing or written wrongly, or if you prefer that it is not shown, please write to {email}.",
   // page frame: panel labels for screen readers, error pages, credits
   anon_editor: "and an editor who prefers to remain anonymous",
   panel_drag: "Drag up or down to change the height",
