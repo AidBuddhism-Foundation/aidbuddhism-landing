@@ -5,6 +5,10 @@ import { mailLink, rich, useTIn } from "../../i18n";
 import type { Key } from "../../i18n/en";
 import { expand, highlights, readings, videos, voiceParts, type CourseLanguage } from "../../data/vmcCourse";
 import { translatedNotes } from "../../data/vmcNotes";
+import { partsToCome } from "../../data/vmcVideoParts";
+
+/* The chosen tab is blue when people made its content and a calm dark purple when AI made it (Jansen, 20 Dec 2026). */
+const AI_PURPLE = "#5d3a96";
 
 type Notes = { highlights?: string; expand?: string };
 
@@ -81,6 +85,8 @@ export function LectureViewer({
       .then((x: Notes) => setNotes(x))
       .catch(() => setNotes(null));
   }, [lang.code, n, notesAi]);
+  const byAi = (x: Tab) =>
+    x === "Document" ? aiText : x === "Highlights" ? !!notes?.highlights : x === "Expand" ? !!notes?.expand : false;
   const hl = notes?.highlights ?? highlights[n];
   const ex = notes?.expand ?? expand[n];
   const notesNote =
@@ -227,8 +233,9 @@ export function LectureViewer({
                 onClick={() => setTab(x)}
                 className={
                   "min-h-10 rounded-lg border px-0.5 text-[11.5px] tracking-tight sm:text-sm " +
-                  (tab === x ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card")
+                  (tab === x ? (byAi(x) ? "text-white" : "border-primary bg-primary text-primary-foreground") : "border-border bg-card")
                 }
+                style={tab === x && byAi(x) ? { background: AI_PURPLE, borderColor: AI_PURPLE } : undefined}
               >
                 {t(TAB_KEY[x])}
               </button>
@@ -329,9 +336,16 @@ export function LectureViewer({
                     </div>
                   </div>
                 ))
-              ) : (
-                <p>{t("video_soon", { n })}</p>
-              )}
+              ) : null}
+              {/* every part not published yet keeps its place, in every lecture (Jansen, 20 Dec 2026) */}
+              {partsToCome(n).map((x) => (
+                <div key={x || "whole"}>
+                  <h3 className="mb-2 font-semibold">{t("pop_lecture", { n: `${n}${x}` })}</h3>
+                  <div className="flex aspect-video items-center justify-center rounded-xl border-2 border-dashed border-border bg-muted/50 text-lg font-semibold text-muted-foreground">
+                    {t("coming_soon")}
+                  </div>
+                </div>
+              ))}
               {videos[n]?.length ? (
                 <p className="text-sm text-muted-foreground">
                   {rich(t("videos_english"), {

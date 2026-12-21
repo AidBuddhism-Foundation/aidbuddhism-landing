@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageTitle, VmcShell } from "../components/vmc/shell";
 import { Section, mm } from "../components/vmc/info";
 import { donations2018to2020, donations2025Vietnam } from "../data/vmcDonors";
-import { mailLink, rich, useT } from "../i18n";
+import { useEffect, useState } from "react";
+import { Flag, SITE_LANGS, mailLink, rich, useLang, useT } from "../i18n";
 import type { Key } from "../i18n/en";
 
 export const Route = createFileRoute("/vmc/credits")({
@@ -88,6 +89,41 @@ function allDonors(): string[] {
   return out;
 }
 
+/* "Proofreading in [language]" (Jansen, 20 Dec 2026): the list follows the site language, and anyone can pick another.
+   Proofreaders are known so far only for English; the other languages show the thanks to the translator. */
+const PROOF_EN = "English Version Proofreading";
+const proofreaders: Record<string, string[]> = {
+  en: roles.find((r) => r.role === PROOF_EN)?.names ?? [],
+};
+function Proofreading() {
+  const t = useT();
+  const lang = useLang();
+  const [pl, setPl] = useState(lang);
+  useEffect(() => setPl(lang), [lang]);
+  const names = proofreaders[pl] ?? [];
+  return (
+    <div className="mt-5 border-t border-border pt-4">
+      <label className="flex flex-wrap items-center gap-2 text-sm font-semibold text-primary">
+        {t("proofreading_in")}
+        <span className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2">
+          <Flag code={pl} />
+          <select value={pl} onChange={(e) => setPl(e.target.value)} className="min-h-9 bg-transparent text-sm font-medium text-foreground">
+            {[...SITE_LANGS].sort((a, b) => a.name.localeCompare(b.name, "en")).map((l) => (
+              <option key={l.code} value={l.code}>
+                {l.native}
+                {l.native !== l.name ? ` · ${l.name}` : ""}
+              </option>
+            ))}
+          </select>
+        </span>
+      </label>
+      <p className="mt-2">
+        {names.length ? names.map((x) => (x === ANON ? t("anon_editor") : x)).join(", ") : t("thanks_translator")}
+      </p>
+    </div>
+  );
+}
+
 function CreditsPage() {
   const t = useT();
   const donors = allDonors();
@@ -96,13 +132,14 @@ function CreditsPage() {
       <PageTitle title={t("nav_credits")}>{t("credits_sub")}</PageTitle>
       <Section title={t("team")}>
         <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-          {roles.map((r) => (
+          {roles.filter((r) => r.role !== PROOF_EN).map((r) => (
             <div key={r.role}>
               <dt className="text-sm font-semibold text-primary">{t(`role:${r.role}` as Key)}</dt>
               <dd>{r.names.map((x) => (x === ANON ? t("anon_editor") : x)).join(", ")}</dd>
             </div>
           ))}
         </dl>
+        <Proofreading />
       </Section>
       <Section title={t("special_thanks")}>
         <p>{t("thanks1")}</p>

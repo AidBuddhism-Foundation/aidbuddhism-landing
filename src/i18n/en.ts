@@ -263,6 +263,32 @@ export const en = {
   err_title: "This page didn't load",
   err_text: "Something went wrong on our end. You can try refreshing or head back home.",
   try_again: "Try again",
+  // status: video and partly published videos; authors line; credits proofreading (20 Dec 2026)
+  legend_video: "video",
+  legend_half: "Half green: only some parts are published.",
+  pop_video: "Video",
+  pop_video_part: "Video: some parts published",
+  coming_soon: "Coming soon 🌞",
+  authors_line: "The first 10 lectures were written by Venerable Ashin Sarana. Lectures 11 and further were written by Jansen Stovicek.",
+  proofreading_in: "Proofreading in",
+  thanks_translator: "We are most thankful to our translator for their most meritorious hard work on this project.",
+  // privacy page (translated 20 Dec 2026; no 'English is binding' line, per Jansen)
+  pv_title: "Privacy Policy: ABF Backup",
+  pv_effective: "Effective 20 December 2026",
+  pv_intro: "AidBuddhism Foundation (EIN 41-3195559, 522 W Riverside Ave, Spokane, WA 99201) uses a small internal tool called {name} to keep safe copies of its own files.",
+  pv_who_t: "Who uses it",
+  pv_who: "Only the Foundation's own team uses ABF Backup, on the Foundation's own computer. It is not offered to the public, and no one outside the Foundation signs in to it.",
+  pv_what_t: "What it does with Google data",
+  pv_what: "With the Google Drive permission it is given, ABF Backup uploads copies of files from the Foundation's computer to Google Drive accounts that the Foundation and its President own. It also keeps those copies up to date and removes outdated copies. It reads Drive only to compare those backup copies with the files on the computer.",
+  pv_not_t: "What we do not do",
+  pv_not: "We do not sell, share, rent or transfer Google user data to anyone. We do not use it for advertising, and we do not use it to train artificial intelligence models. No Google data is sent to the Foundation's servers or to any other service; the copies stay in the owners' own Google Drive.",
+  pv_sign_t: "Where sign-in information is kept",
+  pv_sign: "The sign-in token that Google issues is stored only on the Foundation's computer. Access can be removed at any time at {link}.",
+  pv_policy_t: "Google API Services User Data Policy",
+  pv_policy: "ABF Backup's use and transfer of information received from Google APIs adheres to the {link}, including the Limited Use requirements.",
+  pv_contact_t: "Contact",
+  // short word for the phone legend
+  legend_cc: "subtitles",
 } as const;
 
 export type Key = keyof typeof en;

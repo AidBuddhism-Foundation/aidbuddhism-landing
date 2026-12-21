@@ -28,6 +28,7 @@ function CoursePage() {
             <p className="mt-3 max-w-2xl sm:text-lg">
               {t("course_intro")}
             </p>
+            <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">{t("authors_line")}</p>
             <div className="mt-3 flex flex-wrap gap-1.5 text-xs sm:text-sm">
               <span className="rounded-full bg-secondary px-3 py-1">{t("badge_1_4")}</span>
               <span className="rounded-full bg-secondary px-3 py-1">{t("badge_5_10")}</span>
