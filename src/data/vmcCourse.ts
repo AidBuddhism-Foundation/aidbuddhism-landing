@@ -426,7 +426,11 @@ export const courseLanguages: CourseLanguage[] = [
   "lectures": [
    1,
    2,
-   3
+   3,
+   4
+  ],
+  "ai": [
+   4
   ],
   "titles": [
    "භාවනාව යනු කුමක්ද? අප භාවනා කල යුත්තේ ඇයි?",
@@ -505,7 +509,13 @@ export const courseLanguages: CourseLanguage[] = [
   "speech": "ta-IN",
   "lectures": [
    1,
-   2
+   2,
+   3,
+   4
+  ],
+  "ai": [
+   3,
+   4
   ],
   "titles": [
    "தியானம் என்றால் என்ன? ஏன் தியானம் செய்ய வேண்டும்?",
@@ -543,11 +553,13 @@ export const courseLanguages: CourseLanguage[] = [
   "lectures": [
    1,
    2,
-   3
+   3,
+   4
   ],
   "ai": [
    2,
-   3
+   3,
+   4
   ],
   "titles": [
    "ध्यान क्या है? ध्यान क्यों करें?",
@@ -627,7 +639,15 @@ export const courseLanguages: CourseLanguage[] = [
   "native": "ไทย",
   "speech": "th-TH",
   "lectures": [
-   1
+   1,
+   2,
+   3,
+   4
+  ],
+  "ai": [
+   2,
+   3,
+   4
   ],
   "titles": [
    "สมาธิคืออะไร ทำไมต้องฝึกสมาธิ",
