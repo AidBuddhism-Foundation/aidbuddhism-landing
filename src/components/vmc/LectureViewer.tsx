@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Maximize2, Minimize2, Play, Square, X } from "lucide-react";
 import { Discussion } from "./Discussion";
-import { mailLink, rich, useLang, useT } from "../../i18n";
+import { mailLink, rich, useLang, useT, useTIn } from "../../i18n";
 import type { Key } from "../../i18n/en";
 import { expand, highlights, readings, videos, voiceParts, type CourseLanguage } from "../../data/vmcCourse";
 
@@ -57,6 +57,8 @@ export function LectureViewer({
   const drag = useRef<{ y: number; h: number; moved: boolean } | null>(null);
   const stopFlag = useRef(false);
   const title = lang.titles[n - 1];
+  const tLecture = useTIn(lang.code);
+  const aiText = lang.ai?.includes(n) ?? false;
 
   useEffect(() => {
     setBlocks(null);
@@ -266,6 +268,11 @@ export function LectureViewer({
               )}
               {failed && <p>{t("text_failed")}</p>}
               {!blocks && !failed && <p className="text-muted-foreground">{t("loading")}</p>}
+              {aiText && blocks && (
+                <p className={"mb-3 rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground " + sc} lang={lang.code}>
+                  {rich(tLecture("ai_note"), { vmcmail: mailLink("vmc@aidbuddhism.com") })}
+                </p>
+              )}
               <div className={sc} lang={lang.code}>
                 {blocks?.map((b, i) =>
                   b.h ? (
