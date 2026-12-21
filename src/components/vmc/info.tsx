@@ -2,64 +2,41 @@ import { useMemo, useState } from "react";
 import { HandHeart, ShieldAlert, Search } from "lucide-react";
 import { donations2018to2020, donations2025Vietnam } from "../../data/vmcDonors";
 import { expenses2019to2022 } from "../../data/vmcExpenses";
+import { mailLink, rich, useDate, useLang, useT } from "../../i18n";
+import type { Key } from "../../i18n/en";
 
-export const UPDATED = "14 December 2026";
+export const UPDATED = "2026-12-14"; // ISO date of the last update of these pages
 export const mm = "font-['Myanmar_Text','Padauk','Noto_Sans_Myanmar',sans-serif]";
 
-const lectures = [
-  { range: "Lectures 1 to 4", state: "Finished. On YouTube: lectures 1, 2 and 3 and the first part of lecture 4." },
-  {
-    range: "Lectures 5 to 10",
-    state:
-      "Written and filmed: 13 videos, 4 hours 45 minutes. Some pictures, animations and better sound are being added now.",
-  },
-  { range: "Lectures 11 to 25", state: "To be written and made into videos during 2027." },
-  {
-    range: "Texts and translations",
-    state:
-      "Lectures 1 to 10 are written in English (about 93,000 words). They are translated completely or partly into many languages; the Burmese, Czech, Japanese, Khmer, Marathi and Vietnamese translations are complete.",
-  },
+/* Texts are in src/i18n (key names); newest history first (Jansen, 20 Dec 2026). */
+const lectures: { range: Key; state: Key }[] = [
+  { range: "st1_range", state: "st1_state" },
+  { range: "st2_range", state: "st2_state" },
+  { range: "st3_range", state: "st3_state" },
+  { range: "st4_range", state: "st4_state" },
 ];
 
-const work = [
-  { what: "Finishing video 5A as the pattern for the other videos", when: "December 2026 to January 2027" },
-  { what: "This course website, with the history and the full list of donors", when: "Now" },
-  {
-    what: "A computer reads 9,132 Burmese Dhamma books (about 2.24 million pages) so that they can be searched",
-    when: "Until about the end of February 2027",
-  },
-  { what: "Finishing videos 5B to 10B", when: "January to March 2027" },
-  { what: "Writing lectures 11 to 25", when: "February to September 2027" },
-  { what: "Videos of lectures 11 to 25", when: "March to October 2027" },
+const work: { what: Key; when: Key }[] = [
+  { what: "work1", when: "work1_when" },
+  { what: "work2", when: "work2_when" },
+  { what: "work3", when: "work3_when" },
+  { what: "work4", when: "work4_when" },
+  { what: "work5", when: "work5_when" },
+  { what: "work6", when: "work6_when" },
 ];
 
-const dates = [
-  { date: "30 June 2027", note: "Earliest, if every step goes well the first time" },
-  { date: "31 October 2027", note: "Present estimate" },
-  { date: "31 December 2027", note: "Final date for all 25 lectures" },
+const dates: { iso: string; note: Key }[] = [
+  { iso: "2027-06-30", note: "date1_note" },
+  { iso: "2027-10-31", note: "date2_note" },
+  { iso: "2027-12-31", note: "date3_note" },
 ];
 
-const history = [
-  {
-    when: "2018 to 2020",
-    text: "Lectures 1 to 10 were written and translated. Filming, studio sound recording, drawings, paintings and animations were paid for by donors in Myanmar and many other countries: 326 donations, about 129 million kyat (roughly USD 90,000 at the exchange rates of that time). Lectures 1 to 4 were finished and published on YouTube.",
-  },
-  {
-    when: "June to August 2025",
-    text: "Sixteen donors in Vietnam gave 27,900,000 VND through Ms. Duong Thao for a Tipiṭaka search project of AidBuddhism Foundation.",
-  },
-  {
-    when: "December 2025 to February 2026",
-    text: "AidBuddhism Foundation received its tax number and its recognition as a 501(c)(3) charity in the USA.",
-  },
-  {
-    when: "April 2026",
-    text: "The Vietnamese donations reached the Foundation as USD 1,101.21.",
-  },
-  {
-    when: "December 2026",
-    text: "The Vietnamese donors were asked to let their gift be used for this course, because the original project is now done well by others. Work on the course started again: the old recordings were rescued from a failing disk, and the reading of the Burmese books began.",
-  },
+const history: { when: Key; text: Key }[] = [
+  { when: "hist5_when", text: "hist5" },
+  { when: "hist4_when", text: "hist4" },
+  { when: "hist3_when", text: "hist3" },
+  { when: "hist2_when", text: "hist2" },
+  { when: "hist1_when", text: "hist1" },
 ];
 
 const VN_RECEIVED_USD = 1101.21;
@@ -84,34 +61,37 @@ function formatDate(iso: string) {
 }
 
 function ExpenseTable() {
+  const t = useT();
+  const date = useDate();
+  const lang = useLang();
   const totalKyat = expenses2019to2022.reduce((s, e) => s + e.kyat, 0);
   const totalUsd = expenses2019to2022.reduce((s, e) => s + (e.usd ?? 0), 0);
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border-2 border-primary bg-secondary px-4 py-3">
-        <span className="font-semibold">Remaining on {UPDATED}</span>
+        <span className="font-semibold">{t("remaining_on", { date: date(UPDATED) })}</span>
         <span className="text-lg font-bold tabular-nums text-primary">USD {formatUsd(VN_RECEIVED_USD)}</span>
       </div>
       <div className="max-h-[36rem] overflow-auto rounded-xl border border-border">
         <table className="w-full text-left text-sm">
           <thead className="sticky top-0 bg-primary text-primary-foreground">
             <tr>
-              <th className="px-3 py-2 font-medium">Date</th>
-              <th className="px-3 py-2 font-medium">What it paid for</th>
-              <th className="px-3 py-2 text-right font-medium">Kyat</th>
-              <th className="px-3 py-2 text-right font-medium">≈ USD</th>
+              <th className="px-3 py-2 font-medium">{t("col_date")}</th>
+              <th className="px-3 py-2 font-medium">{t("col_paid_for")}</th>
+              <th className="px-3 py-2 text-right font-medium">{t("col_kyat")}</th>
+              <th className="px-3 py-2 text-right font-medium">{t("col_usd")}</th>
             </tr>
           </thead>
           <tbody>
             <tr className="border-b border-border/70 bg-card">
               <td className="whitespace-nowrap px-3 py-1.5 text-muted-foreground">2026</td>
-              <td className="px-3 py-1.5">Nothing spent yet from the gifts received in April 2026</td>
+              <td className="px-3 py-1.5">{t("nothing_spent")}</td>
               <td className="px-3 py-1.5 text-right">—</td>
               <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">0.00</td>
             </tr>
             {expenses2019to2022.map((e, i) => (
               <tr key={i} className="border-b border-border/70 align-top odd:bg-card even:bg-muted/40">
-                <td className="whitespace-nowrap px-3 py-1.5 text-muted-foreground">{formatDate(e.date)}</td>
+                <td className="whitespace-nowrap px-3 py-1.5 text-muted-foreground">{/^\d{4}-\d{2}-\d{2}$/.test(e.date) ? date(e.date, "short") : formatDate(e.date)}</td>
                 <td className="px-3 py-1.5">
                   {e.what}
                   <span className="block text-xs text-muted-foreground">{e.category}</span>
@@ -124,7 +104,7 @@ function ExpenseTable() {
           <tfoot>
             <tr className="bg-secondary font-semibold">
               <td className="px-3 py-2" colSpan={2}>
-                Total spent, 2018 to 2022
+                {t("total_spent")}
               </td>
               <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{formatNumber(totalKyat)}</td>
               <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{formatNumber(totalUsd)}</td>
@@ -133,15 +113,15 @@ function ExpenseTable() {
         </table>
       </div>
       <p className="text-sm text-muted-foreground">
-        From the project's expense records. Costs up to 26 July 2019 were recorded only as totals by kind. The dollar
-        column shows the original amount for payments made in dollars; for the others it is an estimate at about
-        1,520 kyat per dollar (2019) and 1,400 (2020).
+        {t("expenses_note")}
+        {lang !== "en" && <> {t("rows_in_english")}</>}
       </p>
     </div>
   );
 }
 
 function LectureDots() {
+  const t = useT();
   return (
     <div className="mt-6">
       <div className="flex flex-wrap gap-2.5" aria-hidden="true">
@@ -164,15 +144,15 @@ function LectureDots() {
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
         <span className="flex items-center gap-2">
           <span className="inline-block h-4 w-4 rounded-full border-2 border-primary bg-primary" />
-          Published on YouTube
+          {t("dot_published")}
         </span>
         <span className="flex items-center gap-2">
           <span className="inline-block h-4 w-4 rounded-full border-2 border-primary bg-primary/25" />
-          Filmed, being finished
+          {t("dot_filmed")}
         </span>
         <span className="flex items-center gap-2">
           <span className="inline-block h-4 w-4 rounded-full border-2 border-primary" />
-          In 2027
+          {t("dot_2027")}
         </span>
       </div>
     </div>
@@ -189,6 +169,7 @@ export function Section({ id, title, children }: { id?: string; title: string; c
 }
 
 function OldDonorTable() {
+  const t = useT();
   const [query, setQuery] = useState("");
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -199,28 +180,28 @@ function OldDonorTable() {
   return (
     <div>
       <label className="relative block max-w-sm">
-        <span className="sr-only">Search a name</span>
+        <span className="sr-only">{t("search_name")}</span>
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search a name · နာမည်ရှာရန်"
+          placeholder={`${t("search_name")} · နာမည်ရှာရန်`}
           className="w-full rounded-md border border-input bg-card py-2 pl-9 pr-3 text-sm"
         />
       </label>
       <p className="mt-2 text-sm text-muted-foreground">
-        Showing {rows.length} of {donations2018to2020.length} donations.
+        {t("showing_n_of_m", { n: rows.length, m: donations2018to2020.length })}
       </p>
       <div className="mt-3 max-h-[36rem] overflow-auto rounded-xl border border-border">
         <table className="w-full text-left text-sm">
           <thead className="sticky top-0 bg-primary text-primary-foreground">
             <tr>
-              <th className="px-3 py-2 font-medium">Date</th>
-              <th className="px-3 py-2 font-medium">Donor</th>
-              <th className="px-3 py-2 text-right font-medium">Original amount</th>
-              <th className="px-3 py-2 text-right font-medium">Kyat</th>
-              <th className="px-3 py-2 text-right font-medium">≈ USD</th>
+              <th className="px-3 py-2 font-medium">{t("col_date")}</th>
+              <th className="px-3 py-2 font-medium">{t("col_donor")}</th>
+              <th className="px-3 py-2 text-right font-medium">{t("col_original_amount")}</th>
+              <th className="px-3 py-2 text-right font-medium">{t("col_kyat")}</th>
+              <th className="px-3 py-2 text-right font-medium">{t("col_usd")}</th>
             </tr>
           </thead>
           <tbody>
@@ -238,7 +219,7 @@ function OldDonorTable() {
             <tfoot>
               <tr className="bg-secondary font-semibold">
                 <td className="px-3 py-2" colSpan={3}>
-                  Total, March 2018 to November 2020
+                  {t("total_2018_2020")}
                 </td>
                 <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{formatNumber(total)}</td>
                 <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{formatNumber(totalUsd)}</td>
@@ -252,181 +233,146 @@ function OldDonorTable() {
 }
 
 export function UpdatesContent() {
+  const t = useT();
+  const date = useDate();
   return (
     <>
-        <Section title="Where the course stands">
-          <p className="text-sm text-muted-foreground">Last updated {UPDATED}.</p>
-          <LectureDots />
-          <div className="overflow-hidden rounded-xl border border-border">
-            <table className="w-full text-left text-sm">
-              <tbody>
-                {lectures.map((l) => (
-                  <tr key={l.range} className="border-b border-border/70 align-top last:border-0">
-                    <th className="w-1/3 bg-muted/40 px-4 py-3 font-semibold">{l.range}</th>
-                    <td className="px-4 py-3">{l.state}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Section>
-
-        <Section title="Dates">
-          <div className="grid gap-3 sm:grid-cols-3">
-            {dates.map((d, i) => (
-              <div
-                key={d.date}
-                className={"rounded-xl border border-border p-4 " + (i === 2 ? "bg-secondary" : "bg-card")}
-              >
-                <p className="text-lg font-semibold text-primary">{d.date}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{d.note}</p>
-              </div>
-            ))}
-          </div>
-          <p>These are honest estimates. If something takes longer, this page will say what changed and why.</p>
-        </Section>
-
-        <Section title="What is being done now">
-          <div className="overflow-hidden rounded-xl border border-border">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-primary text-primary-foreground">
-                <tr>
-                  <th className="px-4 py-2 font-medium">Work</th>
-                  <th className="px-4 py-2 font-medium">When</th>
+      <Section title={t("where_course_stands")}>
+        <p className="text-sm text-muted-foreground">{t("last_updated", { date: date(UPDATED) })}</p>
+        <LectureDots />
+        <div className="overflow-hidden rounded-xl border border-border">
+          <table className="w-full text-left text-sm">
+            <tbody>
+              {lectures.map((l) => (
+                <tr key={l.range} className="border-b border-border/70 align-top last:border-0">
+                  <th className="w-1/3 bg-muted/40 px-4 py-3 font-semibold">{t(l.range)}</th>
+                  <td className="px-4 py-3">{t(l.state)}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {work.map((w) => (
-                  <tr key={w.what} className="border-b border-border/70 align-top last:border-0">
-                    <td className="px-4 py-2.5">{w.what}</td>
-                    <td className="px-4 py-2.5 text-muted-foreground">{w.when}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p>
-            Artificial intelligence (AI) does the long, repetitive work: reading books, comparing sources, preparing
-            drafts, pictures and subtitles. Hsaya Jansen decides what is taught, checks every lecture, records it in
-            his own voice and approves every video. Each new lecture will have 1 to 1.5 hours of teaching in several
-            videos of 15 to 30 minutes, with the same style, depth, clarity and rich pictures as lectures 1 to 4.
-          </p>
-        </Section>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
 
-        <Section title="History">
-          <ol className="space-y-4 border-l-2 border-primary/30 pl-5">
-            {history.map((h) => (
-              <li key={h.when}>
-                <p className="font-semibold text-primary">{h.when}</p>
-                <p>{h.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Section>
+      <Section title={t("dates")}>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {dates.map((d, i) => (
+            <div key={d.iso} className={"rounded-xl border border-border p-4 " + (i === 2 ? "bg-secondary" : "bg-card")}>
+              <p className="text-lg font-semibold text-primary">{date(d.iso)}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{t(d.note)}</p>
+            </div>
+          ))}
+        </div>
+        <p>{t("dates_honest")}</p>
+      </Section>
+
+      <Section title={t("being_done_now")}>
+        <div className="overflow-hidden rounded-xl border border-border">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-primary text-primary-foreground">
+              <tr>
+                <th className="px-4 py-2 font-medium">{t("col_work")}</th>
+                <th className="px-4 py-2 font-medium">{t("col_when")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {work.map((w) => (
+                <tr key={w.what} className="border-b border-border/70 align-top last:border-0">
+                  <td className="px-4 py-2.5">{t(w.what)}</td>
+                  <td className="px-4 py-2.5 text-muted-foreground">{t(w.when)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>{t("ai_work")}</p>
+      </Section>
+
+      <Section title={t("history")}>
+        <ol className="space-y-4 border-l-2 border-primary/30 pl-5">
+          {history.map((h) => (
+            <li key={h.when}>
+              <p className="font-semibold text-primary">{t(h.when)}</p>
+              <p>{t(h.text)}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
     </>
   );
 }
 
 export function DonationsContent() {
+  const t = useT();
   const vnTotal = donations2025Vietnam.reduce((s, d) => s + d.vnd, 0);
+  const help = mailLink("help@aidbuddhism.com");
   return (
     <>
-        <Section id="donate" title="Donations">
-          <div className="rounded-xl border border-border bg-card p-5">
-            <p className="flex items-center gap-2 font-semibold">
-              <HandHeart className="h-5 w-5 text-primary" aria-hidden="true" /> The course will be completed with or
-              without new donations.
-            </p>
-            <p className="mt-2">
-              A gift is not a condition for continuing; it only helps to finish sooner, with more pictures and moving
-              scenes. Every gift for the course is used only for the course. Hsaya Jansen has never taken any money from the
-            donations, and every expense is shown on this page.
-            </p>
-          </div>
-          <p>
-            <strong>How to give:</strong> write to{" "}
-            <a className="text-primary underline" href="mailto:help@aidbuddhism.com">
-              help@aidbuddhism.com
-            </a>
-            . A VMC volunteer will contact you as soon as possible and explain how to send the gift safely to the
-            Foundation's bank account in the USA.
+      <Section id="donate" title={t("donations")}>
+        <div className="rounded-xl border border-border bg-card p-5">
+          <p className="flex items-center gap-2 font-semibold">
+            <HandHeart className="h-5 w-5 flex-none text-primary" aria-hidden="true" /> {t("will_be_completed")}
           </p>
-          <p className="flex gap-2 rounded-lg bg-muted/60 p-4 text-sm">
-            <ShieldAlert className="mt-0.5 h-4 w-4 flex-none text-destructive" aria-hidden="true" />
-            <span>
-              VMC volunteers write only to people who have asked. Please send nothing to anyone who contacts you
-              first.
-            </span>
-          </p>
-        </Section>
+          <p className="mt-2">{t("gift_not_condition")}</p>
+        </div>
+        <p>
+          <strong>{t("how_to_give")}</strong> {rich(t("how_to_give_text"), { email: help })}
+        </p>
+        <p className="flex gap-2 rounded-lg bg-muted/60 p-4 text-sm">
+          <ShieldAlert className="mt-0.5 h-4 w-4 flex-none text-destructive" aria-hidden="true" />
+          <span>{t("safety_warning")}</span>
+        </p>
+      </Section>
 
-        <Section id="expenses" title="Expenses">
-          <p>
-            Every expense of the course is listed here, newest first. The gifts of 2018 to 2020 paid for directing, production,
-            filming, sound recording, editing, paintings, animations, equipment and software, and they have been spent.
-          </p>
-          <ExpenseTable />
-        </Section>
+      <Section id="expenses" title={t("expenses")}>
+        <p>{t("expenses_intro")}</p>
+        <ExpenseTable />
+      </Section>
 
-        <Section id="donors" title="Donors">
-          <p>
-            Following Burmese tradition, the names of donors are published here with gratitude. If your name is
-            missing or written wrongly, or if you prefer that it is not shown, please write to{" "}
-            <a className="text-primary underline" href="mailto:help@aidbuddhism.com">
-              help@aidbuddhism.com
-            </a>{" "}
-            and it will be corrected at once.
-          </p>
+      <Section id="donors" title={t("donors")}>
+        <p>{rich(t("donors_intro"), { email: help })}</p>
 
-          <h3 className="pt-2 text-lg font-semibold">Vietnam, 2025</h3>
-          <div className="overflow-hidden rounded-xl border border-border">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-primary text-primary-foreground">
-                <tr>
-                  <th className="px-3 py-2 font-medium">Date</th>
-                  <th className="px-3 py-2 font-medium">Donor</th>
-                  <th className="px-3 py-2 text-right font-medium">VND</th>
-                  <th className="px-3 py-2 text-right font-medium">≈ USD</th>
-                </tr>
-              </thead>
-              <tbody>
-                {donations2025Vietnam.map((d, i) => (
-                  <tr key={i} className="border-b border-border/70 odd:bg-card even:bg-muted/40">
-                    <td className="whitespace-nowrap px-3 py-1.5 text-muted-foreground">{d.date}</td>
-                    <td className="px-3 py-1.5">{d.name}</td>
-                    <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">{formatNumber(d.vnd)}</td>
-                    <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">
-                      {formatUsd((d.vnd * VN_RECEIVED_USD) / vnTotal)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr className="bg-secondary font-semibold">
-                  <td className="px-3 py-2" colSpan={2}>
-                    Total
+        <h3 className="pt-2 text-lg font-semibold">{t("vietnam_2025")}</h3>
+        <div className="overflow-hidden rounded-xl border border-border">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-primary text-primary-foreground">
+              <tr>
+                <th className="px-3 py-2 font-medium">{t("col_date")}</th>
+                <th className="px-3 py-2 font-medium">{t("col_donor")}</th>
+                <th className="px-3 py-2 text-right font-medium">{t("col_vnd")}</th>
+                <th className="px-3 py-2 text-right font-medium">{t("col_usd")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {donations2025Vietnam.map((d, i) => (
+                <tr key={i} className="border-b border-border/70 odd:bg-card even:bg-muted/40">
+                  <td className="whitespace-nowrap px-3 py-1.5 text-muted-foreground">{d.date}</td>
+                  <td className="px-3 py-1.5">{d.name}</td>
+                  <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">{formatNumber(d.vnd)}</td>
+                  <td className="whitespace-nowrap px-3 py-1.5 text-right tabular-nums">
+                    {formatUsd((d.vnd * VN_RECEIVED_USD) / vnTotal)}
                   </td>
-                  <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{formatNumber(vnTotal)}</td>
-                  <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{formatUsd(VN_RECEIVED_USD)}</td>
                 </tr>
-              </tfoot>
-            </table>
-          </div>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr className="bg-secondary font-semibold">
+                <td className="px-3 py-2" colSpan={2}>
+                  {t("total")}
+                </td>
+                <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{formatNumber(vnTotal)}</td>
+                <td className="whitespace-nowrap px-3 py-2 text-right tabular-nums">{formatUsd(VN_RECEIVED_USD)}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
 
-          <p className="text-sm text-muted-foreground">
-            The Foundation received these gifts as USD 1,101.21 in April 2026; the dollar column shows each gift's
-            share of that amount. They will be used for this course. One gift of 1,000,000 VND will be used for
-            AI-based processing of Pāḷi texts, the purpose for which it was given.
-          </p>
+        <p className="text-sm text-muted-foreground">{t("vietnam_note")}</p>
 
-          <h3 className="pt-4 text-lg font-semibold">Myanmar and other countries, 2018 to 2020</h3>
-          <p className="text-sm text-muted-foreground">
-            As recorded at the time. Gifts in other currencies were changed into kyat on the day they arrived. The
-            dollar column shows the original amount for gifts made in US dollars; for the others it is an estimate
-            at about 1,400 kyat per dollar (2018 and 2020) and 1,520 (2019).
-          </p>
-          <OldDonorTable />
-        </Section>
+        <h3 className="pt-4 text-lg font-semibold">{t("myanmar_2018")}</h3>
+        <p className="text-sm text-muted-foreground">{t("myanmar_note")}</p>
+        <OldDonorTable />
+      </Section>
     </>
   );
 }

@@ -1,0 +1,257 @@
+/* English texts of the whole site (AidBuddhism home, VMC pages, lecture panel).
+   Every other language is a file in ./locales/<code>.json with the same keys, translated by AI (Claude),
+   with English as the source. A missing key falls back to English.
+   Placeholders in {braces} are filled in by the page: {email}, {vmcmail}, {n}, {m}, {date}, {lang}, {name}, {voices}, {link}, {x}. */
+export const en = {
+  // whole site
+  language: "Language",
+  ai_note: "This translation was done by AI. Please contact {vmcmail} with any suggestions for improvement.",
+  registered: "Registered 501(c)(3) nonprofit organization",
+  all_rights: "All rights reserved.",
+  privacy_policy: "Privacy Policy",
+  privacy_english_only: "This privacy policy is available in English only.",
+
+  // AidBuddhism home page
+  home_verification_page: "Official Verification Page",
+  vmc: "Video Meditation Course",
+  home_verified: "Verified 501(c)(3) Nonprofit Organization",
+  home_tagline:
+    "Dedicated to authentic, accessible, and inclusive Theravāda Buddhist education and counseling for people everywhere.",
+  home_official: "Official Organizational Information",
+  home_official_sub: "This information is provided for verification, transparency, and official reference.",
+  home_legal_status: "Legal Status",
+  home_legal_status_value: "Registered 501(c)(3) Nonprofit Organization",
+  home_ein: "Employer Identification Number (EIN)",
+  home_address: "Registered Address",
+  home_email: "Contact Email",
+  home_phone: "Contact Phone",
+  home_mission: "Mission & Purpose",
+  home_mission_text:
+    "We are dedicated to providing authentic, accessible, and inclusive Theravāda Buddhist education and counseling through online and community-based platforms. Our mission is to bridge ancient wisdom and modern life, ensuring that people from all backgrounds and locations can find trustworthy, structured Dhamma resources, instruction, and compassionate guidance.",
+  home_core: "Core Activities",
+  home_core_sub: "Our programs are designed to make the Dhamma available, understandable, and practical for all.",
+  act1_title: "Online Dhamma Teachings",
+  act1_text:
+    "Live and recorded Dhamma talks, guided meditation sessions, and structured courses rooted in classical Pali sources.",
+  act2_title: "Buddhist Children's Academy",
+  act2_text:
+    "OCBA offers age-appropriate Buddhist values, ethics, and mindfulness education for young learners and families.",
+  act3_title: "One-on-One Dhamma Consultations",
+  act3_text:
+    "Personal, compassionate guidance for practitioners seeking support with practice, study, and everyday application of the Dhamma.",
+  act4_title: "Translation & Publishing",
+  act4_text:
+    "Making essential Buddhist texts, resources, and teachings available in multiple languages for global accessibility.",
+  home_benefit: "Public Benefit",
+  home_benefit_text:
+    "We provide clear, structured, non-sectarian Buddhist education to underserved communities worldwide. All services are accessible online, multilingual where possible, and grounded in classical Pali sources. All programs are free or donation-based.",
+  home_board: "Board of Directors",
+  role_president: "President",
+  role_secretary: "Secretary",
+  role_treasurer: "Treasurer",
+  home_contact: "Contact Us",
+  home_contact_sub: "For inquiries, verification requests, or to learn more about our programs.",
+
+  // VMC menu and page titles
+  nav_course: "Course",
+  nav_updates: "Updates and news",
+  nav_donations: "Donors and donations",
+  nav_credits: "Credits",
+  updates_sub: "Where the course stands, the dates, the work being done now, and its history.",
+  donations_sub: "How to give, every expense of the course, and the full list of donors.",
+  credits_sub: "The people who made the Video Meditation Course possible.",
+
+  // VMC course page
+  course_intro:
+    "All 62 kinds of meditation taught in Theravāda Buddhism, explained step by step, from the very first steps to jhāna, insight and Enlightenment. Taught by Hsaya Jansen, who lived as the monk Ashin Sarana in the Burmese tradition for 15 years.",
+  badge_1_4: "Lectures 1–4 finished",
+  badge_5_10: "5–10 being finished",
+  badge_11_25: "11–25 in 2027",
+  as_ashin_sarana: "As Ashin Sarana",
+  jansen_today: "Hsaya Jansen today",
+  choose_language_lecture: "Choose your language and lecture",
+  grid_help:
+    "Point at a ring to see what is ready, and click it to open the lecture. Empty circles: not yet in that language. Dashed circles: lectures 11 to 25, coming in 2027.",
+  legend_ring: "The ring, clockwise from the top:",
+  legend_text: "text",
+  legend_reading: "reading aloud",
+  legend_subtitles: "subtitles in the video",
+  legend_ready: "Green: ready. Gray: not yet.",
+  legend_centre: "Centre:",
+  legend_human: "original or translated by volunteers",
+  legend_ai: "translated by AI",
+  col_language: "Language",
+  all_languages: "All languages",
+  pop_lecture: "Lecture {n}",
+  pop_text: "Text",
+  pop_reading_recorded: "Reading aloud (recorded)",
+  pop_reading_device: "Reading aloud (your device's voice)",
+  pop_reading_edge: "Reading aloud: only in Microsoft Edge for now",
+  pop_subtitles: "Subtitles in the video",
+  who_original: "Original English",
+  who_volunteers: "Translated by volunteers",
+  who_ai: "Translated by AI",
+  open_lecture: "Open lecture",
+
+  // lecture panel
+  tab_document: "Document",
+  tab_video: "Video",
+  tab_highlights: "Highlights",
+  tab_expand: "Expand",
+  tab_discussion: "Discussion",
+  close: "Close",
+  listen_jansen: "Listen to Hsaya Jansen reading this lecture",
+  part_x: "Part {x}",
+  whole_lecture: "Whole lecture",
+  listen_lecture: "Listen to this lecture",
+  recorded_note: "Read by computer voices ({voices}, Microsoft Azure). You can also use your device's own voice below.",
+  listen: "Listen",
+  stop: "Stop",
+  reading_speed: "Reading speed",
+  slow: "Slow",
+  normal: "Normal",
+  fast: "Fast",
+  no_read_aloud: "This browser cannot read aloud.",
+  no_voice: "This device has no {lang} voice for reading aloud.",
+  voice_name: "Voice: {name}",
+  text_failed: "This text could not be loaded. Please try again later.",
+  loading: "Loading…",
+  video_soon: "The video of lecture {n} will be shown here as soon as it is finished.",
+  videos_english: "The videos are in English. All lectures of the course are on the YouTube channel {link}.",
+  highlights_note: "The main points, from the study notes of the course volunteers.",
+  highlights_soon: "The main points of lecture {n} will appear here.",
+  expand_note:
+    "If you would like to know more about this lecture, please ask Hsaya Jansen at {email}. His answers will be added here.",
+  notes_in_english: "These notes are in English for now; their translation will follow.",
+
+  // discussion
+  discussion_soon:
+    "The discussion for each lecture will open soon. Until then, please write your questions and comments to {email}.",
+  name_optional: "Name (optional)",
+  comment_or_question: "Comment or question",
+  characters_count: "{n} / 10,000 characters · no login needed",
+  sending: "Sending…",
+  post: "Post",
+  thanks_shown: "Thank you. Your comment is shown below.",
+  thanks_received: "Thank you. Your comment was received.",
+  not_saved: "The comment could not be saved.",
+  not_saved_later: "The comment could not be saved. Please try again later.",
+  no_comments: "No comments yet. Be the first to ask or share.",
+  anonymous: "Anonymous",
+
+  // updates page
+  where_course_stands: "Where the course stands",
+  last_updated: "Last updated {date}.",
+  dot_published: "Published on YouTube",
+  dot_filmed: "Filmed, being finished",
+  dot_2027: "In 2027",
+  st1_range: "Lectures 1 to 4",
+  st1_state: "Finished. On YouTube: lectures 1, 2 and 3 and the first part of lecture 4.",
+  st2_range: "Lectures 5 to 10",
+  st2_state:
+    "Written and filmed: 13 videos, 4 hours 45 minutes. Some pictures, animations and better sound are being added now.",
+  st3_range: "Lectures 11 to 25",
+  st3_state: "To be written and made into videos during 2027.",
+  st4_range: "Texts and translations",
+  st4_state:
+    "Lectures 1 to 10 are written in English (about 93,000 words). They are translated completely or partly into many languages; the Burmese, Czech, Japanese, Khmer, Marathi and Vietnamese translations are complete.",
+  dates: "Dates",
+  date1_note: "Earliest, if every step goes well the first time",
+  date2_note: "Present estimate",
+  date3_note: "Final date for all 25 lectures",
+  dates_honest: "These are honest estimates. If something takes longer, this page will say what changed and why.",
+  being_done_now: "What is being done now",
+  col_work: "Work",
+  col_when: "When",
+  work1: "Finishing video 5A as the pattern for the other videos",
+  work1_when: "December 2026 to January 2027",
+  work2: "This course website, with the history and the full list of donors",
+  work2_when: "Now",
+  work3: "A computer reads 9,132 Burmese Dhamma books (about 2.24 million pages) so that they can be searched",
+  work3_when: "Until about the end of February 2027",
+  work4: "Finishing videos 5B to 10B",
+  work4_when: "January to March 2027",
+  work5: "Writing lectures 11 to 25",
+  work5_when: "February to September 2027",
+  work6: "Videos of lectures 11 to 25",
+  work6_when: "March to October 2027",
+  ai_work:
+    "Artificial intelligence (AI) does the long, repetitive work: reading books, comparing sources, preparing drafts, pictures and subtitles. Hsaya Jansen decides what is taught, checks every lecture, records it in his own voice and approves every video. Each new lecture will have 1 to 1.5 hours of teaching in several videos of 15 to 30 minutes, with the same style, depth, clarity and rich pictures as lectures 1 to 4.",
+  history: "History",
+  hist5_when: "December 2026",
+  hist5:
+    "The Vietnamese donors were asked to let their gift be used for this course, because the original project is now done well by others. Work on the course started again: the old recordings were rescued from a failing disk, and the reading of the Burmese books began. Hsaya Jansen’s own voice for lectures 5 to 10 and recorded Burmese readings of lectures 1 to 9 were added to this site.",
+  hist4_when: "April 2026",
+  hist4: "The Vietnamese donations reached the Foundation as USD 1,101.21.",
+  hist3_when: "December 2025 to February 2026",
+  hist3: "AidBuddhism Foundation received its tax number and its recognition as a 501(c)(3) charity in the USA.",
+  hist2_when: "June to August 2025",
+  hist2: "Sixteen donors in Vietnam gave 27,900,000 VND through Ms. Duong Thao for a Tipiṭaka search project of AidBuddhism Foundation.",
+  hist1_when: "2018 to 2020",
+  hist1:
+    "Lectures 1 to 10 were written and translated. Filming, studio sound recording, drawings, paintings and animations were paid for by donors in Myanmar and many other countries: 326 donations, about 129 million kyat (roughly USD 90,000 at the exchange rates of that time). Lectures 1 to 4 were finished and published on YouTube.",
+
+  // donations page
+  donations: "Donations",
+  will_be_completed: "The course will be completed with or without new donations.",
+  gift_not_condition:
+    "A gift is not a condition for continuing; it only helps to finish sooner, with more pictures and moving scenes. Every gift for the course is used only for the course. Hsaya Jansen has never taken any money from the donations, and every expense is shown on this page.",
+  how_to_give: "How to give:",
+  how_to_give_text:
+    "write to {email}. A VMC volunteer will contact you as soon as possible and explain how to send the gift safely to the Foundation's bank account in the USA.",
+  safety_warning:
+    "VMC volunteers write only to people who have asked. Please send nothing to anyone who contacts you first.",
+  expenses: "Expenses",
+  expenses_intro:
+    "Every expense of the course is listed here, newest first. The gifts of 2018 to 2020 paid for directing, production, filming, sound recording, editing, paintings, animations, equipment and software, and they have been spent.",
+  remaining_on: "Remaining on {date}",
+  col_date: "Date",
+  col_paid_for: "What it paid for",
+  col_kyat: "Kyat",
+  col_usd: "≈ USD",
+  nothing_spent: "Nothing spent yet from the gifts received in April 2026",
+  total_spent: "Total spent, 2018 to 2022",
+  expenses_note:
+    "From the project's expense records. Costs up to 26 July 2019 were recorded only as totals by kind. The dollar column shows the original amount for payments made in dollars; for the others it is an estimate at about 1,520 kyat per dollar (2019) and 1,400 (2020).",
+  rows_in_english: "The rows of this table are shown in English.",
+  donors: "Donors",
+  donors_intro:
+    "Following Burmese tradition, the names of donors are published here with gratitude. If your name is missing or written wrongly, or if you prefer that it is not shown, please write to {email} and it will be corrected at once.",
+  vietnam_2025: "Vietnam, 2025",
+  col_donor: "Donor",
+  col_vnd: "VND",
+  total: "Total",
+  vietnam_note:
+    "The Foundation received these gifts as USD 1,101.21 in April 2026; the dollar column shows each gift's share of that amount. They will be used for this course. One gift of 1,000,000 VND will be used for AI-based processing of Pāḷi texts, the purpose for which it was given.",
+  myanmar_2018: "Myanmar and other countries, 2018 to 2020",
+  myanmar_note:
+    "As recorded at the time. Gifts in other currencies were changed into kyat on the day they arrived. The dollar column shows the original amount for gifts made in US dollars; for the others it is an estimate at about 1,400 kyat per dollar (2018 and 2020) and 1,520 (2019).",
+  search_name: "Search a name",
+  showing_n_of_m: "Showing {n} of {m} donations.",
+  col_original_amount: "Original amount",
+  total_2018_2020: "Total, March 2018 to November 2020",
+
+  // credits page
+  team: "Team",
+  "role:Director": "Director",
+  "role:Producer and Editor": "Producer and Editor",
+  "role:Script Writer & Guide": "Script Writer & Guide",
+  "role:Camera man": "Camera man",
+  "role:Sound Designer": "Sound Designer",
+  "role:Teleprompter operator": "Teleprompter operator",
+  "role:Sound Mixer": "Sound Mixer",
+  "role:Clapper": "Clapper",
+  "role:Painter": "Painter",
+  "role:Animator": "Animator",
+  "role:Location Scouting": "Location Scouting",
+  "role:Animation Effect Advisers": "Animation Effect Advisers",
+  "role:English Version Proofreading": "English Version Proofreading",
+  special_thanks: "Special thanks",
+  thanks1: "Dr. Tin Maung Chit: thanks to him we got our first palm-leaf manuscript pictures.",
+  thanks2:
+    "The Venerable Sayadaw of Wakhema, who advised us to ask the abbot of the Sāsanā Wun Hsaung monastery in Hmawbi: thanks to him we got many palm-leaf manuscript pictures.",
+  credits_donors:
+    "With gratitude to every donor ({n} names). New donors are added here as their gifts arrive. If your name is missing or written wrongly, or if you prefer that it is not shown, please write to {email}.",
+} as const;
+
+export type Key = keyof typeof en;

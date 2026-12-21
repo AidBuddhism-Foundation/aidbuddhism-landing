@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { addComment, listComments, type VmcComment } from "../../lib/vmcComments";
+import { mailLink, rich, useT } from "../../i18n";
 
 const MAX = 10000;
 
 export function Discussion({ lecture, lang }: { lecture: number; lang: string }) {
+  const t = useT();
   const [comments, setComments] = useState<VmcComment[] | null>(null);
   const [available, setAvailable] = useState(true);
   const [name, setName] = useState("");
@@ -38,28 +40,22 @@ export function Discussion({ lecture, lang }: { lecture: number; lang: string })
       const r = await addComment({ data: { lecture, lang, name, body, trap, ms: Date.now() - opened.current } });
       if (r.ok) {
         setBody("");
-        setMsg(r.shown ? "Thank you. Your comment is shown below." : "Thank you. Your comment was received.");
+        setMsg(r.shown ? t("thanks_shown") : t("thanks_received"));
         await load();
       } else if (r.error === "no-database") {
         setAvailable(false);
       } else {
-        setMsg(r.error || "The comment could not be saved.");
+        setMsg(r.error || t("not_saved"));
       }
     } catch {
-      setMsg("The comment could not be saved. Please try again later.");
+      setMsg(t("not_saved_later"));
     }
     setBusy(false);
   }
 
   if (!available) {
     return (
-      <p>
-        The discussion for each lecture will open soon. Until then, please write your questions and comments to{" "}
-        <a className="text-primary underline" href="mailto:help@aidbuddhism.com">
-          help@aidbuddhism.com
-        </a>
-        .
-      </p>
+      <p>{rich(t("discussion_soon"), { email: mailLink("help@aidbuddhism.com") })}</p>
     );
   }
 
@@ -67,7 +63,7 @@ export function Discussion({ lecture, lang }: { lecture: number; lang: string })
     <div className="space-y-4">
       <form onSubmit={submit} className="space-y-2">
         <label className="block text-sm">
-          Name (optional)
+          {t("name_optional")}
           <input
             value={name}
             maxLength={80}
@@ -86,7 +82,7 @@ export function Discussion({ lecture, lang }: { lecture: number; lang: string })
           name="website"
         />
         <label className="block text-sm">
-          Comment or question
+          {t("comment_or_question")}
           <textarea
             value={body}
             maxLength={MAX}
@@ -97,24 +93,24 @@ export function Discussion({ lecture, lang }: { lecture: number; lang: string })
         </label>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs text-muted-foreground">
-            {body.length.toLocaleString("en-US")} / 10,000 characters · no login needed
+            {t("characters_count", { n: body.length.toLocaleString("en-US") })}
           </span>
           <button
             disabled={busy || !body.trim()}
             className="min-h-10 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
           >
-            {busy ? "Sending…" : "Post"}
+            {busy ? t("sending") : t("post")}
           </button>
         </div>
         {msg && <p className="text-sm text-muted-foreground">{msg}</p>}
       </form>
       <div>
-        {comments === null && <p className="text-muted-foreground">Loading…</p>}
-        {comments?.length === 0 && <p className="text-sm text-muted-foreground">No comments yet. Be the first to ask or share.</p>}
+        {comments === null && <p className="text-muted-foreground">{t("loading")}</p>}
+        {comments?.length === 0 && <p className="text-sm text-muted-foreground">{t("no_comments")}</p>}
         {comments?.map((c) => (
           <div key={c.id} className="border-t border-border py-3">
             <p className="text-sm">
-              <b>{c.name || "Anonymous"}</b>{" "}
+              <b>{c.name || t("anonymous")}</b>{" "}
               <span className="text-xs text-muted-foreground">
                 {new Date(c.created).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
               </span>

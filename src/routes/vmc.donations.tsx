@@ -1,12 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageTitle, VmcShell } from "../components/vmc/shell";
 import { DonationsContent } from "../components/vmc/info";
+import { useT } from "../i18n";
 
 export const Route = createFileRoute("/vmc/donations")({
-  component: () => (
+  component: DonationsPage,
+});
+
+function DonationsPage() {
+  const t = useT();
+  return (
     <VmcShell>
-      <PageTitle title="Donors and donations">How to give, every expense of the course, and the full list of donors.</PageTitle>
+      <PageTitle title={t("nav_donations")}>{t("donations_sub")}</PageTitle>
       <DonationsContent />
     </VmcShell>
-  ),
-});
+  );
+}

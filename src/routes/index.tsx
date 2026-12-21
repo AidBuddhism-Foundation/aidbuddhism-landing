@@ -10,6 +10,8 @@ import {
   Heart,
   Leaf,
 } from "lucide-react";
+import { AiNote, LanguageSwitch, useT } from "../i18n";
+import type { Key } from "../i18n/en";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,84 +33,55 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const verificationDetails = [
-  {
-    label: "Legal Status",
-    value: "Registered 501(c)(3) Nonprofit Organization",
-  },
-  {
-    label: "Employer Identification Number (EIN)",
-    value: "41-3195559",
-  },
-  {
-    label: "Registered Address",
-    value: "522 W Riverside Ave, Spokane, WA 99201",
-  },
-  {
-    label: "Contact Email",
-    value: "help@aidbuddhism.com",
-  },
-  {
-    label: "Contact Phone",
-    value: "(425) 550-2950",
-  },
+/* Texts are in src/i18n; `kind` marks the email and phone rows that become links. */
+const verificationDetails: { label: Key; value: string | Key; kind?: "email" | "phone" | "text" }[] = [
+  { label: "home_legal_status", value: "home_legal_status_value", kind: "text" },
+  { label: "home_ein", value: "41-3195559" },
+  { label: "home_address", value: "522 W Riverside Ave, Spokane, WA 99201" },
+  { label: "home_email", value: "help@aidbuddhism.com", kind: "email" },
+  { label: "home_phone", value: "(425) 550-2950", kind: "phone" },
 ];
 
-const activities = [
-  {
-    icon: BookOpen,
-    title: "Online Dhamma Teachings",
-    description:
-      "Live and recorded Dhamma talks, guided meditation sessions, and structured courses rooted in classical Pali sources.",
-  },
-  {
-    icon: Users,
-    title: "Buddhist Children's Academy",
-    description:
-      "OCBA offers age-appropriate Buddhist values, ethics, and mindfulness education for young learners and families.",
-  },
-  {
-    icon: Heart,
-    title: "One-on-One Dhamma Consultations",
-    description:
-      "Personal, compassionate guidance for practitioners seeking support with practice, study, and everyday application of the Dhamma.",
-  },
-  {
-    icon: Globe,
-    title: "Translation & Publishing",
-    description:
-      "Making essential Buddhist texts, resources, and teachings available in multiple languages for global accessibility.",
-  },
+const activities: { icon: typeof BookOpen; title: Key; description: Key }[] = [
+  { icon: BookOpen, title: "act1_title", description: "act1_text" },
+  { icon: Users, title: "act2_title", description: "act2_text" },
+  { icon: Heart, title: "act3_title", description: "act3_text" },
+  { icon: Globe, title: "act4_title", description: "act4_text" },
 ];
 
-const directors = [
-  { name: "Jan Šťovíček", role: "President" },
-  { name: "Yoe Thu", role: "Secretary" },
-  { name: "Shwe Zin", role: "Treasurer" },
+const directors: { name: string; role: Key }[] = [
+  { name: "Jan Šťovíček", role: "role_president" },
+  { name: "Yoe Thu", role: "role_secretary" },
+  { name: "Shwe Zin", role: "role_treasurer" },
 ];
 
 function Index() {
+  const t = useT();
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-5">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
               <Leaf className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-sm font-medium text-muted-foreground">Official Verification Page</p>
+              <p className="text-sm font-medium text-muted-foreground">{t("home_verification_page")}</p>
               <p className="text-lg font-semibold leading-tight">AidBuddhism Foundation</p>
             </div>
           </div>
+          <div className="flex items-center gap-2">
+          <LanguageSwitch />
           <Link
             to="/vmc"
             className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Video Meditation Course
+            {t("vmc")}
           </Link>
+          </div>
         </div>
+        <AiNote />
       </header>
 
       <main>
@@ -121,14 +94,13 @@ function Index() {
           <div className="relative mx-auto max-w-3xl text-center">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-4 py-2 text-sm font-medium backdrop-blur-sm">
               <BadgeCheck className="h-4 w-4" aria-hidden="true" />
-              <span>Verified 501(c)(3) Nonprofit Organization</span>
+              <span>{t("home_verified")}</span>
             </div>
             <h1 className="text-balance text-4xl font-bold tracking-tight sm:text-5xl">
               AidBuddhism Foundation
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg text-primary-foreground/80">
-              Dedicated to authentic, accessible, and inclusive Theravāda Buddhist education and
-              counseling for people everywhere.
+              {t("home_tagline")}
             </p>
           </div>
         </section>
@@ -137,30 +109,32 @@ function Index() {
         <section className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
           <div className="rounded-2xl border border-border bg-card p-8 shadow-sm sm:p-10">
             <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-              Official Organizational Information
+              {t("home_official")}
             </h2>
             <p className="mt-2 text-muted-foreground">
-              This information is provided for verification, transparency, and official reference.
+              {t("home_official_sub")}
             </p>
             <dl className="mt-8 grid gap-6 sm:grid-cols-2">
               {verificationDetails.map((item) => (
                 <div key={item.label} className="rounded-xl bg-muted/50 p-5">
-                  <dt className="text-sm font-medium text-muted-foreground">{item.label}</dt>
+                  <dt className="text-sm font-medium text-muted-foreground">{t(item.label)}</dt>
                   <dd className="mt-1 text-base font-semibold text-foreground">
-                    {item.label === "Contact Email" ? (
+                    {item.kind === "email" ? (
                       <a
                         href={`mailto:${item.value}`}
                         className="underline decoration-primary/30 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
                       >
                         {item.value}
                       </a>
-                    ) : item.label === "Contact Phone" ? (
+                    ) : item.kind === "phone" ? (
                       <a
                         href={`tel:${item.value.replace(/\D/g, "")}`}
                         className="underline decoration-primary/30 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
                       >
                         {item.value}
                       </a>
+                    ) : item.kind === "text" ? (
+                      t(item.value as Key)
                     ) : (
                       item.value
                     )}
@@ -174,13 +148,9 @@ function Index() {
         {/* Mission & Purpose */}
         <section className="bg-secondary/50 px-6 py-16 sm:py-20">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">Mission & Purpose</h2>
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground">{t("home_mission")}</h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              We are dedicated to providing authentic, accessible, and inclusive Theravāda Buddhist
-              education and counseling through online and community-based platforms. Our mission is
-              to bridge ancient wisdom and modern life, ensuring that people from all backgrounds
-              and locations can find trustworthy, structured Dhamma resources, instruction, and
-              compassionate guidance.
+              {t("home_mission_text")}
             </p>
           </div>
         </section>
@@ -188,10 +158,10 @@ function Index() {
         {/* Core Activities */}
         <section className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
           <h2 className="text-center text-2xl font-semibold tracking-tight text-foreground">
-            Core Activities
+            {t("home_core")}
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">
-            Our programs are designed to make the Dhamma available, understandable, and practical for all.
+            {t("home_core_sub")}
           </p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {activities.map((activity) => (
@@ -202,8 +172,8 @@ function Index() {
                 <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                   <activity.icon className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <h3 className="text-lg font-semibold text-foreground">{activity.title}</h3>
-                <p className="mt-2 text-muted-foreground">{activity.description}</p>
+                <h3 className="text-lg font-semibold text-foreground">{t(activity.title)}</h3>
+                <p className="mt-2 text-muted-foreground">{t(activity.description)}</p>
               </div>
             ))}
           </div>
@@ -212,12 +182,9 @@ function Index() {
         {/* Public Benefit */}
         <section className="bg-primary px-6 py-16 text-primary-foreground sm:py-20">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-2xl font-semibold tracking-tight">Public Benefit</h2>
+            <h2 className="text-2xl font-semibold tracking-tight">{t("home_benefit")}</h2>
             <p className="mt-5 text-lg leading-relaxed text-primary-foreground/85">
-              We provide clear, structured, non-sectarian Buddhist education to underserved
-              communities worldwide. All services are accessible online, multilingual where
-              possible, and grounded in classical Pali sources. All programs are free or
-              donation-based.
+              {t("home_benefit_text")}
             </p>
           </div>
         </section>
@@ -225,7 +192,7 @@ function Index() {
         {/* Board of Directors */}
         <section className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
           <h2 className="text-center text-2xl font-semibold tracking-tight text-foreground">
-            Board of Directors
+            {t("home_board")}
           </h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-3">
             {directors.map((director) => (
@@ -242,7 +209,7 @@ function Index() {
                   </span>
                 </div>
                 <h3 className="text-lg font-semibold text-foreground">{director.name}</h3>
-                <p className="mt-1 text-sm font-medium text-primary">{director.role}</p>
+                <p className="mt-1 text-sm font-medium text-primary">{t(director.role)}</p>
               </div>
             ))}
           </div>
@@ -251,9 +218,9 @@ function Index() {
         {/* Contact */}
         <section className="border-t border-border bg-secondary/50 px-6 py-16 sm:py-20">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">Contact Us</h2>
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground">{t("home_contact")}</h2>
             <p className="mt-3 text-muted-foreground">
-              For inquiries, verification requests, or to learn more about our programs.
+              {t("home_contact_sub")}
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <a
@@ -282,16 +249,16 @@ function Index() {
       {/* Footer */}
       <footer className="border-t border-border bg-card px-6 py-8">
         <div className="mx-auto max-w-5xl text-center text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} AidBuddhism Foundation. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} AidBuddhism Foundation. {t("all_rights")}</p>
           <p className="mt-2">
-            Registered 501(c)(3) nonprofit organization · EIN 41-3195559
+            {t("registered")} · EIN 41-3195559
           </p>
           <p className="mt-4">
             <Link
               to="/privacy"
               className="inline-flex min-h-10 items-center rounded-full border border-primary px-5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
             >
-              Privacy Policy
+              {t("privacy_policy")}
             </Link>
           </p>
         </div>

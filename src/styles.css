@@ -150,3 +150,6 @@
 .vmc-notes table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.85rem; margin: 0.5rem 0; }
 .vmc-notes td, .vmc-notes th { border: 1px solid var(--border); padding: 0.35rem 0.5rem; vertical-align: top; min-width: 7rem; }
 .vmc-notes a { color: var(--primary); text-decoration: underline; }
+
+/* Site language Burmese: Myanmar fonts and taller lines (the script needs them) */
+html[lang="my"] body { font-family: "Noto Sans Myanmar", "Myanmar Text", Padauk, system-ui, sans-serif; line-height: 1.85; }
