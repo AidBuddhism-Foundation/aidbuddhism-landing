@@ -22,6 +22,7 @@
   /* dark green full-width bar, light controls on it */
   .topbar { grid-column: 1 / -1; background: var(--bar); color: var(--bar-ink); border-bottom: 0; min-height: 62px; gap: 12px; }
   .topbar .brand b { font-size: 18px; color: var(--bar-ink); }
+  .pv-tag { display: inline-block; vertical-align: 2px; margin-left: 6px; padding: 1px 8px; border-radius: 9px; background: #E7A86E; color: #3A2410; font: 700 10.5px "Segoe UI", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
   .topbar .brand small { display: block; font: 400 11px "Segoe UI", sans-serif; color: var(--bar-soft); letter-spacing: .03em; }
   .topbar .vsep { background: rgba(255,255,255,.18); }
   .topbar .ctl-label { color: var(--bar-soft); font-size: 10px; margin: 0 0 2px; }
@@ -78,7 +79,7 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="/" title="Back to AidBuddhism.com" style="text-decoration:none;color:inherit"><div class="nlogo l3" style="--s:44px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div><div><b>Nissaya Reader</b><small>Pali · Burmese word by word</small></div></a>
+  <a class="brand" href="/" title="Back to AidBuddhism.com" style="text-decoration:none;color:inherit"><div class="nlogo l3" style="--s:44px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div><div><b>Nissaya Reader <span class="pv-tag" title="Preview: the reader is still being designed and the texts are still being checked">Preview</span></b><small>Pali · Burmese word by word</small></div></a>
   <div class="vsep"></div>
   <div class="pali-ctl"><span class="ctl-label"><b>Pali</b></span><input type="checkbox" data-r="pali" title="Show the Pali">
     <select data-r="script" title="Pali script"><option value="my">Myanmar</option><option value="ro">Roman</option></select></div>

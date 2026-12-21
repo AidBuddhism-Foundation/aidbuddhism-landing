@@ -1,4 +1,53 @@
-/* Fonts: Cormorant Garamond and Inter (SIL Open Font License), served from our own site. */
+/* Fonts: Cormorant Garamond, Lora and Inter (SIL Open Font License), served from our own site.
+   Headings use Lora: its accents (č, ř, ě, ạ) are wide and flat (Jansen, 21 Dec 2026).
+   Cormorant stays only for the name "AidBuddhism Foundation". */
+@font-face {
+  font-family: "ABF Lora";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/home/fonts/lora-cyrillic-ext.woff2) format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "ABF Lora";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/home/fonts/lora-cyrillic.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "ABF Lora";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/home/fonts/lora-vietnamese.woff2) format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
+    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "ABF Lora";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/home/fonts/lora-latin-ext.woff2) format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "ABF Lora";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/home/fonts/lora-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 @font-face {
   font-family: "ABF Cormorant";
   font-style: normal;
@@ -108,7 +157,8 @@
   --heroA: #0d3640;
   --heroB: #1f6a6a;
   --heroInk: #fdf6e8;
-  --fh: "ABF Cormorant", Georgia, "Noto Serif", serif;
+  --fh: "ABF Lora", Georgia, "Noto Serif", serif;
+  --fn: "ABF Cormorant", Georgia, serif;
   --fb: "ABF Inter", "Segoe UI", "Noto Sans Myanmar", "Myanmar Text", Padauk, system-ui, sans-serif;
   container-type: inline-size;
   background: var(--bg);
@@ -136,11 +186,11 @@ html[lang="my"] .hm {
   padding: 0 28px;
 }
 .hm h1 {
-  font: 700 58px/1.06 var(--fh);
+  font: 700 58px/1.06 var(--fn);
   margin: 0.15em 0 0.3em;
 }
 .hm h2 {
-  font: 700 32px/1.2 var(--fh);
+  font: 700 28px/1.25 var(--fh);
   margin: 0 0 0.45em;
   text-align: center;
 }
@@ -156,7 +206,7 @@ html[lang="my"] .hm {
   display: none;
 }
 .hm h3 {
-  font: 700 20.4px/1.25 var(--fh);
+  font: 700 18px/1.3 var(--fh);
   margin: 0 0 0.3em;
 }
 html:is(
@@ -225,7 +275,7 @@ html:is(
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 700 21px/1.2 var(--fh);
+  font: 700 21px/1.2 var(--fn);
   color: inherit;
   text-decoration: none;
 }
@@ -233,15 +283,6 @@ html:is(
   width: 40px;
   height: 40px;
   flex: none;
-}
-.hm-ai p {
-  color: var(--heroInk);
-  opacity: 0.85;
-  position: relative;
-  z-index: 2;
-}
-.hm-ai a {
-  color: inherit;
 }
 .hm-txt {
   position: relative;
@@ -279,6 +320,23 @@ html:is(
   margin-top: -1px;
   position: relative;
   z-index: 2;
+}
+
+/* language switch on the dark header */
+.hm-hd [data-langswitch] > button {
+  background: #fff;
+  color: #0d3640;
+  border-color: #fff;
+}
+.hm-hd [data-langswitch] > button:hover,
+.hm-hd [data-langswitch] > button[aria-expanded="true"] {
+  background: #fdf1dc;
+  border-color: #f3c27a;
+}
+.hm-hd [data-langswitch] ul {
+  background: #fff;
+  color: #2b1f18;
+  line-height: 1.4;
 }
 
 /* the pond. The ring: centre (50%, --cy), radii --rx and --ry; each program lotus has its angle in --c (cos) and --s (sin). */
@@ -362,14 +420,16 @@ html:is(
 .hm .hm-sat {
   --w: 122px;
   --lift: 41px;
+  --c: var(--c1);
+  --s: var(--s1);
   --nudge: calc(var(--pdx) * var(--w) * var(--padS));
   cursor: pointer;
   outline: none;
   left: calc(50% + var(--c) * var(--rx) - var(--nudge) - var(--w) / 2);
   top: calc(var(--cy) + var(--s) * var(--ry) - var(--lift) - var(--w) * var(--asp));
-  --fx: calc(var(--s) * var(--rx) * -0.0524);
-  --fy: calc(var(--c) * var(--ry) * 0.0524);
-  animation: hm-drift 27s ease-in-out infinite;
+  --fx: calc(var(--s) * var(--rx) * -0.03);
+  --fy: calc(var(--c) * var(--ry) * 0.03);
+  animation: hm-drift 22s ease-in-out infinite;
 }
 @keyframes hm-drift {
   0%,
@@ -433,6 +493,14 @@ html:is(
   transition: height 0.4s ease;
   animation: hm-sway var(--sp, 9s) ease-in-out var(--sd, 0s) infinite;
 }
+/* programs still under construction stay black and white; the leaves stay green */
+.hm-sat.hm-closed .hm-fw img {
+  filter: grayscale(1) brightness(1.06) drop-shadow(0 5px 6px rgba(0, 0, 0, 0.3));
+}
+.hm .hm-card:not(.hm-live) img,
+.hm-uc img {
+  filter: grayscale(1) brightness(0.88) contrast(1.15) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+}
 .hm-sat:is(:hover, :focus-visible) .hm-fw img {
   transform: translateY(calc(var(--rise) * -1));
 }
@@ -486,46 +554,46 @@ html:is(
   transform: translateX(-50%);
   white-space: nowrap;
   top: calc(100% + var(--lift) + var(--w) * var(--padS) * var(--padR) / 2 - 22px);
-  font: 700 min(38px, 3.45cqi)/1.12 var(--fh);
+  font: 700 min(38px, 3.45cqi)/1.12 var(--fn);
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
-/* narrow windows: the centre lotus on top, the programs in rows below it */
+/* narrow windows and phones: a small pond (layout A, Jansen's choice, 21 Dec 2026).
+   The same ring, smaller; VMC at 11 o'clock and Nissaya at 1, the others clockwise. The lotuses (flower and leaf together) drift a little more. */
 @container (max-width:719px) {
   .hm-pond {
-    height: auto;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px 8px;
-    padding: 20px 10px 30px;
-    justify-items: center;
-  }
-  .hm .hm-lo {
-    position: relative;
-    left: auto;
-    top: auto;
-    animation: none;
+    --ry: clamp(190px, 40cqw, 230px);
+    --rx: min(50cqw - var(--w2) * 0.9, 220px);
+    --cy: calc(var(--ry) + 92px);
+    --w2: clamp(74px, 17cqw, 100px);
+    height: calc(var(--ry) * 2 + 180px);
   }
   .hm .hm-sat {
-    margin-bottom: 178px;
+    --c: var(--c2);
+    --s: var(--s2);
+    --w: var(--w2);
+    --lift: calc(var(--w) * 0.336);
+    --fx: calc(var(--s) * var(--rx) * -0.07);
+    --fy: calc(var(--c) * var(--ry) * 0.07);
+    animation-duration: 18s;
   }
   .hm .hm-core {
-    grid-column: 1/-1;
-    margin-bottom: 100px;
+    --w: clamp(116px, 27cqw, 170px);
+    --lift: calc(var(--w) * -0.078);
   }
   .hm-corelab {
-    font-size: min(38px, 8cqi);
-  }
-  .hm-lab {
-    width: 180px;
-  }
-  .hm-orbit,
-  .hm-ripples {
     display: none;
   }
-}
-@container (max-width:579px) {
-  .hm-pond {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .hm-lab {
+    width: 118px;
+    font-size: 11.5px;
+    line-height: 1.22;
+  }
+  .hm-lab small {
+    display: none;
+  }
+  .hm-ucpill {
+    font-size: 9.5px;
+    padding: 1px 7px;
   }
 }
 
@@ -729,7 +797,7 @@ html:is(
   gap: 34px;
 }
 .hm-foot h4 {
-  font: 700 1.18em/1.3 var(--fh);
+  font: 700 1.05em/1.35 var(--fh);
   margin: 0 0 10px;
   color: #fff;
 }
@@ -741,7 +809,7 @@ html:is(
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 700 1.3em/1.2 var(--fh);
+  font: 700 1.3em/1.2 var(--fn);
   margin-bottom: 10px;
   color: #fff;
 }
@@ -844,7 +912,7 @@ html:is(
 }
 .hm-uc h3 {
   font:
-    700 20.4px/1.35 "ABF Cormorant",
+    700 18px/1.35 "ABF Lora",
     Georgia,
     serif;
   margin: 0 0 0.4em;
@@ -881,7 +949,7 @@ html:is(
     font-size: 36px;
   }
   .hm h2 {
-    font-size: 25.6px;
+    font-size: 23px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
