@@ -12,7 +12,8 @@ const AI_PURPLE = "#5d3a96";
 
 type Notes = { highlights?: string; expand?: string };
 
-type Block = { h?: string; p?: string };
+/* n = the centered line "Below follows AI-generated translation." where a volunteer translation ends (Jansen, 20 Dec 2026) */
+type Block = { h?: string; p?: string; n?: string };
 /* Lecture pictures: one central store (public/vmc/pics), and per language a list of where each picture goes
    (public/vmc/pics/place/<lang>/<n>.json, made by F:/Projects/VMCweb/build/make_pics.py). Texts stay untouched. */
 type Pic = { after: number; id: string; w: number; h: number; cap?: string };
@@ -160,7 +161,7 @@ export function LectureViewer({
   }
 
   function readFrom(i: number, voice: SpeechSynthesisVoice, sid: number) {
-    const paras = blocks?.map((b) => b.p ?? b.h ?? "") ?? [];
+    const paras = blocks?.map((b) => b.p ?? b.h ?? b.n ?? "") ?? [];
     if (sid !== session.current) return;
     if (i >= paras.length) {
       setReading(null);
@@ -363,6 +364,10 @@ export function LectureViewer({
                     <h3 id={`vmc-para-${i}`} key={i} className={"mb-1 mt-5 text-base font-semibold " + (reading === i ? "rounded bg-amber-100 dark:bg-amber-900/40" : "")}>
                       {b.h}
                     </h3>
+                  ) : b.n ? (
+                    <p id={`vmc-para-${i}`} key={i} className="mb-3 mt-6 text-center">
+                      {b.n}
+                    </p>
                   ) : (
                     <p id={`vmc-para-${i}`} key={i} className={"mb-3 " + (reading === i ? "rounded bg-amber-100 ring-4 ring-amber-100 dark:bg-amber-900/40 dark:ring-amber-900/40" : "")}>
                       {b.p}
