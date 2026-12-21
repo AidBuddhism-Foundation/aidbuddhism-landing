@@ -1,268 +1,417 @@
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  BadgeCheck,
-  BookOpen,
-  Users,
-  Globe,
-  Heart,
-  Leaf,
-} from "lucide-react";
-import { AiNote, LanguageSwitch, useT } from "../i18n";
+import { AtSign, Check, Mail, Phone } from "lucide-react";
+import homeCss from "../components/home/home.css?url";
+import { AiNote, LanguageSwitch, rich, useLang, useT } from "../i18n";
 import type { Key } from "../i18n/en";
+
+const TITLE = "AidBuddhism Foundation";
+const DESCRIPTION =
+  "AidBuddhism Foundation is a registered 501(c)(3) nonprofit providing free Theravāda Buddhist education, meditation and counseling online.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AidBuddhism Foundation — Official Verification" },
-      {
-        name: "description",
-        content:
-          "Official organizational verification for AidBuddhism Foundation, a registered 501(c)(3) nonprofit providing Theravāda Buddhist education and counseling.",
-      },
-      { property: "og:title", content: "AidBuddhism Foundation — Official Verification" },
-      {
-        property: "og:description",
-        content:
-          "Official organizational verification for AidBuddhism Foundation, a registered 501(c)(3) nonprofit providing Theravāda Buddhist education and counseling.",
-      },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
     ],
+    links: [{ rel: "stylesheet", href: homeCss }],
   }),
   component: Index,
 });
 
-/* Texts are in src/i18n; `kind` marks the email and phone rows that become links. */
-const verificationDetails: { label: Key; value: string | Key; kind?: "email" | "phone" | "text" }[] = [
-  { label: "home_legal_status", value: "home_legal_status_value", kind: "text" },
-  { label: "home_ein", value: "41-3195559" },
-  { label: "home_address", value: "522 W Riverside Ave, Spokane, WA 99201" },
-  { label: "home_email", value: "help@aidbuddhism.com", kind: "email" },
-  { label: "home_phone", value: "(425) 550-2950", kind: "phone" },
+/* The Lotus Pond home page, designed with Jansen (rounds 1–4, 21 Dec 2026). Texts are in src/i18n.
+   A program with `to` or `href` is open; the others show "Under construction" and open a small window. */
+type Program = {
+  id: string;
+  title: Key;
+  pond?: Key;
+  sub?: Key;
+  text: Key;
+  acronym?: string;
+  to?: "/vmc";
+  href?: string;
+  open?: Key;
+};
+const PROGRAMS: Program[] = [
+  { id: "vmc", title: "vmc", sub: "sub_vmc", text: "vmc_short", to: "/vmc", open: "open_course" },
+  { id: "teach", title: "act1_title", sub: "sub_teach", text: "act1_text" },
+  { id: "kids", title: "act2_title", text: "act2_text", acronym: "OCBA" },
+  {
+    id: "consult",
+    title: "act3_title",
+    pond: "pond_consult",
+    sub: "sub_consult",
+    text: "act3_text",
+  },
+  { id: "trans", title: "act4_title", sub: "sub_trans", text: "act4_text" },
+  {
+    id: "nissaya",
+    title: "nissaya_title",
+    sub: "nissaya_sub",
+    text: "nissaya_text",
+    href: "/nissaya/",
+    open: "open_reader",
+  },
 ];
 
-const activities: { icon: typeof BookOpen; title: Key; description: Key }[] = [
-  { icon: BookOpen, title: "act1_title", description: "act1_text" },
-  { icon: Users, title: "act2_title", description: "act2_text" },
-  { icon: Heart, title: "act3_title", description: "act3_text" },
-  { icon: Globe, title: "act4_title", description: "act4_text" },
+/* The first lotus stands at 48° on the ring, the others follow every 60°.
+   PDX moves each leaf a little sideways, so the leaves do not all line up the same way. */
+const PDX = [-0.05, 0.06, -0.035, 0.05, -0.06, 0.03];
+const PLACES = PROGRAMS.map((_, i) => {
+  const a = ((48 + i * 60) * Math.PI) / 180;
+  return { c: Math.cos(a).toFixed(4), s: Math.sin(a).toFixed(4) };
+});
+const swayStyle = (i: number) => ({
+  "--sp": `${(8.5 + ((i * 1.37) % 3)).toFixed(2)}s`,
+  "--sd": `${(-(i * 2.3) % 9).toFixed(2)}s`,
+});
+
+const DIRECTORS: { name: string; initials: string; role: Key }[] = [
+  { name: "Jan Šťovíček", initials: "JŠ", role: "role_president" },
+  { name: "Yoe Thu", initials: "YT", role: "role_secretary" },
+  { name: "Shwe Zin", initials: "SZ", role: "role_treasurer" },
 ];
 
-const directors: { name: string; role: Key }[] = [
-  { name: "Jan Šťovíček", role: "role_president" },
-  { name: "Yoe Thu", role: "role_secretary" },
-  { name: "Shwe Zin", role: "role_treasurer" },
-];
+const HELP = <a href="mailto:help@aidbuddhism.com">help@aidbuddhism.com</a>;
+
+function ProgramLink({
+  p,
+  className,
+  style,
+  onClosed,
+  children,
+}: {
+  p: Program;
+  className?: string;
+  style?: CSSProperties;
+  onClosed: (p: Program) => void;
+  children: ReactNode;
+}) {
+  if (p.to)
+    return (
+      <Link to={p.to} className={className} style={style}>
+        {children}
+      </Link>
+    );
+  if (p.href)
+    return (
+      <a href={p.href} className={className} style={style}>
+        {children}
+      </a>
+    );
+  return (
+    <button type="button" className={className} style={style} onClick={() => onClosed(p)}>
+      {children}
+    </button>
+  );
+}
 
 function Index() {
   const t = useT();
+  const lang = useLang();
+  const uc = useRef<HTMLDialogElement>(null);
+  const ucImg = useRef<HTMLImageElement>(null);
+  const ucName = useRef<HTMLHeadingElement>(null);
+  const isOpen = (p: Program) => Boolean(p.to ?? p.href);
+  const showClosed = (p: Program) => {
+    if (ucImg.current) ucImg.current.src = `/home/lotus_${p.id}.webp`;
+    if (ucName.current)
+      ucName.current.textContent = t(p.title) + (p.acronym ? ` (${p.acronym})` : "");
+    uc.current?.showModal();
+  };
+  const name = (p: Program, key: Key = p.title) => (
+    <>
+      {t(key)}
+      {p.acronym && (
+        <>
+          {" "}
+          <span className="hm-acr">{p.acronym}</span>
+        </>
+      )}
+    </>
+  );
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Header */}
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
-              <Leaf className="h-5 w-5" aria-hidden="true" />
-            </div>
-            <div>
-              <p className="text-sm font-medium text-muted-foreground">{t("home_verification_page")}</p>
-              <p className="text-lg font-semibold leading-tight">AidBuddhism Foundation</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-          <LanguageSwitch />
-          <Link
-            to="/vmc"
-            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            {t("vmc")}
-          </Link>
-          </div>
-        </div>
-        <AiNote />
-      </header>
-
-      <main>
-        {/* Hero / Verification Banner */}
-        <section className="relative overflow-hidden bg-primary px-6 py-16 text-primary-foreground sm:py-20">
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-primary-foreground blur-3xl" />
-            <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-primary-foreground blur-3xl" />
-          </div>
-          <div className="relative mx-auto max-w-3xl text-center">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-4 py-2 text-sm font-medium backdrop-blur-sm">
-              <BadgeCheck className="h-4 w-4" aria-hidden="true" />
-              <span>{t("home_verified")}</span>
-            </div>
-            <h1 className="text-balance text-4xl font-bold tracking-tight sm:text-5xl">
-              AidBuddhism Foundation
-            </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-lg text-primary-foreground/80">
-              {t("home_tagline")}
-            </p>
-          </div>
-        </section>
-
-        {/* Official Information */}
-        <section className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
-          <div className="rounded-2xl border border-border bg-card p-8 shadow-sm sm:p-10">
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-              {t("home_official")}
-            </h2>
-            <p className="mt-2 text-muted-foreground">
-              {t("home_official_sub")}
-            </p>
-            <dl className="mt-8 grid gap-6 sm:grid-cols-2">
-              {verificationDetails.map((item) => (
-                <div key={item.label} className="rounded-xl bg-muted/50 p-5">
-                  <dt className="text-sm font-medium text-muted-foreground">{t(item.label)}</dt>
-                  <dd className="mt-1 text-base font-semibold text-foreground">
-                    {item.kind === "email" ? (
-                      <a
-                        href={`mailto:${item.value}`}
-                        className="underline decoration-primary/30 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
-                      >
-                        {item.value}
-                      </a>
-                    ) : item.kind === "phone" ? (
-                      <a
-                        href={`tel:${item.value.replace(/\D/g, "")}`}
-                        className="underline decoration-primary/30 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
-                      >
-                        {item.value}
-                      </a>
-                    ) : item.kind === "text" ? (
-                      t(item.value as Key)
-                    ) : (
-                      item.value
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-
-        {/* Mission & Purpose */}
-        <section className="bg-secondary/50 px-6 py-16 sm:py-20">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">{t("home_mission")}</h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              {t("home_mission_text")}
-            </p>
-          </div>
-        </section>
-
-        {/* Core Activities */}
-        <section className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
-          <h2 className="text-center text-2xl font-semibold tracking-tight text-foreground">
-            {t("home_core")}
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">
-            {t("home_core_sub")}
-          </p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            {activities.map((activity) => (
-              <div
-                key={activity.title}
-                className="group rounded-2xl border border-border bg-card p-6 transition-shadow hover:shadow-md"
-              >
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <activity.icon className="h-6 w-6" aria-hidden="true" />
-                </div>
-                <h3 className="text-lg font-semibold text-foreground">{t(activity.title)}</h3>
-                <p className="mt-2 text-muted-foreground">{t(activity.description)}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Public Benefit */}
-        <section className="bg-primary px-6 py-16 text-primary-foreground sm:py-20">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-2xl font-semibold tracking-tight">{t("home_benefit")}</h2>
-            <p className="mt-5 text-lg leading-relaxed text-primary-foreground/85">
-              {t("home_benefit_text")}
-            </p>
-          </div>
-        </section>
-
-        {/* Board of Directors */}
-        <section className="mx-auto max-w-4xl px-6 py-16 sm:py-20">
-          <h2 className="text-center text-2xl font-semibold tracking-tight text-foreground">
-            {t("home_board")}
-          </h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-3">
-            {directors.map((director) => (
-              <div
-                key={director.name}
-                className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm"
-              >
-                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-secondary text-secondary-foreground">
-                  <span className="text-lg font-bold">
-                    {director.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")}
-                  </span>
-                </div>
-                <h3 className="text-lg font-semibold text-foreground">{director.name}</h3>
-                <p className="mt-1 text-sm font-medium text-primary">{t(director.role)}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Contact */}
-        <section className="border-t border-border bg-secondary/50 px-6 py-16 sm:py-20">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">{t("home_contact")}</h2>
-            <p className="mt-3 text-muted-foreground">
-              {t("home_contact_sub")}
-            </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <a
-                href="mailto:help@aidbuddhism.com"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-base font-medium text-primary-foreground transition-colors hover:bg-primary/90 sm:w-auto"
-              >
-                <Mail className="h-5 w-5" aria-hidden="true" />
-                help@aidbuddhism.com
-              </a>
-              <a
-                href="tel:4255502950"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-base font-medium text-foreground transition-colors hover:bg-accent sm:w-auto"
-              >
-                <Phone className="h-5 w-5" aria-hidden="true" />
-                (425) 550-2950
-              </a>
-            </div>
-            <div className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground">
-              <MapPin className="h-4 w-4" aria-hidden="true" />
-              <span>522 W Riverside Ave, Spokane, WA 99201</span>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      {/* Footer */}
-      <footer className="border-t border-border bg-card px-6 py-8">
-        <div className="mx-auto max-w-5xl text-center text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} AidBuddhism Foundation. {t("all_rights")}</p>
-          <p className="mt-2">
-            {t("registered")} · EIN 41-3195559
-          </p>
-          <p className="mt-4">
-            <Link
-              to="/privacy"
-              className="inline-flex min-h-10 items-center rounded-full border border-primary px-5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
-            >
-              {t("privacy_policy")}
+    <>
+      <div className="hm">
+        <div className="hm-hero">
+          <header className="hm-hd">
+            <Link to="/" className="hm-brand">
+              <img src="/home/logo.svg" alt="" width={40} height={40} />
+              <span>AidBuddhism Foundation</span>
             </Link>
-          </p>
+            <LanguageSwitch />
+          </header>
+          <div className="hm-ai">
+            <AiNote />
+          </div>
+          <div className="hm-wrap hm-txt">
+            <span className="hm-badge">
+              <Check strokeWidth={2.6} aria-hidden="true" />
+              {t("home_verified")}
+            </span>
+            <h1>AidBuddhism Foundation</h1>
+            <p className="hm-sub">{t("home_tagline")}</p>
+          </div>
+
+          <nav className="hm-pond" aria-label={t("programs")}>
+            <div className="hm-ripples" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="hm-orbit" aria-hidden="true" />
+            <div className="hm-lo hm-core" style={swayStyle(0) as CSSProperties}>
+              <span className="hm-pad">
+                <img src="/home/leaf_0.webp" alt="" width={640} height={230} />
+              </span>
+              <span className="hm-fw">
+                <img src="/home/lotus_core.webp" alt="" width={560} height={348} />
+              </span>
+              <span className="hm-corelab">AidBuddhism Foundation</span>
+            </div>
+            {PROGRAMS.map((p, i) => {
+              const { c, s } = PLACES[i]!;
+              const style = {
+                "--c": c,
+                "--s": s,
+                "--pdx": PDX[i],
+                zIndex: 32 + Math.round(20 * Number(s)),
+                ...swayStyle(i + 1),
+              } as CSSProperties;
+              return (
+                <ProgramLink
+                  key={p.id}
+                  p={p}
+                  className="hm-lo hm-sat"
+                  style={style}
+                  onClosed={showClosed}
+                >
+                  <span className="hm-pad">
+                    <img src={`/home/leaf_${i + 1}.webp`} alt="" width={640} height={230} />
+                  </span>
+                  <span className="hm-stem" />
+                  <span className="hm-fw">
+                    <img src={`/home/lotus_${p.id}.webp`} alt="" width={560} height={348} />
+                  </span>
+                  <span className="hm-lab">
+                    <b>{name(p, p.pond ?? p.title)}</b>
+                    {p.sub && <small>{t(p.sub)}</small>}
+                    {!isOpen(p) && <em className="hm-ucpill">{t("under_construction")}</em>}
+                  </span>
+                </ProgramLink>
+              );
+            })}
+          </nav>
+          <svg
+            className="hm-wave"
+            viewBox="0 0 1200 60"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 30 C200 60 400 0 600 28 C800 56 1000 6 1200 30 L1200 60 L0 60Z"
+              fill="#fbf6ec"
+            />
+          </svg>
         </div>
-      </footer>
-    </div>
+
+        <main>
+          <section className="hm-blk">
+            <div className="hm-wrap">
+              <h2>{t("home_core")}</h2>
+              <p className="hm-lead">{t("home_core_sub")}</p>
+              <div className="hm-acts">
+                {PROGRAMS.map((p) => (
+                  <ProgramLink
+                    key={p.id}
+                    p={p}
+                    className={"hm-card" + (isOpen(p) ? " hm-live" : "")}
+                    onClosed={showClosed}
+                  >
+                    <img
+                      src={`/home/lotus_${p.id}.webp`}
+                      alt=""
+                      width={96}
+                      height={60}
+                      loading="lazy"
+                    />
+                    <h3>
+                      {name(p)}
+                      {p.sub && <small>{t(p.sub)}</small>}
+                    </h3>
+                    <p>{t(p.text)}</p>
+                    {p.open ? (
+                      <span className="hm-go">{t(p.open)} →</span>
+                    ) : (
+                      <span className="hm-ucp">{t("under_construction")}</span>
+                    )}
+                  </ProgramLink>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="hm-blk hm-alt">
+            <div className="hm-wrap">
+              <div className="hm-vmc">
+                <img src="/home/lotus_vmc.webp" alt="" width={140} height={87} loading="lazy" />
+                <div>
+                  <h2 className="hm-plain">{t("vmc")}</h2>
+                  {lang !== "my" && (
+                    <p className="hm-mm" lang="my">
+                      ဗီဒီယို ကမ္မဋ္ဌာန်း သင်တန်း
+                    </p>
+                  )}
+                  <p>{t("course_intro")}</p>
+                  <div className="hm-pills">
+                    <span>{t("badge_1_4")}</span>
+                    <span className="hm-wip">{t("badge_5_10")}</span>
+                    <span className="hm-soon">{t("badge_11_25")}</span>
+                  </div>
+                  <div className="hm-btns">
+                    <Link to="/vmc" className="hm-btn">
+                      {t("open_course")}
+                    </Link>
+                    <Link to="/vmc/updates">{t("nav_updates")}</Link>
+                    <Link to="/vmc/donations">{t("nav_donations")}</Link>
+                    <Link to="/vmc/credits">{t("nav_credits")}</Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="hm-blk">
+            <div className="hm-wrap">
+              <h2>{t("home_mission")}</h2>
+              <p className="hm-prose">{t("home_mission_text")}</p>
+            </div>
+          </section>
+          <section className="hm-blk hm-alt">
+            <div className="hm-wrap">
+              <h2>{t("home_benefit")}</h2>
+              <p className="hm-prose">{t("home_benefit_text")}</p>
+            </div>
+          </section>
+
+          <section className="hm-blk">
+            <div className="hm-wrap">
+              <h2>{t("home_board")}</h2>
+              <div className="hm-board">
+                {DIRECTORS.map((d) => (
+                  <div key={d.name} className="hm-person">
+                    <i aria-hidden="true">{d.initials}</i>
+                    <div>
+                      <b>{d.name}</b>
+                      <span>{t(d.role)}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="hm-blk">
+            <div className="hm-wrap">
+              <div className="hm-support">
+                <h2>{t("support")}</h2>
+                <p>{rich(t("support_text"), { email: HELP })}</p>
+                <p>{t("support_note")}</p>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer className="hm-foot">
+          <div className="hm-wrap">
+            <div className="hm-cols">
+              <div>
+                <div className="hm-fbrand">
+                  <img src="/home/logo.svg" alt="" width={38} height={38} />
+                  AidBuddhism Foundation
+                </div>
+                <p>{t("home_tagline")}</p>
+                <h4 style={{ marginTop: 16 }}>{t("home_official")}</h4>
+                <ul className="hm-facts">
+                  <li>
+                    <span>{t("home_legal_status")}:</span> <b>{t("home_legal_status_value")}</b>
+                  </li>
+                  <li>
+                    <span>EIN:</span> <b>41-3195559</b>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h4>{t("home_contact")}</h4>
+                <p>{t("home_contact_sub")}</p>
+                <ul className="hm-ct">
+                  <li>
+                    <AtSign aria-hidden="true" />
+                    <span>
+                      {HELP}
+                      <small>{t("label_email")}</small>
+                    </span>
+                  </li>
+                  <li>
+                    <Phone aria-hidden="true" />
+                    <span>
+                      <a href="tel:+14255502950">(425) 550-2950</a>
+                      <small>{t("label_phone")}</small>
+                    </span>
+                  </li>
+                  <li>
+                    <Mail aria-hidden="true" />
+                    <span>
+                      522 W Riverside Ave, Spokane, WA 99201<small>{t("mailing_address")}</small>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h4>{t("programs")}</h4>
+                <ul className="hm-progs">
+                  {PROGRAMS.map((p) => (
+                    <li key={p.id}>
+                      <ProgramLink p={p} onClosed={showClosed}>
+                        {name(p)}
+                      </ProgramLink>
+                      {!isOpen(p) && <em> {t("under_construction")}</em>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="hm-bar">
+              <span>
+                © {new Date().getFullYear()} AidBuddhism Foundation. {t("all_rights")}
+              </span>
+              <span>
+                {t("registered")} · EIN 41-3195559 ·{" "}
+                <Link to="/privacy">{t("privacy_policy")}</Link>
+              </span>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      <dialog
+        ref={uc}
+        className="hm-uc"
+        aria-labelledby="uc-name"
+        onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+      >
+        <img ref={ucImg} alt="" width={130} height={81} />
+        <h3 id="uc-name" ref={ucName} />
+        <p>{rich(t("uc_text"), { email: HELP })}</p>
+        <button type="button" onClick={() => uc.current?.close()}>
+          {t("close")}
+        </button>
+      </dialog>
+    </>
   );
 }
