@@ -5,6 +5,7 @@ import { donations2018to2020, donations2025Vietnam } from "../data/vmcDonors";
 import { useEffect, useState } from "react";
 import { Flag, SITE_LANGS, mailLink, rich, useLang, useT } from "../i18n";
 import type { Key } from "../i18n/en";
+import { proofreadersByLang } from "../data/vmcProofreaders";
 
 export const Route = createFileRoute("/vmc/credits")({
   component: CreditsPage,
@@ -90,9 +91,10 @@ function allDonors(): string[] {
 }
 
 /* "Proofreading in [language]" (Jansen, 20 Dec 2026): the list follows the site language, and anyone can pick another.
-   Proofreaders are known so far only for English; the other languages show the thanks to the translator. */
+   A language without names (Tamil, Hungarian so far) shows the thanks to the translator. */
 const PROOF_EN = "English Version Proofreading";
 const proofreaders: Record<string, string[]> = {
+  ...Object.fromEntries(Object.entries(proofreadersByLang).map(([k, v]) => [k, v.map((x) => (x === "ANON" ? ANON : x))])),
   en: roles.find((r) => r.role === PROOF_EN)?.names ?? [],
 };
 function Proofreading() {
