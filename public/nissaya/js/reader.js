@@ -28,7 +28,7 @@
     '<li><div><b>Para ⇄ Page</b>: <i>Para</i> changes only the paragraph you clicked. Switch to <i>Page</i> to apply the setting throughout the page.</div></li>' +
     '<li><div><b>Pages</b>, on the right: ▲ previous page, ▼ next page, or the arrow keys ← →. Drag the slider to see which page you will reach; the page changes when you let go.</div></li>' +
     '<li><div><b>Click any word</b> for its meanings and notes. A small <sup class="nt">n</sup> marks a spelling note; a numbered <sup class="fn">1</sup> is a footnote, listed under the page.</div></li>' +
-    '<li><div><b>Feedback</b>: found a mistake or have an idea? The Feedback button opens an email to help@aidbuddhism.com.</div></li></ol>';
+    '<li><div><b>Feedback</b>: found a mistake or have an idea? Send it to us; no login needed. To report a mistake in the text, click it: in <i>word</i> mode a word card offers the word; in <i>sentence</i> mode the word or its sentence (or click the sentence card); in <i>paragraph</i> and <i>page</i> mode, the paragraph or the page. What you clicked is copied into the form.</div></li></ol>';
   const GUIDE =
     '<h2>How to use the Nissaya reader</h2>' +
     '<p class="lead">A nissaya gives every Pali word with its meaning. This reader shows it one book page at a time.</p><ol>' +
@@ -313,7 +313,7 @@
       if (flashWord != null) { const f = tx.querySelector('.w.flash'); if (f) setTimeout(() => scrollToEl(f, true), 50); setTimeout(() => { tx.querySelectorAll('.w.flash').forEach(x => x.classList.remove('flash')); }, 2600); flashWord = null; }
       renderNotes(paras, pageNo);
       const ttl = $('title'); if (ttl) ttl.textContent = T.title;
-      const sub = $('subtitle'); if (sub) sub.innerHTML = '<span class="my">' + esc(T.titleMy) + '</span> · Book pp. ' + T.pages[0] + '–' + T.pages[T.pages.length - 1] + ' · ' + esc(T.round);
+      const sub = $('subtitle'); if (sub) sub.innerHTML = '<span class="my">' + esc(T.titleMy) + '</span> · Book pp. ' + T.pages[0] + '–' + T.pages[T.pages.length - 1];
     }
 
     function placeOf(id) {
