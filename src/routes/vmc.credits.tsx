@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageTitle, VmcShell } from "../components/vmc/shell";
 import { Section, mm } from "../components/vmc/info";
 import { donations2018to2020, donations2025Vietnam } from "../data/vmcDonors";
+import { mailLink, rich, useT } from "../i18n";
+import type { Key } from "../i18n/en";
 
 export const Route = createFileRoute("/vmc/credits")({
   component: CreditsPage,
@@ -85,36 +87,27 @@ function allDonors(): string[] {
 }
 
 function CreditsPage() {
+  const t = useT();
   const donors = allDonors();
   return (
     <VmcShell>
-      <PageTitle title="Credits">The people who made the Video Meditation Course possible.</PageTitle>
-      <Section title="Team">
+      <PageTitle title={t("nav_credits")}>{t("credits_sub")}</PageTitle>
+      <Section title={t("team")}>
         <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
           {roles.map((r) => (
             <div key={r.role}>
-              <dt className="text-sm font-semibold text-primary">{r.role}</dt>
+              <dt className="text-sm font-semibold text-primary">{t(`role:${r.role}` as Key)}</dt>
               <dd>{r.names.join(", ")}</dd>
             </div>
           ))}
         </dl>
       </Section>
-      <Section title="Special thanks">
-        <p>Dr. Tin Maung Chit: thanks to him we got our first palm-leaf manuscript pictures.</p>
-        <p>
-          The Venerable Sayadaw of Wakhema, who advised us to ask the abbot of the Sāsanā Wun Hsaung monastery in Hmawbi:
-          thanks to him we got many palm-leaf manuscript pictures.
-        </p>
+      <Section title={t("special_thanks")}>
+        <p>{t("thanks1")}</p>
+        <p>{t("thanks2")}</p>
       </Section>
-      <Section title="Donors">
-        <p>
-          With gratitude to every donor ({donors.length} names). New donors are added here as their gifts arrive. If your name
-          is missing or written wrongly, or if you prefer that it is not shown, please write to{" "}
-          <a className="text-primary underline" href="mailto:help@aidbuddhism.com">
-            help@aidbuddhism.com
-          </a>
-          .
-        </p>
+      <Section title={t("donors")}>
+        <p>{rich(t("credits_donors", { n: donors.length }), { email: mailLink("help@aidbuddhism.com") })}</p>
         <p className={`text-sm leading-relaxed ${mm}`}>{donors.join(" · ")}</p>
       </Section>
     </VmcShell>

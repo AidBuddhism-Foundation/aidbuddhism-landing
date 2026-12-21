@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { LanguageSwitch, useLang, useT } from "../i18n";
 
 /* Privacy policy for ABF Backup, the Foundation's internal backup tool (Google OAuth app, Google Auth Platform › Branding).
    Text from the Backup chat's handoff of 20 Dec 2026; facts must not change without Jansen. */
@@ -25,17 +26,21 @@ function Part({ title, children }: { title: string; children: React.ReactNode })
 }
 
 function PrivacyPage() {
+  const t = useT();
+  const lang = useLang();
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card py-4">
-        <div className="mx-auto max-w-3xl px-6">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-6">
           <Link to="/" className="font-semibold text-foreground hover:underline">
             AidBuddhism Foundation
           </Link>
+          <LanguageSwitch />
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-6 py-10 leading-relaxed text-muted-foreground">
+      <main className="mx-auto max-w-3xl px-6 py-10 leading-relaxed text-muted-foreground" lang="en">
+        {lang !== "en" && <p className="mb-4 rounded-lg bg-secondary px-3 py-2 text-sm" lang={lang}>{t("privacy_english_only")}</p>}
         <h1 className="text-3xl font-bold text-foreground">Privacy Policy: ABF Backup</h1>
         <p className="mt-2 text-sm">Effective 20 December 2026</p>
 

@@ -1,10 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { Maximize2, Minimize2, Play, Square, X } from "lucide-react";
 import { Discussion } from "./Discussion";
+import { mailLink, rich, useLang, useT } from "../../i18n";
+import type { Key } from "../../i18n/en";
 import { expand, highlights, readings, videos, voiceParts, type CourseLanguage } from "../../data/vmcCourse";
 
 type Block = { h?: string; p?: string };
 const TABS = ["Document", "Video", "Highlights", "Expand", "Discussion"] as const;
+const TAB_KEY: Record<(typeof TABS)[number], Key> = {
+  Document: "tab_document",
+  Video: "tab_video",
+  Highlights: "tab_highlights",
+  Expand: "tab_expand",
+  Discussion: "tab_discussion",
+};
 export type Tab = (typeof TABS)[number];
 
 const MYANMAR = ["my", "shn"];
@@ -35,6 +44,8 @@ export function LectureViewer({
   initialTab?: Tab;
   onClose: () => void;
 }) {
+  const t = useT();
+  const uiLang = useLang();
   const [tab, setTab] = useState<Tab>(initialTab);
   const [blocks, setBlocks] = useState<Block[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -104,15 +115,15 @@ export function LectureViewer({
 
   function listen() {
     if (!window.speechSynthesis) {
-      setVoiceMsg("This browser cannot read aloud.");
+      setVoiceMsg(t("no_read_aloud"));
       return;
     }
     const voice = pickVoice(lang.speech);
     if (!voice) {
-      setVoiceMsg(`This device has no ${lang.name} voice for reading aloud.`);
+      setVoiceMsg(t("no_voice", { lang: lang.name }));
       return;
     }
-    setVoiceMsg(`Voice: ${voice.name}`);
+    setVoiceMsg(t("voice_name", { name: voice.name }));
     window.speechSynthesis.cancel();
     stopFlag.current = false;
     readFrom(reading ?? 0, voice);
@@ -179,22 +190,22 @@ export function LectureViewer({
               className="flex h-10 flex-none items-center gap-1 rounded-lg border border-border px-3 text-sm"
               onClick={close}
             >
-              <X className="h-4 w-4" aria-hidden="true" /> Close
+              <X className="h-4 w-4" aria-hidden="true" /> {t("close")}
             </button>
           </div>
           <div className="mt-2 grid grid-cols-5 gap-1" role="tablist">
-            {TABS.map((t) => (
+            {TABS.map((x) => (
               <button
-                key={t}
+                key={x}
                 role="tab"
-                aria-selected={tab === t}
-                onClick={() => setTab(t)}
+                aria-selected={tab === x}
+                onClick={() => setTab(x)}
                 className={
                   "min-h-10 rounded-lg border px-0.5 text-[11.5px] tracking-tight sm:text-sm " +
-                  (tab === t ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card")
+                  (tab === x ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card")
                 }
               >
-                {t}
+                {t(TAB_KEY[x])}
               </button>
             ))}
           </div>
@@ -205,10 +216,12 @@ export function LectureViewer({
             <>
               {lang.code === "en" && voiceParts[n] ? (
                 <div className="mb-4 rounded-xl bg-secondary p-3">
-                  <p className="mb-2 text-sm font-semibold">Listen to Hsaya Jansen reading this lecture</p>
+                  <p className="mb-2 text-sm font-semibold">{t("listen_jansen")}</p>
                   {voiceParts[n].map((v) => (
                     <div key={v.src} className="mb-2 last:mb-0">
-                      <p className="text-xs text-muted-foreground">{v.label}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {v.label.startsWith("Part ") ? t("part_x", { x: v.label.slice(5) }) : t("whole_lecture")}
+                      </p>
                       <audio controls preload="none" src={v.src} className="w-full" />
                     </div>
                   ))}
@@ -217,10 +230,10 @@ export function LectureViewer({
               <>
               {rec && (
                 <div className="mb-3 rounded-xl bg-secondary p-3">
-                  <p className="mb-2 text-sm font-semibold">Listen to this lecture</p>
+                  <p className="mb-2 text-sm font-semibold">{t("listen_lecture")}</p>
                   <audio controls preload="none" src={rec.src} className="w-full" onPlay={stopReading} />
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Read by computer voices ({rec.voices}, Microsoft Azure). You can also use your device&apos;s own voice below.
+                    {t("recorded_note", { voices: rec.voices })}
                   </p>
                 </div>
               )}
@@ -229,30 +242,30 @@ export function LectureViewer({
                   onClick={listen}
                   className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground"
                 >
-                  <Play className="h-4 w-4" aria-hidden="true" /> Listen
+                  <Play className="h-4 w-4" aria-hidden="true" /> {t("listen")}
                 </button>
                 <button
                   onClick={stopReading}
                   className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-primary px-4 text-sm font-semibold text-primary"
                 >
-                  <Square className="h-3.5 w-3.5" aria-hidden="true" /> Stop
+                  <Square className="h-3.5 w-3.5" aria-hidden="true" /> {t("stop")}
                 </button>
                 <select
-                  aria-label="Reading speed"
+                  aria-label={t("reading_speed")}
                   value={rate}
                   onChange={(e) => setRate(Number(e.target.value))}
                   className="min-h-10 rounded-lg border border-border bg-card px-2 text-sm"
                 >
-                  <option value={0.8}>Slow</option>
-                  <option value={1}>Normal</option>
-                  <option value={1.2}>Fast</option>
+                  <option value={0.8}>{t("slow")}</option>
+                  <option value={1}>{t("normal")}</option>
+                  <option value={1.2}>{t("fast")}</option>
                 </select>
                 {voiceMsg && <span className="text-xs text-muted-foreground">{voiceMsg}</span>}
               </div>
               </>
               )}
-              {failed && <p>This text could not be loaded. Please try again later.</p>}
-              {!blocks && !failed && <p className="text-muted-foreground">Loading…</p>}
+              {failed && <p>{t("text_failed")}</p>}
+              {!blocks && !failed && <p className="text-muted-foreground">{t("loading")}</p>}
               <div className={sc} lang={lang.code}>
                 {blocks?.map((b, i) =>
                   b.h ? (
@@ -287,15 +300,17 @@ export function LectureViewer({
                   </div>
                 ))
               ) : (
-                <p>The video of lecture {n} will be shown here as soon as it is finished.</p>
+                <p>{t("video_soon", { n })}</p>
               )}
               {videos[n]?.length ? (
                 <p className="text-sm text-muted-foreground">
-                  The videos are in English. All lectures of the course are on the YouTube channel{" "}
-                  <a className="text-primary underline" href="https://www.youtube.com/playlist?list=PLzEjkwQSgcADmNfg5TM-hzQN9c65fwpvb" target="_blank" rel="noreferrer">
-                    Video Meditation Course Series
-                  </a>
-                  .
+                  {rich(t("videos_english"), {
+                    link: (
+                      <a className="text-primary underline" href="https://www.youtube.com/playlist?list=PLzEjkwQSgcADmNfg5TM-hzQN9c65fwpvb" target="_blank" rel="noreferrer">
+                        Video Meditation Course Series
+                      </a>
+                    ),
+                  })}
                 </p>
               ) : null}
             </div>
@@ -303,21 +318,19 @@ export function LectureViewer({
           {tab === "Highlights" &&
             (highlights[n] ? (
               <div className="vmc-notes">
-                <p className="text-xs text-muted-foreground">The main points, from the study notes of the course volunteers.</p>
+                <p className="text-xs text-muted-foreground">{t("highlights_note")}</p>
+                {uiLang !== "en" && <p className="text-xs text-muted-foreground">{t("notes_in_english")}</p>}
                 <div dangerouslySetInnerHTML={{ __html: highlights[n] }} />
               </div>
             ) : (
-              <p>The main points of lecture {n} will appear here.</p>
+              <p>{t("highlights_soon", { n })}</p>
             ))}
           {tab === "Expand" && (
             <div className="vmc-notes">
               <p className="mb-3 rounded-xl bg-secondary p-3 text-sm">
-                If you would like to know more about this lecture, please ask Hsaya Jansen at{" "}
-                <a className="text-primary underline" href="mailto:help@aidbuddhism.com">
-                  help@aidbuddhism.com
-                </a>
-                . His answers will be added here.
+                {rich(t("expand_note"), { email: mailLink("help@aidbuddhism.com") })}
               </p>
+              {uiLang !== "en" && expand[n] && <p className="mb-2 text-xs text-muted-foreground">{t("notes_in_english")}</p>}
               {expand[n] && <div dangerouslySetInnerHTML={{ __html: expand[n] }} />}
             </div>
           )}
