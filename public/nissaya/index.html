@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/nissaya/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nissaya Verbatim Translations: AidBuddhism Foundation</title>
+<meta name="description" content="Read the Pāḷi commentaries with their ancient Burmese word-by-word translations (nissaya).">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/round3.css">
+<style>
+  :root {
+    --bg: #E6EAE2; --panel: #DDE3D9; --card: #F7F8F3; --page: #F4F6F0;
+    --ink: #2E3832; --ink-soft: #4E5A52; --muted: #7D887F; --line: #CBD3C7;
+    --pali: #A85B22; --tr: #3B6A92; --tr-soft: #B9CCDB; --accent: #4F7F69;
+    --hover: #E9EEE4; --sel: #EAF0E6; --mark: #F1DFA4; --chip: #D3DBCF; --verse: rgba(79,127,105,.05);
+    --bar: #2F5E4A; --bar-ink: #F1EFE4; --bar-soft: #A9C2B5;
+    --fs: 18px;
+  }
+  body { display: grid; grid-template-columns: 290px 1fr; grid-template-rows: auto 4px 1fr; height: 100vh; }
+  /* dark green full-width bar, light controls on it */
+  .topbar { grid-column: 1 / -1; background: var(--bar); color: var(--bar-ink); border-bottom: 0; min-height: 62px; gap: 12px; }
+  .topbar .brand b { font-size: 18px; color: var(--bar-ink); }
+  .topbar .brand small { display: block; font: 400 11px "Segoe UI", sans-serif; color: var(--bar-soft); letter-spacing: .03em; }
+  .topbar .vsep { background: rgba(255,255,255,.18); }
+  .topbar .ctl-label { color: var(--bar-soft); font-size: 10px; margin: 0 0 2px; }
+  .topbar .pali-ctl .ctl-label b { color: #E7A86E; }
+  .topbar .pali-ctl input[type=checkbox] { accent-color: #E7A86E; }
+  .topbar select { background: var(--card); border-color: transparent; color: var(--ink); }
+  .topbar [data-r="order"] { border-color: transparent; }
+  .topbar [data-r="scope-toggle"] { border-color: transparent; }
+  .topbar [data-r="place"] { width: 104px; }
+  .bar-btn { border: 1.5px solid rgba(241,239,228,.65); background: transparent; color: var(--bar-ink); border-radius: 10px; padding: 6px 15px; cursor: pointer; font-weight: 600; font-size: 14px; }
+  .bar-btn:hover { background: rgba(255,255,255,.1); border-color: var(--bar-ink); }
+  .bar-btn.solid { background: var(--bar-ink); color: var(--bar); border-color: var(--bar-ink); }
+  .bar-btn.solid:hover { background: #fff; }
+  .tool { display: flex; flex-direction: column; align-items: flex-start; }
+  .tool [data-r="order"] { padding: 3px 12px; font-size: 15px; }
+  .topbar select { padding: 4px 6px; }
+  .topbar .fsz { border-color: transparent; }
+  .page-head .ptitle .sep { color: var(--line); margin: 0 .15em; }
+  /* reading progress through the text */
+  .progress { grid-column: 1 / -1; background: #CBD8CF; }
+  .progress i { display: block; height: 100%; width: 0; background: #E7A86E; transition: width .3s; }
+  aside { background: var(--panel); display: flex; flex-direction: column; min-height: 0; padding: 12px 10px 12px 14px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+  .tabs button { border: 0; background: none; padding: 6px 6px 8px; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 2.5px solid transparent; margin-bottom: -1px; }
+  .tabs button.on { color: var(--accent); border-bottom-color: var(--accent); }
+  .panel-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .panel-body > div { min-height: 0; flex: 1; display: flex; flex-direction: column; }
+  [data-r="dict-results"] { overflow: auto; }
+  main { min-height: 0; display: grid; grid-template-columns: 1fr 84px; }
+  .scroll { overflow: auto; min-height: 0; padding: 16px 24px 60px; }
+  .ttl { margin: 0 0 10px 4px; }
+  [data-r="title"] { font: 600 19px Cambria, Georgia, serif; }
+  [data-r="subtitle"] { font-size: 12px; color: var(--muted); }
+  [data-r="text"] { background: var(--page); border: 1px solid var(--line); border-radius: 14px; padding: 20px 28px; }
+  [data-r="notes"] { padding: 4px 10px; }
+  .rail { padding: 16px 0 22px; }
+  .interlinear .words .w { background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+  .interlinear .words .w:hover { border-color: var(--accent); background: var(--card); }
+  .dictmain { grid-column: 1 / -1; overflow: auto; padding: 22px 30px 40px; }
+  .dictmain .de { background: var(--page); border: 1px solid var(--line); border-radius: 14px; padding: 24px 30px; }
+  @media (max-width: 800px) {
+    body { display: block; height: auto; }
+    .topbar { flex-wrap: wrap; padding: 10px 12px; gap: 8px 12px; }
+    .topbar .vsep, .topbar .grow { display: none; }
+    aside { max-height: 38vh; }
+    .panel-body { overflow: auto; }
+    .panel-body > div, .panel-body > div > * { flex-shrink: 0; }
+    main { grid-template-columns: minmax(0, 1fr) 52px; }
+    .scroll { overflow: visible; padding: 12px 4px 50px 10px; }
+    [data-r="text"] { padding: 12px 10px; }
+    .rail { position: sticky; top: 0; height: 100vh; max-height: 100vh; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" title="Back to AidBuddhism.com" style="text-decoration:none;color:inherit"><div class="nlogo l3" style="--s:44px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div><div><b>Nissaya Reader</b><small>Pali · Burmese word by word</small></div></a>
+  <div class="vsep"></div>
+  <div class="pali-ctl"><span class="ctl-label"><b>Pali</b></span><input type="checkbox" data-r="pali" title="Show the Pali">
+    <select data-r="script" title="Pali script"><option value="my">Myanmar</option><option value="ro">Roman</option></select></div>
+  <div class="lang-ctl2"><span class="ctl-label">Language</span>
+    <select data-r="lang"><option value="mm">Burmese</option><option value="en">English (AI)</option><option value="none">No translation</option></select></div>
+  <div class="vsep only-reader"></div>
+  <div class="tool only-reader"><span class="ctl-label">Order</span><button data-r="order"></button></div>
+  <div class="tool only-reader"><span class="ctl-label">Translation after</span>
+    <select data-r="place" title="Where the translation goes"><option value="word">word</option><option value="sentence">sentence</option><option value="paragraph">paragraph</option><option value="page">page</option></select></div>
+  <div class="tool only-reader"><span class="ctl-label">Apply to</span><button data-r="scope-toggle"></button></div>
+  <div class="vsep only-reader"></div>
+  <div class="tool only-reader"><span class="ctl-label">Text size</span><div class="fsz"><button data-r="font-dec" title="Smaller text">A−</button><button data-r="font-inc" title="Larger text">A+</button></div></div>
+  <div class="grow"></div>
+  <a class="bar-btn" style="text-decoration:none" href="mailto:help@aidbuddhism.com?subject=Nissaya%20Reader%20feedback">✎ Feedback</a>
+  <button class="bar-btn solid" data-r="guide-open">? Help</button>
+</header>
+<div class="progress" title="How far you are in this text"><i id="prog"></i></div>
+
+<aside>
+  <div class="tabs"><button data-r="tab" data-mode="reader">Reader</button><button data-r="tab" data-mode="dict">Dictionary</button></div>
+  <div class="panel-body">
+    <div class="only-reader" id="picker"></div>
+    <div class="only-dict"><input data-r="dict-q" type="search" placeholder="Search Pali, Burmese or English…" style="margin-bottom:8px"><div data-r="dict-results"></div></div>
+  </div>
+</aside>
+
+<main>
+  <div class="scroll only-reader" data-r="scroll"><div class="ttl"><div data-r="title"></div><div data-r="subtitle"></div></div><div data-r="text"></div><div data-r="notes"></div></div>
+  <div class="rail only-reader">
+    <div class="updown"><button data-r="prev" title="Previous page">▲</button><button data-r="next" title="Next page">▼</button></div>
+    <div data-r="pagelabel"></div>
+    <div class="slider-wrap"><input type="range" data-r="slider" min="0" max="6" step="1"><div data-r="bubble"></div></div>
+    <div data-r="ticks"></div>
+  </div>
+  <div class="dictmain only-dict" data-r="dict-view"></div>
+</main>
+
+<div data-r="popup"></div>
+<div data-r="toast"></div>
+<div data-r="guide"><div class="guide-card"><div data-r="guide-body"></div>
+  <div class="guide-foot solo"><button data-r="guide-close">Close</button></div></div></div>
+
+
+<script src="data/mn100.js"></script>
+<script src="data/catalog.js"></script>
+<script src="js/reader.js"></script>
+<script src="js/picker.js"></script>
+<script>
+  let PK = null;
+  const R = NissayaReader.init({ key: 'R4', interlinear: true, help: true, scopeDefault: 'paragraph', noOwnBadge: true, pageHeadPath: true,
+    onRender: s => { const t = NISSAYA_TEXTS[s.text]; document.getElementById('prog').style.width = ((s.page + 1) / t.pages.length * 100) + '%'; if (PK) PK.draw(); } });
+  PK = NissayaPicker.mount(document.getElementById('picker'), { style: 'tiles', reader: R });
+</script>
+</body>
+</html>
