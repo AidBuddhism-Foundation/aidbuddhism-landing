@@ -778,6 +778,7 @@ export const readings: Record<string, Record<number, Reading>> = {
  cs: {
   2: { src: "/vmc/audio/cs/2.m4a", voices: "Antonín a Vlasta" },
   3: { src: "/vmc/audio/cs/3.m4a", voices: "Antonín a Vlasta" },
+  4: { src: "/vmc/audio/cs/4.m4a", voices: "Antonín a Vlasta" },
  },
 };
 
