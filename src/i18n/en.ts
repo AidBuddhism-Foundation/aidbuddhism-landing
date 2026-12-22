@@ -26,6 +26,7 @@ export const en = {
   home_email: "Contact Email",
   home_phone: "Contact Phone",
   home_mission: "Mission & Purpose",
+  home_thanks: "We are immensely grateful to Venerable Subhūti ({site}) for his most compassionate guidance.",
   home_mission_text:
     "We are dedicated to providing authentic, accessible, and inclusive Theravāda Buddhist education and counseling through online and community-based platforms. Our mission is to bridge ancient wisdom and modern life, ensuring that people from all backgrounds and locations can find trustworthy, structured Dhamma resources, instruction, and compassionate guidance.",
   home_core: "Core Activities",
@@ -47,7 +48,11 @@ export const en = {
   sub_vmc: "62 kinds of meditation",
   sub_teach: "Talks, meditation, courses",
   sub_consult: "Personal guidance",
-  sub_trans: "Dhamma and Sangha",
+  sub_trans: "Teachings | Dictionary",
+  kid_teach: "Teachings",
+  kid_teach_sub: "Dhamma and Sangha",
+  kid_dict: "Dictionary",
+  kid_dict_sub: "UniMynd",
   nissaya_title: "Nissaya Verbatim Translations",
   nissaya_sub: "Ancient Burmese Insights",
   nissaya_text:
