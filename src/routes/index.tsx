@@ -455,21 +455,22 @@ function Index() {
                   <li>
                     <AtSign aria-hidden="true" />
                     <span>
+                      <small>{t("label_email")}:</small>
                       {HELP}
-                      <small>{t("label_email")}</small>
                     </span>
                   </li>
                   <li>
                     <Phone aria-hidden="true" />
                     <span>
+                      <small>{t("label_phone")}:</small>
                       <a href="tel:+14255502950">(425) 550-2950</a>
-                      <small>{t("label_phone")}</small>
                     </span>
                   </li>
                   <li>
                     <Mail aria-hidden="true" />
                     <span>
-                      522 W Riverside Ave, Spokane, WA 99201<small>{t("mailing_address")}</small>
+                      <small>{t("mailing_address")}:</small>
+                      522 W Riverside Ave, Spokane, WA 99201
                     </span>
                   </li>
                 </ul>
