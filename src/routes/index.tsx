@@ -477,12 +477,22 @@ function Index() {
               <div>
                 <h4>{t("programs")}</h4>
                 <ul className="hm-progs">
-                  {PROGRAMS.map((p) => (
+                  {/* open programs first, then one "Under construction:" line over the others (Jansen, 22 Dec 2026) */}
+                  {PROGRAMS.filter(isOpen).map((p) => (
                     <li key={p.id}>
                       <ProgramLink p={p} onClosed={showClosed}>
                         {name(p)}
                       </ProgramLink>
-                      {!isOpen(p) && <em> {t("under_construction")}</em>}
+                    </li>
+                  ))}
+                  <li>
+                    <em>{t("under_construction")}:</em>
+                  </li>
+                  {PROGRAMS.filter((p) => !isOpen(p)).map((p) => (
+                    <li key={p.id}>
+                      <ProgramLink p={p} onClosed={showClosed}>
+                        {name(p)}
+                      </ProgramLink>
                     </li>
                   ))}
                 </ul>
