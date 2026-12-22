@@ -387,7 +387,13 @@ export const courseLanguages: CourseLanguage[] = [
    1,
    2,
    3,
-   4
+   4,
+   5,
+   6
+  ],
+  "ai": [
+   5,
+   6
   ],
   "titles": [
    "ভাবনা কি? কেন ভাবনা?",
@@ -468,10 +474,14 @@ export const courseLanguages: CourseLanguage[] = [
    1,
    2,
    3,
-   4
+   4,
+   5,
+   6
   ],
   "ai": [
-   4
+   4,
+   5,
+   6
   ],
   "titles": [
    "Che cos’è la meditazione? Perché meditare? Alcuni cenni storici",
@@ -510,11 +520,15 @@ export const courseLanguages: CourseLanguage[] = [
    1,
    2,
    3,
-   4
+   4,
+   5,
+   6
   ],
   "ai": [
    3,
-   4
+   4,
+   5,
+   6
   ],
   "titles": [
    "தியானம் என்றால் என்ன? ஏன் தியானம் செய்ய வேண்டும்?",
@@ -553,12 +567,16 @@ export const courseLanguages: CourseLanguage[] = [
    1,
    2,
    3,
-   4
+   4,
+   5,
+   6
   ],
   "ai": [
    2,
    3,
-   4
+   4,
+   5,
+   6
   ],
   "titles": [
    "ध्यान क्या है? ध्यान क्यों करें?",
@@ -597,12 +615,16 @@ export const courseLanguages: CourseLanguage[] = [
    1,
    2,
    3,
-   4
+   4,
+   5,
+   6
   ],
   "ai": [
    2,
    3,
-   4
+   4,
+   5,
+   6
   ],
   "titles": [
    "Quelle est la méditation ? Pourquoi-t-on médite",
@@ -641,12 +663,16 @@ export const courseLanguages: CourseLanguage[] = [
    1,
    2,
    3,
-   4
+   4,
+   5,
+   6
   ],
   "ai": [
    2,
    3,
-   4
+   4,
+   5,
+   6
   ],
   "titles": [
    "สมาธิคืออะไร ทำไมต้องฝึกสมาธิ",
@@ -685,12 +711,16 @@ export const courseLanguages: CourseLanguage[] = [
    1,
    2,
    3,
-   4
+   4,
+   5,
+   6
   ],
   "ai": [
    2,
    3,
-   4
+   4,
+   5,
+   6
   ],
   "titles": [
    "Что такое Медитация? Зачем Медитировать",
@@ -729,12 +759,16 @@ export const courseLanguages: CourseLanguage[] = [
    1,
    2,
    3,
-   4
+   4,
+   5,
+   6
   ],
   "ai": [
    2,
    3,
-   4
+   4,
+   5,
+   6
   ],
   "titles": [
    "Mi a meditáció? Miért meditáljunk?",
