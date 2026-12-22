@@ -432,10 +432,14 @@ export const courseLanguages: CourseLanguage[] = [
    1,
    2,
    3,
-   4
+   4,
+   5,
+   6
   ],
   "ai": [
-   4
+   4,
+   5,
+   6
   ],
   "titles": [
    "භාවනාව යනු කුමක්ද? අප භාවනා කල යුත්තේ ඇයි?",
