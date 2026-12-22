@@ -188,3 +188,8 @@ mark.lem.hit { background: var(--mark); box-shadow: 0 0 0 2px var(--mark); }
 .md-b .mp { opacity: .55; } .md-b .mp.inr { opacity: 1; }
 .md-b .mp.inr .mn { background: var(--accent); color: var(--card); border-color: var(--accent); }
 [data-r="popup"] .look.mula-go { margin-top: 6px; }
+
+/* links from the reader's left pane: they stack from the bottom up, the text list goes from the top down */
+.subnav { display: flex; flex-direction: column-reverse; gap: 2px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); flex: none; }
+.subnav a { display: block; padding: 5px 10px; border-radius: 8px; color: var(--ink-soft); text-decoration: none; font: 600 13.5px "Segoe UI", sans-serif; }
+.subnav a:hover { background: var(--hover, #E9EEE4); color: var(--accent); }
