@@ -242,7 +242,7 @@
  "sub_vmc": "62 Meditationsarten",
  "sub_teach": "Vorträge, Meditation, Kurse",
  "sub_consult": "Persönliche Begleitung",
- "sub_trans": "Dhamma und Sangha",
+ "sub_trans": "Lehren | Wörterbuch",
  "nissaya_title": "Wörtliche Nissaya-Übersetzungen",
  "nissaya_sub": "Alte birmanische Einsichten",
  "nissaya_text": "Die Pāḷi-Kommentare und Subkommentare mit ihren alten birmanischen Wort-für-Wort-Übersetzungen (Nissaya), die zeigen, wie die großen birmanischen Meister jedes Pāḷi-Wort verstanden.",
@@ -272,5 +272,10 @@
  "about_made_h": "Wer ihn gemacht hat",
  "about_made": "Den Kurs unterrichtet Hsaya Jansen, der 15 Jahre lang als Mönch Ashin Sarana in der burmesischen Tradition lebte. Er wurde in Myanmar gefilmt, gezeichnet und animiert und von Spendern aus Myanmar und vielen anderen Ländern bezahlt. Getragen wird das Projekt von der AidBuddhism Foundation, einer gemeinnützigen 501(c)(3)-Organisation in den USA. Alle Namen stehen auf der Seite Mitwirkende und Spender.",
  "about_free_h": "Kostenlos für alle",
- "about_free": "Der ganze Kurs ist kostenlos und ohne Werbung. Spenden sind willkommen, aber nie Bedingung; jede Spende wird nur für den Kurs verwendet, und jede Ausgabe steht auf der Seite Spenden."
+ "about_free": "Der ganze Kurs ist kostenlos und ohne Werbung. Spenden sind willkommen, aber nie Bedingung; jede Spende wird nur für den Kurs verwendet, und jede Ausgabe steht auf der Seite Spenden.",
+ "kid_teach_sub": "Dhamma und Sangha",
+ "kid_teach": "Lehren",
+ "kid_dict": "Wörterbuch",
+ "kid_dict_sub": "UniMynd",
+ "home_thanks": "Wir sind dem Ehrwürdigen Subhūti ({site}) zutiefst dankbar für seine überaus mitfühlende Begleitung."
 }

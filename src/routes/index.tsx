@@ -1,4 +1,11 @@
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent as ReactMouseEvent,
+  type ReactNode,
+} from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AtSign, Check, Mail, Phone } from "lucide-react";
 import homeCss from "../components/home/home.css?url";
@@ -34,6 +41,8 @@ type Program = {
   to?: "/vmc";
   href?: string;
   open?: Key;
+  /* smaller lotuses that come out from behind this one on hover or tap (Translation & Publishing, Jansen 21 Dec 2026) */
+  kids?: { id: string; name: Key; sub: Key }[];
 };
 /* Order of development, clockwise round the pond from 1 o'clock (Jansen, 21 Dec 2026):
    VMC, Nissaya, OCBA, Dhamma teaching, translation and publishing, one-on-one. Phone, cards and footer follow it too. */
@@ -49,7 +58,16 @@ const PROGRAMS: Program[] = [
   },
   { id: "kids", title: "act2_title", text: "act2_text", acronym: "OCBA" },
   { id: "teach", title: "act1_title", sub: "sub_teach", text: "act1_text" },
-  { id: "trans", title: "act4_title", sub: "sub_trans", text: "act4_text" },
+  {
+    id: "trans",
+    title: "act4_title",
+    sub: "sub_trans",
+    text: "act4_text",
+    kids: [
+      { id: "teach", name: "kid_teach", sub: "kid_teach_sub" },
+      { id: "dict", name: "kid_dict", sub: "kid_dict_sub" },
+    ],
+  },
   {
     id: "consult",
     title: "act3_title",
@@ -86,6 +104,8 @@ const DIRECTORS: { name: string; initials: string; role: Key }[] = [
 
 const HELP = <a href="mailto:help@aidbuddhism.com">help@aidbuddhism.com</a>;
 
+let lastPointer = "mouse";
+
 function ProgramLink({
   p,
   className,
@@ -96,7 +116,7 @@ function ProgramLink({
   p: Program;
   className?: string;
   style?: CSSProperties;
-  onClosed: (p: Program) => void;
+  onClosed: (p: Program, e?: ReactMouseEvent) => void;
   children: ReactNode;
 }) {
   if (p.to)
@@ -112,7 +132,13 @@ function ProgramLink({
       </a>
     );
   return (
-    <button type="button" className={className} style={style} onClick={() => onClosed(p)}>
+    <button
+      type="button"
+      className={className}
+      style={style}
+      onPointerDown={(e) => (lastPointer = e.pointerType)}
+      onClick={(e) => onClosed(p, e)}
+    >
       {children}
     </button>
   );
@@ -125,7 +151,9 @@ function flowLabels(pond: HTMLElement) {
   labels.forEach((l) => l.classList.remove("hm-flow"));
   const wraps = labels.map((l) => {
     const name = l.querySelector("b");
-    return Boolean(name) && name!.offsetHeight > parseFloat(getComputedStyle(name!).lineHeight) * 1.5;
+    return (
+      Boolean(name) && name!.offsetHeight > parseFloat(getComputedStyle(name!).lineHeight) * 1.5
+    );
   });
   labels.forEach((l, i) => l.classList.toggle("hm-flow", wraps[i]));
 }
@@ -149,10 +177,29 @@ function Index() {
   const ucImg = useRef<HTMLImageElement>(null);
   const ucName = useRef<HTMLHeadingElement>(null);
   const isOpen = (p: Program) => Boolean(p.to ?? p.href);
-  const showClosed = (p: Program) => {
+  /* on a touch screen the first tap on a lotus with kids only brings them out; a tap elsewhere hides them */
+  const [shown, setShown] = useState<string | null>(null);
+  useEffect(() => {
+    if (!shown) return;
+    const hide = (e: PointerEvent) => {
+      if (!(e.target as HTMLElement).closest?.(".hm-haskids")) setShown(null);
+    };
+    document.addEventListener("pointerdown", hide);
+    return () => document.removeEventListener("pointerdown", hide);
+  }, [shown]);
+  const showClosed = (p: Program, e?: ReactMouseEvent) => {
+    let title = t(p.title) + (p.acronym ? ` (${p.acronym})` : "");
+    if (p.kids) {
+      const kidEl = (e?.target as HTMLElement | undefined)?.closest?.<HTMLElement>(".hm-kid");
+      const kid = p.kids.find((k) => k.id === kidEl?.dataset["kid"]);
+      if (kid) title = `${t(kid.name)} (${t(kid.sub)})`;
+      else if (lastPointer !== "mouse" && shown !== p.id) {
+        setShown(p.id);
+        return;
+      }
+    }
     if (ucImg.current) ucImg.current.src = `/home/lotus_${p.id}.webp`;
-    if (ucName.current)
-      ucName.current.textContent = t(p.title) + (p.acronym ? ` (${p.acronym})` : "");
+    if (ucName.current) ucName.current.textContent = title;
     uc.current?.showModal();
   };
   const name = (p: Program, key: Key = p.title) => (
@@ -199,6 +246,7 @@ function Index() {
               <span className="hm-pad">
                 <img src="/home/leaf_0.webp" alt="" width={640} height={230} />
               </span>
+              <span className="hm-stem" />
               <span className="hm-fw">
                 <img src="/home/lotus_core.webp" alt="" width={560} height={348} />
               </span>
@@ -219,7 +267,12 @@ function Index() {
                 <ProgramLink
                   key={p.id}
                   p={p}
-                  className={"hm-lo hm-sat" + (isOpen(p) ? "" : " hm-closed")}
+                  className={
+                    "hm-lo hm-sat" +
+                    (isOpen(p) ? "" : " hm-closed") +
+                    (p.kids ? " hm-haskids" : "") +
+                    (shown === p.id ? " hm-show" : "")
+                  }
                   style={style}
                   onClosed={showClosed}
                 >
@@ -228,6 +281,15 @@ function Index() {
                   </span>
                   <span className="hm-hit" aria-hidden="true" />
                   <span className="hm-stem" />
+                  {p.kids?.map((k, j) => (
+                    <span key={k.id} className={`hm-kid hm-kid${j}`} data-kid={k.id}>
+                      <img src={`/home/lotus_${p.id}.webp`} alt="" width={560} height={348} />
+                      <span className="hm-kidlab">
+                        <b>{t(k.name)}</b>
+                        <small>({t(k.sub)})</small>
+                      </span>
+                    </span>
+                  ))}
                   <span className="hm-fw">
                     <img src={`/home/lotus_${p.id}.webp`} alt="" width={560} height={348} />
                   </span>
@@ -323,6 +385,13 @@ function Index() {
             <div className="hm-wrap">
               <h2>{t("home_mission")}</h2>
               <p className="hm-prose">{t("home_mission_text")}</p>
+              <p className="hm-prose hm-thanks">
+                {t("home_thanks").split("{site}")[0]}
+                <a href="https://americanmonk.org" target="_blank" rel="noopener">
+                  americanmonk.org
+                </a>
+                {t("home_thanks").split("{site}")[1]}
+              </p>
             </div>
           </section>
           <section className="hm-blk hm-alt">
@@ -408,12 +477,22 @@ function Index() {
               <div>
                 <h4>{t("programs")}</h4>
                 <ul className="hm-progs">
-                  {PROGRAMS.map((p) => (
+                  {/* open programs first, then one "Under construction:" line over the others (Jansen, 22 Dec 2026) */}
+                  {PROGRAMS.filter(isOpen).map((p) => (
                     <li key={p.id}>
                       <ProgramLink p={p} onClosed={showClosed}>
                         {name(p)}
                       </ProgramLink>
-                      {!isOpen(p) && <em> {t("under_construction")}</em>}
+                    </li>
+                  ))}
+                  <li>
+                    <em>{t("under_construction")}:</em>
+                  </li>
+                  {PROGRAMS.filter((p) => !isOpen(p)).map((p) => (
+                    <li key={p.id}>
+                      <ProgramLink p={p} onClosed={showClosed}>
+                        {name(p)}
+                      </ProgramLink>
                     </li>
                   ))}
                 </ul>

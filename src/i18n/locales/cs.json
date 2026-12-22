@@ -242,7 +242,7 @@
  "sub_vmc": "62 druhů meditace",
  "sub_teach": "Přednášky, meditace, kurzy",
  "sub_consult": "Osobní vedení",
- "sub_trans": "Dhamma a Sangha",
+ "sub_trans": "Učení | Slovník",
  "nissaya_title": "Doslovné překlady nissaya",
  "nissaya_sub": "Starobylé barmské vhledy",
  "nissaya_text": "Pálijské komentáře a subkomentáře se starobylými barmskými překlady slovo od slova (nissaya), které ukazují, jak velcí barmští mistři rozuměli každému pálijskému slovu.",
@@ -272,5 +272,10 @@
  "about_made_h": "Kdo ho vytvořil",
  "about_made": "Kurz vyučuje Hsaya Jansen, který 15 let žil jako mnich Ashin Sarana v barmské tradici. Natáčel se, kreslil a animoval v Myanmaru a zaplatili ho dárci z Myanmaru a mnoha dalších zemí. Projekt vede AidBuddhism Foundation, nezisková organizace 501(c)(3) v USA. Všechna jména jsou na stránce Tvůrci a dárci.",
  "about_free_h": "Zdarma pro všechny",
- "about_free": "Celý kurz je zdarma a bez reklam. Dary jsou vítány, ale nikdy nejsou podmínkou; každý dar se použije jen pro kurz a všechny výdaje jsou uvedeny na stránce Dary."
+ "about_free": "Celý kurz je zdarma a bez reklam. Dary jsou vítány, ale nikdy nejsou podmínkou; každý dar se použije jen pro kurz a všechny výdaje jsou uvedeny na stránce Dary.",
+ "kid_teach_sub": "Dhamma a Sangha",
+ "kid_teach": "Učení",
+ "kid_dict": "Slovník",
+ "kid_dict_sub": "UniMynd",
+ "home_thanks": "Nesmírně děkujeme ctihodnému Subhūtimu ({site}) za jeho nanejvýš soucitné vedení."
 }
