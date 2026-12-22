@@ -242,7 +242,7 @@
  "sub_vmc": "62 types de méditation",
  "sub_teach": "Enseignements, méditation, cours",
  "sub_consult": "Accompagnement personnel",
- "sub_trans": "Dhamma et Sangha",
+ "sub_trans": "Enseignements | Dictionnaire",
  "nissaya_title": "Traductions littérales nissaya",
  "nissaya_sub": "Éclairages birmans anciens",
  "nissaya_text": "Les commentaires et sous-commentaires pāḷi avec leurs anciennes traductions birmanes mot à mot (nissaya), qui montrent comment les grands maîtres birmans comprenaient chaque mot pāḷi.",
@@ -272,5 +272,10 @@
  "about_made_h": "Qui l’a réalisé",
  "about_made": "Le cours est enseigné par Hsaya Jansen, qui a vécu 15 ans comme moine Ashin Sarana dans la tradition birmane. Il a été filmé, dessiné et animé au Myanmar, et payé par des donateurs du Myanmar et de nombreux autres pays. Le projet est mené par AidBuddhism Foundation, organisme de bienfaisance 501(c)(3) aux États-Unis. Tous les noms figurent sur la page Générique et donateurs.",
  "about_free_h": "Gratuit pour tous",
- "about_free": "Le cours entier est gratuit et sans publicité. Les dons sont les bienvenus mais jamais obligatoires ; chaque don sert uniquement au cours, et chaque dépense est indiquée sur la page Dons."
+ "about_free": "Le cours entier est gratuit et sans publicité. Les dons sont les bienvenus mais jamais obligatoires ; chaque don sert uniquement au cours, et chaque dépense est indiquée sur la page Dons.",
+ "kid_teach_sub": "Dhamma et Sangha",
+ "kid_teach": "Enseignements",
+ "kid_dict": "Dictionnaire",
+ "kid_dict_sub": "UniMynd",
+ "home_thanks": "Nous sommes immensément reconnaissants au Vénérable Subhūti ({site}) pour ses conseils empreints de la plus grande compassion."
 }

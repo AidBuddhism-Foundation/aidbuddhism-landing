@@ -242,7 +242,7 @@
  "sub_vmc": "62 loại thiền",
  "sub_teach": "Pháp thoại, thiền, khóa học",
  "sub_consult": "Hướng dẫn cá nhân",
- "sub_trans": "Dhamma và Tăng đoàn",
+ "sub_trans": "Giáo pháp | Từ điển",
  "nissaya_title": "Bản dịch Nissaya từng từ",
  "nissaya_sub": "Tuệ giác Miến Điện xưa",
  "nissaya_text": "Các bộ chú giải và phụ chú giải Pāḷi cùng bản dịch cổ từng từ sang tiếng Miến Điện (nissaya), cho thấy các bậc thầy Miến Điện vĩ đại đã hiểu mỗi từ Pāḷi như thế nào.",
@@ -272,5 +272,10 @@
  "about_made_h": "Ai đã thực hiện",
  "about_made": "Khóa học do Hsaya Jansen giảng dạy, người đã sống 15 năm như vị tu sĩ Ashin Sarana trong truyền thống Miến Điện. Khóa học được quay phim, vẽ và làm hoạt hình tại Myanmar, do các nhà hảo tâm ở Myanmar và nhiều nước khác đóng góp. Dự án do AidBuddhism Foundation, một tổ chức từ thiện 501(c)(3) tại Hoa Kỳ, điều hành. Tất cả tên đều có trên trang Những người thực hiện và nhà hảo tâm.",
  "about_free_h": "Miễn phí cho mọi người",
- "about_free": "Toàn bộ khóa học miễn phí và không có quảng cáo. Sự cúng dường luôn được hoan nghênh nhưng không bao giờ bắt buộc; mọi khoản cúng dường chỉ dùng cho khóa học, và mọi khoản chi đều được nêu trên trang Cúng dường."
+ "about_free": "Toàn bộ khóa học miễn phí và không có quảng cáo. Sự cúng dường luôn được hoan nghênh nhưng không bao giờ bắt buộc; mọi khoản cúng dường chỉ dùng cho khóa học, và mọi khoản chi đều được nêu trên trang Cúng dường.",
+ "kid_teach_sub": "Dhamma và Tăng đoàn",
+ "kid_teach": "Giáo pháp",
+ "kid_dict": "Từ điển",
+ "kid_dict_sub": "UniMynd",
+ "home_thanks": "Chúng tôi vô cùng biết ơn Đại đức Subhūti ({site}) vì sự hướng dẫn đầy lòng từ bi của Ngài."
 }

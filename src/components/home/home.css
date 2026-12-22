@@ -343,10 +343,11 @@ html:is(
 .hm-pond {
   position: relative;
   z-index: 1;
-  height: 747px;
+  /* rounder ring since 22 Dec 2026 (Jansen): taller, so the raised centre lotus keeps clear of VMC */
+  height: 847px;
   --rx: max(60px, (50cqw - 90.6px) * 0.85);
-  --ry: 246px;
-  --cy: 387px;
+  --ry: 296px;
+  --cy: 437px;
   --asp: 0.6214;
   --padS: 1.35;
   --padR: 0.3594;
@@ -412,9 +413,12 @@ html:is(
 }
 .hm .hm-core {
   --w: 255px;
-  --lift: -20px;
+  /* the flower stands on its stalk behind the leaf like the others; the leaf sits --cdn lower so the flower
+     does not climb into the names above (Jansen, 21 Dec 2026) */
+  --lift: calc(var(--w) * 0.16 + 36px);
+  --cdn: calc(var(--w) * 0.16);
   left: calc(50% - var(--w) / 2);
-  top: calc(var(--cy) - var(--lift) - var(--w) * var(--asp));
+  top: calc(var(--cy) + var(--cdn) - var(--lift) - var(--w) * var(--asp));
   z-index: 41;
 }
 .hm .hm-sat {
@@ -489,6 +493,10 @@ html:is(
     transform: rotate(var(--sw));
   }
 }
+.hm-core .hm-stem {
+  width: calc(var(--w) * 0.028);
+  margin-left: calc(var(--w) * -0.014);
+}
 .hm-stem {
   position: absolute;
   z-index: 1;
@@ -503,6 +511,120 @@ html:is(
   transform-origin: 50% 100%;
   transition: height 0.4s ease;
   animation: hm-sway var(--sp, 9s) ease-in-out var(--sd, 0s) infinite;
+}
+/* Translation & Publishing: two smaller lotuses wait behind the flower and come out on hover or tap,
+   Teachings (Dhamma and Sangha) to the left, Dictionary (UniMynd) to the right (Jansen, 21 Dec 2026).
+   Once out they stand in front, so the big flower never covers their names.
+   Each has its own stalk, cut where it meets the water (Jansen, 21 Dec 2026). */
+.hm-kid {
+  --kx: 0px;
+  --ky: 0px;
+  --kw: calc(var(--w) * 0.62);
+  --kst: calc(var(--kw) * 0.42);
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 34%;
+  width: var(--kw);
+  translate: -50% -50%;
+  scale: 0.45;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) 0.25s,
+    scale 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) 0.25s,
+    opacity 0.35s ease 0.3s,
+    z-index 0s;
+}
+/* while its kids are out, the whole lotus comes to the front of the pond */
+.hm .hm-haskids:is(:hover, :focus-visible, .hm-show) {
+  z-index: 60 !important;
+}
+.hm-kid::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(100% - var(--kw) * 0.2);
+  width: 3.4px;
+  margin-left: -1.7px;
+  height: calc(var(--kw) * 0.2 + var(--kst));
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2b5a2c, #6f9f4f 45%, #2e5f2f);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 7px), transparent);
+}
+/* the water line where the stalk goes in */
+.hm-kid::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(100% + var(--kst) - 4px);
+  width: calc(var(--kw) * 0.3);
+  height: 5px;
+  translate: -50% 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+/* Teachings goes up and left, Dictionary a little down and right, so neither name touches the big flower */
+.hm-kid0 {
+  --kx: calc(var(--w) * -0.78);
+  --ky: calc(var(--w) * -1);
+}
+.hm-kid1 {
+  --kx: calc(var(--w) * 0.8);
+  --ky: calc(var(--w) * 0.3);
+}
+/* in middle-sized windows the pond is close: the big name steps back while the two names are out */
+@container (max-width: 1000px) {
+  .hm-pond:has(.hm-haskids:is(:hover, :focus-visible, .hm-show)) .hm-corelab {
+    opacity: 0.15;
+  }
+}
+.hm-kid1 img {
+  transform: scaleX(-1);
+}
+.hm-kid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) brightness(1.06) drop-shadow(0 4px 5px rgba(0, 0, 0, 0.3));
+}
+.hm-sat:is(:hover, :focus-visible, .hm-show) .hm-kid {
+  translate: calc(-50% + var(--kx)) calc(-50% + var(--ky));
+  scale: 1;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 7;
+  transition-delay: 0s, 0s, 0s, 0.45s;
+}
+.hm-kid:hover img {
+  filter: grayscale(1) brightness(1.18) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+}
+.hm-kidlab {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + var(--kst));
+  translate: -50% 2px;
+  width: max-content;
+  max-width: 128px;
+  font-size: 12px;
+  line-height: 1.2;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+.hm-kidlab b,
+.hm-kidlab small {
+  display: block;
+}
+.hm-kidlab small {
+  opacity: 0.9;
+  font-size: 0.9em;
+}
+.hm .hm-prose.hm-thanks {
+  margin-top: 0.8em !important;
+  margin-top: 0.5lh !important;
+  font-style: italic;
 }
 /* programs still under construction stay black and white; the leaves stay green */
 .hm-sat.hm-closed .hm-fw img {
@@ -576,7 +698,8 @@ html:is(
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
-  top: calc(100% + var(--lift) + var(--w) * var(--padS) * var(--padR) / 2 - 22px);
+  top: calc(100% + var(--lift) + var(--w) * var(--padS) * var(--padR) / 2 - 22px - var(--w) * 0.08);
+  transition: opacity 0.3s ease;
   font: 700 min(38px, 3.45cqi)/1.12 var(--fn);
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
@@ -601,7 +724,8 @@ html:is(
   }
   .hm .hm-core {
     --w: clamp(116px, 27cqw, 170px);
-    --lift: calc(var(--w) * -0.078);
+    --lift: calc(var(--w) * 0.3);
+    --cdn: calc(var(--w) * 0.12);
   }
   .hm-corelab {
     display: none;
@@ -613,6 +737,22 @@ html:is(
   }
   .hm .hm-lab small {
     display: none;
+  }
+  .hm-kidlab {
+    max-width: 96px;
+    font-size: 10.5px;
+  }
+  .hm .hm-kidlab small {
+    display: none;
+  }
+  /* phones: Teachings rises straight above the flower, Dictionary goes right and a little down */
+  .hm-kid0 {
+    --kx: calc(var(--w) * -0.15);
+    --ky: calc(var(--w) * -1.05);
+  }
+  .hm-kid1 {
+    --kx: calc(var(--w) * 0.72);
+    --ky: calc(var(--w) * 0.2);
   }
   .hm-ucpill {
     font-size: 9.5px;
@@ -856,6 +996,7 @@ html:is(
   opacity: 0.72;
 }
 .hm-facts b {
+  display: block;
   font-weight: 600;
 }
 .hm-ct li {
