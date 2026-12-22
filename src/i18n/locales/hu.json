@@ -242,7 +242,7 @@
  "sub_vmc": "62 meditációfajta",
  "sub_teach": "Előadások, meditáció, tanfolyamok",
  "sub_consult": "Személyes útmutatás",
- "sub_trans": "Dhamma és Szangha",
+ "sub_trans": "Tanítások | Szótár",
  "nissaya_title": "Szó szerinti nisszaja-fordítások",
  "nissaya_sub": "Ősi burmai bölcsesség",
  "nissaya_text": "A páli kommentárok és alkommentárok ősi burmai szó szerinti fordításaikkal (nisszaja), amelyek megmutatják, hogyan értelmezték a nagy burmai mesterek az egyes páli szavakat.",
@@ -272,5 +272,10 @@
  "about_made_h": "Kik készítették",
  "about_made": "A kurzust Hsaya Jansen tanítja, aki 15 évig élt Ashin Sarana szerzetesként a burmai hagyományban. Mianmarban forgatták, rajzolták és animálták, mianmari és sok más ország adományozói fizették. A projektet az AidBuddhism Foundation, egy amerikai 501(c)(3) jótékonysági szervezet vezeti. Minden név a Közreműködők és adományozók oldalon szerepel.",
  "about_free_h": "Mindenkinek ingyenes",
- "about_free": "Az egész kurzus ingyenes és reklámmentes. Az adományokat szívesen fogadjuk, de soha nem feltételek; minden adomány csak a kurzusra megy, és minden kiadás megtalálható az Adományok oldalon."
+ "about_free": "Az egész kurzus ingyenes és reklámmentes. Az adományokat szívesen fogadjuk, de soha nem feltételek; minden adomány csak a kurzusra megy, és minden kiadás megtalálható az Adományok oldalon.",
+ "kid_teach_sub": "Dhamma és Szangha",
+ "kid_teach": "Tanítások",
+ "kid_dict": "Szótár",
+ "kid_dict_sub": "UniMynd",
+ "home_thanks": "Mérhetetlenül hálásak vagyunk Tiszteletreméltó Subhūtinak ({site}) végtelenül együttérző útmutatásáért."
 }
