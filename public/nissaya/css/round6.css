@@ -621,3 +621,32 @@ sup.doubt { font-size: .72em; color: #b03a2e; font-weight: 700; margin-left: 1px
 .pn-nis .pw-st { margin: 2px 0 10px; line-height: 1.6; }
 .pn-nis .pw-w.pw-only { padding: 1px 5px; }
 .sh-part.missing small { color: var(--muted); font-style: italic; }
+
+/* ---- Msg 20 (Jansen, 22 Dec 2026): contents panel = round-4 tiles design + Search by Language + flags ---- */
+.sh-lang { position: relative; margin: 0 0 10px; }
+.sh-lab { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 3px 2px; }
+.sh-lbtn { display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; text-align: left; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 7px 10px; cursor: pointer; font-size: 13.5px; color: var(--ink); }
+.sh-lbtn:hover, .sh-lbtn[aria-expanded="true"] { border-color: var(--accent); }
+.sh-lbtn > span:not(.sh-fl):not(.sh-globe) { flex: 1; min-width: 0; }
+.sh-lbtn i { font-style: normal; color: var(--muted); }
+.sh-globe { display: inline-flex; width: 22px; justify-content: center; color: var(--accent); font-size: 15px; }
+.sh-lmenu { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 4px); max-height: 60vh; overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.14); padding: 4px; }
+.sh-lmenu button { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; border: 0; background: none; border-radius: 8px; padding: 6px 8px; cursor: pointer; font-size: 13.5px; color: var(--ink); }
+.sh-lmenu button small { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.sh-lmenu button:hover { background: var(--hover); }
+.sh-lmenu button.on { background: var(--sel); color: var(--accent); font-weight: 600; }
+.sh-fl { position: relative; display: inline-flex; flex: 0 0 auto; line-height: 0; }
+.sh-fl img { width: 22px; height: 15px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+.sh-fl b { position: absolute; right: -3px; bottom: -4px; font: 600 8.5px/1 "Nirmala UI", sans-serif; background: var(--card); color: var(--ink); border-radius: 3px; padding: 1px 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.sh-search { margin-bottom: 8px; }
+.sh-vagga { margin: 2px 0 6px; }
+.sh-vagga > summary { cursor: pointer; list-style: none; padding: 5px 6px; border-radius: 8px; font: 600 13px "Segoe UI", sans-serif; color: var(--ink-soft); }
+.sh-vagga > summary::-webkit-details-marker { display: none; }
+.sh-vagga > summary::before { content: "▸"; display: inline-block; width: 14px; color: var(--muted); transition: transform .15s; }
+.sh-vagga[open] > summary::before { transform: rotate(90deg); }
+.sh-vagga > summary small { font-weight: 400; color: var(--muted); margin-left: 4px; }
+.sh-vagga > summary:hover { background: var(--hover); }
+.sh-vagga .sh-sutta { margin-top: 6px; }
+.sh-flags { display: flex !important; flex-wrap: wrap; gap: 5px 5px; margin: 5px 0 2px; font-size: 0 !important; }
+[data-r="books"] > * { flex-shrink: 0; }
+.sh-search input { font-size: 13.5px; }
