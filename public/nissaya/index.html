@@ -82,6 +82,7 @@
 <div data-r="guide"><div class="guide-card"><div data-r="guide-body"></div>
   <div class="guide-foot duo"><button class="ghost" data-r="tips-open">Show the tips</button><button class="ghost only-phone" data-r="feedback-open">✎ Feedback</button><button data-r="guide-close">Close</button></div></div></div>
 <div data-r="welcome"><div class="wel-card" role="dialog" aria-label="Welcome">
+  <div class="wel-lang" data-r="wel-lang"></div>
   <div class="wel-top"><div class="nlogo l3" style="--s:46px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div><div><p>Dear good friend, may you have an insightful time reading the Buddha’s Teachings.</p><small>Welcome to the Nissaya Reader. Two tips to begin:</small></div></div>
   <div data-r="tips"></div>
   <div class="wel-nav"><span data-r="tip-count"></span><button data-r="tip-prev">← Previous</button><button data-r="tip-next">Next tips →</button></div>
@@ -99,10 +100,16 @@
   <div class="fb-foot"><button type="button" data-r="fb-close">Close</button><button type="submit">Send</button></div>
 </form></div>
 
-<script>(function () { var l = localStorage.getItem('nissaya-ui'); if (l && l !== 'en') document.write('<script src="i18n/' + l + '.js"><\/script>'); })();</script>
+<script>/* Msg 22: the interface language: the saved one, else the device's first language the reader has (Burmese my = mm), else English */
+(function () { var L = ['bn', 'cs', 'de', 'en', 'fr', 'hi', 'hu', 'it', 'ja', 'km', 'mm', 'mr', 'ru', 'si', 'ta', 'th', 'vi'], l = null;
+  try { l = localStorage.getItem('nissaya-ui'); } catch (e) {}
+  if (!l || L.indexOf(l) < 0) { var n = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']; l = 'en';
+    for (var i = 0; i < n.length; i++) { var c = String(n[i] || '').toLowerCase().split(/[-_]/)[0]; if (c === 'my') c = 'mm'; if (L.indexOf(c) >= 0) { l = c; break; } } }
+  window.NISSAYA_UI_LANG = l; if (l !== 'en') document.write('<script src="i18n/' + l + '.js"><\/script>'); })();</script>
 <script src="js/ui.js"></script>
 <script src="data/dn0_1.js"></script>
 <script src="data/dn0_2.js"></script>
+<script src="data/dnt0_2.js"></script>
 <script src="data/dn1_1.js"></script>
 <script src="data/dn1_2.js"></script>
 <script src="data/dn1_3.js"></script>
@@ -110,7 +117,7 @@
 <script src="data/dn31_2.js"></script>
 <script src="data/dn16_25.js"></script>
 <script src="data/subsites.js"></script>
-<script>(function () { var l = localStorage.getItem('nissaya-ui'); if (l && l !== 'en') document.write('<script src="data/subsites.' + l + '.js"><\/script>'); })();</script>
+<script>(function () { var l = window.NISSAYA_UI_LANG; if (l && l !== 'en') document.write('<script src="data/subsites.' + l + '.js"><\/script>'); })();</script>
 <script src="js/scripts.js"></script>
 <script src="js/reader6.js"></script>
 <script>NissayaReader6.init({ v: 2, feedbackEndpoint: 'https://script.google.com/macros/s/AKfycbwsW5wqqgxXTQxdGbQot2vHT81vGgtTrje2MesoF0tNtBxGoAqVhePFWWuugVuUSH-Wsg/exec' }); NissayaUI.start();</script>

@@ -340,7 +340,7 @@ img.flag { width: 20px; height: 15px; object-fit: cover; border-radius: 2px; box
 .lang-menu button span { flex: 1; }
 .lang-menu small { color: var(--muted); font-weight: 400; }
 .lang-menu em { font-style: normal; font-size: 12.5px; color: var(--muted); }
-.lang-menu button:first-child { border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; margin-bottom: 3px; }
+.lang-menu .lg-list button:first-child { border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; margin-bottom: 3px; }
 .p.sc { font-family: "Nirmala UI", "Leelawadee UI", "Khmer UI", "Microsoft Himalaya", "Noto Sans", Cambria, serif; }
 .p.sc-tb { font-family: "Microsoft Himalaya", "Noto Serif Tibetan", serif; font-size: 1.25em; }
 .t.lg-ja, .t.lg-th, .t.lg-km, .t.lg-si, .t.lg-ta, .t.lg-hi, .t.lg-bn, .t.lg-mr { font-family: "Nirmala UI", "Leelawadee UI", "Khmer UI", "Yu Gothic UI", "Noto Sans", "Segoe UI", sans-serif; }
@@ -508,11 +508,11 @@ body:not([data-theme="sage"]):not([data-theme="night"]) .progress { background: 
   /* Language: one list of the 17 languages */
   .lang-sheet { display: block; background: var(--card); color: var(--ink); padding: 7px 14px 24px; }
   .lang-sheet h3 { margin: 4px 2px 8px; font: 600 16px "Segoe UI", sans-serif; color: var(--accent); }
-  .lang-sheet button[data-lg] { display: flex; width: 100%; align-items: center; gap: 10px; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 11px 8px; cursor: pointer; font: 15px "Segoe UI", sans-serif; color: var(--ink); text-align: left; }
-  .lang-sheet button[data-lg] span { flex: 1; }
-  .lang-sheet button[data-lg] small { color: var(--muted); }
-  .lang-sheet button[data-lg] em { font-style: normal; color: var(--muted); font-size: 13px; }
-  .lang-sheet button[data-lg].on { background: var(--sel); box-shadow: inset 3px 0 0 var(--accent); font-weight: 600; }
+  .lang-sheet .lg-list button { display: flex; width: 100%; align-items: center; gap: 10px; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 11px 8px; cursor: pointer; font: 15px "Segoe UI", sans-serif; color: var(--ink); text-align: left; }
+  .lang-sheet .lg-list button span { flex: 1; }
+  .lang-sheet .lg-list button small { color: var(--muted); }
+  .lang-sheet .lg-list button em { font-style: normal; color: var(--muted); font-size: 13px; }
+  .lang-sheet .lg-list button.on { background: var(--sel); box-shadow: inset 3px 0 0 var(--accent); font-weight: 600; }
 
   .float-nav { bottom: 66px; }
   .float-nav .back-btn { padding: 7px 12px; font-size: 13.5px; }
@@ -650,3 +650,100 @@ sup.doubt { font-size: .72em; color: #b03a2e; font-weight: 700; margin-left: 1px
 .sh-flags { display: flex !important; flex-wrap: wrap; gap: 5px 5px; margin: 5px 0 2px; font-size: 0 !important; }
 [data-r="books"] > * { flex-shrink: 0; }
 .sh-search input { font-size: 13.5px; }
+
+/* Msg 22 (Jansen): the Language button offers "Web" (the interface) and "Text" (the translation): two tabs at the top */
+.lang-menu { width: 300px; }
+.lg-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 2px 2px 6px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.lang-menu .lg-tabs button, .lang-sheet .lg-tabs button { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 7px; row-gap: 1px; width: 100%;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 6px 9px; cursor: pointer; text-align: left; color: var(--ink); font: 14px "Segoe UI", sans-serif; box-shadow: none; margin: 0; }
+.lg-tabs button b { grid-column: 1; font-size: 14.5px; }
+.lg-tabs button .flag { grid-column: 2; justify-self: end; }
+.lg-tabs button small { grid-column: 1 / 3; font-size: 11.5px; line-height: 1.25; color: var(--muted); font-weight: 400; }
+.lang-menu .lg-tabs button.on, .lang-sheet .lg-tabs button.on { border-color: var(--accent); background: var(--sel); box-shadow: inset 0 -3px 0 var(--accent); }
+.lang-menu .lg-tabs button.on b, .lang-sheet .lg-tabs button.on b { color: var(--accent); }
+/* Msg 22: one line at the top of the Mūla / Mūlaṭīkā sidebar: its translations are AI's */
+.ai-all { margin: 2px 0 8px; padding: 4px 10px; border-left: 3px solid var(--tr); background: #EEF3F8; color: var(--ink-soft); border-radius: 0 8px 8px 0; font: 13px/1.45 "Segoe UI", system-ui, sans-serif; }
+body[data-theme="night"] .ai-all { background: #22313D; color: #C9D6E2; }
+/* Msg 22: a word whose link target could not be found: marked like a link; its popup says so */
+.unfound { padding: 6px 10px; border: 1px dashed var(--tk); border-radius: 8px; background: var(--tk-soft); color: var(--ink); font-size: 13.5px; line-height: 1.45; }
+.w.uf.ml .unfound, .pop-btns .unfound.ml { border-color: var(--ml-edge); background: var(--ml); }
+.pw-k.uf { border-bottom: 1px dashed currentColor; }
+
+/* ---------- Msg 23 (Jansen, 23 Dec 2026): the welcome popup opens with the languages (design C, every screen) ---------- */
+.wel-lang { padding: 11px 20px 10px; background: var(--sel); border-bottom: 1px solid var(--line); border-radius: 18px 18px 0 0;
+  font: 13.5px/1.35 "Segoe UI", "Nirmala UI", "Myanmar Text", "Khmer UI", "Leelawadee UI", "Yu Gothic UI", sans-serif; color: var(--ink-soft); }
+.wel-lang:empty { display: none; }
+.wel-lang:not(:empty) + .wel-top { border-radius: 0; }
+.wl-lab { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.wl-lab svg { width: 17px; height: 17px; color: var(--accent); flex: none; }
+.wl-lab b { color: var(--ink); }
+.wl-bar { color: var(--muted); }
+.wl-row { display: flex; align-items: center; gap: 8px; }
+.wl-sel { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0 0 0 9px; }
+.wl-sel:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--sel); }
+.wl-sel .sh-fl, .wl-sel .flag { flex: none; }
+.wl-sel select { flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; color: var(--ink); padding: 8px 4px; min-height: 40px; cursor: pointer; outline: none;
+  font: 600 14.5px "Segoe UI", "Nirmala UI", "Myanmar Text", "Khmer UI", "Leelawadee UI", "Yu Gothic UI", sans-serif; text-overflow: ellipsis; }
+.wl-dev { margin-left: auto; color: var(--accent); font-size: 12px; font-weight: 400; }
+@media (max-width: 520px) { .wel-lang { padding: 10px 12px 9px; } .wl-row { gap: 5px; } .wl-sel { padding-left: 6px; gap: 4px; } .wl-sel select { font-size: 14px; } }
+
+/* ---------- Msg 23: read aloud. Computer: in the page's head line; phone and tablet: one sticky row under it ---------- */
+.ra { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; line-height: 1.2; font-variant: normal; letter-spacing: 0;
+  font: 13px/1.2 "Segoe UI", "Nirmala UI", "Myanmar Text", "Khmer UI", "Leelawadee UI", "Yu Gothic UI", sans-serif; color: var(--ink-soft); }
+.ra svg { width: 16px; height: 16px; flex: none; display: block; }
+.ra button { font-family: inherit; }
+.ra-go { display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--accent); color: #fff; border-radius: 999px; padding: 4px 12px 4px 9px;
+  font-size: 13px; font-weight: 600; min-height: 30px; cursor: pointer; flex: none; }
+.ra-go:hover { filter: brightness(1.08); }
+.ra.playing .ra-go { background: #C0702A; }
+.ra-stop { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink-soft); display: inline-flex;
+  align-items: center; justify-content: center; padding: 0; cursor: pointer; flex: none; }
+.ra-stop svg { width: 13px; height: 13px; }
+.ra-stop[hidden] { display: none; }
+.ra-chk { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; flex: none; }
+.ra-chk input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; cursor: pointer; }
+/* the page | all switch: an oval track with a round knob; off = knob left and "page" in the track, on = knob right and "all" */
+.ra-sw { position: relative; display: inline-flex; align-items: center; flex: none; height: 26px; padding: 0 9px 0 28px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--page); color: var(--ink-soft); cursor: pointer; font-size: 12.5px; font-weight: 600; transition: background .2s, padding .2s, color .2s; }
+.ra-sw-t { display: grid; }
+.ra-sw-t > span { grid-area: 1 / 1; text-align: center; transition: opacity .15s; }
+.ra-sw .ra-a, .ra-sw.on .ra-p { opacity: 0; visibility: hidden; }
+.ra-sw.on .ra-a { opacity: 1; visibility: visible; }
+.ra-knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .2s ease; }
+.ra-sw.on { padding: 0 28px 0 9px; background: var(--accent); border-color: var(--accent); color: #fff; }
+.ra-sw.on .ra-knob { left: calc(100% - 22px); background: #fff; }
+.ra-go:focus-visible, .ra-stop:focus-visible, .ra-sw:focus-visible, .ra-chk input:focus-visible { outline: 3px solid #E7A86E; outline-offset: 2px; }
+.ra-n { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+.ra-n:empty { display: none; }
+.page-head:has(.ra-desk) { align-items: center; flex-wrap: wrap; row-gap: 6px; }
+.page-head .ptitle { min-width: 0; }
+.ra-desk { margin-left: auto; }
+.ra-bar { position: sticky; top: 4px; z-index: 7; display: flex; flex-wrap: nowrap; gap: 8px; margin: -.35em -8px 1em; padding: 6px 8px; overflow: hidden;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.07); }
+.ra-bar .ra-n { margin-left: auto; padding-left: 2px; }
+.ra-bar.ra-s1 { gap: 4px; padding: 5px 5px; font-size: 12px; }
+.ra-bar.ra-s1 .ra-go { padding: 4px 7px 4px 5px; font-size: 12.5px; gap: 3px; }
+.ra-bar.ra-s1 .ra-sw { padding: 0 7px 0 26px; font-size: 12px; }
+.ra-bar.ra-s1 .ra-sw.on { padding: 0 26px 0 7px; }
+.ra-bar.ra-s2 .ra-go .ra-l { display: none; }
+.ra-bar.ra-s2 .ra-go { padding: 4px 8px; }
+/* the sentence (or note) being read */
+.ra-now { background: var(--mark) !important; box-shadow: 0 0 0 2px #E7A86E; border-radius: 5px; transition: background .2s; }
+.pnotes li.ra-now { box-shadow: 0 0 0 3px #E7A86E; }
+.ra-bar.ra-s2 { gap: 4px; }
+.ra-bar.ra-s2 .ra-sw { padding: 0 6px 0 24px; } .ra-bar.ra-s2 .ra-sw.on { padding: 0 24px 0 6px; }
+.ra-bar.ra-s2 .ra-knob { width: 18px; height: 18px; top: 3px; } .ra-bar.ra-s2 .ra-sw.on .ra-knob { left: calc(100% - 21px); }
+.ra-bar.ra-s2 .ra-stop { width: 28px; height: 28px; }
+/* Tamil and Sinhala letters are wide: the phone bar uses a slightly smaller type for them */
+body.ui-ta .ra-bar, body.ui-si .ra-bar { font-size: 12px; } body.ui-ta .ra-bar .ra-go, body.ui-si .ra-bar .ra-go { font-size: 12px; } body.ui-ta .ra-bar .ra-sw, body.ui-si .ra-bar .ra-sw { font-size: 11.5px; }
+.ra-fitting,.ra-fitting *{transition:none!important}
+/* Msg 23: on a phone the welcome popup with its language strip should fit without scrolling (390 x 700, 360 x 740) */
+@media (max-width: 520px) {
+  [data-r="welcome"] { padding: 10px; }
+  .wel-card { max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); padding-bottom: 12px; }
+  .wl-lab { margin-bottom: 5px; } .wl-sel select { min-height: 36px; padding: 6px 3px; }
+  .wel-top { padding: 12px 16px 11px; gap: 11px; } .wel-top p { font-size: 16px; line-height: 1.4; }
+  [data-r="tips"] { padding: 12px 16px 0; } .tip { margin-bottom: 9px; line-height: 1.45; }
+  .wel-nav { padding: 2px 16px 8px; } .wel-nav button, .wel-foot button { padding: 5px 10px; }
+  .wel-foot { padding: 8px 16px 0; gap: 6px; }
+}
