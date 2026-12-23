@@ -34,27 +34,37 @@
   }
 
   /* ---------------- the texts in this preview ---------------- */
+  /* Contents panel (Jansen, 22 Dec 2026, Msg 20): the tiles design agreed in round 4 (Piṭaka, then a tile per book,
+     then its vaggas as folding lists); under each section the flags of the languages it can be read in; "Search by
+     Language" right below Texts | Dictionary shows only the sections that exist in that language. A section's label
+     says itself whether it is the Aṭṭhakathā or the Ṭīkā Nissaya. */
   const SHELF = [
-    { name: 'Dīgha Nikāya', short: 'DN', suttas: [
-      { n: 0, name: 'Introduction', my: 'နိဒါန်း', parts: [
-        { id: 'DN0.1', label: 'Section 1 · Ganthārambhakathā', kind: 'Aṭṭhakathā Nissaya · 17 languages' },
-        { id: 'DNT0.1', label: 'Ṭīkā section 1 · Ganthārambhakathāvaṇṇanā', kind: 'Ṭīkā Nissaya (Burmese)' },
-        { id: 'DN0.2', label: 'Section 2 · Nidānakathā and the First Great Council', kind: 'Aṭṭhakathā Nissaya · 3 languages' }] },
-      { n: 1, name: 'Brahmajāla Sutta', my: 'ဗြဟ္မဇာလသုတ်', parts: [
-        { id: 'DN1.1', label: 'Part 1 · Paribbājakakathāvaṇṇanā (the inner introduction)', kind: 'Aṭṭhakathā Nissaya · 3 languages' },
-        { id: 'DN1.2', label: 'Part 2 · Paribbājakakathāvaṇṇanā (the marks of the unshaken one)', kind: 'Aṭṭhakathā Nissaya · 3 languages' }] },
-      { n: 16, name: 'Mahāparinibbāna Sutta', my: 'မဟာပရိနိဗ္ဗာနသုတ်', parts: [
-        { id: 'DN16.25', label: 'Part 25 · Catusaṃvejanīyaṭṭhāna', kind: 'Aṭṭhakathā Nissaya' },
-        { id: 'DNT16.26', label: 'Ṭīkā part 26 · Catusaṃvejanīyaṭṭhāna', kind: 'Ṭīkā Nissaya' }] },
-      { n: 31, name: 'Siṅgāla Sutta', my: 'သိင်္ဂါလသုတ်', parts: [
-        { id: 'DN31.2', label: 'Part 2 · Chadisā (the six directions)', kind: 'Aṭṭhakathā Nissaya' }] }] }];
+    { name: 'Sutta Piṭaka', short: 'Sutta', books: [
+      { name: 'Dīgha Nikāya', short: 'DN', vaggas: [
+        { name: 'Sīlakkhandhavagga', sub: 'DN 1–13', suttas: [
+          { n: 0, name: 'Introduction', my: 'နိဒါန်း', parts: [
+            { id: 'DN0.1', label: 'Aṭṭhakathā section 1 · Ganthārambhakathā' },
+            { id: 'DNT0.1', label: 'Abhinavaṭīkā section 1 · Ganthārambhakathāvaṇṇanā' },
+            { id: 'DN0.2', label: 'Aṭṭhakathā section 2 · Nidānakathā and the First Great Council' }] },
+          { n: 1, name: 'Brahmajāla Sutta', my: 'ဗြဟ္မဇာလသုတ်', parts: [
+            { id: 'DN1.1', label: 'Aṭṭhakathā part 1 · Paribbājakakathāvaṇṇanā (the inner introduction)' },
+            { id: 'DN1.2', label: 'Aṭṭhakathā part 2 · Paribbājakakathāvaṇṇanā (the marks of the unshaken one)' },
+            { id: 'DN1.3', label: 'Aṭṭhakathā part 3 · Cūḷasīlavaṇṇanā (the short section on virtue)' },
+            { id: 'DN1.4', label: 'Aṭṭhakathā part 4 · Majjhimasīlavaṇṇanā (the middle section on virtue)' }] }] },
+        { name: 'Mahāvagga', sub: 'DN 14–23', suttas: [
+          { n: 16, name: 'Mahāparinibbāna Sutta', my: 'မဟာပရိနိဗ္ဗာနသုတ်', parts: [
+            { id: 'DN16.25', label: 'Aṭṭhakathā part 25 · Catusaṃvejanīyaṭṭhāna' },
+            { id: 'DNT16.26', label: 'Ṭīkā part 26 · Catusaṃvejanīyaṭṭhāna' }] }] },
+        { name: 'Pāthikavagga', sub: 'DN 24–34', suttas: [
+          { n: 31, name: 'Siṅgāla Sutta', my: 'သိင်္ဂါလသုတ်', parts: [
+            { id: 'DN31.2', label: 'Aṭṭhakathā part 2 · Chadisā (the six directions)' }] }] }] }] }];
 
   /* ---------------- tips and help ---------------- */
   const TIPS = [
     ['Click any word', 'for its meanings, its other versions (*) and AI suggestions. The notes of the book stand under each paragraph; a circled number in the text points to them.'],
-    ['Mūla and Ṭīkā', 'open from the buttons in the top row. On a computer they slide in from the right; on a phone they rise from below. Click the button again to close.'],
+    ['Mūla and Abhinavaṭīkā', 'open from the buttons in the top row. On a computer they slide in from the right; on a phone they rise from below. Click the button again to close.'],
     ['Pink-orange words', 'are quoted from the Mūla. They are marked in the text and in the Mūla panel; click one to find the other.'],
-    ['Ṭīkā marks', 'show words that the Ṭīkā explains. Click one, then choose “Ṭīkā Nissaya Sidebar” (beside your text) or “Ṭīkā Nissaya Screen” (in the main screen); Back brings you back. A double-click (double-tap) opens the sidebar straight away.'],
+    ['Abhinavaṭīkā marks', 'show words that the Abhinavaṭīkā explains. Click one, then choose “Abhinavaṭīkā Nissaya Sidebar” (beside your text) or “Abhinavaṭīkā Nissaya Screen” (in the main screen); Back brings you back. A double-click (double-tap) opens the sidebar straight away.'],
     ['Translation after', 'each word, sentence, paragraph or page: choose in the top row. With Para it applies only to your active paragraph; with Page, everywhere.'],
     ['Pali', 'can be shown in 14 scripts, or hidden. Language: Burmese and 16 other languages, or none. Set L/C changes the language of the buttons and the colors.'],
     ['[Square brackets]', 'surround meanings that the book does not give and that AI added. Other AI suggestions are only in the word’s popup.'],
@@ -79,11 +89,11 @@
         ['word', 'Click any word', 'for its meaning in your language. An asterisk (*) after a word means the book gives another meaning or another reading of it: one * for each, listed when you click the word. Double-click it (double-tap on a phone) to open its sidebar straight away.'],
         ['notes', 'Notes', ': all notes of the book stand right below their paragraph, numbered. A circled number in the text shows which word a note belongs to.'],
         ['brackets', '[Square brackets]', 'mark what AI added where the book gives nothing.']]],
-      ['Mūla and Ṭīkā', [
-        ['panel', 'Mūla and Ṭīkā', 'open from the two buttons in the top row, beside the text on a computer and from below on a phone. They use the same languages as the main text.'],
+      ['Mūla and Abhinavaṭīkā', [
+        ['panel', 'Mūla and Abhinavaṭīkā', 'open from the two buttons in the top row, beside the text on a computer and from below on a phone. They use the same languages as the main text.'],
         ['mula', 'Pink-orange words', 'are quoted from the Mūla. Click one on either side to find the other.'],
-        ['tika', 'The Ṭīkā mark', 'is ' + mark + '. Click the word, then choose: “Ṭīkā Nissaya Sidebar” opens the explanation beside your text while your text stays where it is (on a phone it rises from below and is called “Ṭīkā Nissaya Panel”); “Ṭīkā Nissaya Screen →” puts the Ṭīkā Nissaya in the main screen, and the Back button brings you back. A double-click (double-tap) on the word opens the sidebar straight away.'],
-        ['swap', '⇄ Swap with the main text', 'puts the Ṭīkā Nissaya in the main window and the Aṭṭhakathā Nissaya beside it.'],
+        ['tika', 'The Abhinavaṭīkā mark', 'is ' + mark + '. Click the word, then choose: “Abhinavaṭīkā Nissaya Sidebar” opens the explanation beside your text while your text stays where it is (on a phone it rises from below and is called “Abhinavaṭīkā Nissaya Panel”); “Abhinavaṭīkā Nissaya Screen →” puts the Abhinavaṭīkā Nissaya in the main screen, and the Back button brings you back. A double-click (double-tap) on the word opens the sidebar straight away.'],
+        ['swap', '⇄ Swap with the main text', 'puts the Abhinavaṭīkā Nissaya in the main window and the Aṭṭhakathā Nissaya beside it.'],
         ['back', 'Going back', ': the round “← Back to …” button returns you to the page and the word you came from; → goes forward again; ✕ clears the history.']]],
       ['More', [
         ['dict', 'Dictionary', 'in the left panel finds every Pali word with its meanings and where it is used.'],
@@ -114,6 +124,11 @@
     const A = () => T.layer === 'A' ? T : TEXTS[T.att];            // the Aṭṭhakathā part that holds Mūla, Ṭīkā and links
     const links = () => A().links || [];
     const TN = () => A().tikN ? TEXTS[A().tikN] : null;            // the Ṭīkā Nissaya, where typed
+    /* Msg 21 (Jansen): the Ṭīkā Nissaya of the Sīlakkhandhavagga explains the Abhinavaṭīkā (Ñāṇābhivaṃsa): every mention
+       in the interface says "Abhinavaṭīkā" there (A().tikaName, set by the build); "Ṭīkā" is Ācariya Dhammapāla's Ṭīkā
+       (DNTD, A().dtd: Pali with English, no nissaya yet), opened from the word popup like the Mūla. */
+    const TK = () => (A() && A().tikaName) || 'Ṭīkā';
+    const DTD = () => (T.layer === 'A' && A().dtd) ? A().dtd : null;
     function wordLinks(w) {                                          // the links that start (or end) at this word of the open text
       if (T.layer === 'A') return links().filter(l => l.a.includes(w.i));
       return links().filter(l => l.t === 't' && (l.tw || []).includes(w.i));
@@ -125,6 +140,7 @@
         const ws = T.layer === 'A' ? l.a : (l.t === 't' ? (l.tw || []) : []);
         ws.forEach(i => { LM[i] = LM[i] || {}; if (!LM[i][l.t]) LM[i][l.t] = l; });
       });
+      if (DTD()) DTD().links.forEach(l => l.a.forEach(i => { LM[i] = LM[i] || {}; if (!LM[i].d) LM[i].d = l; }));   // Dhammapāla's Ṭīkā
     }
     const layerWords = name => { const out = {}; A()[name].paras.forEach(p => p.ss.forEach(s => s.ro.forEach((x, j) => out[s.k + j] = { ro: x, my: s.my[j] || x, s: s.s }))); return out; };
 
@@ -138,6 +154,16 @@
     /* translations: English of the first parts sits in the text itself; every other language (and the English of newer
        parts) comes from a small file per language, loaded when the reader picks it */
     const isAI = () => S.lang !== 'mm' && S.lang !== 'none';
+    /* Jansen, Msg 21: an AI note ([AI: …], written in English) is shown in the word's popup in the reader's language,
+       Burmese included, with no label that it is a translation (technical points, not language points). Translations:
+       n.aiTr (build/ai_tr.py -> corrections/ai_notes.tsv). Missing in the chosen language: the English one, greyed. */
+    function aiNote(x) {
+      const n = (x && x.n) || {}; if (!n.ai) return '';
+      const tr = n.aiTr || {}, l = S.lang === 'mm' ? 'my' : S.lang;
+      const t = l === 'en' || l === 'none' ? n.ai : tr[l];
+      if (t) return '<span class="ai-note' + (l === 'my' ? ' my' : '') + '">' + esc(t) + '</span>';
+      return fbSpan('<span class="ai-note">' + esc(n.ai) + '</span>');
+    }
     const TRP = X => { const t = X && (window.NISSAYA_TR || {})[X.id]; return t && t[S.lang]; };
     const wEn = (X, w) => (S.lang === 'en' && w.en) ? w.en : ((TRP(X) || {}).w || {})[w.i] || '';
     const sEn = (X, st) => (S.lang === 'en' && st.en) ? st.en : ((TRP(X) || {}).s || {})[st.id] || '';
@@ -389,20 +415,20 @@
       $$('panel-btn').forEach(b => {
         const on = V === 2 ? (S.panel && (S.panelFocus || 'mula') === b.dataset.p) : S.panel === b.dataset.p;
         b.classList.toggle('on', !!on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        if (b.dataset.p === 'tika') { const nm = otherName(); b.innerHTML = '<i></i>' + nm; b.classList.toggle('att', nm !== 'Ṭīkā'); b.title = 'Show or hide the ' + (T.layer === 'T' ? 'Aṭṭhakathā Nissaya' : (TN() ? 'Ṭīkā Nissaya' : 'Ṭīkā')) + ' beside the text'; }
+        if (b.dataset.p === 'tika') { const nm = otherName(); b.innerHTML = '<i></i>' + nm; b.classList.toggle('att', nm === 'Aṭṭhakathā'); b.title = 'Show or hide the ' + (T.layer === 'T' ? 'Aṭṭhakathā Nissaya' : (pickD() ? 'Ṭīkā' : TN() ? TK() + ' Nissaya' : TK())) + ' beside the text'; }
         else b.title = 'Show or hide the Mūla beside the text';
       });
       document.body.classList.toggle('panel-open', !!S.panel);
       // layer switch and history
       const hasTN = !!TN();
-      $$('layer').forEach(b => { b.classList.toggle('on', b.dataset.l === T.layer); b.disabled = b.dataset.l === 'T' && !hasTN && T.layer === 'A'; b.title = b.disabled ? 'The Ṭīkā Nissaya of this part is not typed yet. Use the Ṭīkā button to read the Ṭīkā beside the text.' : ''; });
+      $$('layer').forEach(b => { b.classList.toggle('on', b.dataset.l === T.layer); b.disabled = b.dataset.l === 'T' && !hasTN && T.layer === 'A'; b.title = b.disabled ? 'The ' + TK() + ' Nissaya of this part is not typed yet. Use the ' + TK() + ' button to read the ' + TK() + ' beside the text.' : ''; });
       const last = S.hist[S.hist.length - 1], next = S.fwd[S.fwd.length - 1];
       $$('back').forEach(b => { b.hidden = V === 1 && !last; b.disabled = !last; b.innerHTML = '<span class="ar">←</span>' + (V === 3 ? '' : last ? ' Back to ' + placeName(last) : ' Back'); b.title = last ? 'Back to ' + placeName(last) : 'Nothing to go back to yet'; });
       $$('fwd').forEach(b => { b.disabled = !next; b.title = next ? 'Forward to ' + placeName(next) : 'Nothing to go forward to'; });
       $$('navgroup').forEach(g => g.hidden = S.mode !== 'reader' || (!last && !next));
       $$('layerbar').forEach(b => b.hidden = !hasTN && !last);
     }
-    function placeName(h) { const X = TEXTS[h.text]; const w = h.i != null ? X.words[h.i] : null; return (X.layer === 'A' ? 'Aṭṭhakathā' : 'Ṭīkā') + ' p. ' + X.pages[h.page] + (w ? ' · ' + w.roman : ''); }
+    function placeName(h) { const X = TEXTS[h.text]; const w = h.i != null ? X.words[h.i] : null; return (X.layer === 'A' ? 'Aṭṭhakathā' : ((TEXTS[X.att] || {}).tikaName || 'Ṭīkā')) + ' p. ' + X.pages[h.page] + (w ? ' · ' + w.roman : ''); }
 
     function go(i) {
       if (i < 0 || i >= T.pages.length || i === S.page) { syncControls(); return; }
@@ -439,7 +465,7 @@
       if (l === T.layer) return;
       const withTw = links().filter(x => x.t === 't' && x.tw && x.tw.length);
       if (l === 'T') {
-        const tn = TN(); if (!tn) { toast('The Ṭīkā Nissaya of this part is not typed yet. The Ṭīkā is shown beside the text.'); setPanel(V === 2 ? 'both' : 'tika', 'tika'); return; }
+        const tn = TN(); if (!tn) { toast('The ' + TK() + ' Nissaya of this part is not typed yet. The ' + TK() + ' is shown beside the text.'); setPanel(V === 2 ? 'both' : 'tika', 'tika'); return; }
         const l2 = nearest(withTw, x => T.words[x.a[0]].page);
         jump(tn.id, l2 ? l2.tw[0] : 0, l2 ? l2.tw : []);
       } else {
@@ -451,7 +477,7 @@
       const tn = TN();
       if (tn && l.tw) { jump(tn.id, l.tw[0], l.tw); return; }
       flash.tika = l.b; setPanel(V === 2 ? 'both' : 'tika', 'tika');
-      if (!tn) toast('The Ṭīkā Nissaya of this part is not typed yet: here is the Ṭīkā beside the text.');
+      if (!tn) toast('The ' + TK() + ' Nissaya of this part is not typed yet: here is the ' + TK() + ' beside the text.');
     }
     function showInMula(l) { flash.mula = l.b; setPanel(V === 2 ? 'both' : 'mula', 'mula'); }
     let panelShown = false;                                        // the panel glides to its word only when it first opens
@@ -462,11 +488,54 @@
     }
 
     /* ---------------- books ---------------- */
+    /* Msg 20 (Jansen): Search by Language + the round-4 tiles design + a row of flags under every section. */
+    const partLangs = id => { const X = TEXTS[id]; return X ? LANGS.map(l => l[0]).filter(c => c !== 'none' && has(X, c)) : []; };
+    const SAME_FLAG = { hi: 'हि', mr: 'म', ta: 'த' };              // three languages share India's flag: a small letter tells them apart
+    const flagT = c => '<span class="sh-fl" title="' + esc(LG[c][1] + ' · ' + LG[c][2]) + '"><img src="flags/' + LG[c][3] + '.svg" alt="' + esc(LG[c][1]) + '">' + (SAME_FLAG[c] ? '<b class="notr">' + SAME_FLAG[c] + '</b>' : '') + '</span>';
+    let shelfQ = '', langMenu = false;
     function renderBooks() {
       const el = $('books'); if (!el) return;
-      el.innerHTML = SHELF.map(c => '<div class="sh-coll"><div class="sh-h"><span class="coll-s">' + c.short + '</span>' + esc(c.name) + '</div>' +
-        c.suttas.map(s => ({ ...s, parts: s.parts.filter(p => (p.id && TEXTS[p.id]) || p.missing) })).filter(s => s.parts.length).map(s => '<div class="sh-sutta"><div class="sh-sn"><b>' + c.short + ' ' + s.n + '</b> ' + esc(s.name) + '<small class="my">' + esc(s.my) + '</small></div>' +
-          s.parts.map(p => '<button class="sh-part' + (p.id === S.text ? ' on' : '') + (p.id ? '' : ' na') + (p.missing ? ' missing' : '') + '"' + (p.id ? ' data-id="' + p.id + '"' : ' disabled') + (p.missing ? ' title="' + esc('This passage is in no transcript and no available book yet') + '"' : '') + '><span>' + esc(p.label) + '</span><small>' + esc(p.missing ? 'missing' : p.kind) + '</small></button>').join('') + '</div>').join('') + '</div>').join('');
+      const lf = LG[S.langFilter] ? S.langFilter : '';
+      const q = fold(shelfQ.trim()), qw = q ? q.split(/\s+/) : [];
+      const hit = (b, s, p) => !qw.length || qw.every(w => fold([b.short + ' ' + s.n, b.short + s.n, b.name, s.name, s.my, p.label].join(' ')).includes(w));
+      const shown = (b, s, p) => (p.missing || (p.id && TEXTS[p.id])) && (!lf || (p.id && partLangs(p.id).includes(lf))) && hit(b, s, p);
+      const curBook = SHELF.flatMap(pi => pi.books).find(b => b.vaggas.some(v => v.suttas.some(s => s.parts.some(p => p.id === S.text))));
+      const books = SHELF.map(pi => ({ ...pi, books: pi.books.filter(b => b.vaggas.some(v => v.suttas.some(s => s.parts.some(p => shown(b, s, p))))) }));
+      const allBooks = books.flatMap(pi => pi.books);
+      let book = allBooks.find(b => b.short === S.shelfBook) || allBooks.find(b => b === curBook) || allBooks[0];
+      const pit = books.find(pi => pi.books.includes(book));
+      S.shelfOpen = S.shelfOpen || {};
+      let h = '<div class="sh-lang"><div class="sh-lab">Search by Language</div><button type="button" class="sh-lbtn" aria-haspopup="listbox" aria-expanded="' + langMenu + '">' +
+        (lf ? flagT(lf) + '<span class="notr">' + esc(LG[lf][1]) + ' · ' + esc(LG[lf][2]) + '</span>' : '<span class="sh-globe">◍</span><span>All languages</span>') + '<i>▾</i></button>' +
+        (langMenu ? '<div class="sh-lmenu" role="listbox"><button type="button" data-lf=""' + (lf ? '' : ' class="on"') + '><span class="sh-globe">◍</span><span>All languages</span></button>' +
+          LANGS.map(l => '<button type="button" data-lf="' + l[0] + '"' + (l[0] === lf ? ' class="on"' : '') + '>' + flagT(l[0]) + '<span class="notr">' + esc(l[1]) + ' <small>' + esc(l[2]) + '</small></span></button>').join('') + '</div>' : '') + '</div>';
+      h += '<form class="pk-search sh-search" autocomplete="off"><input type="search" placeholder="Find a book or sutta…" aria-label="Find a book or sutta" value="' + esc(shelfQ) + '"><button type="submit" title="Search">⌕</button></form>';
+      if (!book) {
+        h += '<div class="pk-empty">' + esc(lf ? 'Nothing can be read in this language yet.' : 'Nothing found in our texts') + '</div>';
+      } else {
+        h += '<div class="pk-seg small">' + books.filter(pi => pi.books.length).map(pi => '<button type="button" data-pit="' + esc(pi.short) + '" class="' + (pi === pit ? 'on' : '') + '">' + esc(pi.name) + '</button>').join('') + '</div>';
+        h += '<div class="pk-tiles">' + pit.books.map(b => '<button type="button" class="pk-tile' + (b === book ? ' on' : '') + '" data-book="' + b.short + '"><span class="pk-chip big">' + b.short + '</span><span>' + esc(b.name) + '</span></button>').join('') + '</div>';
+        h += book.vaggas.map(v => {
+          const ss = v.suttas.map(s => ({ ...s, parts: s.parts.filter(p => shown(book, s, p)) })).filter(s => s.parts.length);
+          if (!ss.length) return '';
+          const open = q || lf ? true : (v.name in S.shelfOpen ? S.shelfOpen[v.name] : v.suttas.some(s => s.parts.some(p => p.id === S.text)) || book.vaggas.indexOf(v) === 0);
+          return '<details class="sh-vagga" data-v="' + esc(v.name) + '"' + (open ? ' open' : '') + '><summary>' + esc(v.name) + ' <small>' + esc(v.sub) + '</small></summary>' +
+            ss.map(s => '<div class="sh-sutta"><div class="sh-sn"><b>' + book.short + ' ' + s.n + '</b> ' + esc(s.name) + '<small class="my">' + esc(s.my) + '</small></div>' +
+              s.parts.map(p => '<button type="button" class="sh-part' + (p.id === S.text ? ' on' : '') + (p.id ? '' : ' na') + (p.missing ? ' missing' : '') + '"' + (p.id ? ' data-id="' + p.id + '"' : ' disabled') +
+                (p.missing ? ' title="' + esc('This passage is in no transcript and no available book yet') + '"' : '') + '><span>' + esc(p.label) + '</span>' +
+                (p.missing ? '<small>missing</small>' : '<span class="sh-flags">' + partLangs(p.id).map(flagT).join('') + '</span>') + '</button>').join('') + '</div>').join('') + '</details>';
+        }).join('');
+      }
+      el.innerHTML = h;
+      const lb = el.querySelector('.sh-lbtn');
+      lb.addEventListener('click', e => { e.stopPropagation(); langMenu = !langMenu; renderBooks(); });
+      el.querySelectorAll('[data-lf]').forEach(b => b.addEventListener('click', () => { S.langFilter = b.dataset.lf; langMenu = false; save(); renderBooks(); }));
+      const form = el.querySelector('.sh-search'), inp = form.querySelector('input');
+      form.addEventListener('submit', e => e.preventDefault());
+      inp.addEventListener('input', () => { shelfQ = inp.value; const pos = inp.selectionStart; renderBooks(); const i2 = $('books').querySelector('.sh-search input'); i2.focus(); try { i2.setSelectionRange(pos, pos); } catch (e) {} });
+      el.querySelectorAll('[data-pit]').forEach(b => b.addEventListener('click', () => { const pi = books.find(x => x.short === b.dataset.pit); if (pi && pi.books[0]) { S.shelfBook = pi.books[0].short; save(); renderBooks(); } }));
+      el.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => { S.shelfBook = b.dataset.book; save(); renderBooks(); }));
+      el.querySelectorAll('.sh-vagga').forEach(d => d.addEventListener('toggle', () => { if (!q && !lf) { S.shelfOpen[d.dataset.v] = d.open; save(); } }));
       el.querySelectorAll('.sh-part[data-id]').forEach(b => b.addEventListener('click', () => {
         if (b.dataset.id === S.text) { document.body.classList.remove('books-open'); if (S.mode !== 'reader') { S.mode = 'reader'; save(); render(); } return; }   // same text: back to it from a project page or the dictionary
         S.hist.push({ text: S.text, page: S.page, i: null }); S.fwd = [];
@@ -474,6 +543,7 @@
         save(); document.body.classList.remove('books-open'); render();
       }));
     }
+    document.addEventListener('click', e => { if (langMenu && !e.target.closest('.sh-lang')) { langMenu = false; renderBooks(); } });
 
     /* ---------------- reader ---------------- */
     function groupPage() {
@@ -507,7 +577,7 @@
        the transcript row where the note was typed (often an empty notes-only row after the last word of a paragraph). */
     const fAt = f => (f.about != null ? f.about : f.w);
     /* Msg 19 (Jansen, 22 Dec 2026): a footnote whose heading matches no word of the text is not put on a word; it
-       stands at the foot of its page, after all paragraphs, opening with "Additional note, not linked to the Pali text:" */
+       stands at the foot of its page, after all paragraphs, opening with "Remark:" (Msg 20) */
     const isFree = f => !!f.free;
     const isDoubt = w => !!(w && w.n && typeof w.n.more === 'string' && w.n.more.trim() === '?');   // the typists' "?": not sure of the reading
     function notesOf(w) {
@@ -516,7 +586,7 @@
       if (n.more && !isOtherWay(w) && !isDoubt(w)) r.push({ k: 'm' + w.i, kind: 'more', w });
       if (n.author) r.push({ k: 'a' + w.i, kind: 'author', w });
       (T.footnotes || []).filter(f => !isFree(f) && fAt(f) === w.i && f.page === w.page).forEach(f => r.push({ k: 'f' + f.id, kind: 'long', w, f }));
-      if (n.ai) r.push({ k: 'x' + w.i, kind: 'ai', w });
+      // AI notes ([AI: …]) are shown in the word's popup since Msg 21, in the reader's language (aiNote)
       return r;
     }
     // footnotes the book prints on this page about words on an earlier page
@@ -541,12 +611,14 @@
     const foldAlt = () => true;
     const altsOf = (w, X) => { X = X || T; const r = []; if (!w) return r; for (let j = w.i + 1; j < X.words.length && isAlt(X.words[j], X); j++) if (!X.words[j].drop) r.push(X.words[j]); return r; };
     const varsOf = w => (w && w.n && Array.isArray(w.n.var)) ? w.n.var : [];
-    const altMark = (w, X) => { if (isAlt(w, X)) return ''; const k = altsOf(w, X).length + varsOf(w).length; return k ? '<sup class="alt-ast" title="' + (k === 1 ? 'Another version: click the word' : k + ' other versions: click the word') + '">' + '*'.repeat(k) + '</sup>' : ''; };
+    const stars = k => k > 3 ? '*' + k : '*'.repeat(k);          // 22 Dec 2026: DNT0.1 word 11 has 12 versions; "************" was unreadable
+    const altMark = (w, X) => { if (isAlt(w, X)) return ''; const k = altsOf(w, X).length + varsOf(w).length; return k ? '<sup class="alt-ast" title="' + (k === 1 ? 'Another version: click the word' : k + ' other versions: click the word') + '">' + stars(k) + '</sup>' : ''; };
     /* Jansen, 22 Dec 2026 (Msg 18): a meaning the book abbreviates to its ending is shown whole. The typists' completion
        stands in round brackets, (ငါ)တို့သည်; AI's in square brackets, [AI: ငါ]တို့သည်; a meaning the book lacks, [AI: …].
        In the other languages ※ before the word's translation marks an AI completion (fills.py). */
     const aiFill = w => !!(w && (w.fill ? w.fill.by === 'ai' : w.cut));
-    const fillMark = w => aiFill(w) ? '<span class="fl-mark" title="The book prints only the ending of this meaning; AI completed it">※</span>' : '';
+    const fillMark = w => aiFill(w) ? '<span class="fl-mark" title="The book prints only the ending of this meaning; AI completed it">※</span>'
+      : (w && w.n && w.n.ins) ? '<span class="fl-mark" title="Retyped by AI from the printed book">※</span>' : '';   // Msg 21: words retyped from the scan
     function mmFull(w) {
       const F = w.fill, m = w.mm || '';
       if (!F) return (w.cut ? '<span class="cut" title="The book prints only the ending of this meaning">‥</span>' : '') + esc(m);
@@ -631,7 +703,7 @@
       return '<button class="topic tk" data-a="' + l.a[0] + '" title="Go to these words in the Aṭṭhakathā Nissaya">' + HOW(tp.how) + ' · <b>Aṭṭhakathā</b> <span class="' + pcls() + '">' + esc(l.a.map(i => pali(AW[i])).join(' ')) + (tp.what === 'passage' ? ' …' : '') + '</span></button>';
     }
 
-    const layerName = X => X.layer === 'T' ? 'Ṭīkā Nissaya' : 'Aṭṭhakathā Nissaya';
+    const layerName = X => X.layer === 'T' ? ((TEXTS[X.att] || {}).tikaName || 'Ṭīkā') + ' Nissaya' : 'Aṭṭhakathā Nissaya';
     function renderReader() {
       const tx = $('text'); if (!tx) return;
       linkMap();
@@ -742,7 +814,7 @@
         if (aw.page !== pageNo) who = '<span class="fn-on">Note on</span> <button class="go-page nw ' + pcls() + '" data-page="' + aw.page + '" data-i="' + aw.i + '" title="Go to this word">' + esc(pali(aw)) + ' <span class="fn-pg">(p. ' + aw.page + ')</span></button> ';
         else if (!bare(aw)) who = '<span class="nw ' + pcls() + '">' + esc(pali(aw)) + '</span> ';
         if (x.f.how === 'continued') how = '<div class="fn-how">Continues the note before.</div>';
-        if (x.free) { who = '<span class="fn-free">' + esc('Additional note, not linked to the Pali text:') + '</span> '; how = ''; }
+        if (x.free) { who = /^[\s{]*(မှတ်ချက်|အမှာ)/.test(x.f.mm || '') ? '' : '<span class="fn-free">' + esc('Remark:') + '</span> '; how = ''; }      // Msg 20 (2): "in a simple way: Remark: ..."; a note that is itself headed မှတ်ချက် / အမှာ (Remark) is not labelled twice
       }
       else if (x.kind === 'more') { mm = n.more; sec = 'm'; key = x.w.i; e = isAI() ? mEn(T, x.w) : ''; }
       // author's notes: section "a" since tr_sync (22 Dec 2026); older packs kept them in "m" when the word had no other note
@@ -767,17 +839,17 @@
       const L = A()[name], mark = name === 'mula' ? 'ml' : 'tk';
       const hit = new Set(flash[name]);
       const linked = {};
-      links().filter(l => l.t === (name === 'mula' ? 'm' : 't')).forEach(l => l.b.forEach(k => { linked[k] = linked[k] || l; }));
+      (name === 'dtd' ? A().dtd.links : links().filter(l => l.t === (name === 'mula' ? 'm' : 't'))).forEach(l => l.b.forEach(k => { linked[k] = linked[k] || l; }));
       const onPage = new Set(T.layer === 'A' ? T.words.filter(w => w.page === T.pages[S.page]).map(w => w.i) : []);
-      const wordNote = currentSettings().place === 'word' && S.lang !== 'none' ? '<div class="lg-not">' + esc((name === 'mula' ? 'The Mūla' : 'The Ṭīkā') + ' has no word-by-word translation; it is shown sentence by sentence.') + '</div>' : '';
+      const wordNote = currentSettings().place === 'word' && S.lang !== 'none' ? '<div class="lg-not">' + esc((name === 'mula' ? 'The Mūla' : name === 'dtd' ? 'The Ṭīkā' : 'The ' + TK()) + ' has no word-by-word translation; it is shown sentence by sentence.') + '</div>' : '';
       return wordNote + L.paras.map(p => '<div class="pw-p">' + (p.num ? '<span class="pw-n">¶ ' + p.num + '</span>' : '') + p.ss.map(s => {
         const words = s.ro.map((ro, j) => {
           const k = s.k + j, l = linked[k], x = lw(ro, s.my[j]);
           if (!l) return esc(x);
           const here = l.a.some(i => onPage.has(i));
-          return '<span class="pw-k ' + mark + (here ? ' here' : '') + (hit.has(k) ? ' flash' : '') + '" data-l="' + l.id + '" title="Click to find it in the nissaya">' + esc(x) + '</span>';
+          return '<span class="pw-k ' + mark + (here ? ' here' : '') + (hit.has(k) ? ' flash' : '') + '" data-' + (name === 'dtd' ? 'd' : 'l') + '="' + l.id + '" title="Click to find it in the nissaya">' + esc(x) + '</span>';
         }).join(' ');
-        const own = S.lang === 'mm' ? s.bm : (S.lang === 'en' && s.en) ? s.en : (((TRP(A()) || {})[name === 'mula' ? 'mu' : 't'] || {})[s.s] || '');
+        const own = S.lang === 'mm' ? s.bm : (S.lang === 'en' && s.en) ? s.en : (((TRP(A()) || {})[name === 'mula' ? 'mu' : name === 'dtd' ? 'd' : 't'] || {})[s.s] || '');
         const tr = own || (S.lang !== 'mm' ? s.en : ''), fb = !own && !!tr;     // Msg 19: a missing translation is grey English
         const P = showPP() ? '<div class="pw-pali ' + pcls().slice(2) + '">' + words + '</div>' : '';
         const Tt = S.lang === 'none' ? '' : '<div class="pw-en' + (S.lang === 'mm' ? ' my' : ' lg-' + S.lang) + '">' + (tr ? (S.lang === 'mm' ? esc(tr) : fb ? fbSpan(emph(tr)) : emph(tr)) : (s.bm ? fbSpan(esc(s.bm), true) : '')) + '</div>';
@@ -846,16 +918,19 @@
       flushPara();
       return '<div class="pn-nis">' + html + '</div></div>';
     }
-    const otherName = () => T.layer === 'T' ? 'Aṭṭhakathā' : 'Ṭīkā';
+    const pickD = () => !!(DTD() && S.tikaPick === 'dtd');      // the sidebar's second place shows Dhammapāla's Ṭīkā (Msg 21)
+    const otherName = () => T.layer === 'T' ? 'Aṭṭhakathā' : pickD() ? 'Ṭīkā' : TK();
     function panelHead(name, X) {
       const a = A();
       let title, key, swap = '';
       if (X) {
-        title = X.layer === 'T' ? 'Ṭīkā Nissaya' : 'Aṭṭhakathā Nissaya';
-        key = X.layer === 'T' ? '<span class="tk-key">marked</span> = explains a word of the Aṭṭhakathā; bold = on this page' : '<mark class="ml">marked</mark> = quotes the Mūla · <span class="tk-key">marked</span> = explained on this Ṭīkā page';
-        swap = '<button class="pn-swap" data-swap="1" title="Put the ' + title + ' in the main window and the ' + (X.layer === 'T' ? 'Aṭṭhakathā' : 'Ṭīkā') + ' Nissaya here">⇄ Swap with the main text</button>';
+        title = X.layer === 'T' ? TK() + ' Nissaya' : 'Aṭṭhakathā Nissaya';
+        key = X.layer === 'T' ? '<span class="tk-key">marked</span> = explains a word of the Aṭṭhakathā; bold = on this page' : '<mark class="ml">marked</mark> = quotes the Mūla · <span class="tk-key">marked</span> = explained on this ' + TK() + ' page';
+        swap = '<button class="pn-swap" data-swap="1" title="Put the ' + title + ' in the main window and the ' + (X.layer === 'T' ? 'Aṭṭhakathā' : TK()) + ' Nissaya here">⇄ Swap with the main text</button>';
+        if (X.layer === 'T' && DTD()) swap += '<button class="pn-swap" data-pick="dtd" title="Switch the sidebar to the other Ṭīkā">⇄ Ṭīkā · Ācariya Dhammapāla</button>';
       } else {
-        title = name === 'mula' ? 'Mūla' + (a.mula.sutta ? ' · <span class="' + pcls() + '">' + esc(lw(a.mula.sutta, a.mula.suttaMy)) + '</span>' : '') : 'Ṭīkā';
+        title = name === 'mula' ? 'Mūla' + (a.mula.sutta ? ' · <span class="' + pcls() + '">' + esc(lw(a.mula.sutta, a.mula.suttaMy)) + '</span>' : '') : name === 'dtd' ? 'Ṭīkā <small class="notr">· Ācariya Dhammapāla</small>' : TK();
+        if (name === 'dtd') swap = '<button class="pn-swap" data-pick="abh" title="Switch the sidebar to the other Ṭīkā">⇄ ' + TK() + ' Nissaya</button>';
         key = name === 'mula' ? '<mark class="ml">marked</mark> = quoted in the nissaya' : '<span class="tk-key">marked</span> = explains a word of the Aṭṭhakathā';
       }
       return '<div class="pn-h"><div class="pn-t"><b>' + title + '</b> <small>' + esc(X && (S.lang === 'mm' || !has(X, S.lang)) ? (showPP() ? 'Pali with Burmese' : 'Burmese') : langLabel()) + '</small>' + swap + '</div>' +
@@ -863,9 +938,10 @@
     }
     function section(name) {                                         // name: 'mula' or 'tika' (the second place: Ṭīkā, or the other nissaya)
       if (name === 'mula') return panelHead('mula') + '<div class="pn-sb">' + (A().mula.paras.length ? layerHtml('mula') : '<p class="pn-none">' + esc(A().mula.none || 'No Mūla for this part.') + '</p>') + '</div>';
+      if (pickD()) return panelHead('dtd') + '<div class="pn-sb">' + layerHtml('dtd') + '</div>';
       const X = T.layer === 'T' ? A() : TN();
       if (X) return panelHead('tika', X) + '<div class="pn-sb">' + nissayaHtml(X) + '</div>';
-      if (!A().tika.paras.length) return panelHead('tika') + '<div class="pn-sb"><p class="pn-none">The Ṭīkā of this section comes later: first the whole printed book in the Aṭṭhakathā, then its Ṭīkā.</p></div>';
+      if (!A().tika.paras.length) return panelHead('tika') + '<div class="pn-sb"><p class="pn-none">' + esc('The Ṭīkā of this section comes later: first the whole printed book in the Aṭṭhakathā, then its Ṭīkā.') + '</p></div>';
       return panelHead('tika') + '<div class="pn-sb">' + layerHtml('tika') + '</div>';
     }
     function renderPanel() {
@@ -884,7 +960,11 @@
       el.querySelector('.pn-x').onclick = () => setPanel(null);
       el.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { S.panel = b.dataset.tab; save(); syncControls(); renderPanel(); });
       el.querySelectorAll('[data-swap]').forEach(b => b.onclick = ev => { ev.stopPropagation(); S.panelFocus = 'tika'; switchLayer(T.layer === 'A' ? 'T' : 'A'); });
-      el.querySelectorAll('.pw-k').forEach(x => x.addEventListener('click', ev => {
+      el.querySelectorAll('[data-pick]').forEach(b => b.onclick = ev => { ev.stopPropagation(); S.tikaPick = b.dataset.pick; save(); syncControls(); renderPanel(); });
+      el.querySelectorAll('.pw-k[data-d]').forEach(x => x.addEventListener('click', ev => {   // Dhammapāla's Ṭīkā -> its Aṭṭhakathā words
+        ev.stopPropagation(); const l = A().dtd.links[+x.dataset.d]; jump(A().id, l.a[0], l.a, A().id !== T.id); if (narrow()) setPanel(null);
+      }));
+      el.querySelectorAll('.pw-k[data-l]').forEach(x => x.addEventListener('click', ev => {
         ev.stopPropagation();
         const l = links()[+x.dataset.l];
         if (T.layer === 'T' && l.t === 't' && l.tw) { jump(T.id, l.tw[0], l.tw, false); }
@@ -929,6 +1009,12 @@
       if (n.paren) notes.push('The book prints this word in brackets.');
       if (n.orig) notes.push(esc('Original book:') + ' <span class="my">' + esc(n.orig) + '</span>');            // Msg 19: a corrected spelling
       if (n.origPali) notes.push(esc('Original book (Pali):') + ' <span class="my">' + esc(n.origPali) + '</span>');
+      altsOf(w).forEach(x => {                                       // 22 Dec 2026: a second meaning (ဝါ / တစ်နည်း) shares this box; its own corrections show here too
+        const m = x.n || {};
+        if (m.orig && m.orig !== n.orig) notes.push(esc('Original book:') + ' <span class="my">' + esc(m.orig) + '</span>');
+        if (m.origPali && m.origPali !== n.origPali) notes.push(esc('Original book (Pali):') + ' <span class="my">' + esc(m.origPali) + '</span>');
+      });
+      [w].concat(altsOf(w)).forEach(x => { const h = aiNote(x); if (h) notes.push(h); });   // Msg 21: AI notes in the popup, in every language
       const nn = notesOf(w).concat(...altsOf(w).map(notesOf)).filter(x => noteNum[x.k]).map(x => noteNum[x.k]);
       if (nn.length) notes.push((nn.length === 1 ? 'Please read note {1} below the paragraph.' : 'Please read notes {1} below the paragraph.').replace('{1}', nn.join(', ')));
       const lp = [...new Set((T.footnotes || []).filter(f => (f.w === w.i || f.about === w.i) && f.page !== w.page).map(f => f.page))].sort((a, b) => a - b);
@@ -941,25 +1027,29 @@
       const btn = [];
       if (L.m) btn.push('<button class="look go-m" title="Open the Mūla in the sidebar, at this word">' + (narrow() ? 'Mūla Panel' : 'Mūla Sidebar') + '</button>');
       if (L.t && T.layer === 'A') btn.push(TN() && L.t.tw
-        ? '<button class="look go-ts" title="Open the Ṭīkā Nissaya in the sidebar, at its explanation; the text stays">' + (narrow() ? 'Ṭīkā Nissaya Panel' : 'Ṭīkā Nissaya Sidebar') + '</button><button class="look go-t" title="Read the Ṭīkā Nissaya in the main screen; Back returns here">Ṭīkā Nissaya Screen →</button>'
-        : '<button class="look go-t" title="Open the Ṭīkā in the sidebar, at its explanation">' + (narrow() ? 'Ṭīkā Panel' : 'Ṭīkā Sidebar') + '</button>');
+        ? '<button class="look go-ts" title="Open the ' + TK() + ' Nissaya in the sidebar, at its explanation; the text stays">' + TK() + (narrow() ? ' Nissaya Panel' : ' Nissaya Sidebar') + '</button><button class="look go-t" title="Read the ' + TK() + ' Nissaya in the main screen; Back returns here">' + TK() + ' Nissaya Screen →</button>'
+        : '<button class="look go-t" title="Open the ' + TK() + ' in the sidebar, at its explanation">' + TK() + (narrow() ? ' Panel' : ' Sidebar') + '</button>');
+      if (L.d && T.layer === 'A') btn.push('<button class="look go-d" title="Open Ācariya Dhammapāla’s Ṭīkā in the sidebar, at its explanation">' + (narrow() ? 'Ṭīkā Panel' : 'Ṭīkā Sidebar') + '</button>');   // Msg 21: DNTD like the Mūla
       if (L.t && T.layer === 'T') btn.push('<button class="look go-tp" title="Open the Aṭṭhakathā Nissaya in the sidebar, at this word">' + (narrow() ? 'Aṭṭhakathā Nissaya Panel' : 'Aṭṭhakathā Nissaya Sidebar') + '</button><button class="look go-a" title="Read the Aṭṭhakathā Nissaya in the main screen">← Aṭṭhakathā Nissaya Screen</button>');
       const rep = reportUnits(w).map(u => '<button class="look report" data-rep="' + u + '">Report a problem with this ' + u + '</button>').join('');
       pop.innerHTML = '<button class="x" aria-label="Close">×</button>' +
         '<div class="pp my">' + esc(w.pali) + '</div><div class="pr">' + esc(w.roman) + '</div>' + (S.script !== 'my' && S.script !== 'ro' ? '<div class="pr ' + pcls().slice(2) + '">' + esc(pali(w)) + '</div>' : '') +
         '<dl>' + (S.lang === 'mm' || !isAI() ? '<dt>Burmese</dt><dd class="my">' + (w.mm || w.fill ? (w.add ? '[AI: ' + esc(w.mm) + ']' : mmOf(w)) : '—') + '</dd>' : '') +     // Burmese only when Burmese is the reading language
-        (() => { if (!isAI()) return ''; const e = wEn(T, w); return '<dt>' + flag(S.lang) + ' ' + esc(langName(S.lang)) + '</dt><dd class="lg-' + S.lang + '">' + (e ? fillMark(w) + emph(e) : '<span class="missing">not yet translated</span>') + ' <small class="muted">(AI)</small></dd>'; })() +
+        (() => { if (!isAI()) return ''; const e = wEn(T, w); return '<dt>' + flag(S.lang) + ' ' + esc(langName(S.lang)) + '</dt><dd class="lg-' + S.lang + '">' + (e ? fillMark(w) + emph(e) + ' <small class="muted">(AI)</small>' : fbSpan(esc(w.mm || '—'), true)) + '</dd>' +
+            /* Msg 20 (Jansen's (1b)): where the nissaya gives a meaning shaped by its context, the translation follows the
+               nissaya and a more literal translation of the Pali word stands here */
+            (() => { const l = (TRL(T, S.lang).l || {})[w.i]; return l ? '<dt>More literal translation</dt><dd class="lg-' + S.lang + '">' + emph(l) + ' <small class="muted">(AI)</small></dd>' : ''; })(); })() +
         (() => {                                                       // a Ṭīkā quotation, split: buddhopītiādiṃ = buddhopi + iti + ādiṃ
           if (T.layer !== 'T' || !L.t || !L.t.q) return '';
           const word = L.t.q.split('+')[0], parts = [word, 'iti'].concat(L.t.ref ? ['ādiṃ'] : []);
-          return '<dt>Split</dt><dd><b>' + esc(parts.join(' + ')) + '</b>: the Ṭīkā quotes ' + (L.t.ref ? 'the Aṭṭhakathā words beginning with “' + esc(word) + '” and explains that passage.' : 'the Aṭṭhakathā word “' + esc(word) + '” and explains it.') + '</dd>';
+          return '<dt>Split</dt><dd><b>' + esc(parts.join(' + ')) + '</b>: the ' + TK() + ' quotes ' + (L.t.ref ? 'the Aṭṭhakathā words beginning with “' + esc(word) + '” and explains that passage.' : 'the Aṭṭhakathā word “' + esc(word) + '” and explains it.') + '</dd>';
         })() +
         (() => {                                                       // the other meanings (ဝါ) of this word, in the reader's language
           const al = isAlt(w) ? [] : altsOf(w), vs = varsOf(w); if (!al.length && !vs.length) return '';
           const one = a => S.lang === 'mm' || !isAI() ? '<span class="my">' + mmFull(a) + '</span>' : (wEn(T, a) ? fillMark(a) + emph(wEn(T, a)) : '<span class="my">' + mmFull(a) + '</span>');
           let k = 0;
-          return (al.length ? '<dt>Other meanings</dt><dd>' + al.map(a => '<span class="alt-ast">' + '*'.repeat(++k) + '</span> ' + one(a)).join('<br>') + '</dd>' : '') +
-            (vs.length ? '<dt>Other readings</dt><dd>' + vs.map(v => '<span class="alt-ast">' + '*'.repeat(++k) + '</span> <span class="' + pcls() + '">' + esc(S.script === 'my' && v.my ? v.my : (v.r || v)) + '</span>' + (v.src ? ' <small class="muted">' + esc('(' + v.src + ')') + '</small>' : '')).join('<br>') + '</dd>' : '');
+          return (al.length ? '<dt>Other meanings</dt><dd>' + al.map(a => '<span class="alt-ast">' + stars(++k) + '</span> ' + one(a)).join('<br>') + '</dd>' : '') +
+            (vs.length ? '<dt>Other readings</dt><dd>' + vs.map(v => '<span class="alt-ast">' + stars(++k) + '</span> <span class="' + pcls() + '">' + esc(S.script === 'my' && v.my ? v.my : (v.r || v)) + '</span>' + (v.src ? ' <small class="muted">' + esc('(' + v.src + ')') + '</small>' : '')).join('<br>') + '</dd>' : '');
         })() +
         (notes.length ? '<dt>About this word</dt><dd>' + notes.join('<br>') + '</dd>' : '') +
         '<dt>Where</dt><dd>p. ' + w.page + ' · ' + (P.num ? '¶ ' + P.num : 'paragraph') + ' · sentence ' + (w.sent + 1) + '</dd></dl>' + ai +
@@ -973,8 +1063,9 @@
       pop.querySelector('.x').onclick = hidePopup;
       const q = c => pop.querySelector(c);
       if (q('.go-m')) q('.go-m').onclick = () => { hidePopup(); showInMula(L.m); };
-      if (q('.go-t')) q('.go-t').onclick = () => { hidePopup(); openInTika(L.t); };
-      if (q('.go-ts')) q('.go-ts').onclick = () => { hidePopup(); flash.nis = L.t.tw; setPanel(V === 2 ? 'both' : 'tika', 'tika'); };
+      if (q('.go-t')) q('.go-t').onclick = () => { hidePopup(); S.tikaPick = 'abh'; openInTika(L.t); };
+      if (q('.go-d')) q('.go-d').onclick = () => { hidePopup(); S.tikaPick = 'dtd'; flash.dtd = L.d.b; panelShown = false; setPanel(V === 2 ? 'both' : 'tika', 'tika'); };
+      if (q('.go-ts')) q('.go-ts').onclick = () => { hidePopup(); S.tikaPick = 'abh'; flash.nis = L.t.tw; setPanel(V === 2 ? 'both' : 'tika', 'tika'); };
       if (q('.go-a')) q('.go-a').onclick = () => { hidePopup(); jump(A().id, L.t.a[0], L.t.a); };
       if (q('.go-tp')) q('.go-tp').onclick = () => { hidePopup(); flash.nis = L.t.a; setPanel(V === 2 ? 'both' : 'tika', 'tika'); };
       q('.dict').onclick = () => { S.mode = 'dict'; S.dictQ = w.roman; const dq = $('dict-q'); if (dq) dq.value = w.roman; save(); hidePopup(); document.body.classList.add('books-open'); render(); openEntry(keyOf(w)); };
