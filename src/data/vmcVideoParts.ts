@@ -24,14 +24,14 @@ export function partsToCome(n: number): string[] {
    Checked 21 Dec 2026 with F:/Projects/VMCweb/build/yt_caps.py: run it again after every upload and update this list.
    The table and the player's default subtitle language both follow it. */
 export const videoSubtitles: Record<string, string[]> = {
-  "nobGjfiWrIM": ["en", "my", "vi", "cs"],
-  "h3hPrk3Fqc8": ["en", "my", "vi", "cs"],
-  "xPD0gR5a9j0": ["en", "my", "vi", "cs"],
-  "7TprhqZZyKI": ["en", "my", "vi", "cs"],
-  "JaykCaC3kXU": ["en", "my", "vi"],
-  "BVYJ3uxZ46Y": ["en", "my", "vi"],
-  "xzeCNkMwW-c": ["en", "my", "vi"],
-  "EJKxVh9ly4E": ["en", "my", "vi"],
+  "nobGjfiWrIM": ["en", "my", "vi", "cs", "de", "ja", "it"],
+  "h3hPrk3Fqc8": ["en", "my", "vi", "cs", "de", "it"],
+  "xPD0gR5a9j0": ["en", "my", "vi", "cs", "de", "it"],
+  "7TprhqZZyKI": ["en", "my", "vi", "cs", "de", "it"],
+  "JaykCaC3kXU": ["en", "my", "vi", "cs", "de", "it"],
+  "BVYJ3uxZ46Y": ["en", "my", "vi", "cs", "de", "it"],
+  "xzeCNkMwW-c": ["en", "my", "vi", "cs", "de", "it"],
+  "EJKxVh9ly4E": ["en", "my", "vi", "cs", "de", "it"],
 };
 
 export const hasSubtitles = (videoId: string, lang: string) => !!videoSubtitles[videoId]?.includes(lang);
