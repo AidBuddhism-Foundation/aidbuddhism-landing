@@ -1016,6 +1016,21 @@ html:is(
   opacity: 0.75;
   font-size: 0.82em;
 }
+/* footer columns end at the same height: each column's list sits at the bottom (Jansen, 22 Dec 2026) */
+.hm-cols > div {
+  display: flex;
+  flex-direction: column;
+}
+.hm-cols > div:first-child > h4 {
+  margin-top: auto !important;
+  padding-top: 8px;
+}
+.hm-cols > div:first-child > .hm-facts {
+  margin-top: 0;
+}
+.hm-cols > div:nth-child(2) > ul {
+  margin-top: auto;
+}
 .hm-progs button {
   font: inherit;
   color: inherit;
