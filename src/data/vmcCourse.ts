@@ -928,20 +928,20 @@ export type VoicePart = { label: string; src: string };
 export type Reading = { src: string; voices: string };
 export const readings: Record<string, Record<number, Reading>> = {
  my: {
-  1: { src: "/vmc/audio/my/1.m4a", voices: "Thiha and Nilar" },
-  2: { src: "/vmc/audio/my/2.m4a", voices: "Thiha and Nilar" },
-  3: { src: "/vmc/audio/my/3.m4a", voices: "Thiha and Nilar" },
-  4: { src: "/vmc/audio/my/4.m4a", voices: "Thiha and Nilar" },
-  5: { src: "/vmc/audio/my/5.m4a", voices: "Thiha and Nilar" },
-  6: { src: "/vmc/audio/my/6.m4a", voices: "Thiha and Nilar" },
-  7: { src: "/vmc/audio/my/7.m4a", voices: "Thiha and Nilar" },
-  8: { src: "/vmc/audio/my/8.m4a", voices: "Thiha and Nilar" },
-  9: { src: "/vmc/audio/my/9.m4a", voices: "Thiha and Nilar" },
+  1: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/1.m4a", voices: "Thiha and Nilar" },
+  2: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/2.m4a", voices: "Thiha and Nilar" },
+  3: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/3.m4a", voices: "Thiha and Nilar" },
+  4: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/4.m4a", voices: "Thiha and Nilar" },
+  5: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/5.m4a", voices: "Thiha and Nilar" },
+  6: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/6.m4a", voices: "Thiha and Nilar" },
+  7: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/7.m4a", voices: "Thiha and Nilar" },
+  8: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/8.m4a", voices: "Thiha and Nilar" },
+  9: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/9.m4a", voices: "Thiha and Nilar" },
  },
  cs: {
-  2: { src: "/vmc/audio/cs/2.m4a", voices: "Antonín a Vlasta" },
-  3: { src: "/vmc/audio/cs/3.m4a", voices: "Antonín a Vlasta" },
-  4: { src: "/vmc/audio/cs/4.m4a", voices: "Antonín a Vlasta" },
+  2: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/cs/2.m4a", voices: "Antonín a Vlasta" },
+  3: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/cs/3.m4a", voices: "Antonín a Vlasta" },
+  4: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/cs/4.m4a", voices: "Antonín a Vlasta" },
  },
 };
 
@@ -950,105 +950,105 @@ export const voiceParts: Record<number, VoicePart[]> = {
  "1": [
   {
    "label": "Part A",
-   "src": "/vmc/audio/en/1A.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/1A.m4a"
   },
   {
    "label": "Part B",
-   "src": "/vmc/audio/en/1B.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/1B.m4a"
   }
  ],
  "2": [
   {
    "label": "Part A",
-   "src": "/vmc/audio/en/2A.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/2A.m4a"
   },
   {
    "label": "Part B",
-   "src": "/vmc/audio/en/2B.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/2B.m4a"
   }
  ],
  "3": [
   {
    "label": "Part A",
-   "src": "/vmc/audio/en/3A.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/3A.m4a"
   },
   {
    "label": "Part B",
-   "src": "/vmc/audio/en/3B.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/3B.m4a"
   },
   {
    "label": "Part C",
-   "src": "/vmc/audio/en/3C.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/3C.m4a"
   }
  ],
  "4": [
   {
    "label": "Part A",
-   "src": "/vmc/audio/en/4A.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/4A.m4a"
   }
  ],
  "5": [
   {
    "label": "Part A",
-   "src": "/vmc/audio/en/5A.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/5A.m4a"
   },
   {
    "label": "Part B",
-   "src": "/vmc/audio/en/5B.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/5B.m4a"
   }
  ],
  "6": [
   {
    "label": "Whole lecture",
-   "src": "/vmc/audio/en/6.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/6.m4a"
   }
  ],
  "7": [
   {
    "label": "Part A",
-   "src": "/vmc/audio/en/7A.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/7A.m4a"
   },
   {
    "label": "Part B",
-   "src": "/vmc/audio/en/7B.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/7B.m4a"
   }
  ],
  "8": [
   {
    "label": "Part A",
-   "src": "/vmc/audio/en/8A.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/8A.m4a"
   },
   {
    "label": "Part B",
-   "src": "/vmc/audio/en/8B.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/8B.m4a"
   },
   {
    "label": "Part C",
-   "src": "/vmc/audio/en/8C.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/8C.m4a"
   }
  ],
  "9": [
   {
    "label": "Part A",
-   "src": "/vmc/audio/en/9A.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/9A.m4a"
   },
   {
    "label": "Part B",
-   "src": "/vmc/audio/en/9B.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/9B.m4a"
   },
   {
    "label": "Part C",
-   "src": "/vmc/audio/en/9C.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/9C.m4a"
   }
  ],
  "10": [
   {
    "label": "Part A",
-   "src": "/vmc/audio/en/10A.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/10A.m4a"
   },
   {
    "label": "Part B",
-   "src": "/vmc/audio/en/10B.m4a"
+   "src": "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/en/10B.m4a"
   }
  ]
 }
