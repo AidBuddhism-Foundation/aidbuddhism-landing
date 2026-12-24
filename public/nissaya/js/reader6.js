@@ -133,7 +133,7 @@
       paraSet: {}, sel: null, dictQ: '', fs: 18, panel: null, hist: [], fwd: [],
       // Msg 26 (Jansen: "add them all"): the settings of the Set dialog; the defaults are the reader as it was
       rate: 1, voices: {}, myFont: '', lh: 'normal', marks: { ml: true, tl: true, fn: true, ai: true }, resume: true,
-      viTerms: 'namtong' };   // Msg 26b: Vietnamese reading of Pāḷi names and terms: 'namtong' | 'phothong' | 'off' (Jansen decides the default)
+      viTerms: 'namtong', hiVoice: '' };   // Msg 32: hiVoice = the Hindi voice for the Pāḷi words ('' = Madhur, then Swara, then the best). Msg 26b: Vietnamese reading of Pāḷi names and terms: 'namtong' | 'phothong' | 'off' (Jansen decides the default)
     let S;
     try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, DEF); }
     if (!localStorage.getItem(KEY)) { S.lang = S.want = deviceLang(); S.langSrc = 'device'; }   // first visit: the device's language (Msg 22); the welcome popup says so (Msg 23)
@@ -340,6 +340,7 @@
         if (e.key === 'Escape') { hidePopup(); if (S.panel && narrow()) setPanel(null); }
       });
       const q = $('dict-q'); if (q) { q.value = S.dictQ || ''; q.addEventListener('input', () => { S.dictQ = q.value; save(); renderDictResults(); }); }
+      const dsel = $('dict-lang'); if (dsel) dsel.addEventListener('change', () => { S.dictLang = dsel.value; openKey = null; save(); renderDictResults(); });   // Msg 32
       $$('font-dec').forEach(b => b.addEventListener('click', () => { S.fs = Math.max(14, S.fs - 1); save(); applyFs(); }));
       $$('font-inc').forEach(b => b.addEventListener('click', () => { S.fs = Math.min(26, S.fs + 1); save(); applyFs(); }));
       $$('panel-btn').forEach(b => b.addEventListener('click', () => {
@@ -461,11 +462,16 @@
       let h = '<h3>Colors</h3><div class="themes">' + THEMES.map(t => '<button type="button" data-th="' + t[0] + '"' + (t[0] === th ? ' class="on"' : '') + '><span class="sw sw-' + t[0] + '"><i></i><i></i><i></i></span><b>' + t[1] + '</b><small>' + t[2] + '</small></button>').join('') + '</div>';
       // A. read aloud
       const vs = S.lang === 'none' ? [] : voicesFor(S.lang), cur = (S.voices || {})[S.lang] || '', ln = langName(S.lang);
+      const PS = window.PaliSpeech, hvs = vs.length && S.lang !== 'hi' && PS && PS.usesHifihe && PS.usesHifihe(bcp(S.lang)) ? voicesFor('hi') : [];
       h += '<h3>Read aloud</h3><div class="st-grid">' +
         '<label class="st-row"><span class="st-l">' + esc('Voice for {1}'.replace('{1}', ln)) + '</span>' +
         (vs.length ? '<select data-st="voice" class="notr-opt">' + '<option value="">' + esc('Automatic (the best voice of this device)') + '</option>' +
           vs.map(v => '<option class="notr" value="' + esc(v.voiceURI || v.name) + '"' + ((v.voiceURI || v.name) === cur ? ' selected' : '') + '>' + esc(v.name + (v.lang ? ' · ' + v.lang : '')) + '</option>').join('') + '</select>'
           : '<select data-st="voice" disabled><option>' + esc((S.lang === 'none' ? 'Choose a text language to hear the translation read aloud.' : 'No voice for {1} on this device').replace('{1}', ln)) + '</option></select>') + '</label>' +
+        // Msg 32 (Jansen's answer (5) C): the Hindi voice that reads the Pāḷi words (Hifihe), for every language that uses it
+        (hvs.length ? '<label class="st-row"><span class="st-l">' + esc('Voice for Pāḷi words') + '</span><select data-st="hivoice" class="notr-opt"><option value="">' + esc('Automatic (the clearest Hindi voice of this device)') + '</option>' +
+          hvs.map(v => '<option class="notr" value="' + esc(v.voiceURI || v.name) + '"' + ((v.voiceURI || v.name) === (S.hiVoice || '') ? ' selected' : '') + '>' + esc(v.name + (v.lang ? ' · ' + v.lang : '')) + '</option>').join('') + '</select></label>' +
+          '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc('Pāḷi words are read by a Hindi voice, in a spelling made for Pāḷi.') + '</small></div>' : '') +
         '<div class="st-row"><span class="st-l">Speed</span><div class="st-seg" role="group" aria-label="Speed">' + RATES.map(r => '<button type="button" data-rate="' + r + '"' + (Math.abs((S.rate || 1) - r) < 0.01 ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '><span class="notr">' + r.toFixed(1) + '×</span></button>').join('') + '</div></div>' +
         (vs.length ? '<div class="st-row"><span class="st-l"></span><button type="button" class="st-btn" data-st="try">▶ Try the voice</button></div>' : '') +
         (!vs.length && S.lang !== 'none' ? '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc(RA_EDGE) + '</small></div>' : '') +
@@ -491,6 +497,7 @@
       box.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { localStorage.setItem(THKEY, b.dataset.th); applyTheme(); renderSetLC(); });
       const q = s => box.querySelector(s);
       const vSel = q('select[data-st="voice"]'); if (vSel && !vSel.disabled) vSel.onchange = () => { S.voices = Object.assign({}, S.voices, { [S.lang]: vSel.value }); if (!vSel.value) delete S.voices[S.lang]; save(); };
+      const hSel = q('select[data-st="hivoice"]'); if (hSel) hSel.onchange = () => { S.hiVoice = hSel.value || ''; save(); };   // Msg 32
       box.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => { S.rate = +b.dataset.rate; save(); renderSetLC(); });
       box.querySelectorAll('[data-vt]').forEach(b => b.onclick = () => { S.viTerms = b.dataset.vt; save(); renderSetLC(); const nb = box.querySelector('[data-vt="' + S.viTerms + '"]'); if (nb) nb.focus(); });
       if (q('[data-st="try"]')) q('[data-st="try"]').onclick = () => {
@@ -989,7 +996,8 @@
       tx.classList.add('interlinear');
       tx.querySelectorAll('.para').forEach(sec => sec.addEventListener('click', () => {
         if (S.scope !== 'paragraph' || pageWide()) return;
-        const id = +sec.dataset.p; if (S.sel !== id) { S.sel = id; save(); syncControls(); tx.querySelectorAll('.para').forEach(x => x.classList.toggle('sel', +x.dataset.p === id)); }
+        const id = +sec.dataset.p; if (S.sel !== id) { const was = currentSettings(); S.sel = id; save(); syncControls(); tx.querySelectorAll('.para').forEach(x => x.classList.toggle('sel', +x.dataset.p === id));
+          const now = currentSettings(); if (S.panel && (was.place !== now.place || was.order !== now.order)) renderPanel(); }   // Msg 32: the sidebar follows the setting of the paragraph now chosen
       }));
       // one click or tap: the word box with its choices; a second one on the same word within 350 ms: straight to the
       // first sidebar choice of that box (Jansen, 22 Dec 2026)
@@ -1103,10 +1111,19 @@
     }
     /* the reader's voice: the one chosen in Set for this language (S.voices), else the best one of the device */
     function readerVoice() { const uri = (S.voices || {})[S.lang], vs = voicesFor(S.lang); return (uri && vs.find(v => (v.voiceURI || v.name) === uri)) || bestVoice(S.lang); }
+    /* Msg 32 (Jansen's answer (5) C): the Hindi voice that reads the Pāḷi words: the one chosen in Set (S.hiVoice), else the
+       clearest one of the device as measured (build/review/msg31/speech_fixes.md): Microsoft Madhur, then Swara, then the best */
+    function hindiVoice() {
+      const vs = voicesFor('hi'); if (!vs.length) return null;
+      const uri = S.hiVoice, chosen = uri && vs.find(v => (v.voiceURI || v.name) === uri);
+      // Edge names them in Latin or in Devanagari, by the browser's language ("Microsoft मधुर Online (Natural) - Hindi (India)")
+      return chosen || vs.find(v => /Madhur|मधुर/i.test(v.name || '')) || vs.find(v => /Swara|स्वरा/i.test(v.name || '')) || bestVoice('hi');
+    }
     /* a voice for one part of PaliSpeech.plan(): its own language (exact region first), else the reader's voice */
     function partVoice(lang) {
       const l = String(lang || '').replace(/_/g, '-').toLowerCase(), base = l.split('-')[0] === 'mm' ? 'my' : l.split('-')[0];
       if (!base || base === bcp(S.lang)) return readerVoice();
+      if (base === 'hi') { const h = hindiVoice(); if (h) return h; }   // Msg 32: the Pāḷi words (Hifihe): the voice chosen in Set
       const vs = voicesFor(base); if (!vs.length) return readerVoice();
       const ex = l.includes('-') ? vs.filter(v => vLang(v) === l) : [];
       return ex[0] || bestVoice(base) || readerVoice();
@@ -1121,7 +1138,8 @@
       const P = window.PaliSpeech;
       if (P && typeof P.plan === 'function') {
         try { const r = P.plan(t, { lang: bcp(S.lang), pali: false, vocab: raVocab(), viTerms: S.viTerms || 'namtong' });
-          if (Array.isArray(r) && r.length) { const ok = r.filter(x => x && String(x.text || '').trim()).map(x => ({ text: String(x.text), lang: x.lang || null })); if (ok.length) return ok; } } catch (e) {}
+          // Msg 32: an empty plan means "nothing to say" (only punctuation): never fall back to the raw piece (")." was read as "dot")
+          if (Array.isArray(r)) return r.filter(x => x && String(x.text || '').trim()).map(x => ({ text: String(x.text), lang: x.lang || null })); } catch (e) {}
       }
       return [{ text: t, lang: null }];
     }
@@ -1173,18 +1191,21 @@
     function raSpeak() {
       if (!RA.on || RA.paused) return;
       if (RA.i >= RA.items.length) return raPageDone();
-      const parts = raSplit(RA.items[RA.i].t).flatMap(raPlan), gen = ++RA.gen; let j = 0;
+      const parts = raSplit(RA.items[RA.i].t).flatMap(raPlan), gen = ++RA.gen;
       raMark(true); raPaint();
-      const one = () => {
-        if (!RA.on || RA.paused || gen !== RA.gen) return;
-        if (j >= parts.length) { RA.i++; return raSpeak(); }
-        const pt = parts[j++], u = new window.SpeechSynthesisUtterance(pt.text), v = partVoice(pt.lang);
+      if (!parts.length) { RA.i++; return raSpeak(); }               // Msg 32: a piece of punctuation only says nothing
+      /* Msg 32 (Jansen: too long a pause between the English voice and Hifihe): all parts of the piece are given to the
+         voices at once; speechSynthesis plays them one after the other without waiting for our onend -> speak() round
+         trip. Measured in Edge (build/speech/pause_probe.py, build/review/msg31/speech_fixes.md): the gap between two
+         parts fell from about 300 ms to about 150 ms. The next piece still starts at the end of the last part. */
+      const next = () => { if (RA.on && !RA.paused && gen === RA.gen) { RA.i++; raSpeak(); } };
+      parts.forEach((pt, j) => {
+        const u = new window.SpeechSynthesisUtterance(pt.text), v = partVoice(pt.lang), last = j === parts.length - 1;
         u.lang = v ? v.lang : bcp(S.lang); if (v) u.voice = v; u.rate = S.rate || 1;
-        u.onend = () => { if (gen === RA.gen && RA.utt === u) one(); };
-        u.onerror = e => { if (gen === RA.gen && RA.utt === u && !/interrupted|cancel/.test((e && e.error) || '')) one(); };
+        u.onend = () => { if (last) next(); };
+        u.onerror = e => { if (last && !/interrupted|cancel/.test((e && e.error) || '')) next(); };
         RA.utt = u; window.speechSynthesis.speak(u);
-      };
-      one();
+      });
     }
     function raCancel() { RA.gen++; RA.utt = null; if (TTS()) try { window.speechSynthesis.cancel(); } catch (e) {} }
     function raWhenReady(fn, tries = 0) {                            // the part's translation file may still be loading
@@ -1403,19 +1424,30 @@
          never for a nissaya (the book's own text, nissayaBody). */
       /* Msg 24 (Jansen): the Mūla and the Purāṇaṭīkā follow "Translation after" like the nissayas: sentence = each Pali
          sentence with its translation; paragraph and page = the Pali of a paragraph, then its translation (these texts have
-         no printed pages here, so "page" goes by paragraph); word = sentence by sentence, with a line that says why. */
+         no printed pages here, so "page" goes by paragraph).
+         Msg 32 (Jansen, 24 Dec 2026: "I set word but it shows paragraphs or sentences"): word = the Pāḷi word by word, each
+         word in its own box that opens its meanings in the dictionary (the meanings the nissaya books give for the same
+         word); the AI translation follows each sentence. No nissaya of these texts exists (in the registry of typed nissayas), and an
+         AI meaning under each word would be an invented nissaya (README, strict rule), so the line at the top says so.
+         History and reasons: build/review/msg32/puranatika_sidebar.md. */
       const place = currentSettings().place, byPara = S.lang !== 'none' && (place === 'paragraph' || place === 'page');
+      const wordMode = place === 'word' && S.lang !== 'none';
       const bookName = name === 'mula' ? 'The Mūla' : name === 'dtd' ? 'The ' + MULATIKA : 'The ' + TK();
-      const wordNote = S.lang === 'none' ? '' : place === 'word' ? '<div class="lg-not">' + esc(bookName + ' has no word-by-word translation; it is shown sentence by sentence.') + '</div>'
+      const wordNote = S.lang === 'none' ? '' : wordMode ? '<div class="lg-not">' + esc(bookName + ' has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.') + '</div>'
         : place === 'page' ? '<div class="lg-not">' + esc(bookName + ' has no page breaks here; the translation follows each paragraph.') + '</div>' : '';
       const body = L.paras.map(p => {
         const one = s => {
         const words = s.ro.map((ro, j) => {
           const k = s.k + j, l = linked[k], x = lw(ro, s.my[j]);
-          if (!l && k in unf) return '<span class="pw-k uf ' + mark + '" data-u="' + name + ':' + unf[k] + '" title="' + esc(unfoundText(L.unfound[unf[k]], name === 'mula' ? 'Mūla' : name === 'dtd' ? MULATIKA : TK())) + '">' + esc(x) + '</span>';
-          if (!l) return esc(x);
-          const here = l.a.some(i => onPage.has(i));
-          return '<span class="pw-k ' + mark + (here ? ' here' : '') + (hit.has(k) ? ' flash' : '') + '" data-' + (name === 'dtd' ? 'd' : 'l') + '="' + l.id + '" title="Click to find it in the nissaya">' + esc(x) + '</span>';
+          let h;
+          if (!l && k in unf) h = '<span class="pw-k uf ' + mark + '" data-u="' + name + ':' + unf[k] + '" title="' + esc(unfoundText(L.unfound[unf[k]], name === 'mula' ? 'Mūla' : name === 'dtd' ? MULATIKA : TK())) + '">' + esc(x) + '</span>';
+          else if (!l) h = hit.has(k) ? '<span class="pw-fl flash">' + esc(x) + '</span>' : esc(x);     // Msg 32: a place opened from the dictionary
+          else {
+            const here = l.a.some(i => onPage.has(i));
+            h = '<span class="pw-k ' + mark + (here ? ' here' : '') + (hit.has(k) ? ' flash' : '') + '" data-' + (name === 'dtd' ? 'd' : 'l') + '="' + l.id + '" title="Click to find it in the nissaya">' + esc(x) + '</span>';
+          }
+          // Msg 32: word mode = one box per Pāḷi word; a click opens its meanings in the dictionary (a marked word still jumps)
+          return wordMode ? '<span class="pw-wd" data-dk="' + keyRo(ro) + '" title="Click for its meanings in the dictionary">' + h + '</span>' : h;
         }).join(' ');
         const own = S.lang === 'mm' ? s.bm : (S.lang === 'en' && s.en) ? s.en : (((TRP(A()) || {})[name === 'mula' ? 'mu' : name === 'dtd' ? 'd' : 't'] || {})[s.s] || '');
         const tr = own || (S.lang !== 'mm' ? s.en : ''), fb = !own && !!tr;     // Msg 19: a missing translation is grey English
@@ -1570,11 +1602,15 @@
         if (narrow()) setPanel(null);
       }));
       const box = el.querySelector('.pn-b'), sec2 = el.querySelector('[data-sec="tika"]');
-      const tgt = el.querySelector('.pw-k.flash, .pw-w.flash') || (V === 2 && S.panelFocus === 'tika' && sec2 ? (sec2.querySelector('.here') || sec2) : null) || el.querySelector('.here');
+      el.querySelectorAll('.pw-wd[data-dk]').forEach(x => x.addEventListener('click', ev => {   // Msg 32: word mode of the Mūla / Purāṇaṭīkā
+        if (ev.target.closest('.pw-k')) return;
+        ev.stopPropagation(); showDictCard(x.dataset.dk, x);
+      }));
+      const tgt = el.querySelector('.pw-k.flash, .pw-w.flash, .pw-fl.flash') || (V === 2 && S.panelFocus === 'tika' && sec2 ? (sec2.querySelector('.here') || sec2) : null) || el.querySelector('.here');
       if (tgt && box) { const glide = !panelShown; setTimeout(() => scrollInto(tgt, box, glide), 40); }
       panelShown = true;
-      setTimeout(() => el.querySelectorAll('.pw-k.flash, .pw-w.flash').forEach(x => x.classList.remove('flash')), 2800);
-      flash.mula = []; flash.tika = []; flash.nis = [];
+      setTimeout(() => el.querySelectorAll('.pw-k.flash, .pw-w.flash, .pw-fl.flash').forEach(x => x.classList.remove('flash')), 2800);
+      flash.mula = []; flash.tika = []; flash.nis = []; flash.dtd = [];
     }
 
     /* ---------------- word popup ---------------- */
@@ -1660,10 +1696,10 @@
       if (q('.go-ts')) q('.go-ts').onclick = () => { hidePopup(); S.tikaPick = 'abh'; useTN(L.t); flash.nis = L.t.tw; setPanel(V === 2 ? 'both' : 'tika', 'tika'); };
       if (q('.go-a')) q('.go-a').onclick = () => { hidePopup(); jump(A().id, L.t.a[0], L.t.a); };
       if (q('.go-tp')) q('.go-tp').onclick = () => { hidePopup(); flash.nis = L.t.a; setPanel(V === 2 ? 'both' : 'tika', 'tika'); };
-      q('.dict').onclick = () => { S.mode = 'dict'; S.dictQ = w.roman; const dq = $('dict-q'); if (dq) dq.value = w.roman; save(); hidePopup(); document.body.classList.add('books-open'); render(); openEntry(keyOf(w)); };
+      q('.dict').onclick = () => { S.mode = 'dict'; S.dictLang = 'pali'; S.dictQ = w.roman; const dq = $('dict-q'); if (dq) dq.value = w.roman; save(); hidePopup(); document.body.classList.add('books-open'); render(); openEntry(keyOf(w)); };
       pop.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => { hidePopup(); reportOn(b.dataset.rep, w); });
     }
-    function hidePopup() { const p = $('popup'); if (p) p.classList.remove('show'); }
+    function hidePopup() { const p = $('popup'); if (p) { p.classList.remove('show'); p.dataset.dk = ''; } }
     function showSentCard(sid, anchor) {
       const pop = $('popup'); if (!pop) return;
       const ws = sentWords(sid), st = T.sentences[sid];
@@ -1695,52 +1731,233 @@
     function reportOn(unit, w) { const a = aboutOf(unit, w); openFeedback(a.tag, a.quote); }
 
     /* ---------------- dictionary ---------------- */
+    /* Msg 32 (Jansen, 24 Dec 2026). (a) A language selector above the search box: a search runs in ONE language (Pāḷi,
+       Burmese or a translation language), so "man" no longer brings Pāḷi and English words together. (b, c) The dictionary
+       covers every layer: the Pāḷi words of the Aṭṭhakathā and Abhinavaṭīkā nissayas with the book's Burmese meaning and
+       its translations; the Pāḷi words of the Mūla, the Purāṇaṭīkā and an Abhinavaṭīkā without its nissaya with their
+       places; and, in Burmese or a translation language, every sentence and note translation of all layers. Until Msg 32
+       it held only the nissaya words with their Burmese meaning and the English inline in the base data (509 of 85,401
+       words), so "red", "blue", "lotus" were not found though they occur. The translations of one language are loaded
+       when that language is chosen (the reader's own files data/<part>.<lang>.js). Measured: review/msg32/dict_measure.py. */
+    // the results and the entry are outside ui.js's reach (they hold Pāḷi and translations), so their few interface words are translated here
+    const uiT = x => (window.NissayaUI && window.NissayaUI.tr && window.NissayaUI.tr(x)) || x;
     const keyOf = w => fold(w.roman).replace(/[^a-z]/g, '');
-    let DICT = null;
+    const keyRo = ro => fold(ro).replace(/[^a-z]/g, '');
+    const PUNCT = /[‘’“”"'.,;:?!–—()[\]{}။၊]/g;
+    let DICT = null, DMAP = null;
+    const dLayer = (t, nm) => nm === 'mula' ? 'Mūla' : nm === 'dtd' ? MULATIKA : ((TEXTS[t] || {}).tikaName || MULATIKA);
+    const hasTNof = id => Object.values(TEXTS).some(x => x.layer === 'T' && x.att === id);
     function buildDict() {
       const m = new Map();
+      const get = (k, roman, pali) => { if (!m.has(k)) m.set(k, { key: k, pali, roman, gl: new Map(), lr: [], n: 0 }); return m.get(k); };
       Object.values(TEXTS).forEach(t => (t.words || []).forEach(w => {
         const k = keyOf(w); if (!k || !w.mm) return;
-        if (!m.has(k)) m.set(k, { key: k, pali: w.pali, roman: w.roman, gl: new Map(), n: 0 });
-        const e = m.get(k); e.n++;
-        if (!e.gl.has(w.mm)) e.gl.set(w.mm, { mm: w.mm, en: w.en, refs: [] });
-        const g = e.gl.get(w.mm); if (!g.en && w.en) g.en = w.en; g.refs.push({ t: t.id, i: w.i, page: w.page });
+        const e = get(k, w.roman, w.pali); e.n++;
+        if (!e.gl.has(w.mm)) e.gl.set(w.mm, { mm: w.mm, refs: [] });
+        e.gl.get(w.mm).refs.push({ t: t.id, i: w.i, page: w.page });
       }));
-      DICT = Array.from(m.values());
+      Object.values(TEXTS).filter(t => t.layer === 'A').forEach(t => ['mula', 'dtd', 'tika'].forEach(nm => {
+        if (nm === 'tika' && hasTNof(t.id)) return;               // its words are in the Abhinavaṭīkā Nissaya
+        ((t[nm] || {}).paras || []).forEach(p => p.ss.forEach(s => s.ro.forEach((ro, j) => {
+          const k = keyRo(ro); if (!k) return;
+          const e = get(k, ro.replace(PUNCT, ''), String(s.my[j] || ro).replace(PUNCT, '')); e.n++;
+          e.lr.push({ t: t.id, nm, s: s.s, k: s.k + j, num: p.num });
+        })));
+      }));
+      DICT = Array.from(m.values()); DMAP = m;
     }
-    function search(q) {
-      if (!DICT) buildDict();
-      q = q.trim(); if (!q) return [];
-      const fq = fold(q).replace(/[^a-zက-႟ ]/g, ''), res = [];
-      DICT.forEach(e => {
-        let sc = 0; const fr = fold(e.roman);
-        if (fq && fr.replace(/[^a-z]/g, '') === fq.replace(/ /g, '')) sc = 100; else if (fq && fr.startsWith(fq)) sc = 80; else if (fq && fr.includes(fq)) sc = 60; else if (e.pali.includes(q)) sc = 70;
-        else for (const g of e.gl.values()) { if (g.mm.includes(q)) { sc = 40; break; } if (g.en && fq.length > 1 && fold(g.en).includes(fq)) { sc = 35; break; } }
-        if (sc) res.push([sc - e.roman.length / 100, e]);
+    const dictEntry = k => { if (!DICT) buildDict(); return DMAP.get(k); };
+    const TRX = (t, l) => ((window.NISSAYA_TR || {})[t] || {})[l] || {};
+    const trWord = (t, i, l) => { const w = TEXTS[t].words[i]; return (l === 'en' && w.en) ? w.en : (TRX(t, l).w || {})[i] || ''; };
+    // the languages the dictionary can search: Pāḷi, Burmese, and every language some part is translated into
+    function dictLangs() {
+      const have = new Set();
+      Object.values(TEXTS).forEach(t => { (t.langs || []).forEach(l => have.add(l)); if ((t.words || []).some(w => w.en) || (t.sentences || []).some(s => s.en)) have.add('en'); });
+      return ['pali', 'mm'].concat(LANGS.map(x => x[0]).filter(l => l !== 'mm' && have.has(l)));
+    }
+    const dl = () => dictLangs().includes(S.dictLang) ? S.dictLang : 'pali';
+    const dlName = l => l === 'pali' ? 'Pāḷi' : langName(l);
+    const partsIn = l => Object.values(TEXTS).filter(X => X.tr && (X.langs || []).includes(l));
+    const DLD = new Set();                                        // translation files the dictionary asked for that have answered
+    const dictReady = l => l === 'pali' || l === 'mm' || partsIn(l).every(X => TRX(X.id, l).w || DLD.has(l + '|' + X.id));
+    const DWAIT = {};                                             // per language: what to do once all its files have answered
+    function dictLoad(l, done) {                                  // every translation file of language l, once
+      if (dictReady(l)) return done && done();
+      if (done) (DWAIT[l] = DWAIT[l] || []).push(done);
+      partsIn(l).filter(X => !TRX(X.id, l).w && !DLD.has(l + '|' + X.id)).forEach(X => {
+        const id = 'dtr-' + X.id + '-' + l; if (document.getElementById(id)) return;   // already on its way
+        const fin = () => { DLD.add(l + '|' + X.id); if (dictReady(l)) { const w = DWAIT[l] || []; DWAIT[l] = []; w.forEach(f => f()); } };
+        const sc = document.createElement('script'); sc.id = id; sc.src = 'data/' + X.tr + '.' + l + '.js'; sc.onload = fin; sc.onerror = fin; document.head.appendChild(sc);
       });
-      return res.sort((a, b) => b[0] - a[0]).slice(0, 80).map(x => x[1]);
     }
-    let openKey = null;
+    const DTR = {};                                               // per language: every entry's translated meanings, made once
+    function entryTr(l) {
+      if (DTR[l]) return DTR[l];
+      if (!DICT) buildDict();
+      const out = new Map();
+      DICT.forEach(e => e.gl.forEach(g => g.refs.forEach(r => { const x = trWord(r.t, r.i, l); if (!x) return; if (!out.has(e)) out.set(e, new Set()); out.get(e).add(x); })));
+      if (dictReady(l)) DTR[l] = out;
+      return out;
+    }
+    const noSpace = l => ['mm', 'ja', 'th', 'km'].includes(l);
+    const rxEsc = q => q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    function matcher(q, l) {                                      // a word (or the start of a word) of the chosen language
+      const lq = q.toLowerCase();
+      if (noSpace(l)) return x => { const t = String(x).toLowerCase(); return t === lq ? 100 : t.includes(lq) ? 60 : 0; };
+      const whole = new RegExp('(^|[^\\p{L}\\p{M}])' + rxEsc(lq) + '(?![\\p{L}\\p{M}])', 'u'), start = new RegExp('(^|[^\\p{L}\\p{M}])' + rxEsc(lq), 'u');
+      return x => { const t = String(x).toLowerCase(); return t === lq ? 100 : whole.test(t) ? 80 : start.test(t) ? 55 : 0; };
+    }
+    // every sentence and note of language l: [text, place label, go()]
+    function dictSentences(l) {
+      const out = [];
+      Object.values(TEXTS).forEach(X => {
+        const P = TRX(X.id, l), short = X.short.split(' ').slice(0, 2).join(' ');
+        if (l !== 'mm') (X.sentences || []).forEach(st => {
+          const t = (l === 'en' && st.en) || (P.s || {})[st.id]; if (!t) return;
+          const w = X.words.find(w => w.sent === st.id); if (!w) return;
+          out.push([t, short + ' · p. ' + w.page, { t: X.id, i: w.i, ws: X.words.filter(v => v.sent === st.id).map(v => v.i) }]);
+        });
+        (X.footnotes || []).forEach(f => {
+          const t = l === 'mm' ? f.mm : (P.f || {})[f.k]; if (!t || f.w == null || !X.words[f.w]) return;
+          out.push([t, short + ' · p. ' + f.page + ' · note', { t: X.id, i: f.w, ws: [f.w] }]);
+        });
+        if (X.layer !== 'A') return;
+        ['mula', 'dtd', 'tika'].forEach(nm => {
+          if (nm === 'tika' && hasTNof(X.id)) return;
+          const sec = nm === 'mula' ? 'mu' : nm === 'dtd' ? 'd' : 't';
+          ((X[nm] || {}).paras || []).forEach(p => p.ss.forEach(s => {
+            const t = l === 'mm' ? s.bm : ((l === 'en' && s.en) || (P[sec] || {})[s.s]); if (!t) return;
+            out.push([t, dLayer(X.id, nm) + ' · ' + short + (p.num ? ' · ¶ ' + p.num : ''), { t: X.id, nm, ks: s.ro.map((_, j) => s.k + j) }]);
+          }));
+        });
+      });
+      return out;
+    }
+    const DSENT = {};
+    function search(q, l) {
+      if (!DICT) buildDict();
+      q = q.trim(); if (!q) return { e: [], s: [] };
+      const res = [];
+      if (l === 'pali') {
+        const fq = fold(q).replace(/[^a-z]/g, '');
+        DICT.forEach(e => {
+          let sc = 0; const fr = e.key;
+          if (fq && fr === fq) sc = 100; else if (fq && fr.startsWith(fq)) sc = 80; else if (fq && fr.includes(fq)) sc = 60; else if (/[က-႟]/.test(q) && String(e.pali).includes(q)) sc = 70;
+          if (sc) res.push([sc - e.roman.length / 100, e]);
+        });
+        return { e: res.sort((a, b) => b[0] - a[0]).slice(0, 80).map(x => x[1]), s: [] };
+      }
+      const mt = matcher(q, l);
+      if (l === 'mm') DICT.forEach(e => { let sc = 0; e.gl.forEach(g => { sc = Math.max(sc, mt(g.mm)); }); if (sc) res.push([sc - e.roman.length / 100, e]); });
+      else entryTr(l).forEach((set, e) => { let sc = 0; set.forEach(x => { sc = Math.max(sc, mt(x)); }); if (sc) res.push([sc - e.roman.length / 100 + Math.min(e.n, 50) / 100, e]); });
+      if (!DSENT[l] || !dictReady(l)) DSENT[l] = dictSentences(l);
+      const sh = DSENT[l].filter(x => mt(x[0]));
+      return { e: res.sort((a, b) => b[0] - a[0]).slice(0, 80).map(x => x[1]), s: sh };
+    }
+    let openKey = null, DHITS = [];
+    function paintDictLang() {
+      const sel = $('dict-lang'), l = dl();
+      if (sel) {
+        const want = dictLangs().map(c => '<option value="' + c + '">' + esc(dlName(c)) + '</option>').join('');
+        if (sel.dataset.opts !== want) { sel.innerHTML = want; sel.dataset.opts = want; }
+        sel.value = l;
+      }
+      const q = $('dict-q'); if (q) q.placeholder = 'Type a word in {1}…'.replace('{1}', dlName(l));
+    }
+    const snip = (t, q, l) => {                                    // the part of a long sentence around the word found
+      const i = String(t).toLowerCase().indexOf(q.toLowerCase()); if (t.length <= 160 || i < 0) return t.length > 160 ? t.slice(0, 157) + '…' : t;
+      const a = Math.max(0, i - 70); return (a ? '…' : '') + t.slice(a, a + 160) + (a + 160 < t.length ? '…' : '');
+    };
     function renderDictResults() {
       const el = $('dict-results'); if (!el) return;
-      const r = search(S.dictQ || '');
-      if (!S.dictQ) el.innerHTML = '<div class="dhint">Type a Pāḷi word (Roman or Myanmar letters, diacritics optional), a Burmese word, or an English word.<br><br>Try: <a data-q="disa">disā</a> · <a data-q="bhikkhu">bhikkhū</a> · <a data-q="ရဟန်း">ရဟန်း</a> · <a data-q="world">world</a></div>';
-      else if (!r.length) el.innerHTML = '<div class="dhint">Nothing found for “' + esc(S.dictQ) + '”.</div>';
-      else el.innerHTML = '<div class="dcount">' + r.length + (r.length === 80 ? '+' : '') + ' entries</div>' + r.map(e => '<div class="dres' + (e.key === openKey ? ' on' : '') + '" data-k="' + e.key + '"><span class="' + pcls() + '">' + esc(lw(e.roman, e.pali)) + '</span><span class="dsub">' + esc(S.script === 'ro' ? e.pali : e.roman) + '</span><span class="dgl my">' + esc(Array.from(e.gl.values())[0].mm) + '</span></div>').join('');
+      paintDictLang();
+      const l = dl(), q = S.dictQ || '';
+      const tryQ = { pali: ['disā', 'bhikkhū', 'paduma', 'ရဟန်း'], mm: ['ရဟန်း', 'ကြာ'], en: ['lotus', 'red', 'world'], vi: ['hoa sen', 'thế gian'] }[l] || [];
+      if (!q) {
+        const parts = partsIn(l).length, all = Object.values(TEXTS).filter(X => X.layer === 'A' || X.layer === 'T').length;
+        el.innerHTML = '<div class="dhint">' + (l === 'pali' ? esc(uiT('Type a Pāḷi word in Roman or Myanmar letters; diacritics are optional.')) + '<br>' + esc(uiT('It covers the Pāḷi words of the Mūla, the Aṭṭhakathā, the Abhinavaṭīkā and the Purāṇaṭīkā.'))
+          : esc(uiT('Searches the {1} meanings of the Pāḷi words and the translations of the sentences and notes.'.replace('{1}', dlName(l)))) +
+            (l !== 'mm' && parts < all ? '<br>' + esc(uiT('{1}: {2} of {3} parts are translated.'.replace('{1}', dlName(l)).replace('{2}', parts).replace('{3}', all))) : '')) +
+          (tryQ.length ? '<br><br>' + esc(uiT('Try:')) + ' ' + tryQ.map(x => '<a data-q="' + esc(x) + '">' + esc(x) + '</a>').join(' · ') : '') + '</div>';
+      } else if (!dictReady(l)) {
+        el.innerHTML = '<div class="dhint">' + esc(uiT('Loading the {1} translations…'.replace('{1}', dlName(l)))) + '</div>';
+        dictLoad(l, () => { if (S.mode === 'dict' && dl() === l) renderDictResults(); });
+      } else {
+        const r = search(q, l); DHITS = r.s;
+        const glOf = e => {
+          if (l === 'mm') { const mt = matcher(q, l), g = Array.from(e.gl.values()).sort((a, b) => mt(b.mm) - mt(a.mm))[0]; if (g) return '<span class="dgl my">' + esc(g.mm) + '</span>'; }
+          if (l === 'pali' || l === 'mm') { const g = Array.from(e.gl.values())[0]; return g ? '<span class="dgl my">' + esc(g.mm) + '</span>' : '<span class="dgl">' + esc(Array.from(new Set(e.lr.map(x => dLayer(x.t, x.nm)))).join(' · ')) + '</span>'; }
+          const set = entryTr(l).get(e), mt = matcher(q, l), best = set ? Array.from(set).sort((a, b) => mt(b) - mt(a))[0] : '';
+          return '<span class="dgl lg-' + l + '">' + esc(best || '') + '</span>';
+        };
+        el.innerHTML = (!r.e.length && !r.s.length ? '<div class="dhint">' + esc(uiT('Nothing found for “{1}” in {2}.'.replace('{1}', q).replace('{2}', dlName(l)))) + '</div>' : '') +
+          (r.e.length ? '<div class="dcount">' + esc(uiT('Pāḷi words: {1}'.replace('{1}', r.e.length + (r.e.length === 80 ? '+' : '')))) + '</div>' : '') +
+          r.e.map(e => '<div class="dres' + (e.key === openKey ? ' on' : '') + '" data-k="' + e.key + '"><span class="' + pcls() + '">' + esc(lw(e.roman, e.pali)) + '</span><span class="dsub">' + esc(S.script === 'ro' ? e.pali : e.roman) + '</span>' + glOf(e) + '</div>').join('') +
+          (r.s.length ? '<div class="dcount">' + esc(uiT('In sentences and notes: {1}'.replace('{1}', r.s.length))) + '</div>' +
+            r.s.slice(0, 150).map((x, j) => '<div class="dsent" data-h="' + j + '"><span class="dst ' + (l === 'mm' ? 'my' : 'lg-' + l) + '">' + emph(snip(x[0], q, l)) + '</span><span class="dsub">' + esc(x[1]) + '</span></div>').join('') : '');
+      }
       el.querySelectorAll('[data-q]').forEach(a => a.addEventListener('click', () => { S.dictQ = a.dataset.q; const q = $('dict-q'); if (q) q.value = S.dictQ; save(); renderDictResults(); }));
       el.querySelectorAll('.dres').forEach(d => d.addEventListener('click', () => { openEntry(d.dataset.k); if (narrow()) phoneSheet(null); }));   // phone: show the entry
-      if (!openKey && r.length) openEntry(r[0].key);
+      el.querySelectorAll('.dsent').forEach(d => d.addEventListener('click', () => { const h = DHITS[+d.dataset.h]; if (h) dictGo(h[2]); }));
+      const first = el.querySelector('.dres');
+      if (q && !openKey && first) openEntry(first.dataset.k);
     }
+    // open a place found in the dictionary: a nissaya word or sentence in the main text, a Mūla / Purāṇaṭīkā sentence in the sidebar
+    function dictGo(g) {
+      if (g.nm == null) { jump(g.t, g.i, g.ws); return; }
+      const X = TEXTS[g.t]; if (!X) return;
+      const ls = g.nm === 'dtd' ? ((X.dtd || {}).links || []) : (X.links || []).filter(l => l.t === (g.nm === 'mula' ? 'm' : 't'));
+      const L = ls.find(l => l.b.some(k => g.ks.includes(k)));
+      if (L) jump(X.id, L.a[0], L.a);
+      else { S.hist.push({ text: S.text, page: S.page, i: lastWord }); S.text = X.id; T = X; S.mode = 'reader'; S.page = 0; S.paraSet = {}; document.body.classList.remove('books-open'); save(); render(); }
+      if (g.nm === 'dtd') S.tikaPick = 'dtd'; else if (g.nm === 'tika') S.tikaPick = 'abh';
+      flash[g.nm] = g.ks; panelShown = false;
+      setPanel(V === 2 ? 'both' : (g.nm === 'mula' ? 'mula' : 'tika'), g.nm === 'mula' ? 'mula' : 'tika');
+    }
+    // the meanings shown with an entry: Burmese, and the dictionary's language (in Pāḷi or Burmese: the reader's text
+    // language; none when the reader reads in Burmese, so that no translation files are loaded for nothing)
+    const entryLang = () => { const l = dl(); return l !== 'pali' && l !== 'mm' ? l : (S.lang && S.lang !== 'mm' && S.lang !== 'none' && dictLangs().includes(S.lang) ? S.lang : null); };
     function openEntry(k) {
-      if (!DICT) buildDict();
-      const e = DICT.find(x => x.key === k); if (!e) return;
+      const e = dictEntry(k); if (!e) return;
       openKey = k;
       document.querySelectorAll('.dres').forEach(d => d.classList.toggle('on', d.dataset.k === k));
       const v = $('dict-view'); if (!v) return;
+      const tl = entryLang();
+      if (tl && !dictReady(tl)) dictLoad(tl, () => { if (openKey === k && S.mode === 'dict') openEntry(k); });
+      const byPart = {};
+      e.lr.forEach(r => { const id = r.t + '|' + r.nm; (byPart[id] = byPart[id] || []).push(r); });
       v.innerHTML = '<div class="de"><div class="de-h"><div class="pp my">' + esc(e.pali) + '</div><div class="pr">' + esc(e.roman) + '</div><div class="de-n">' + e.n + (e.n === 1 ? ' occurrence' : ' occurrences') + ' in this preview</div></div>' +
-        Array.from(e.gl.values()).map((g, j) => '<div class="de-g"><div class="de-num">' + (j + 1) + '</div><div><div class="t my">' + esc(g.mm) + '</div>' + (g.en ? '<div class="t en">' + emph(g.en) + '</div>' : '') +
-          '<div class="refs">' + g.refs.map(r => '<a data-i="' + r.i + '" data-t="' + r.t + '">' + esc(TEXTS[r.t].short.split(' ').slice(0, 2).join(' ')) + ' · p. ' + r.page + '</a>').join('') + '</div></div></div>').join('') + '</div>';
-      v.querySelectorAll('.refs a').forEach(a => a.addEventListener('click', () => jump(a.dataset.t, +a.dataset.i, [+a.dataset.i])));
+        Array.from(e.gl.values()).map((g, j) => {
+          const trs = tl ? Array.from(new Set(g.refs.map(r => trWord(r.t, r.i, tl)).filter(Boolean))).slice(0, 3) : [];
+          return '<div class="de-g"><div class="de-num">' + (j + 1) + '</div><div><div class="t my">' + esc(g.mm) + '</div>' + trs.map(x => '<div class="t en lg-' + tl + '">' + emph(x) + '</div>').join('') +
+            '<div class="refs">' + g.refs.map(r => '<a data-i="' + r.i + '" data-t="' + r.t + '">' + esc(TEXTS[r.t].short.split(' ').slice(0, 2).join(' ')) + ' · p. ' + r.page + '</a>').join('') + '</div></div></div>';
+        }).join('') +
+        Object.keys(byPart).map(id => { const rs = byPart[id], r0 = rs[0];
+          return '<div class="de-g de-l"><div class="de-num">·</div><div><div class="de-ln">' + esc(dLayer(r0.t, r0.nm) + ' · ' + TEXTS[r0.t].short.split(' ').slice(0, 2).join(' ')) + ' <small>' + esc(uiT('(Pāḷi with a sentence translation)')) + '</small></div><div class="refs">' +
+            rs.map((r, j) => '<a data-lr="' + id + '|' + j + '">' + (r.num ? '¶ ' + r.num : '·') + '</a>').join('') + '</div></div></div>'; }).join('') + '</div>';
+      v.querySelectorAll('.refs a[data-i]').forEach(a => a.addEventListener('click', () => jump(a.dataset.t, +a.dataset.i, [+a.dataset.i])));
+      v.querySelectorAll('.refs a[data-lr]').forEach(a => a.addEventListener('click', () => { const [t, nm, j] = a.dataset.lr.split('|'), r = byPart[t + '|' + nm][+j]; dictGo({ t, nm, ks: [r.k] }); }));
+    }
+    // Msg 32: a Pāḷi word of the Mūla / Purāṇaṭīkā in word mode: its meanings from the dictionary, in a small card
+    function showDictCard(k, anchor) {
+      const pop = $('popup'); if (!pop) return;
+      const e = dictEntry(k), tl = S.lang === 'mm' || S.lang === 'none' ? null : S.lang;
+      if (tl && !dictReady(tl)) dictLoad(tl, () => { if (pop.classList.contains('show') && pop.dataset.dk === k && pop.querySelector('.dc-h')) showDictCard(k, anchor); });
+      pop.dataset.dk = k;
+      const gls = e ? Array.from(e.gl.values()).sort((a, b) => b.refs.length - a.refs.length).slice(0, 4) : [];
+      pop.innerHTML = '<button class="x" aria-label="Close">×</button><div class="sc-h ' + pcls() + '">' + esc(e ? lw(e.roman, e.pali) : k) + '</div>' +
+        (gls.length ? '<div class="dc-h">' + esc('Meanings the nissayas give for this word (dictionary):') + '</div>' + gls.map(g => {
+          const x = tl ? Array.from(new Set(g.refs.map(r => trWord(r.t, r.i, tl)).filter(Boolean)))[0] : '';
+          return '<div class="dc-g"><span class="my">' + esc(g.mm) + '</span>' + (x ? '<br><span class="lg-' + tl + '">' + emph(x) + '</span>' : '') + ' <small class="notr">(' + g.refs.length + ')</small></div>'; }).join('')
+          : '<div class="dc-h">' + esc('The nissayas give no meaning for this word form.') + '</div>') +
+        (e ? '<div class="pop-btns"><button class="look dict">Look up in the dictionary</button></div>' : '');
+      pop.classList.add('show');
+      const r = anchor.getBoundingClientRect(), pw = Math.min(340, window.innerWidth - 24); pop.style.width = pw + 'px';
+      pop.style.left = Math.min(window.innerWidth - pw - 12, Math.max(12, r.left)) + 'px';
+      const hgt = pop.offsetHeight; let y = r.bottom + 8; if (y + hgt > window.innerHeight - 8) y = Math.max(8, r.top - hgt - 8); pop.style.top = y + 'px';
+      pop.querySelector('.x').onclick = hidePopup;
+      const b = pop.querySelector('.dict');
+      if (b) b.onclick = () => { S.mode = 'dict'; S.dictLang = 'pali'; S.dictQ = e.roman; const dq = $('dict-q'); if (dq) dq.value = e.roman; save(); hidePopup(); document.body.classList.add('books-open'); render(); openEntry(k); };
     }
 
     /* ---------------- toast and feedback ---------------- */
@@ -1795,7 +2012,7 @@
     /* Msg 23 (Jansen): "Rules This Project Followed" and "Project History" open from two buttons at the bottom of About
        Project; they are not tabs of their own: the tab row and the left panel leave them out and show About Project as
        the open tab while one of them is read. */
-    const SUB_CHILD = { rules: 'about', history: 'about' };
+    const SUB_CHILD = { rules: 'about', history: 'about', docs: 'about' };   /* 24 Dec 2026: "Further Documentation", the third button */
     const subTab = k => SUB_CHILD[k] || k;
     function renderSub() {
       const v = $('sub-view'), D = window.NISSAYA_SUB || {}; if (!v) return;

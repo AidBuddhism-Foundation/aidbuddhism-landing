@@ -148,6 +148,43 @@
     return out;
   }
 
+  /* Msg 31: "Hifihe" (Jansen's name, 24 Dec 2026) = the Pāḷi read by a Hindi voice from Devanagari, final short a held.
+     Jansen heard it about 90 % right; the rest was Hindi schwa deletion: a Hindi voice drops the inherent a of an akṣara
+     inside a word (ब्रह्मजाला -> "Brahmjāla", पञ्ञापज्जोतविहतमोहतमं -> "paññāpajjotvihitmohatmaṃ"), with it a separate "ha"
+     (करुणासीतलहदयं -> "Karunasitalade"), and the vowel before a final anusvāra (सुगतं -> "sugat"). Measured with the
+     Microsoft online Hindi voices Edge uses (edge-tts) and a phoneme recogniser (wav2vec2 espeak), 190 Pāḷi words and the
+     16 Pāḷi lines of DN 0.1 (build/review/msg31/speech_fixes.md), the fix that keeps the syllables is:
+     - a ZERO-WIDTH SPACE (U+200B, invisible, speech only) before and after every syllable with an inner short a, except
+       after the first syllable: the voice then treats that syllable as a short word of its own, and Hindi never drops the
+       a of a one-syllable word: ब्रह्​म​जाला, करुणासी​त​ल​ह​द​यम्, म​हा​कस्​स​पा. This also keeps a separate "ha";
+     - a final ṃ as म् (सुगतम्) instead of the anusvāra ं, which the voice dropped together with its vowel;
+     - the final short a held (written ā), as on 24 Dec.
+     Tried and not taken: zero-width (non-)joiners, avagraha ऽ, hyphens (no effect or worse); the inner a written out
+     (म्अ, helped half as much); every inner a written long (kept the vowels but makes them long). */
+  const ZWSP = '\u200B';
+  function hifihe(word) {
+    const t = TB.dv, tk = tokens(word), sy = syllabify(tk), last = sy.length - 1;
+    const inner = (s, k) => s.v === 'a' && !(k === last && !s.co.length);   // a short a Hindi may drop (not the held final a)
+    const cut = new Set();
+    sy.forEach((s, k) => { if (k > 0 && (inner(s, k) || (k > 1 && inner(sy[k - 1], k - 1)))) cut.add(s.start); });
+    let out = '';
+    for (let i = 0; i < tk.length; i++) {
+      const k = tk[i];
+      if (cut.has(i)) out += ZWSP;
+      if (k.c) {
+        const nx = tk[i + 1] || {}, letter = t.C[k.c];
+        if (nx.v) {
+          if (nx.v !== 'a') out += letter + t.S[nx.v];
+          else out += letter + (i + 2 >= tk.length ? t.S['ā'] : '');                  // final a held (written ā)
+          i++;
+        } else out += letter + t.vir;
+      } else if (k.v) out += t.I[k.v];
+      else if (k.m) out += i + 1 >= tk.length ? t.C.m + t.vir : t.anu;              // final ṃ as म्, inside a word ं
+      else out += k.x;
+    }
+    return out;
+  }
+
   // Myanmar (port of build/pali_script.py: medials ျ ြ ွ ှ, kinzi, ည, ဿ, tall ါ)
   const MY = { kh: 'ခ', gh: 'ဃ', ch: 'ဆ', jh: 'ဈ', 'ṭh': 'ဌ', 'ḍh': 'ဎ', th: 'ထ', dh: 'ဓ', ph: 'ဖ', bh: 'ဘ', k: 'က', g: 'ဂ', 'ṅ': 'င', c: 'စ', j: 'ဇ', 'ñ': 'ဉ', 'ṭ': 'ဋ', 'ḍ': 'ဍ', 'ṇ': 'ဏ', t: 'တ',
     d: 'ဒ', n: 'န', p: 'ပ', b: 'ဗ', m: 'မ', y: 'ယ', r: 'ရ', l: 'လ', v: 'ဝ', s: 'သ', h: 'ဟ', 'ḷ': 'ဠ' };
@@ -199,9 +236,14 @@
     for (let i = 0; i < tk.length; i++) {
       const t = tk[i], p = tk[i - 1], nx = tk[i + 1];
       if (t.v) out += t.v === 'e' ? 'э' : RU_V[t.v];        // Msg 28: э also after a consonant (дэва, мэтта): Pāḷi e does not soften it
-      else if (t.m) out += 'м';
+      // Msg 31: final ṃ is мм: with one м the voice reduced the a before it ("сугатом", "эвом" for evaṃ); with мм Whisper
+      // wrote "Сугатам", "Тхаммам" and the recogniser heard 71.7 % of the final ṃ syllables instead of 60.9 %
+      else if (t.m) out += i === tk.length - 1 ? 'мм' : 'м';
       else if (t.c === 'y') {
-        if (isV(nx)) { out += (isC(p) && p.c !== 'y' ? 'ь' : '') + (nx.v === 'o' ? 'йо' : RU_IOT[nx.v]); i++; }
+        // Msg 31: y + a inside a word is йа, not я/ья: the voice reduced an unstressed я to "e" (paccaya -> "паччe",
+        // Jansen: "a clear -ya"); with йа the recogniser heard the a again (build/review/msg31/speech_fixes.md)
+        if (isV(nx) && (nx.v === 'a' || nx.v === 'ā') && p) { out += 'йа'; i++; }
+        else if (isV(nx)) { out += (isC(p) && p.c !== 'y' ? 'ь' : '') + (nx.v === 'o' ? 'йо' : RU_IOT[nx.v]); i++; }
         else out += 'й';
       } else if (t.c === 'ñ') {
         if (nx && nx.c === 'ñ') out += 'н';
@@ -367,6 +409,7 @@
         case 'ph': return 'p';
         case 'bh': return 'b';
         case 'ḷ': return 'l';
+        case 'v': return p && p.c && 'tṭ'.includes(p.c[0]) ? 'w' : 'v';  // Msg 31: "tv" was voiced to "dv" ("bhavedva"); "tw" keeps the t
         case 'y': return (isV(p) && isV(nx) ? '-' : '') + 'y';  // "aya" would be read as "è-ya"
         case 's': return isV(p) && isV(nx) ? 'ss' : 's';          // a single s between vowels would be read as z
         default: return t.c;
@@ -455,7 +498,9 @@
         case 'p': case 'ph': return 'p';
         // voiced aspirates kept: the Czech h is voiced [ɦ], so gh, dh, bh are said as Czech books write them (Dhamma, bhikkhu)
         case 'g': return 'g';
-        case 'gh': return 'gh';
+        // Msg 31: gh is g. Jansen heard ariyasaṅghaṃ as "…ghem"; the recogniser heard "arijasangem" with gh and
+        // "arijasangam" with g (build/review/msg31/speech_fixes.md)
+        case 'gh': return 'g';
         case 'j': return nxIs(nx, 'j', 'jh') ? 'd' : 'dž';
         case 'jh': return 'džh';
         case 'ḍ': case 'd': return 'd';
@@ -518,6 +563,10 @@
     }
     let out = '';
     tk.forEach((t, i) => {
+      // Msg 31: the hyphen never splits a double consonant: dhammacakkappavattana -> "dhammačakka-pavattana", not
+      // "dhammačakkap-pavattana" (Jansen heard "kke"; the recogniser too, and "kka" with the hyphen before the pair).
+      // Czech says a double consonant as a single one, so one letter is enough.
+      if (sep === '-' && starts && starts.has(i + 1) && t.c && tk[i + 1] && tk[i + 1].c && tk[i + 1].c[0] === t.c[0]) return;   // also p+ph, t+th, k+kh
       if (starts && starts.has(i)) out += sep;
       out += t.x != null ? t.x : f(t, tk[i - 1], tk[i + 1], i === tk.length - 1, tk, i);
     });
@@ -527,7 +576,16 @@
   /* ---------------- per language ---------------- */
   const SCRIPT_OF = { hi: 'dv', mr: 'dv', ne: 'dv', bn: 'bn', si: 'si', th: 'th', km: 'km', ta: 'ta', my: 'my', mm: 'my', ru: 'ru', ja: 'ja', vi: 'vi' };
   const LATIN = new Set(['en', 'fr', 'de', 'it', 'hu', 'cs', 'vi']);       // reader text written in Latin letters
-  const HINDI_FOR = new Set(['en', 'fr', 'de', 'it', 'cs', 'hu', 'ru', 'ja', 'vi']);   // own script languages keep their own
+  /* Msg 31 (Jansen's listening review, 24 Dec 2026): who reads the Pāḷi words of each reader language.
+     - OWN_VOICE: the language's own voice with its own respelling, judged clear: Vietnamese and Japanese (100 %), Czech
+       (99.5 %), Russian (99 %), French (98 %). Vietnamese NEVER gets the Hindi voice.
+     - OWN_SCRIPT: the Pāḷi in the language's own script with its own voice (how Pāḷi is read in these countries).
+     - every other language (English, German, Italian, Hindi, Hungarian and any language added later): Hifihe, the Hindi
+       voice with the final a held and the Msg 31 fixes, when the device has a Hindi voice; otherwise the own respelling.
+     Msg 32 (Jansen, 24 Dec 2026: "The Hifihe is perfect and must be used"): Hifihe for every language except Japanese and
+     Vietnamese, so also for Czech, French and Russian; their respellings stay as the fallback without a Hindi voice. */
+  const OWN_VOICE = new Set(['vi', 'ja']);
+  const OWN_SCRIPT = new Set(['mr', 'ne', 'bn', 'si', 'th', 'km', 'ta', 'my']);
 
   function convert(word, code, opt) {                        // one Pāḷi word in a script / respelling
     const w = low(word);
@@ -883,14 +941,22 @@
   }
   function hindiOn(lang, opts) {
     const l = bcp(lang);
-    if (!HINDI_FOR.has(l)) return false;
+    /* Msg 31: never for Vietnamese (Jansen, 24 Dec 2026: the Nam Tông and phổ thông readings are excellent, the Hindi voice
+       must not be used); the own-script languages keep their own voice; Hindi text is read by the Hindi voice anyway */
+    if (l === 'vi' || l === 'hi' || OWN_SCRIPT.has(l)) return false;
     const set = opts && opts.hindi != null ? opts.hindi : API.useHindi;
     if (set === false) return false;
-    /* Msg 28: Vietnamese keeps its own voice in 'auto'. The Gemini report (McLaughlin et al. 2022; Frontiers in Computer
-       Science 2025) found that a change of voice inside a sentence costs listening effort and intelligibility, and the
-       Vietnamese respelling and names were made for the Vietnamese voice. useHindi = true still switches. */
-    if (set === 'auto' && l === 'vi' && !(opts && opts.pali)) return false;
+    if (set === 'auto' && OWN_VOICE.has(l)) return false;           // Msg 32: only ja (and vi above) keep their own voice
     return voicesFor('hi', opts).length > 0;
+  }
+  const hindiStyleOf = opts => {                                  // 'hifihe' (default) | 'finalA' (24 Dec) | 'plain'
+    const s = (opts && opts.hindiStyle) || API.hindiStyle;
+    return s === 'plain' || s === 'finalA' ? s : 'hifihe';
+  };
+  function toDevanagari(word, style) {
+    if (style === 'plain') return convert(word, 'dv');
+    if (style === 'finalA') return convert(word, 'dv', { finalA: true });
+    return hifihe(word);
   }
 
   /* the section's vocabulary, normalised once per Set (plan() is called for every sentence) */
@@ -910,8 +976,10 @@
     let src = norm(text);
     if (!src) return [];
     const route = opts.route || 'auto';
-    if (route === 'off') return [{ text: src, lang }];
-    const toHindi = route === 'hindi' ? HINDI_FOR.has(l) || l === 'hi' : route === 'respell' ? false : hindiOn(lang, opts);
+    if (route === 'off') return speakableParts([{ text: src, lang }]);
+    // Msg 31: route 'hindi' forces Hifihe for every language except Vietnamese and the own-script languages
+    const toHindi = route === 'hindi' ? l !== 'vi' && !OWN_SCRIPT.has(l) : route === 'respell' ? false : hindiOn(lang, opts);
+    const hStyle = hindiStyleOf(opts);
     const vocab = vocabOf(opts.vocab);
     if (!opts.pali) {
       if (l === 'vi') src = viPrep(src, vocab, opts.viTerms || API.viTerms);
@@ -1003,13 +1071,13 @@
     // 3. say them
     const parts = [];
     const push = (t, lg) => { if (!t) return; const p = parts[parts.length - 1]; if (p && p.lang === lg) p.text += t; else parts.push({ text: t, lang: lg }); };
-    const hiOpt = { finalA: !!API.hindiFinalA || !!opts.hindiFinalA };
     const rsOpt = { vocab, groups: opts.groups || 0 };
     segs.forEach((s, i) => {
       if (s.w && s.rep != null) { push(s.rep, lang); return; }
       if (s.w && s.p === 2) {
         const core = s.core || s.t;
-        if (toHindi) push(convert(core, 'dv', hiOpt), 'hi');
+        if (toHindi) push(toDevanagari(core, hStyle), 'hi');
+        else if (l === 'hi' && route !== 'respell') push(toDevanagari(core, hStyle), lang);   // Msg 31: Hindi text, Hifihe too
         else push(respell(core, lang, rsOpt) + (s.suf || ''), lang);
         return;
       }
@@ -1024,19 +1092,45 @@
     parts.forEach(p => { if (!p.text.trim() && parts.length > 1) return; const q = out[out.length - 1]; if (q && q.lang === p.lang) q.text += p.text; else out.push({ text: p.text, lang: p.lang }); });
     // a Pāḷi word read in Vietnamese and its Vietnamese gloss in brackets: once ("Rājagaha (Vương Xá)" -> "Vương Xá")
     if (termMode !== 'off') out.forEach(p => { p.text = p.text.replace(/(?<![\p{L}\p{M}])([\p{L}\p{M}][\p{L}\p{M} ]*?) \(\1\)/giu, '$1'); });
+    return speakableParts(out);
+  }
+
+  /* Msg 32 guardrail (Jansen, 24 Dec 2026: after Hifihe read "(ganthaparisamāpana" the English voice said "closing
+     parenthesis dot", and "dot" after "Kaccāyana-saṅkhepa"): nothing but words reaches a voice. Brackets, quotation marks,
+     ‥ * † ※ ¶ and the [AI: mark are taken out; an apostrophe stays only inside a word (don't, l'homme); a piece never starts
+     with punctuation (".", ")." left over after a Pāḷi word); a piece without a letter or digit is dropped. Tested over
+     every text of every section in every language (build/tests/palispeech_corpus_test.js). */
+  const NOT_SAID = /[()[\]{}«»“”„‟"「」『』【】〈〉《》（）［］｛｝*†‡※‥¶§|_~^`<>]/g;
+  const LEAD_P = /^[\s.,;:!?…।॥။၊、。，．：；！？·\-–—\/\\]+/u;
+  function speakable(t) {
+    let s = String(t).replace(/\[AI:\s*/g, ' ').replace(NOT_SAID, ' ');
+    s = s.replace(/['‘’‚‹›]/g, (q, i, all) => /[\p{L}\p{M}]/u.test(all[i - 1] || '') && /[\p{L}\p{M}]/u.test(all[i + 1] || '') ? q : ' ');
+    s = s.replace(LEAD_P, '').replace(/\s+/g, ' ').replace(/\s+([.,;:!?…।॥။၊、。，])/gu, '$1').trim();
+    return /[\p{L}\p{N}]/u.test(s) ? s : '';
+  }
+  function speakableParts(parts) {
+    const out = [];
+    parts.forEach(p => {
+      const t = speakable(p.text); if (!t) return;
+      const q = out[out.length - 1];
+      if (q && q.lang === p.lang) q.text += ' ' + t; else out.push({ text: t, lang: p.lang });
+    });
     return out;
   }
 
   const API = {
-    plan, voicesFor, convert, respell, syllabify, tokens,
+    plan, voicesFor, convert, respell, syllabify, tokens, hifihe: w => hifihe(low(w)),
     isPali: (tok, lang, vocab) => judge(tok, bcp(lang || 'en'), vocabOf(vocab)) === 2,
     hindiAvailable: opts => voicesFor('hi', opts).length > 0,
-    useHindi: 'auto',          // 'auto' = use a Hindi voice for the Pāḷi when the device has one; false = never
-    hindiFinalA: false,        // true: a word-final short a is written ā, so a Hindi voice does not drop it (dhamma -> धम्मा)
+    // 'auto' = Hifihe for every language except ja and vi (Msg 32) when the device has a Hindi voice; true = also for ja;
+    // false = never. Never for Vietnamese.
+    useHindi: 'auto',
+    usesHifihe: (lang, opts) => { const l = bcp(lang || 'en'); return l === 'hi' || hindiOn(l, Object.assign({}, opts)); },
+    hindiStyle: 'hifihe',      // Msg 31: 'hifihe' (final a held + inner a written out + final ṃ as म्), 'finalA' (24 Dec), 'plain'
     viTerms: 'namtong',        // Vietnamese reading: 'namtong' (Tỳ khưu, Níp bàn), 'phothong' (Tỳ kheo, Niết bàn), 'off' (respell all)
     VI_TERMS, viPrep: (t, vocab, mode) => viPrep(norm(t), vocabOf(vocab), mode),
     LANGS: ['en', 'fr', 'de', 'it', 'cs', 'hu', 'ru', 'hi', 'mr', 'bn', 'ta', 'si', 'th', 'km', 'ja', 'vi', 'my'],
-    version: '2026-12-23c'
+    version: '2026-12-24 msg31'
   };
   root.PaliSpeech = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;

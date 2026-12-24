@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><title>Nissaya Reader: the checking system (Msg 26)</title>
+<style>
+body{font:16px/1.55 system-ui,Segoe UI,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#222}
+h1{font-size:1.5em;margin-bottom:.2em}h2{font-size:1.15em;margin-top:1.6em;border-bottom:1px solid #ccc;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #bbb;padding:5px 8px;vertical-align:top;text-align:left}
+th{background:#eef3ee}.ai{background:#f4effa}.py{background:#eef5fb}.small{color:#555;font-size:.92em}
+ol li,ul li{margin:3px 0}code{background:#f3f3f3;padding:0 3px}
+</style></head><body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Method, 23 December 2026. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text.</div>
+<h1>The checking system of the Nissaya Reader</h1>
+<p class="small">Msg 26, 23 Dec 2026. The user: "go until at least two rounds in a row find nothing, but go section by section, so there
+is movement. There needs to be a system of [digital-assistant] check &amp; Python check." Goal: at most 0.01 % errors.</p>
+
+<h2>1. Why a new system</h2>
+<p>The earlier checkers read the typed text and the translations, but none of them compared the text with the printed page.
+A first scan check of 15 pages of the Abhinavaṭīkā Nissaya (pp. 149–163) found 21 sure and 13 likely errors in text that had
+passed every earlier check. So every round now starts from the scan.</p>
+
+<h2>2. Chunks and order</h2>
+<ul>
+<li>A <b>chunk</b> = about 15 printed pages of one section.</li>
+<li>Order: Abhinavaṭīkā Nissaya pp. 149–163 (the pilot chunk) → Aṭṭhakathā introduction part 1 (DN0.1) → part 2 (DN0.2) →
+Abhinavaṭīkā introduction (DNT0.1, DNT0.2) → the rest of DNT0.3 → Brahmajāla Sutta Aṭṭhakathā parts 1–4 (DN1.1–DN1.4).</li>
+<li>A chunk is finished when <b>two rounds in a row have zero confirmed findings</b>. Then the next chunk starts.</li>
+</ul>
+
+<h2>3. One round of one chunk</h2>
+<table>
+<tr><th>Step</th><th>Who</th><th>What</th></tr>
+<tr class="py"><td>1</td><td>Python</td><td>Writes the chunk's material: every word (Pāḷi, Burmese as shown, completions, notes, footnotes), the English and
+Vietnamese, the links; renders nothing itself, the readers open the scan pages.</td></tr>
+<tr class="ai"><td>2</td><td>Reader S (AI)</td><td>Text against the scan, word by word: Pāḷi letters, Burmese meanings, completions of shortened
+meanings, footnotes and notes, missing or extra words, word order.</td></tr>
+<tr class="ai"><td>3</td><td>Reader T (AI)</td><td>English and Vietnamese against the Burmese and the Pāḷi: wrong sense, left out, added.</td></tr>
+<tr class="ai"><td>4</td><td>Reader L (AI)</td><td>Links to the Mūla, the Abhinavaṭīkā and the Purāṇaṭīkā: wrong, missing, "Explains …" lines.</td></tr>
+<tr class="ai"><td>5</td><td>Confirmer (AI)</td><td>A separate agent checks every finding of S, T and L again against the scan and the texts:
+confirmed, rejected, or changed. Only confirmed findings count and are applied.</td></tr>
+<tr class="py"><td>6</td><td>Python</td><td>Applies the confirmed findings by the user's rules (section 4), looks for the same wrong form in all sections
+(spreading; each such place is checked on its own scan page before it is changed), rebuilds, runs <code>checks.py</code>,
+<code>verify.py auto</code> and the browser tests, and records the numbers.</td></tr>
+</table>
+<p>The readers are new agents every round. They never see what earlier readers or earlier rounds found, so a later round shows
+what an earlier one missed. Each reader works on one chunk only.</p>
+
+<h2>4. The user's correction rules (applied by Python, decided by the confirmer)</h2>
+<table>
+<tr><th>The text differs from the scan because …</th><th>What the reader shows</th></tr>
+<tr><td>the typists slipped</td><td>made to match the scan</td></tr>
+<tr><td>the book's Burmese has a grammar or spelling slip</td><td>corrected, no note</td></tr>
+<tr><td>the book's Burmese has a wrong meaning</td><td>corrected in the main text; the original and the reason in the word's popup</td></tr>
+<tr><td>the book's Pāḷi has an unusual form (the scan itself prints it)</td><td>the Pāḷi stays as printed; the popup gives the "more usual expression"</td></tr>
+<tr><td>a digital-assistant completion of a shortened meaning is wrong</td><td>replaced; the new completion is added to the completions register</td></tr>
+</table>
+
+<h2>5. What is recorded where</h2>
+<ul>
+<li>Per chunk and round: <code>build/review/msg26/rounds/&lt;chunk&gt;/r&lt;N&gt;/</code> (the readers' findings, the confirmer's verdicts,
+what Python applied and spread).</li>
+<li>Numbers: <code>build/review/msg26/check_rounds.json</code> and the page <code>build/review/msg26/check_progress.html</code>
+(per chunk and round: findings of S, T, L; confirmed; fixed).</li>
+<li>The corrections themselves: <code>build/corrections/book_corrections.tsv</code> (and fills, translations, links as before), so
+the register for the user (<code>Nissaya register.xlsx</code>) shows them.</li>
+</ul>
+
+<h2>6. Work done before the rounds (Msg 26)</h2>
+<ul>
+<li>The 89 Purāṇaṭīkā links of the Aṭṭhakathā introduction part 1: two independent reviewers; 5 wrong (removed), 21 places
+marked "exact place not found".</li>
+<li>The 290 Pāḷi corrections of DNT0.3 that were made without the scan: each read twice on the scan. Where both readings show the
+book's own form, the Pāḷi goes back to the book's form and the popup gives the more usual expression.</li>
+<li>The translators' flags of DNT0.3 and the pilot findings: confirmed on the scan by a second reader, then applied by the rules.</li>
+</ul>
+</body></html>

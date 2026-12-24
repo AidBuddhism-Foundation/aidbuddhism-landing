@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Nissaya Reader · designs</title>
+<link rel="stylesheet" href="../css/round3.css">
+<style>
+  body { margin: 0; background: #F1ECE1; color: #3A342B; font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 40px 28px 60px; }
+  h1 { font: 600 30px Cambria, Georgia, serif; margin: 0 0 4px; }
+  .lead { color: #6E6557; margin: 0 0 28px; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  a.card { display: block; text-decoration: none; color: inherit; border-radius: 16px; overflow: hidden; border: 1px solid #DDD4C3; background: #FFFDF8; transition: transform .15s, box-shadow .15s; }
+  a.card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(90,70,40,.15); }
+  .sw { height: 120px; display: flex; align-items: center; justify-content: center; gap: 14px; font: 22px "Myanmar Text", sans-serif; }
+  .sw .p { font-weight: 600; } .sw small { font: 13px Cambria, Georgia, serif; display: block; text-align: center; }
+  .body { padding: 14px 18px 18px; }
+  .body h2 { margin: 0 0 4px; font: 600 19px Cambria, Georgia, serif; }
+  .body ul { margin: 6px 0 0; padding-left: 18px; color: #5A5246; font-size: 14px; }
+  .facts { margin-top: 30px; background: #FAF6EE; border: 1px solid #DDD4C3; border-radius: 14px; padding: 16px 22px; font-size: 14px; color: #5A5246; }
+  .facts h3 { margin: 0 0 6px; font: 600 16px Cambria, Georgia, serif; color: #3A342B; }
+  .logos { display: flex; gap: 26px; margin: 4px 0 34px; flex-wrap: wrap; }
+  .logos figure { margin: 0; text-align: center; font-size: 13px; color: #5A5246; }
+  .logos .row { display: flex; align-items: center; gap: 14px; justify-content: center; margin-bottom: 8px; }
+  .logos b { display: block; font: 600 15px Cambria, Georgia, serif; color: #3A342B; }
+  code { background: #EAE3D5; padding: 0 5px; border-radius: 4px; }
+</style>
+</head>
+<body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Decision page, 20–21 December 2026. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text.</div><div class="wrap">
+  <h1>Nissaya Reader: designs</h1>
+  <p class="lead">All designs use the same real text, MN 100 Saṅgārava Sutta Aṭṭhakathā Nissaya (book pages 426–432). The mock-ups themselves are not published; this page records the choices.</p>
+  <a href="../reader.html" style="display:flex;gap:20px;align-items:center;text-decoration:none;color:inherit;background:#2F5E4A;color:#F1EFE4;border-radius:18px;padding:20px 24px;margin:0 0 34px">
+    <div class="nlogo l3" style="--s:72px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div>
+    <div><div style="font:600 24px Cambria,Georgia,serif">Open the Nissaya Reader · current version</div>
+    <div style="color:#C9D8CF;font-size:14.5px">Round 5 (2026-12-21): Pali and Language first, then Order / Translation after / Apply to, then text size · report a word, sentence, paragraph or page · sentences as cards · Feedback connected</div></div></a>
+  <h2 style="font:600 20px Cambria,Georgia,serif;margin:0 0 4px">Round 6 · Mūla, Ṭīkā and Ṭīkā Nissaya together (DN 31.2 Chadisā, DN 16.25 with its Ṭīkā Nissaya)</h2>
+  <p class="lead" style="margin-bottom:16px">Shared by all three: Mūla and Ṭīkā buttons in the top row (sidebar from the right, from below on a phone), the top row wraps, <mark style="background:#F7D9C6">pink-orange</mark> on both sides of every Mūla quote, the Mūla line above a paragraph, digital-assistant suggestions in the word popup, [brackets] for digital-assistant additions, two-tip welcome, scrolling Help.</p>
+  <div class="grid" style="margin-bottom:34px">
+    <a class="card" href="../layers-1.html"><div class="sw" style="background:#E7E2F6;font-size:15px">Mūla | Ṭīkā tabs</div><div class="body"><h2>1 · Tabs and a page bar</h2><ul><li>One sidebar with tabs Mūla | Ṭīkā</li><li>Ṭīkā mark: lavender bar under the word</li><li>Bar at the top of the page: Aṭṭhakathā ⇄ Ṭīkā Nissaya and “← Back to …”</li></ul></div></a>
+    <a class="card" href="../layers-2.html"><div class="sw" style="background:#D4ECE9;font-size:15px">Mūla + Ṭīkā</div><div class="body"><h2>2 · One stacked sidebar</h2><ul><li>Mūla and Ṭīkā in one sidebar, one above the other</li><li>Ṭīkā mark: teal corner on the word</li><li>Round “← Back to …” button floating at the bottom</li></ul></div></a>
+    <a class="card" href="../layers-3.html"><div class="sw" style="background:#F1DDEC;font-size:15px">← → Aṭṭhakathā | Ṭīkā</div><div class="body"><h2>3 · Browser arrows</h2><ul><li>Mūla or Ṭīkā, one at a time</li><li>Ṭīkā mark: plum dotted underline with “ṭī”</li><li>← → arrows and the layer switch in the green bar</li></ul></div></a>
+  </div>
+  <h2 style="font:600 20px Cambria,Georgia,serif;margin:0 0 4px">Mūla text · three ways to show what the Aṭṭhakathā explains</h2>
+  <p class="lead" style="margin-bottom:16px">The Aṭṭhakathā’s paragraph numbers are the Mūla’s own (¶ 474 explains Mūla 474–484), so every paragraph links to its Mūla. Words the Aṭṭhakathā quotes are <mark style="background:rgba(168,91,34,.15);border-radius:3px">marked</mark> in the Mūla. The Mūla follows the Myanmar / Roman switch.</p>
+  <div class="grid" style="margin-bottom:30px">
+    <a class="card" href="../mula-1.html"><div class="sw" style="background:#EEF1EA;font-size:15px">▤ ▥</div><div class="body"><h2>1 · Side by side</h2><ul><li>A Mūla column beside the page, always open</li><li>Follows the paragraph the reader clicks (or the whole page)</li><li>Click a word: if the Mūla has it, it lights up there</li></ul></div></a>
+    <a class="card" href="../mula-2.html"><div class="sw" style="background:#EEF1EA;font-size:15px">Mūla ¶ 473 ▾</div><div class="body"><h2>2 · Fold-out</h2><ul><li>A small “Mūla ¶ 474–484” button on each paragraph</li><li>Opens the Mūla right above that paragraph; long ranges show 2 paragraphs first, then “Show all”</li><li>Full width for reading when closed</li></ul></div></a>
+    <a class="card" href="../mula-3.html"><div class="sw" style="background:#EEF1EA;font-size:15px">Mūla ¶ 473 ↗</div><div class="body"><h2>3 · Drawer</h2><ul><li>The whole sutta’s Mūla slides up from below</li><li>Opens at the paragraph’s place (others dimmed); from a word card, “Show in the Mūla text” jumps to that word</li><li>Close with ×; the page stays where it was</li></ul></div></a>
+  </div>
+  <h2 style="font:600 20px Cambria,Georgia,serif;margin:0 0 4px">Round 3 · one top row, Help, Feedback, book pickers</h2>
+  <p class="lead" style="margin-bottom:16px">All switches sit in one row at the top, with <b>Feedback</b> and <b>Help</b> at its end. Help opens the same window people see on their first visit. ▲ and ▼ sit together on the right. Language shows <b>English (AI)</b>. Each version has a different top row, logo and book picker; every picker has a search box (type a few letters, press Enter).</p>
+  <div class="grid" style="margin-bottom:26px">
+    <a class="card" href="../design-g.html">
+      <div class="sw" style="background:#DDE3D9"><div class="nlogo " style="--s:64px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div></div>
+      <div class="body"><h2>G · Toolbar + cascading dropdowns</h2><ul>
+        <li>Classic toolbar with tiny labels: Order, Translation after, Apply to</li>
+        <li>Book picker: the user's idea, one dropdown per level (Text → Piṭaka → Nikāya → … → Sutta); a level with only one choice fills itself; the suttas of the chosen vagga are listed below</li>
+        <li>Extra: A− / A+ text size</li></ul></div></a>
+    <a class="card" href="../design-h.html">
+      <div class="sw" style="background:#DDE3D9"><div class="nlogo l2" style="--s:64px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div></div>
+      <div class="body"><h2>H · Capsules + drill-down list</h2><ul>
+        <li>Switches grouped in rounded capsules, no labels except Pali and Language</li>
+        <li>Book picker: one list at a time, like folders on a phone; breadcrumb and ‹ to go back</li>
+        <li>Extras: ⇤ focus button hides the left panel; “Report a problem with this word” in the word card</li></ul></div></a>
+    <a class="card" href="../design-i.html">
+      <div class="sw" style="background:#2F5E4A"><div class="nlogo l3" style="--s:64px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div></div>
+      <div class="body"><h2>I · Green bar + book tiles</h2><ul>
+        <li>Dark green bar across the top, light switches on it</li>
+        <li>Book picker: “Continue reading” card, Aṭṭhakathā / Ṭīkā / Añña and Vinaya / Sutta / Abhidhamma switches, MN-style book tiles, then a fold-out list</li>
+        <li>Extras: an orange line under the bar shows how far the reader is in the text; word report button</li></ul></div></a>
+  </div>
+  <h2 style="font:600 20px Cambria,Georgia,serif;margin:0 0 10px">Three logos · နိ big, ဿ small and up, ယ small below it</h2>
+  <div class="logos">
+    <figure><div class="row"><div class="nlogo " style="--s:110px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div><div class="nlogo " style="--s:40px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div><div class="nlogo " style="--s:24px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div></div><b>L1 · Plain</b>cream letters on dark green (in G)</figure>
+    <figure><div class="row"><div class="nlogo l2" style="--s:110px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div><div class="nlogo l2" style="--s:40px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div><div class="nlogo l2" style="--s:24px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div></div><b>L2 · Ring</b>thin inner ring and a hairline after နိ (in H)</figure>
+    <figure><div class="row"><div class="nlogo l3" style="--s:110px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div><div class="nlogo l3" style="--s:40px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div><div class="nlogo l3" style="--s:24px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div></div><b>L3 · Two colours</b>ဿ and ယ in calm orange, soft gradient (in I)</figure>
+  </div>
+  <h2 style="font:600 20px Cambria,Georgia,serif;margin:0 0 4px">Round 2 · after the user's feedback</h2>
+  <p class="lead" style="margin-bottom:16px">Sage colours and word cards in all three. The switches are slim and on the left: <b>P | B</b>, a dropdown that just says <b>word</b>, and <b>Para ⇄ Page</b>. “Pali” sits above the Myanmar/Roman dropdown with its checkbox to the left.</p>
+  <div class="grid" style="margin-bottom:34px">
+    <a class="card" href="../design-d.html">
+      <div class="sw" style="background:#F4F6F0"><span style="border:1px solid #CBD3C7;border-radius:8px;padding:2px 8px;background:#F7F8F3;text-align:center;line-height:1.5"><span class="p" style="color:#A85B22">ဧဝံမေ</span><br><span style="color:#3B6A92;font-size:16px">ဤသို့ ငါသည်</span></span></div>
+      <div class="body"><h2>D · Strip</h2><ul>
+        <li>A slim column of switches between the book list and the text</li>
+        <li>Framed word cards, as in C</li></ul></div></a>
+    <a class="card" href="../design-e.html">
+      <div class="sw" style="background:#F4F6F0"><span style="border-radius:8px;padding:3px 9px;background:#ECF0E7;text-align:center;line-height:1.5"><span class="p" style="color:#A85B22">ဧဝံမေ</span><br><span style="color:#3B6A92;font-size:16px">ဤသို့ ငါသည်</span></span></div>
+      <div class="body"><h2>E · Focus rail</h2><ul>
+        <li>One narrow left rail: Books, Dictionary, and the switches</li>
+        <li>The book list closes («, or click Books again) so the text gets almost the full width</li>
+        <li>Soft tinted word cards, no frame</li></ul></div></a>
+    <a class="card" href="../design-f.html">
+      <div class="sw" style="background:#F4F6F0"><span style="padding:2px 8px;text-align:center;line-height:1.5"><span class="p" style="color:#A85B22">ဧဝံမေ</span><br><span style="color:#3B6A92;font-size:16px;border-top:1px solid #CBD3C7;display:inline-block">ဤသို့ ငါသည်</span></span></div>
+      <div class="body"><h2>F · Margin palette</h2><ul>
+        <li>The switches sit in the page’s left margin and stay in view while the reader scrolls</li>
+        <li>Light word cards: a thin line between Pali and meaning; the frame shows on hover. Most words per screen</li></ul></div></a>
+  </div>
+  <h2 style="font:600 20px Cambria,Georgia,serif;margin:0 0 12px">Round 1</h2>
+  <div class="grid">
+    <a class="card" href="../design-a.html">
+      <div class="sw" style="background:#FAF6EE"><span><span class="p" style="color:#A85B22">ဧဝံမေ</span><small style="color:#A85B22">evaṃ me</small></span><span style="color:#3D6C93">ဤသို့ ငါသည်</span></div>
+      <div class="body"><h2>A · Paper</h2><ul>
+        <li>Warm cream, like a printed page</li>
+        <li>Switches in their own column, left of the text</li>
+        <li>Pali + language in the top bar</li></ul></div></a>
+    <a class="card" href="../design-b.html">
+      <div class="sw" style="background:#22262B"><span><span class="p" style="color:#E3A86F">ဧဝံမေ</span><small style="color:#E3A86F">evaṃ me</small></span><span style="color:#95BCDD">ဤသို့ ငါသည်</span></div>
+      <div class="body"><h2>B · Dusk</h2><ul>
+        <li>Soft dark grey for evening study (not black)</li>
+        <li>Switches at the foot of the left panel</li>
+        <li>Large page number and page dots on the right</li></ul></div></a>
+    <a class="card" href="../design-c.html">
+      <div class="sw" style="background:#F4F6F0"><span style="border:1px solid #CBD3C7;border-radius:8px;padding:2px 8px;background:#F7F8F3;text-align:center;line-height:1.5"><span class="p" style="color:#A85B22">ဧဝံမေ</span><br><span style="color:#3B6A92;font-size:16px">ဤသို့ ငါသည်</span></span></div>
+      <div class="body"><h2>C · Sage interlinear</h2><ul>
+        <li>Light sage green, calm and low-glare</li>
+        <li>Each word is a small card: Pali above, meaning below</li>
+        <li>All switches in one toolbar above the text</li></ul></div></a>
+  </div>
+  <div class="facts"><h3>What was found in the transcriptions</h3>
+    <b>Pages:</b> marked <code>#426</code> … <code>#432</code>, one page per line, so the reader shows exactly one book page at a time.<br>
+    <b>Words:</b> <code>*Pali ^Burmese</code> pairs (437 in MN 100); the June 2025 TSV has the same words in columns.<br>
+    <b>Notes:</b> <code>@?</code> carries the proofreaders’ modern spelling (26 in MN 100), e.g. တပါး → တစ်ပါး.<br>
+    <b>Paragraphs and sentences:</b> not marked in the nissaya itself (only 12 <code>။ ။</code> breaks). They come from matching every word to the Pali Aṭṭhakathā (<code>MN B Atthakatha.docx</code>), which has numbered paragraphs (¶ 473, 474, 485), full stops, verses and source references; those references become footnotes.<br>
+    <b>English (AI):</b> no English nissaya exists, so the digital assistant translated all 437 words and every sentence of MN 100 from the Burmese (with the Pali). It is marked “(AI)” in the Language dropdown; readers can report mistakes with Feedback.<br>
+    <b>Book picker:</b> built from the transcription folders (<code>build/build_catalog.py</code>): Aṭṭhakathā on DN, MN, SN, AN and three KN books, DN Ṭīkā; only MN 100 is in the reader so far (●).
+  </div>
+</div></body>
+</html>
