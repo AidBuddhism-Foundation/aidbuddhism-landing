@@ -937,6 +937,7 @@ export const readings: Record<string, Record<number, Reading>> = {
   7: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/7.m4a", voices: "Thiha and Nilar" },
   8: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/8.m4a", voices: "Thiha and Nilar" },
   9: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/9.m4a", voices: "Thiha and Nilar" },
+  10: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/10.m4a", voices: "Thiha and Nilar" },
  },
  cs: {
   2: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/cs/2.m4a", voices: "Antonín a Vlasta" },
