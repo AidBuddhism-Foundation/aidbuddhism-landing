@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Msg 22 · review for the user</title>
+<style>
+body{font:16px/1.55 Georgia,serif;margin:0;background:#f4f1ea;color:#222}
+main{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:26px;margin:.2em 0}h2{font-size:20px;margin:1.6em 0 .5em;border-bottom:2px solid #2f5d4a;padding-bottom:4px;color:#2f5d4a}
+h3{font-size:17px;margin:1.2em 0 .3em}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:14.5px;background:#fff}
+th,td{border:1px solid #cfc8b8;padding:5px 8px;vertical-align:top;text-align:left}th{background:#e8e2d4}
+td.n{text-align:right;white-space:nowrap}.done{background:#e3f0e6}.todo{background:#fbf3e2}.miss{background:#f8e1dc}
+.box{background:#fff;border:1px solid #cfc8b8;border-radius:8px;padding:10px 14px;margin:.6em 0}
+.q{background:#fffbe9;border-left:4px solid #d9822b;padding:8px 12px;margin:.6em 0}
+a{color:#2f5d4a}img.shot{max-width:100%;border:1px solid #bbb;border-radius:6px;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+small{color:#666}code{background:#eee;padding:0 3px;border-radius:3px}
+</style></head><body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Work report, 22 December 2026. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text.</div><main>
+<h1>Msg 22 · what was done</h1>
+<p><small>22 Dec 2026 · local preview, nothing published</small></p>
+
+<h2>The user's requests</h2>
+<ol>
+<li>Phone help: GIFs recorded from the phone design. Phone GIFs, beside the desktop ones</li>
+<li>No bare “Ṭīkā” in headings, labels or buttons; only <b>Mūlaṭīkā</b> or <b>Abhinavaṭīkā</b>. This is a rule of kind <b>A. Reader settings (system-wide)</b>. The other kind is <b>B. Editorial conventions</b> (how the book, the typists and the digital assistant are shown).</li>
+<li>Language: a Web | Text switch inside the Language button; both switches on the welcome popup (three designs); device language; the translation notice in the Mūla and Mūlaṭīkā sidebars.</li>
+<li>The user's answers (1) and (2): round 5 ran over all texts, and the link-order rule was used. The “unfound link” form and its popup are built.</li>
+<li>A table of the Brahmajāla Sutta and Introduction work.</li>
+<li>Speaker with “footnotes” and “page | all”: part of the three designs.</li>
+</ol>
+
+<h2>1 · Names: Mūlaṭīkā and Abhinavaṭīkā</h2>
+<div class="box">
+<p>The interface no longer uses “Ṭīkā” alone in any of the 17 languages: no button, title, contents line, popup or sidebar label. A new check (in <code>checks.py</code> and the browser test) fails if one comes back. The texts themselves still say Ṭīkā where the book does.</p>
+<p>The name “Mūlaṭīkā” is stored in one place (<code>build/names.py</code> and one constant in the reader), so changing it later is one line.</p>
+<p><b>What the texts say about the name</b> (TPR search):</p>
+<ul>
+<li>“Mūlaṭīkā” in the texts names Ācariya Ānanda’s Abhidhamma ṭīkās (e.g. the Mūlaṭīkā on the Dhammasaṅgaṇī).</li>
+<li>Where an old and a new ṭīkā exist side by side, the texts call the old one <b>purāṇaṭīkā</b>: Abhidhammāvatāra purāṇaṭīkā and abhinavaṭīkā; Khuddasikkhā purāṇaṭīkā and abhinavaṭīkā; Kaṅkhāvitaraṇī purāṇaṭīkā.</li>
+<li>Ācariya Dhammapāla calls his own ṭīkā the Līnatthappakāsinī.</li>
+</ul>
+<p>See question (1) below.</p>
+<div class="grid">
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-12-contents-mulatika-part.jpg"><img class="shot" src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-12-contents-mulatika-part.jpg" alt="contents"></a>
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-14-mulatika-nissaya-title.jpg"><img class="shot" src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-14-mulatika-nissaya-title.jpg" alt="title"></a>
+</div></div>
+
+<h2>2 · Language: Web | Text, device language, translation notice</h2>
+<div class="box">
+<ul>
+<li><b>The Language button</b> now has two tabs, on the computer and on the phone:
+  <ul>
+  <li><b>Web</b>: buttons, menus and help.</li>
+  <li><b>Text</b>: the translation of the book.</li>
+  </ul></li>
+<li><b>Device language</b>: on a first visit the reader uses the device’s language for the interface and for the translation, when it has that language. A chosen language is kept.</li>
+<li><b>AidBuddhism homepage</b>: it already does this. On a first visit it picks the first device language it has, otherwise English. Nothing needed changing there.</li>
+<li><b>Translation notice</b>: at the top of the Mūla and Mūlaṭīkā sidebars: “All of the Czech translations below were generated by the digital assistant.” (in the chosen language). It is not shown for:
+  <ul>
+  <li>Sujāto’s English Mūla;</li>
+  <li>Burmese;</li>
+  <li>any nissaya (it is typed from the book, with [AI: …] marks).</li>
+  </ul></li>
+</ul>
+<div class="grid">
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-03-phone-language-text.jpg"><img class="shot" src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-03-phone-language-text.jpg" alt="phone language"></a>
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-01-desktop-language-text.jpg"><img class="shot" src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-01-desktop-language-text.jpg" alt="desktop language"></a>
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-05-sidebar-ai-notice-mula-cs.jpg"><img class="shot" src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-05-sidebar-ai-notice-mula-cs.jpg" alt="translation notice"></a>
+</div></div>
+
+<h2>3 · Welcome popup and speaker: three designs</h2>
+<div class="box">
+<p>Each design is the real reader with the new parts added. The language switches and the speaker work.</p>
+<ul>
+<li><a href="msg22-designs.html"><b>All three, at computer, tablet and phone size</b></a></li>
+<li>The three working phone mockups side by side</li>
+</ul>
+<table>
+<tr><th></th><th>Welcome popup</th><th>Speaker</th><th>Trade-off</th></tr>
+<tr><td><b>A</b> · the user's line</td><td>“🌐 Language: web | text”, then two dropdowns with flags.</td><td>In each page head: Read aloud, ☐ footnotes, page | all.</td><td>Simplest. Adds one line to each page head on phones.</td></tr>
+<tr><td><b>B</b> · flags first</td><td>Two pills, “web” and “text”; each opens a grid of 17 flags.</td><td>A round floating button that stays in view; it opens a small player.</td><td>Cleanest page. The switches are one tap away.</td></tr>
+<tr><td><b>C</b> · from the device</td><td>A strip above the greeting, already set from the device (“✓ from your device”), using the phone’s own pickers.</td><td>A sticky “listen bar” with page | all and progress.</td><td>Most familiar on phones. No flags in the list, and the bar takes the most room.</td></tr>
+</table>
+<p>All three behave the same way:</p>
+<ul>
+<li>The speaker reads only the translation, never the Pali.</li>
+<li>With “footnotes” ticked, it also reads the notes.</li>
+<li>“all” turns the pages by itself.</li>
+<li>The speaker and its switches disappear when the device has no voice for the chosen language.</li>
+</ul>
+<p><b>Which devices have voices</b> (a guide, to be checked on real phones):</p>
+<ul>
+<li>Edge has online voices for nearly all 17 languages.</li>
+<li>Android covers most of them.</li>
+<li>iPhones usually lack Burmese, Khmer and Sinhala.</li>
+</ul>
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-designs-phone-overview.jpg"><img class="shot" src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-designs-phone-overview.jpg" alt="three designs"></a>
+</div>
+
+<h2>4 · Links: the user's order rule and the “unfound” link</h2>
+<div class="box">
+<p><b>The user's rule, as now written for the checkers:</b></p>
+<blockquote>Links follow the order of the text. The Ṭīkā explains the Aṭṭhakathā’s words in the same order the Aṭṭhakathā uses them. So when two links are right, any word the Ṭīkā explains between them must also lie between them.</blockquote>
+<p>It found four DN0.1 links that sat on the wrong one of two glosses of the same word. All four are now moved: 127, 131, 107 and 151–152.</p>
+<p><b>When the place cannot be found</b>, the word is still marked as a link. Its popup gives one of these sentences, chosen to fit the case (word or passage, and which layers):</p>
+<ul>
+<li>“This word of the Aṭṭhakathā seems to be explained in the Abhinavaṭīkā, but the exact place could not be found.”</li>
+<li>“This passage of the Abhinavaṭīkā seems to explain a passage of the Aṭṭhakathā, but the exact place could not be found.”</li>
+<li>“This word of the Aṭṭhakathā seems to explain a word of the Mūla, but the exact place could not be found.”</li>
+</ul>
+<p>Every case has the same form in all 17 languages. No real “unfound” entries are set yet; checkers add them when they cannot find a place.</p>
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-08-unfound-atthakatha-word.jpg"><img class="shot" src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-08-unfound-atthakatha-word.jpg" alt="unfound"></a>
+</div>
+
+<h2>5 · Round 5 (third full check of all texts)</h2>
+<div class="box">
+<table>
+<tr><th>Round</th><th class="n">Findings</th><th class="n">of these: more literal translations added</th></tr>
+<tr><td>1</td><td class="n">2208</td><td class="n">160</td></tr>
+<tr><td>2</td><td class="n">2731</td><td class="n">226</td></tr>
+<tr><td>3</td><td class="n">2218</td><td class="n">198</td></tr>
+<tr><td>4</td><td class="n">669</td><td class="n">200</td></tr>
+<tr><td>5</td><td class="n">819</td><td class="n">≈173 (+206 were Burmese slips, see below)</td></tr>
+</table>
+<p>52 checkers ran over every text. What they found:</p>
+<ul>
+<li><b>300 typing slips in the book’s Burmese</b> (206 in meanings, 94 inside notes). Each is now corrected as [AI: …]. A slip does not change the meaning, so the 16-language translations were kept.</li>
+<li><b>69 earlier “spelling corrections” withdrawn.</b> They had replaced correct forms of the book with the Chaṭṭha Saṅgāyana spelling (saṃgha/saṅgha, single or double consonants, long or short vowels). The book’s form is back.</li>
+<li><b>26 list corrections narrowed</b> to the real misprint.</li>
+<li><b>7 new [AI] notes</b> on readings that differ in a real word. Every new [AI] note is translated into all 16 languages.</li>
+<li><b>Translations:</b> 41 word and sentence translations fixed, 89 note translations fixed (mostly quoted Pali without its meaning), and about 170 more literal translations added.</li>
+<li><b>18 notes moved</b> to the word they explain.</li>
+<li><b>20 completed meanings corrected.</b></li>
+<li><b>Links:</b> 5 removed or corrected, and the 4 DN0.1 links above moved.</li>
+</ul>
+<p>Every check passes after the rebuild:</p>
+<ul>
+<li>checks.py: 0 FAIL.</li>
+<li>All Python checks of round 5: no errors.</li>
+<li>Both browser tests (every page in all languages, computer and phone): no errors.</li>
+</ul>
+<p><a href="independent-checkers.html">Checker table</a> · <a href="corrections-register.html">Corrections register</a> (2105 corrections)</p>
+</div>
+
+<h2>6 · Brahmajāla Sutta and Introduction: the work left</h2>
+<div class="box">
+<p>“16 languages” = Burmese plus 15 translations. Today only DN0.1 and DNT0.1 have all 16; the others have English and Vietnamese.</p>
+<h3>Aṭṭhakathā Nissaya</h3>
+<table>
+<tr><th>Part</th><th>Book pages</th><th class="n">Word entries</th><th>State</th></tr>
+<tr class="done"><td>Introduction 1 · Ganthārambhakathā (DN0.1)</td><td>vol. 1, 1–35</td><td class="n">—</td><td>done, 16 languages</td></tr>
+<tr class="todo"><td>Introduction 2 · Nidānakathā (DN0.2)</td><td>vol. 1, 36–144</td><td class="n">—</td><td>built, EN + VI; 14 languages to add</td></tr>
+<tr class="todo"><td>Brahmajāla 1 · Paribbājakakathā (DN1.1)</td><td>vol. 1, 145–314</td><td class="n">5212</td><td>built, EN + VI; 14 languages to add</td></tr>
+<tr class="todo"><td>Brahmajāla 2 (DN1.2)</td><td>vol. 1, 315–350</td><td class="n">926</td><td>built, EN + VI; 14 languages to add</td></tr>
+<tr class="todo"><td>Brahmajāla 3 · Cūḷasīla (DN1.3)</td><td>vol. 1, 351–508</td><td class="n">4559</td><td>built, EN + VI; 14 languages to add</td></tr>
+<tr class="todo"><td>Brahmajāla 4 · Majjhimasīla (DN1.4)</td><td>vol. 1, 508–558</td><td class="n">1740</td><td>built, EN + VI; 14 languages to add</td></tr>
+<tr class="miss"><td>Mahāsīla</td><td>vol. 1, 559–587</td><td class="n">964</td><td>not built</td></tr>
+<tr class="miss"><td>Suññatāpakāsana</td><td>vol. 2, 1–12</td><td class="n">303</td><td>not built</td></tr>
+<tr class="miss"><td>Pubbantakappika</td><td>vol. 2, 13–33</td><td class="n">660</td><td>not built</td></tr>
+<tr class="miss"><td>Sassatavāda</td><td>vol. 2, 33–71</td><td class="n">924</td><td>not built</td></tr>
+<tr class="miss"><td>Ekaccasassatavāda</td><td>vol. 2, 72–103</td><td class="n">893</td><td>not built</td></tr>
+<tr class="miss"><td>Antānantavāda</td><td>vol. 2, 104–106</td><td class="n">56</td><td>not built</td></tr>
+<tr class="miss"><td>Amarāvikkhepavāda</td><td>vol. 2, 106–120</td><td class="n">458</td><td>not built</td></tr>
+<tr class="miss"><td>Adhiccasamuppannavāda</td><td>vol. 2, 121–126</td><td class="n">127</td><td>not built</td></tr>
+<tr class="miss"><td>Aparantakappika</td><td>vol. 2, 127</td><td class="n">32</td><td>not built</td></tr>
+<tr class="miss"><td>Saññīvāda</td><td>vol. 2, 127–134</td><td class="n">152</td><td>not built</td></tr>
+<tr class="miss"><td>Asaññī- and Nevasaññīnāsaññīvāda</td><td>vol. 2, 135–136</td><td class="n">59</td><td>not built</td></tr>
+<tr class="miss"><td>Ucchedavāda</td><td>vol. 2, 136–143</td><td class="n">168</td><td>not built</td></tr>
+<tr class="miss"><td>Diṭṭhadhammanibbānavāda</td><td>vol. 2, 143–158</td><td class="n">410</td><td>not built</td></tr>
+<tr class="miss"><td>Paritassitavipphandita</td><td>vol. 2, 158–160</td><td class="n">53</td><td>not built</td></tr>
+<tr class="miss"><td>Phassapaccaya</td><td>vol. 2, 161–163</td><td class="n">72</td><td>not built</td></tr>
+<tr class="miss"><td>Diṭṭhigatikādhiṭṭhānavaṭṭa</td><td>vol. 2, 163–176</td><td class="n">362</td><td>not built</td></tr>
+<tr class="miss"><td>Vivaṭṭakathā</td><td>vol. 2, 176–199</td><td class="n">786</td><td>not built</td></tr>
+</table>
+<p>The 17 parts not yet built have 6479 word entries in all.</p>
+<h3>Abhinavaṭīkā Nissaya</h3>
+<table>
+<tr><th>Part</th><th>Book pages</th><th class="n">Word entries</th><th>State</th></tr>
+<tr class="done"><td>Introduction 1 · Ganthārambha (DNT0.1)</td><td>vol. 1, 1–144</td><td class="n">—</td><td>done, 16 languages</td></tr>
+<tr class="miss"><td>Introduction 2 · Nidāna</td><td>vol. 1, 145–149</td><td class="n">323</td><td>not built</td></tr>
+<tr class="miss"><td>Introduction 3 · Paṭhamasaṅgīti</td><td>vol. 1, 149–450</td><td class="n">20058</td><td>not built</td></tr>
+<tr class="miss"><td>Brahmajāla · Paribbājakakathā</td><td>vol. 1, 451–724</td><td class="n">17824</td><td>not built</td></tr>
+<tr class="miss"><td><b>Brahmajāla, the part before the Majjhimasīla</b></td><td>vol. 2, 1–368</td><td class="n">?</td><td><b>not in the registry: question (2)</b></td></tr>
+<tr class="miss"><td>Majjhimasīla</td><td>vol. 2, 369–415</td><td class="n">3067</td><td>not built</td></tr>
+<tr class="miss"><td>Mahāsīla</td><td>vol. 2, 415–442</td><td class="n">1638</td><td>not built</td></tr>
+<tr class="miss"><td>Pubbantakappika · Sassatavāda</td><td>vol. 2, 442–553</td><td class="n">6806</td><td>not built</td></tr>
+<tr class="miss"><td>Ekaccasassata to Vivaṭṭa (12 parts: 1.6 to 01.18)</td><td>vol. 2, 553–735</td><td class="n">≈12100</td><td>not built</td></tr>
+<tr class="miss"><td>Pakaraṇanaya, hāras and nayas (24 short parts)</td><td>vol. 2, 735–810</td><td class="n">≈3980</td><td>not built</td></tr>
+</table>
+<p>About 65,800 word entries in all, ten times the Aṭṭhakathā part.</p>
+<h3>The work for each part, to reach all languages</h3>
+<ol>
+<li>Build it from the typed transcript: words, sentences, notes and page numbers.</li>
+<li>Retype any passage the transcript left out from the scan, as [AI: …], and complete the shortened meanings.</li>
+<li>Link it: to the Mūla, to the Abhinavaṭīkā and to the Mūlaṭīkā, with the user's order rule; unfound places get the “unfound” form.</li>
+<li>Translate it into English and Vietnamese: words, sentences, notes and literal meanings.</li>
+<li>Run two or more full checker rounds until they find almost nothing.</li>
+<li>Translate it into the other 14 languages: words, sentences and notes.</li>
+<li>Translate its [AI] notes into all 16 languages.</li>
+<li>Give the Mūla and Mūlaṭīkā sidebars digital-assistant translations in all languages (with the translation notice).</li>
+</ol>
+<p>For the parts already built, only steps 6–8 are left (DN0.2, DN1.1–1.4). Order of size:</p>
+<ul>
+<li>these five parts: about 12,000 entries × 14 languages;</li>
+<li>the unbuilt Aṭṭhakathā parts: steps 1–8 for 6,500 entries;</li>
+<li>the Abhinavaṭīkā: steps 1–8 for about 66,000 entries.</li>
+</ul>
+</div>
+
+<h2>Questions</h2>
+<div class="q">(1) The interface now uses “Mūlaṭīkā” for Ācariya Dhammapāla’s ṭīkā. In the texts, “mūlaṭīkā” names Ānanda’s Abhidhamma ṭīkās, and where an old and a new ṭīkā exist side by side the old one is called “purāṇaṭīkā”. Should the name stay “Mūlaṭīkā” or become “Purāṇaṭīkā”? For example: keep Mūlaṭīkā; use Purāṇaṭīkā; or Mūlaṭīkā with a line in the help.</div>
+<div class="q">(2) The registry has no Abhinavaṭīkā Nissaya for vol. 2, pp. 1–368. That is the part just before the Majjhimasīla (p. 369), which probably covers the Cūḷasīla and the rest of the Brahmajāla’s beginning. Where is it? For example: in another folder or Drive; not typed yet; or its pages are numbered differently.</div>
+<div class="q">(3) Two choices on the welcome popup and the speaker.
+<br>(3a) Which design should be built for all sizes? For example: A, B, C, or A with the floating speaker of B.
+<br>(3b) Right now the device language sets both the interface and the translation. A visitor with an English device therefore sees the English translation first, not Burmese. Should the device language set both, or only the interface (Web)? For example: both; only Web; or both except Burmese devices.</div>
+</main></body></html>

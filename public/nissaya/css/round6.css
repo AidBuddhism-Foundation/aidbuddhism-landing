@@ -851,3 +851,20 @@ body.hide-fn [data-r="text"] sup.fn { display: none !important; }
 body.hide-ai .aib, body.hide-ai [data-r="text"] .br, body.hide-ai [data-r="panel"] .br, body.hide-ai .fl-mark { display: none !important; }
 /* Msg 26: the "–" placeholder of "No translation" is a span; keep it as narrow as a flag (it took half the row) */
 .lang-menu button span.flag.none, .lang-sheet .lg-list button span.flag.none { flex: none; }
+
+/* Msg 32 (Jansen, 24 Dec 2026) */
+/* the dictionary language, right above the search box */
+.dict-lang { display: flex; flex-direction: column; gap: 3px; margin: 0 0 8px; }
+.dict-lang .ctl-label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.dict-lang select { width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: inherit; font-size: 14px; }
+.dsent { padding: 6px 8px; border-radius: 8px; cursor: pointer; display: grid; gap: 2px; font-size: 13px; line-height: 1.5; }
+.dsent:hover { background: var(--hover); }
+.dsent .dsub { font-size: 11.5px; color: var(--muted); }
+.de-l .de-ln { font-weight: 600; } .de-l .de-ln small { font-weight: 400; color: var(--muted); }
+/* the Mūla / Purāṇaṭīkā in word mode: one box per Pāḷi word, a click opens its dictionary meanings */
+.pw-wd { display: inline-block; cursor: pointer; border-bottom: 1px dotted var(--muted); margin: 0 1px 4px; border-radius: 3px; }
+.pw-wd:hover { background: var(--hover); }
+.pw-fl.flash { background: var(--mark); box-shadow: 0 0 0 3px #E7A86E; border-radius: 4px; animation: pulse 1.2s ease-in-out 2; }
+.dc-h { font-size: 12.5px; color: var(--muted); margin: 6px 0 4px; }
+.dc-g { padding: 4px 0; border-bottom: 1px dashed var(--line); line-height: 1.7; font-size: 14px; }
+.dc-g small { color: var(--muted); }
