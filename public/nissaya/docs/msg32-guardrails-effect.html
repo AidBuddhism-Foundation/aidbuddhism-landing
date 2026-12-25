@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Guardrails: error rates before and after, 24 December 2026</title><style>body{font:15px/1.5 system-ui,'Segoe UI',sans-serif;margin:24px auto;max-width:1250px;padding:0 16px;color:#1d2a22}
+h1{font-size:25px;margin-bottom:4px}h2{font-size:20px;margin-top:34px;border-bottom:2px solid #c9d6cb;padding-bottom:3px}
+table{border-collapse:collapse;margin:10px 0 6px;width:100%;font-size:13.5px}td,th{border:1px solid #c8cfc9;padding:4px 6px;vertical-align:top;text-align:left}
+th{background:#eef3ee}tr.over td{background:#fff3c4}tr.ok td{background:#dff1e0}tr.sum td{font-weight:600;background:#f7f9f8}
+.note{background:#f4f7f5;border-left:4px solid #6f8f78;padding:8px 12px;margin:10px 0}.small{font-size:13px;color:#4c5a51}
+code{background:#f1f3f2;padding:0 3px;border-radius:3px}</style></head><body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Work report, 24 December 2026, 20:16. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text.</div><h1>Guardrails: error rates before and after</h1>
+<p class="small">Nissaya Reader, Abhinavaṭīkā Nissaya part 3 (DNT1.3, Cūḷasīla) and the links of the Aṭṭhakathā part 3 (DN1.3). Written on 24 December 2026.</p>
+
+<div class="note"><b>How this document was written.</b> The digital assistant that does the checking work in the Nissaya project wrote this page from the numbers of the checking rounds; the numbers in the tables are computed by a Python program (<code>review/msg32/make_effect_page.py</code>) from the round files. The document describes the work in the third person. "The editor" is the person who leads the project and decides its rules.</div>
+
+<h2>1. Summary</h2>
+<ul>
+<li>Before the guardrails, the first checker reported 821 errors in 67780 checked units of translation, completion and link items (1.21 %). After the guardrails, on DNT1.3, the first checker reported 256 in 84626 units (0.30 %); the confirmer confirmed 245 (0.29 %). The confirmed rate changed by -76 % against the reported rate before.</li>
+<li>For the text of the book itself (Pāḷi spelling A15 and Burmese words that do not fit A16), the rate went from 2.90 % to 2.87 % reported and 1.71 % confirmed in the first round after the guardrails, and to 0.11 % (52 errors) in the second round.</li>
+<li>Over all 13 items, the confirmed errors fell from 1056 in the first round (0.80 %) to 318 in the second round (0.24 %) in 131970 units.</li>
+<li>8 of 13 items have a lower reported rate than before. The large drops are where a guardrail changed how the work is made: links (A13), footnote placement (A9), completions by the digital assistant (A2), word meanings (A3, A4) and the literal line (A14).</li>
+<li>The targets are not yet met. Target: at most 0.1 % errors after the first run, and at most 0.01 % in the third run (second check). After the first run, these items are above 0.1 %: A1 (1.46 %), A5 (1.20 %), A6 (0.90 %), A7 (2.45 %), A8 (1.68 %), A13 (1.30 %), A14 (0.48 %), A15 (2.29 %), A16 (1.14 %). Section 7 lists the causes and the changes that are needed.</li>
+</ul>
+
+<h2>2. What was measured</h2>
+<ul>
+<li><b>Before</b>: the first-checker reports of verify.py rounds 1–5 on the Aṭṭhakathā Nissaya sections, made before the guardrails G1–G24 existed. These are reports of one checker, not confirmed errors, so the before rates are upper bounds.</li>
+<li><b>After, round 6</b> (the first check after the guardrails): 22 independent first checkers read the whole of DNT1.3 (19 word slices, 2 note slices) and the 536 links of DN1.3, with the same verify.py item list. Every finding then went through the G16 filter (known non-errors) and a confirmer, as G17 requires: findings on the printed text (A1, A2, A15, A16 and the checkers' "# slip" lines) were read on the scan of the book by separate scan readers; findings on translations, notes, the literal line and links were judged by two separate text confirmers.</li>
+<li><b>After, round 7</b> (the second check): the same procedure again on the corrected text, with new checkers who did not see the round-6 findings.</li>
+<li>Units: words for A3, A4, A14, A15, A16; sentences for A5, A6; notes for A7, A8; footnotes for A9; links for A13; completions for A1 and A2.</li>
+</ul>
+
+<h2>3. Table: before and after per item</h2>
+<p class="small">Yellow rows: the confirmed rate after the first run is above 0.1 %. "Change of the reported rate" compares the first checker's reported rate after the guardrails with the reported rate before.</p>
+<table><tr><th>Item</th><th>What is checked</th><th>Before: units</th><th>Before: reported by the first checker</th><th>Before: rate</th><th>After: units (DNT1.3)</th><th>After: reported by the first checker</th><th>After: rate reported</th><th>After: confirmed errors</th><th>After: confirmed rate</th><th>Change of the reported rate</th><th>Second check (round 7): confirmed errors</th><th>Guardrails that acted</th><th>Confirmation of the reported findings</th></tr><tr class="over"><td>A1</td><td>Typists&#x27; completions right in their sentence</td><td>1592</td><td>96</td><td>6.03 %</td><td>1304</td><td>20</td><td>1.53 %</td><td>19</td><td><b>1.46 %</b></td><td>-75 %</td><td>3 (0.230 %)</td><td>G6, G7, G8, G17</td><td>confirmed (the proposed completion fits) 19, rejected 1</td></tr>
+<tr><td>A2</td><td>Completions by the digital assistant right in their sentence</td><td>4184</td><td>167</td><td>3.99 %</td><td>6536</td><td>5</td><td>0.08 %</td><td>3</td><td><b>0.05 %</b></td><td>-98 %</td><td>7 (0.107 %)</td><td>G6, G7, G8, G17</td><td>confirmed (the proposed completion fits) 3, rejected 2</td></tr>
+<tr><td>A3</td><td>English word meanings</td><td>17502</td><td>33</td><td>0.19 %</td><td>23645</td><td>18</td><td>0.08 %</td><td>18</td><td><b>0.08 %</b></td><td>-60 %</td><td>15 (0.063 %)</td><td>G12, G13, G15, G18</td><td>confirmed 18</td></tr>
+<tr><td>A4</td><td>Vietnamese word meanings</td><td>17502</td><td>41</td><td>0.23 %</td><td>23645</td><td>18</td><td>0.08 %</td><td>15</td><td><b>0.06 %</b></td><td>-67 %</td><td>15 (0.063 %)</td><td>G12, G13, G15, G18</td><td>confirmed 15, rejected 3</td></tr>
+<tr class="over"><td>A5</td><td>English sentences</td><td>1588</td><td>10</td><td>0.63 %</td><td>2003</td><td>27</td><td>1.35 %</td><td>24</td><td><b>1.20 %</b></td><td>+114 %</td><td>33 (1.648 %)</td><td>G12, G13, G15, G21</td><td>confirmed 24, rejected 3</td></tr>
+<tr class="over"><td>A6</td><td>Vietnamese sentences</td><td>1588</td><td>13</td><td>0.82 %</td><td>2003</td><td>19</td><td>0.95 %</td><td>18</td><td><b>0.90 %</b></td><td>+16 %</td><td>21 (1.048 %)</td><td>G12, G13, G15, G21</td><td>confirmed 17, changed 1, rejected 1</td></tr>
+<tr class="over"><td>A7</td><td>English notes</td><td>2991</td><td>44</td><td>1.47 %</td><td>654</td><td>16</td><td>2.45 %</td><td>16</td><td><b>2.45 %</b></td><td>+66 %</td><td>1 (0.153 %)</td><td>G12, G13, G15</td><td>confirmed 16</td></tr>
+<tr class="over"><td>A8</td><td>Vietnamese notes</td><td>2991</td><td>47</td><td>1.57 %</td><td>654</td><td>11</td><td>1.68 %</td><td>11</td><td><b>1.68 %</b></td><td>+7 %</td><td>22 (3.364 %)</td><td>G12, G13, G15</td><td>confirmed 11</td></tr>
+<tr><td>A9</td><td>Footnote on the right word</td><td>1525</td><td>255</td><td>16.72 %</td><td>54</td><td>0</td><td>0.00 %</td><td>0</td><td><b>0.00 %</b></td><td>-100 %</td><td>0 (0.000 %)</td><td>G9</td><td>-</td></tr>
+<tr class="over"><td>A13</td><td>Mūla / Ṭīkā links (Aṭṭhakathā parts)</td><td>340</td><td>198</td><td>58.24 %</td><td>537</td><td>7</td><td>1.30 %</td><td>7</td><td><b>1.30 %</b></td><td>-98 %</td><td>0 (0.000 %)</td><td>G10, G11, G19</td><td>confirmed 7</td></tr>
+<tr class="over"><td>A14</td><td>More literal translation present where needed</td><td>17502</td><td>172</td><td>0.98 %</td><td>23645</td><td>115</td><td>0.49 %</td><td>114</td><td><b>0.48 %</b></td><td>-50 %</td><td>149 (0.630 %)</td><td>G14</td><td>confirmed 113, changed 1, rejected 1</td></tr>
+<tr class="over"><td>A15</td><td>Pāḷi word spelt correctly</td><td>24179</td><td>1348</td><td>5.58 %</td><td>23645</td><td>1008</td><td>4.26 %</td><td>542</td><td><b>2.29 %</b></td><td>-24 %</td><td>17 (0.072 %)</td><td>G1, G3, G4, G5, G16, G17</td><td>slip 540, book&#x27;s own Pāḷi (remark) 385, unreadable 61, no error 20, book error corrected 2</td></tr>
+<tr class="over"><td>A16</td><td>Word of the book that does not fit its sentence</td><td>24179</td><td>53</td><td>0.22 %</td><td>23645</td><td>349</td><td>1.48 %</td><td>269</td><td><b>1.14 %</b></td><td>+571 %</td><td>35 (0.148 %)</td><td>G2, G3, G4, G5, G16, G17</td><td>slip 188, book error corrected 81, no error 46, book&#x27;s own Pāḷi (remark) 18, unreadable 12</td></tr></table>
+
+<h2>4. Summary statistic</h2>
+<table>
+<tr><th>Group</th><th>Before (reported)</th><th>After, round 6 (reported)</th><th>After, round 6 (confirmed)</th><th>After, round 7 (confirmed)</th></tr>
+<tr><td>Translations, completions, links (A1–A8, A13, A14)</td><td>821 / 67780 = 1.21 %</td><td>256 / 84626 = 0.30 %</td><td>245 = 0.29 %</td><td>266 = 0.31 %</td></tr>
+<tr><td>Text of the book (A15, A16)</td><td>1401 / 48358 = 2.90 %</td><td>1357 / 47290 = 2.87 %</td><td>811 = 1.71 %</td><td>52 = 0.11 %</td></tr>
+</table>
+<p>How well the confirmation worked: in round 6, the text confirmers kept 223 of 231 translation, note and link findings and rejected 8; G16 removed 4 findings before confirmation. Of the 1008 Pāḷi-spelling claims (A15), the scan showed 540 typing slips, 385 forms that the book itself prints (kept, with a "more usual expression" remark), 61 places where the print cannot be read and 20 with no error. Of the 349 claims that a Burmese word does not fit (A16), the scan showed 188 typing slips, 81 errors of the book (corrected by the editor's rules), 46 with no error, 12 unreadable and 18 forms of the book's Pāḷi. In round 7, 492 of 890 findings were items already decided on the scan in round 6 (421 A15, 68 A16); they were not sent to the scan again. The text confirmers kept 254 of 273 findings and rejected 19.</p>
+
+<h2>5. What the guardrails did</h2>
+<ul>
+<li><b>Completions (A1, A2).</b> G6 (the book's own full form), G7 (speaker map), G8 (completeness) and G17 (confirmer) brought the completions by the digital assistant from 3.99 % reported to 0.05 % confirmed in round 6. The typists' completions were made before the guardrails and were checked, not remade; their rate fell from 1.46 % (round 6) to 0.23 % (round 7) because the round-6 errors were corrected.</li>
+<li><b>Links (A13) and footnotes (A9).</b> G9, G10, G11 and G19 removed nearly all errors: links from 58.2 % to 1.3 % (round 6) and 0 % (round 7); footnote placement from 16.7 % to 0 %.</li>
+<li><b>Word meanings (A3, A4).</b> G12, G13, G15 and G18 hold both languages near 0.06–0.08 %.</li>
+<li><b>Pāḷi spelling (A15).</b> The guardrails G1, G3, G4 and G5 act after typing, as flags for a scan reading; they do not prevent slips. Round 6 still found 540 typing slips. After they were corrected from the scan, round 7 found 17 (0.07 %).</li>
+<li><b>G18 (translation sync).</b> After the round-6 corrections, G18 marked 236 translated items per language as stale; they were translated again before round 7. In this phase a gap in G18 was closed: a change in a completion alone (with the same printed ending) did not mark the word stale, because the key was taken from the printed meaning only. The key now includes the completion; the test <code>tests/tr_sync_fill_test.py</code> passes (migration makes nothing stale; a changed completion by the digital assistant or by the typists becomes stale; no change, no stale). After round 7, 42 items per language were stale and translated again.</li>
+</ul>
+
+<h2>6. Discussion: would more guardrails help?</h2>
+<p>Yes, for four items. The other items are at or near the target and do not need new guardrails.</p>
+<ol>
+<li><b>Sentence translations (A5 1.65 %, A6 1.05 % in round 7).</b> The rate did not fall between rounds. The confirmed causes: the sentence translation leaves the construction of the nissaya's word lines or takes a wrong sense of one word (examples: upakkilesa read as anupakkilesa, heṭṭhā, pukkhala, saṭṭhi). In round 7, 16 of 33 English and 11 of 21 Vietnamese sentence errors were in sentences where round 6 had corrected a word meaning; such sentences are 32 % of all sentences. Proposed guardrails:
+  <ul><li><b>G18b</b>: when a word meaning changes, mark the translation of its sentence for review as well (today only the word is marked stale).</li>
+  <li><b>G27</b>: after each translation pass, a Python and checker step that compares every sentence translation with its word lines (each content word of the word lines must have a counterpart in the sentence).</li></ul></li>
+<li><b>Notes (A7, A8).</b> In round 7, 16 of the 22 Vietnamese note errors were one systematic gap: the "more usual expression" remark inside a note was missing in the Vietnamese. Two rules disagreed: the checkers' brief asks for the "[AI: …]" label in translations, while the translation post-check G12 forbids it. The editor's working rule is now written in the confirmer brief: the remark appears in round brackets without the label. Proposed guardrail <b>G26</b>: a Python check that every remark of a Burmese note has a bracketed counterpart in each translation, that quoted Pāḷi readings are glossed, and that "(ဝါ)" alternatives stay separate. The COMMON.txt rule should be changed to match G12.</li>
+<li><b>Literal line (A14, 0.48 % → 0.63 %).</b> The checkers find more context-shaped meanings than the first translation pass marked. Most round-7 cases left out a particle (ca, vā, nāma) in the literal line. Proposed: a Python rule that the literal line keeps every particle of the Pāḷi word line.</li>
+<li><b>Pāḷi spelling and Burmese fit (A15 2.29 % and A16 1.14 % in round 6).</b> These are typing slips of the transcript. G1 had flagged only 272 of the 1008 A15 claims; a Python comparison of each word line with the Pāḷi sentence of the edition would have flagged 673 (67 %). Proposed guardrail <b>G25</b>: word line against the sentence Pāḷi before the first check, and a full-page scan reading (G4) for every Ṭīkā transcript, not only for flagged words.</li>
+</ol>
+<p>The rate of one checker pass is limited by what the checker sees: the first checkers find a share of the errors, not all of them. Round 7 found new sentence and literal-line errors at the same rate as round 6. For these items another round of checking alone will not reach 0.01 %; the proposed guardrails act when the translation is made, so that fewer errors reach the checkers.</p>
+
+<h2>7. Items and limitations above 0.1 % after the first run</h2>
+<table>
+<tr><th>Item</th><th>Confirmed rate, round 6</th><th>Confirmed rate, round 7</th><th>Main cause</th><th>What is needed</th></tr>
+<tr class="over"><td>A1 typists' completions</td><td>1.46 %</td><td>0.23 %</td><td>completions made before G6–G8</td><td>the remaining typists' completions are checked like A2 (G6–G8 run over them)</td></tr>
+<tr class="over"><td>A5, A6 sentences</td><td>1.20 %, 0.90 %</td><td>1.65 %, 1.05 %</td><td>sentence departs from the word lines; word corrections not carried into the sentence</td><td>G18b, G27</td></tr>
+<tr class="over"><td>A7, A8 notes</td><td>2.45 %, 1.68 %</td><td>0.15 %, 3.36 %</td><td>remarks left out, quoted readings not glossed, rule conflict on "[AI:"</td><td>G26; one rule for remarks in translations</td></tr>
+<tr class="over"><td>A13 links</td><td>1.30 %</td><td>0 %</td><td>low-score links</td><td>none beyond G10/G11</td></tr>
+<tr class="over"><td>A14 literal line</td><td>0.48 %</td><td>0.63 %</td><td>particles left out; context-shaped meanings not marked</td><td>particle rule in Python</td></tr>
+<tr class="over"><td>A15 Pāḷi spelling</td><td>2.29 %</td><td>0.07 %</td><td>typing slips</td><td>G25; full-page scan reading</td></tr>
+<tr class="over"><td>A16 Burmese fit</td><td>1.14 %</td><td>0.15 %</td><td>typing slips and errors of the book</td><td>G25; full-page scan reading</td></tr>
+</table>
+<p>Items at or below 0.1 % after the first run: A2 (0.046 %), A3 (0.076 %), A4 (0.063 %), A9 (0.000 %).</p>
+<p><b>Limitations of the measurement.</b></p>
+<ul>
+<li>The before rates are first-checker reports on other material (Aṭṭhakathā Nissaya), not confirmed errors on DNT1.3. The change in percent is therefore an estimate.</li>
+<li>Print that cannot be read: 61 Pāḷi and 12 Burmese places in round 6 (and 5 more in round 7). They stay as typed until a better copy of the book is available.</li>
+<li>The book's own Pāḷi forms (385 in round 6) are not errors of the transcript: they stay as printed, with a "more usual expression" remark in the popup.</li>
+<li>Checkers read the typed text without the scan; their A15 claims were right in about 54 % of cases. The scan reading is the confirmer.</li>
+<li>12 items of round 6 and 4 of round 7 need the editor or the completions work (words whose printed ending was typed with an unprinted completion, two edition-sentence slips, one row pair that the book does not print).</li>
+<li>5 slips in the edition's Pāḷi sentences (round 6) are listed for the editor in <code>r2/sentence_slips.txt</code>.</li>
+<li>The "spread" step (the same wrong form elsewhere in the text) produced candidates that were not yet checked on their own scan pages.</li>
+</ul>
+
+<h2>8. The 0.1 % / 0.01 % targets</h2>
+<p>Target: after the first run at most 0.1 % errors, all of them caught by the checkers, and at most 0.01 % in the third run. Status on DNT1.3: word meanings (A3, A4), completions by the digital assistant (A2), footnotes (A9) and links (A13, in round 7) meet the first-run target. The book text (A15, A16) meets it only after one corrected round. Sentences, notes and the literal line do not meet it: their rate did not fall in the second check, so the third run would not reach 0.01 % with the present guardrails. G18b, G25, G26 and G27 are the proposed changes; they are to be measured with the same method on the next part.</p>
+</body></html>
