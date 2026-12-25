@@ -575,6 +575,7 @@ window.NISSAYA_UI = {
 "Roots": "ධාතු",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": එක් ධාතුවක රූප එම ධාතුව යටතේ එකට පෙන්වයි, උදා. √dhar. ධාතු Bodhirasa Bhikkhu ගේ Digital Pāḷi Dictionary වෙතින් ගන්නා ලදී (බලපත්‍රය CC BY-NC-SA 4.0).",
 "Pāḷi · Burmese word by word": "පාළි · බුරුම වචනයෙන් වචනය",
+"The {1} translation of the Ṭīkā below, sentences and word meanings, was made by the digital assistant.": "පහත Ṭīkā හි {1} පරිවර්තනය, වාක්‍ය සහ වචනවල අර්ථ, ඩිජිටල් සහායකයා විසින් සාදන ලදී.",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= මෙම Abhinavaṭīkā පිටුවේ පැහැදිලි කර ඇත · සොයා ගැනීමට සලකුණු කළ වචනයක් ක්ලික් කරන්න",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= මෙම Purāṇaṭīkā පිටුවේ පැහැදිලි කර ඇත · සොයා ගැනීමට සලකුණු කළ වචනයක් ක්ලික් කරන්න",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "යනු වචනය මත ඇති නිල්-කොළ කොනකි. වචනය ක්ලික් කර, “පාඨය අසල Abhinavaṭīkā Nissaya හි පෙන්වන්න” හෝ “Abhinavaṭīkā Nissaya වෙත මාරු වන්න” තෝරන්න.",
@@ -674,6 +675,8 @@ window.NISSAYA_UI = {
 "Abhinavaṭīkā mark": "Abhinavaṭīkā සලකුණ",
 "Purāṇaṭīkā mark": "Purāṇaṭīkā සලකුණ",
 "The Abhinavaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Abhinavaṭīkā සඳහා වචනයෙන් වචනය අර්ථ නැත: එහි නිස්සයක් ලබා ගත නොහැක. ශබ්දකෝෂයේ අර්ථ සඳහා පාළි වචනයක් ක්ලික් කරන්න; පරිවර්තනය එක් එක් වාක්‍යයට පසුව එයි.",
-"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Purāṇaṭīkā සඳහා වචනයෙන් වචනය අර්ථ නැත: එහි නිස්සයක් ලබා ගත නොහැක. ශබ්දකෝෂයේ අර්ථ සඳහා පාළි වචනයක් ක්ලික් කරන්න; පරිවර්තනය එක් එක් වාක්‍යයට පසුව එයි."
+"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Purāṇaṭīkā සඳහා වචනයෙන් වචනය අර්ථ නැත: එහි නිස්සයක් ලබා ගත නොහැක. ශබ්දකෝෂයේ අර්ථ සඳහා පාළි වචනයක් ක්ලික් කරන්න; පරිවර්තනය එක් එක් වාක්‍යයට පසුව එයි.",
+"The {1} translation of the Abhinavaṭīkā below, sentences and word meanings, was made by the digital assistant.": "පහත Abhinavaṭīkā හි {1} පරිවර්තනය, වාක්‍ය සහ වචනවල අර්ථ, ඩිජිටල් සහායකයා විසින් සාදන ලදී.",
+"The {1} translation of the Purāṇaṭīkā below, sentences and word meanings, was made by the digital assistant.": "පහත Purāṇaṭīkā හි {1} පරිවර්තනය, වාක්‍ය සහ වචනවල අර්ථ, ඩිජිටල් සහායකයා විසින් සාදන ලදී."
 }
 };

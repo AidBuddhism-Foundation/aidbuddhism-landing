@@ -575,6 +575,7 @@ window.NISSAYA_UI = {
 "Roots": "धातुएँ",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": एक धातु के रूप उस धातु के नीचे एक साथ रहते हैं, जैसे √dhar। धातुएँ Bodhirasa Bhikkhu के Digital Pāḷi Dictionary से ली गई हैं (लाइसेंस CC BY-NC-SA 4.0)।",
 "Pāḷi · Burmese word by word": "पालि · बर्मी शब्दशः",
+"The {1} translation of the Ṭīkā below, sentences and word meanings, was made by the digital assistant.": "नीचे Ṭīkā का {1} अनुवाद, वाक्य और शब्दों के अर्थ, डिजिटल सहायक ने बनाया है।",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= इस Abhinavaṭīkā पृष्ठ पर समझाया गया है · खोजने के लिए चिह्नित शब्द पर क्लिक करें",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= इस Purāṇaṭīkā पृष्ठ पर समझाया गया है · खोजने के लिए चिह्नित शब्द पर क्लिक करें",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "शब्द पर एक हरा-नीला कोना है। शब्द पर क्लिक करें, फिर “पाठ के बगल में Abhinavaṭīkā Nissaya में दिखाएँ” या “Abhinavaṭīkā Nissaya पर जाएँ” चुनें।",
@@ -674,6 +675,8 @@ window.NISSAYA_UI = {
 "Abhinavaṭīkā mark": "Abhinavaṭīkā चिह्न",
 "Purāṇaṭīkā mark": "Purāṇaṭīkā चिह्न",
 "The Abhinavaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Abhinavaṭīkā के शब्दशः अर्थ नहीं हैं: इसका कोई निस्सय उपलब्ध नहीं है। शब्दकोश में अर्थ देखने के लिए किसी पालि शब्द पर क्लिक करें; अनुवाद हर वाक्य के बाद आता है।",
-"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Purāṇaṭīkā के शब्दशः अर्थ नहीं हैं: इसका कोई निस्सय उपलब्ध नहीं है। शब्दकोश में अर्थ देखने के लिए किसी पालि शब्द पर क्लिक करें; अनुवाद हर वाक्य के बाद आता है।"
+"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Purāṇaṭīkā के शब्दशः अर्थ नहीं हैं: इसका कोई निस्सय उपलब्ध नहीं है। शब्दकोश में अर्थ देखने के लिए किसी पालि शब्द पर क्लिक करें; अनुवाद हर वाक्य के बाद आता है।",
+"The {1} translation of the Abhinavaṭīkā below, sentences and word meanings, was made by the digital assistant.": "नीचे Abhinavaṭīkā का {1} अनुवाद, वाक्य और शब्दों के अर्थ, डिजिटल सहायक ने बनाया है।",
+"The {1} translation of the Purāṇaṭīkā below, sentences and word meanings, was made by the digital assistant.": "नीचे Purāṇaṭīkā का {1} अनुवाद, वाक्य और शब्दों के अर्थ, डिजिटल सहायक ने बनाया है।"
 }
 };

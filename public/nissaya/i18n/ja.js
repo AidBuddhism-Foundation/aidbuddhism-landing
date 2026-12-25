@@ -575,6 +575,7 @@ window.NISSAYA_UI = {
 "Roots": "語根",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": "：同じ語根の形は、その語根（例：√dhar）の下にまとめて表示されます。語根は Bodhirasa Bhikkhu による Digital Pāḷi Dictionary（ライセンス CC BY-NC-SA 4.0）によります。",
 "Pāḷi · Burmese word by word": "パーリ語 · ビルマ語逐語訳",
+"The {1} translation of the Ṭīkā below, sentences and word meanings, was made by the digital assistant.": "以下のṬīkāの{1}訳（文と語の意味）は、デジタルアシスタントが作成しました。",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= この Abhinavaṭīkā のページで説明 · 印の付いた語をクリックすると見つかります",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= この Purāṇaṭīkā のページで説明 · 印の付いた語をクリックすると見つかります",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "は語の角に付く青緑の印です。語をクリックして、「Abhinavaṭīkā Nissaya で本文の横に表示」または「Abhinavaṭīkā Nissaya に切り替え」を選んでください。",
@@ -674,6 +675,8 @@ window.NISSAYA_UI = {
 "Abhinavaṭīkā mark": "Abhinavaṭīkā の印",
 "Purāṇaṭīkā mark": "Purāṇaṭīkā の印",
 "The Abhinavaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Abhinavaṭīkāには逐語的な意味がありません。そのニッサヤはありません。パーリ語の単語をクリックすると辞書の意味が表示されます。翻訳は各文の後に続きます。",
-"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Purāṇaṭīkāには逐語的な意味がありません。そのニッサヤはありません。パーリ語の単語をクリックすると辞書の意味が表示されます。翻訳は各文の後に続きます。"
+"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Purāṇaṭīkāには逐語的な意味がありません。そのニッサヤはありません。パーリ語の単語をクリックすると辞書の意味が表示されます。翻訳は各文の後に続きます。",
+"The {1} translation of the Abhinavaṭīkā below, sentences and word meanings, was made by the digital assistant.": "以下のAbhinavaṭīkāの{1}訳（文と語の意味）は、デジタルアシスタントが作成しました。",
+"The {1} translation of the Purāṇaṭīkā below, sentences and word meanings, was made by the digital assistant.": "以下のPurāṇaṭīkāの{1}訳（文と語の意味）は、デジタルアシスタントが作成しました。"
 }
 };
