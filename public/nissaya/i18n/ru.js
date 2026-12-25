@@ -574,6 +574,7 @@ window.NISSAYA_UI = {
 ": beside each result. 1/59 means: 1 place in the books chosen in “Target”, 59 places in all texts. With “All” only the total is shown.": ": рядом с каждым результатом. 1/59 означает: 1 место в книгах, выбранных в «Цель», 59 мест во всех текстах. При «Все» показывается только общее число.",
 "Roots": "Корни",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": формы одного корня стоят вместе под корнем, например √dhar. Корни взяты из Digital Pāḷi Dictionary (Bodhirasa Bhikkhu, лицензия CC BY-NC-SA 4.0).",
+"Pāḷi · Burmese word by word": "Пали · бирманский пословно",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= объяснено на этой странице Abhinavaṭīkā · нажмите на отмеченное слово, чтобы найти его",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= объяснено на этой странице Purāṇaṭīkā · нажмите на отмеченное слово, чтобы найти его",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "— это бирюзовый уголок на слове. Нажмите на слово и выберите «Показать в Abhinavaṭīkā Nissaya рядом с текстом» или «Перейти к Abhinavaṭīkā Nissaya».",

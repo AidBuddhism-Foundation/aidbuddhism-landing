@@ -574,6 +574,7 @@ window.NISSAYA_UI = {
 ": beside each result. 1/59 means: 1 place in the books chosen in “Target”, 59 places in all texts. With “All” only the total is shown.": ": minden találat mellett. Az 1/59 jelentése: 1 előfordulás a(z) „Cél” alatt kiválasztott könyvekben, 59 az összes szövegben. „Mind” esetén csak az összeg látszik.",
 "Roots": "Gyökök",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": egy gyök alakjai együtt állnak a gyök alatt, pl. √dhar. A gyökök a Digital Pāḷi Dictionary szótárból származnak (Bodhirasa Bhikkhu; licenc: CC BY-NC-SA 4.0).",
+"Pāḷi · Burmese word by word": "Pāḷi · burmai szóról szóra",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= ezen az Abhinavaṭīkā-oldalon magyarázva · kattintson egy jelölt szóra, hogy megtalálja",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= ezen a Purāṇaṭīkā-oldalon magyarázva · kattintson egy jelölt szóra, hogy megtalálja",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "egy türkiz sarok a szón. Kattintson a szóra, majd válassza a „Megjelenítés a szöveg mellett: Abhinavaṭīkā Nissaya” vagy a „Váltás erre: Abhinavaṭīkā Nissaya” lehetőséget.",

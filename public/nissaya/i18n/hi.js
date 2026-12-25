@@ -574,6 +574,7 @@ window.NISSAYA_UI = {
 ": beside each result. 1/59 means: 1 place in the books chosen in “Target”, 59 places in all texts. With “All” only the total is shown.": ": हर परिणाम के पास। 1/59 का अर्थ: “लक्ष्य” में चुनी गई पुस्तकों में 1 स्थान, सभी पाठों में 59 स्थान। “सब” पर केवल कुल संख्या दिखती है।",
 "Roots": "धातुएँ",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": एक धातु के रूप उस धातु के नीचे एक साथ रहते हैं, जैसे √dhar। धातुएँ Bodhirasa Bhikkhu के Digital Pāḷi Dictionary से ली गई हैं (लाइसेंस CC BY-NC-SA 4.0)।",
+"Pāḷi · Burmese word by word": "पालि · बर्मी शब्दशः",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= इस Abhinavaṭīkā पृष्ठ पर समझाया गया है · खोजने के लिए चिह्नित शब्द पर क्लिक करें",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= इस Purāṇaṭīkā पृष्ठ पर समझाया गया है · खोजने के लिए चिह्नित शब्द पर क्लिक करें",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "शब्द पर एक हरा-नीला कोना है। शब्द पर क्लिक करें, फिर “पाठ के बगल में Abhinavaṭīkā Nissaya में दिखाएँ” या “Abhinavaṭīkā Nissaya पर जाएँ” चुनें।",

@@ -574,6 +574,7 @@ window.NISSAYA_UI = {
 ": beside each result. 1/59 means: 1 place in the books chosen in “Target”, 59 places in all texts. With “All” only the total is shown.": ": cạnh mỗi kết quả. 1/59 nghĩa là: 1 chỗ trong các sách đã chọn ở “Phạm vi”, 59 chỗ trong mọi văn bản. Với “Tất cả” chỉ hiện tổng số.",
 "Roots": "Ngữ căn",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": các dạng của cùng một ngữ căn đứng chung dưới ngữ căn đó, ví dụ √dhar. Các ngữ căn lấy từ Digital Pāḷi Dictionary của Bodhirasa Bhikkhu (giấy phép CC BY-NC-SA 4.0).",
+"Pāḷi · Burmese word by word": "Pāḷi · tiếng Miến Điện từng từ",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= được giải thích trên trang Abhinavaṭīkā này · bấm vào từ có đánh dấu để tìm nó",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= được giải thích trên trang Purāṇaṭīkā này · bấm vào từ có đánh dấu để tìm nó",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "là một góc màu xanh mòng két trên từ. Bấm vào từ, rồi chọn “Hiện trong Abhinavaṭīkā Nissaya bên cạnh văn bản” hoặc “Chuyển sang Abhinavaṭīkā Nissaya”.",
