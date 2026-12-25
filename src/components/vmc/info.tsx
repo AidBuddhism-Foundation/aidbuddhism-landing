@@ -5,7 +5,7 @@ import { expenses2019to2022 } from "../../data/vmcExpenses";
 import { mailLink, rich, useDate, useLang, useT } from "../../i18n";
 import type { Key } from "../../i18n/en";
 
-export const UPDATED = "2026-12-14"; // ISO date of the last update of these pages
+export const UPDATED = "2026-12-25"; // ISO date of the last update of these pages
 export const mm = "font-['Myanmar_Text','Padauk','Noto_Sans_Myanmar',sans-serif]";
 
 /* Texts are in src/i18n (key names); newest history first (Jansen, 20 Dec 2026). */
@@ -37,6 +37,7 @@ const history: { when: Key; text: Key }[] = [
   { when: "hist3_when", text: "hist3" },
   { when: "hist2_when", text: "hist2" },
   { when: "hist1_when", text: "hist1" },
+  { when: "hist0_when", text: "hist0" },
 ];
 
 const VN_RECEIVED_USD = 1101.21;

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/vmc/about")({
 });
 
 /* About Project (Jansen, 21 Dec 2026): what the course is, who it is for, how to study it. Jansen will add more. */
-const parts = ["what", "who", "how", "parts", "lang", "made", "free"] as const;
+const parts = ["what", "who", "how", "parts", "lang", "made", "places", "free"] as const;
 
 function AboutPage() {
   const t = useT();
