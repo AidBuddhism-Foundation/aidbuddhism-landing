@@ -575,6 +575,7 @@ window.NISSAYA_UI = {
 "Roots": "Kořeny",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": tvary jednoho kořene stojí pohromadě pod kořenem, např. √dhar. Kořeny pocházejí z Digital Pāḷi Dictionary, jejímž autorem je Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).",
 "Pāḷi · Burmese word by word": "Pāḷi · barmsky slovo po slově",
+"The {1} translation of the Ṭīkā below, sentences and word meanings, was made by the digital assistant.": "Překlad Ṭīkā níže (jazyk: {1}), věty i významy slov, vytvořil digitální asistent.",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= vysvětleno na této stránce Abhinavaṭīkā · klikněte na označené slovo a najdete ho",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= vysvětleno na této stránce Purāṇaṭīkā · klikněte na označené slovo a najdete ho",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "je tyrkysový roh u slova. Klikněte na slovo a zvolte „Zobrazit v Abhinavaṭīkā Nissaya vedle textu“ nebo „Přepnout na Abhinavaṭīkā Nissaya“.",
@@ -674,6 +675,8 @@ window.NISSAYA_UI = {
 "Abhinavaṭīkā mark": "Značka Abhinavaṭīkā",
 "Purāṇaṭīkā mark": "Značka Purāṇaṭīkā",
 "The Abhinavaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Abhinavaṭīkā nemá významy slovo po slovu: žádná její nissaya není k dispozici. Klikněte na pálijské slovo a uvidíte jeho významy ve slovníku; překlad následuje po každé větě.",
-"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Purāṇaṭīkā nemá významy slovo po slovu: žádná její nissaya není k dispozici. Klikněte na pálijské slovo a uvidíte jeho významy ve slovníku; překlad následuje po každé větě."
+"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Purāṇaṭīkā nemá významy slovo po slovu: žádná její nissaya není k dispozici. Klikněte na pálijské slovo a uvidíte jeho významy ve slovníku; překlad následuje po každé větě.",
+"The {1} translation of the Abhinavaṭīkā below, sentences and word meanings, was made by the digital assistant.": "Překlad Abhinavaṭīkā níže (jazyk: {1}), věty i významy slov, vytvořil digitální asistent.",
+"The {1} translation of the Purāṇaṭīkā below, sentences and word meanings, was made by the digital assistant.": "Překlad Purāṇaṭīkā níže (jazyk: {1}), věty i významy slov, vytvořil digitální asistent."
 }
 };

@@ -575,6 +575,7 @@ window.NISSAYA_UI = {
 "Roots": "Racines",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": " : les formes d’une même racine sont regroupées sous la racine, p. ex. √dhar. Les racines viennent du Digital Pāḷi Dictionary de Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).",
 "Pāḷi · Burmese word by word": "Pāḷi · birman mot à mot",
+"The {1} translation of the Ṭīkā below, sentences and word meanings, was made by the digital assistant.": "La traduction de la Ṭīkā ci-dessous (langue : {1}), phrases et sens des mots, a été faite par l’assistant numérique.",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= expliqué sur cette page de l’Abhinavaṭīkā · cliquez sur un mot marqué pour le trouver",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= expliqué sur cette page de la Purāṇaṭīkā · cliquez sur un mot marqué pour le trouver",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "est un coin bleu-vert sur le mot. Cliquez sur le mot, puis choisissez « Afficher dans le Abhinavaṭīkā Nissaya à côté du texte » ou « Passer au Abhinavaṭīkā Nissaya ».",
@@ -674,6 +675,8 @@ window.NISSAYA_UI = {
 "Abhinavaṭīkā mark": "Marque de l’Abhinavaṭīkā",
 "Purāṇaṭīkā mark": "Marque de la Purāṇaṭīkā",
 "The Abhinavaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "L’Abhinavaṭīkā n’a pas de sens mot à mot : aucune nissaya n’en est disponible. Cliquez sur un mot pāḷi pour voir ses sens dans le dictionnaire ; la traduction suit chaque phrase.",
-"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "La Purāṇaṭīkā n’a pas de sens mot à mot : aucune nissaya n’en est disponible. Cliquez sur un mot pāḷi pour voir ses sens dans le dictionnaire ; la traduction suit chaque phrase."
+"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "La Purāṇaṭīkā n’a pas de sens mot à mot : aucune nissaya n’en est disponible. Cliquez sur un mot pāḷi pour voir ses sens dans le dictionnaire ; la traduction suit chaque phrase.",
+"The {1} translation of the Abhinavaṭīkā below, sentences and word meanings, was made by the digital assistant.": "La traduction de l’Abhinavaṭīkā ci-dessous (langue : {1}), phrases et sens des mots, a été faite par l’assistant numérique.",
+"The {1} translation of the Purāṇaṭīkā below, sentences and word meanings, was made by the digital assistant.": "La traduction de la Purāṇaṭīkā ci-dessous (langue : {1}), phrases et sens des mots, a été faite par l’assistant numérique."
 }
 };

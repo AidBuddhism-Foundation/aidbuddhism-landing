@@ -575,6 +575,7 @@ window.NISSAYA_UI = {
 "Roots": "ធាតុ",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": "៖ ទម្រង់នៃធាតុតែមួយ ស្ថិតនៅជាមួយគ្នាក្រោមធាតុនោះ ឧ. √dhar។ ធាតុទាំងនេះមកពី Digital Pāḷi Dictionary របស់ Bodhirasa Bhikkhu (អាជ្ញាប័ណ្ណ CC BY-NC-SA 4.0)។",
 "Pāḷi · Burmese word by word": "បាលី · ភូមាពាក្យម្តងៗ",
+"The {1} translation of the Ṭīkā below, sentences and word meanings, was made by the digital assistant.": "ការបកប្រែ Ṭīkā ខាងក្រោម ({1}) ទាំងប្រយោគ និងអត្ថន័យពាក្យ ត្រូវបានធ្វើដោយជំនួយការឌីជីថល។",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= ពន្យល់នៅលើទំព័រ Abhinavaṭīkā នេះ · ចុចពាក្យដែលមានសញ្ញាដើម្បីរកវា",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= ពន្យល់នៅលើទំព័រ Purāṇaṭīkā នេះ · ចុចពាក្យដែលមានសញ្ញាដើម្បីរកវា",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "គឺជាជ្រុងពណ៌ខៀវបៃតងនៅលើពាក្យ។ ចុចពាក្យនោះ រួចជ្រើស “បង្ហាញក្នុង Abhinavaṭīkā Nissaya ក្បែរអត្ថបទ” ឬ “ប្តូរទៅ Abhinavaṭīkā Nissaya”។",
@@ -674,6 +675,8 @@ window.NISSAYA_UI = {
 "Abhinavaṭīkā mark": "សញ្ញា Abhinavaṭīkā",
 "Purāṇaṭīkā mark": "សញ្ញា Purāṇaṭīkā",
 "The Abhinavaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Abhinavaṭīkā មិនមានអត្ថន័យពាក្យមួយៗទេ: មិនមាននិស្សយៈរបស់វាទេ។ ចុចលើពាក្យបាលី ដើម្បីមើលអត្ថន័យក្នុងវចនានុក្រម; ការបកប្រែមកតាមក្រោយប្រយោគនីមួយៗ។",
-"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Purāṇaṭīkā មិនមានអត្ថន័យពាក្យមួយៗទេ: មិនមាននិស្សយៈរបស់វាទេ។ ចុចលើពាក្យបាលី ដើម្បីមើលអត្ថន័យក្នុងវចនានុក្រម; ការបកប្រែមកតាមក្រោយប្រយោគនីមួយៗ។"
+"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Purāṇaṭīkā មិនមានអត្ថន័យពាក្យមួយៗទេ: មិនមាននិស្សយៈរបស់វាទេ។ ចុចលើពាក្យបាលី ដើម្បីមើលអត្ថន័យក្នុងវចនានុក្រម; ការបកប្រែមកតាមក្រោយប្រយោគនីមួយៗ។",
+"The {1} translation of the Abhinavaṭīkā below, sentences and word meanings, was made by the digital assistant.": "ការបកប្រែ Abhinavaṭīkā ខាងក្រោម ({1}) ទាំងប្រយោគ និងអត្ថន័យពាក្យ ត្រូវបានធ្វើដោយជំនួយការឌីជីថល។",
+"The {1} translation of the Purāṇaṭīkā below, sentences and word meanings, was made by the digital assistant.": "ការបកប្រែ Purāṇaṭīkā ខាងក្រោម ({1}) ទាំងប្រយោគ និងអត្ថន័យពាក្យ ត្រូវបានធ្វើដោយជំនួយការឌីជីថល។"
 }
 };
