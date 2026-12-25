@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nissaya website: plan to finish</title>
+<style>
+  :root { --bg:#E6EAE2; --card:#F7F8F3; --ink:#26332C; --soft:#5B6B61; --line:#CBD3C6; --green:#2F5D4A; --teal:#23867F; --teal-soft:#D4ECE9; --orange:#B5673C; --orange-soft:#F7E3D6; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Segoe UI",sans-serif; }
+  header { background:var(--green); color:#fff; padding:26px 20px; }
+  header div, main { max-width:900px; margin:0 auto; }
+  h1 { font:600 28px/1.25 Cambria,Georgia,serif; margin:0; }
+  header p { margin:6px 0 0; opacity:.9; }
+  main { padding:8px 20px 60px; }
+  h2 { font:600 22px/1.3 Cambria,Georgia,serif; margin:34px 0 8px; }
+  h3 { font:600 18px/1.35 Cambria,Georgia,serif; margin:0 0 8px; }
+  section.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:14px 0; }
+  .wrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th,td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:13px; color:var(--soft); }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  tr.sum td { font-weight:700; border-bottom:0; }
+  .rule { border-left:5px solid var(--orange); background:var(--orange-soft); border-radius:8px; padding:14px 18px; }
+  ul.do { list-style:none; margin:0; padding:0; }
+  ul.do li { padding:8px 0 8px 92px; position:relative; border-top:1px solid var(--line); }
+  ul.do li:first-child { border-top:0; }
+  .tag { position:absolute; left:0; top:10px; font-size:12.5px; font-weight:600; border-radius:6px; padding:1px 8px; }
+  .step { background:var(--orange-soft); color:#8A4621; }
+  .act { background:var(--teal-soft); color:#17605B; }
+  .done { color:var(--soft); font-size:15px; margin:10px 0 0; }
+  .q p { margin:0 0 6px; }
+  .q { border-top:1px solid var(--line); padding:12px 0; }
+  .q:first-of-type { border-top:0; }
+  small, .soft { color:var(--soft); }
+  a { color:var(--teal); }
+</style>
+</head>
+<body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Earlier plan (21 December 2026), 21 December 2026. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text. This is the earlier plan of 21 December 2026; the plan of work of 24 December 2026 replaces it.</div>
+<header><div><h1>Nissaya website: plan to finish</h1><p>For the user · 21 December 2026 · only texts that the project's team transcribed</p></div></header>
+<main>
+
+<h2>In short</h2>
+<p>The team’s work is almost complete and can be put online largely by script. A test today placed 1,682 of 1,713 parts (98%) in the right spot of the Pali text with no hand work. So the plan is to publish <b>all transcribed texts in Pali and Burmese first</b>, book by book, and to add the English afterwards. Writing the English is by far the largest job, and the website should not wait for it.</p>
+
+<h2>What the team has transcribed</h2>
+<section class="card"><div class="wrap"><table>
+<tr><th>Nissaya</th><th>Covers</th><th class="n">Parts</th><th class="n">Book pages</th><th class="n">Words</th></tr>
+<tr><td>Dīgha Aṭṭhakathā</td><td>DN 1–34, complete</td><td class="n">395</td><td class="n">3,788</td><td class="n">185,836</td></tr>
+<tr><td>Dīgha Ṭīkā</td><td>DN 1–23 (Sīlakkhandha, Mahāvagga)</td><td class="n">307</td><td class="n">4,019</td><td class="n">239,728</td></tr>
+<tr><td>Majjhima Aṭṭhakathā</td><td>MN 1–152, complete</td><td class="n">154</td><td class="n">3,420</td><td class="n">220,725</td></tr>
+<tr><td>Saṃyutta Aṭṭhakathā</td><td>all saṃyuttas except 53, which the digital assistant did not find as its own file</td><td class="n">166</td><td class="n">2,448</td><td class="n">154,165</td></tr>
+<tr><td>Aṅguttara Aṭṭhakathā</td><td>Books 1–11</td><td class="n">311</td><td class="n">3,037</td><td class="n">194,446</td></tr>
+<tr><td>Khuddaka Aṭṭhakathā</td><td>Khuddakapāṭha, Dhammapada, Udāna volume 1</td><td class="n">380</td><td class="n">3,617</td><td class="n">258,689</td></tr>
+<tr class="sum"><td>Total</td><td></td><td class="n">1,713</td><td class="n">20,329</td><td class="n">1,253,589</td></tr>
+</table></div>
+<p class="done">Counted today from the files themselves. Older copies of the same part are counted once. About 300 page numbers inside the books have no text in our files; the list is at the end.</p></section>
+
+<h2>The strict rule</h2>
+<div class="rule"><b>We never invent an ancient Burmese nissaya.</b> The website shows only what is in the registry of the team’s files. If the user asks for a nissaya that is not there, the digital assistant does not make it: it says so, and asks the user to locate that specific book.<br>
+The rule is in the digital assistant's permanent notes and in the project’s instructions. The build script also checks it, and stops if a nissaya is not in the registry. For DN 24–34 only the Ṭīkā Nissaya is missing; there the Ṭīkā appears like the Mūla, in Pali with an ordinary translation marked “AI”.</div>
+
+<h2>When is it finished?</h2>
+<p>The word “Preview” comes off when all of these are true:</p>
+<ul>
+<li>every transcribed part can be opened in the reader, in Pali and Burmese, with its real book pages and the author’s notes;</li>
+<li>each part has its Mūla beside it, and DN 1–23 also has the Ṭīkā Nissaya with the swap button;</li>
+<li>each page names the book the nissaya comes from;</li>
+<li>pages missing from our files are shown openly as missing;</li>
+<li>the dictionary searches all books, and feedback arrives in the project's Sheet and mailbox.</li>
+</ul>
+<p>English is not on this list. It grows afterwards, book by book.</p>
+
+<h2>The work, in order</h2>
+<p class="soft"><b>Step</b> = the user's. <b>Action</b> = the digital assistant's.</p>
+
+<section class="card"><h3>1. Prepare the sources</h3><ul class="do">
+<li><span class="tag step">Step 1</span>Answer the four questions below.</li>
+<li><span class="tag act">Action 1</span>Correct the registry where a file names the wrong book in its first line. About ten files do, for example two Aṅguttara files that say “DN”. The team's original files stay untouched.</li>
+<li><span class="tag act">Action 2</span>Compare each nissaya with the Pali text and list every paragraph that has no nissaya. This shows which missing pages really matter and which are only blank or title pages.</li>
+<li><span class="tag step">Step 2</span>Pass that list to Aung Thu Lin: does he have those pages?</li>
+</ul></section>
+
+<section class="card"><h3>2. Make the building automatic</h3><ul class="do">
+<li><span class="tag act">Action 3</span>Extend the build script from two parts to all 1,713: pages, paragraphs, sentences, the author’s notes, and the Mūla and Ṭīkā links wherever the script is sure. The digital assistant places the 31 difficult parts by hand.</li>
+<li><span class="tag act">Action 4</span>Give every part an automatic check: words not found in the Pali, missing meanings, page jumps. The digital assistant reads only what the check marks, plus a sample from each sutta against the scanned book.</li>
+<li><span class="tag act">Action 5</span>Make the left panel hold all books, and load one part at a time so that phones stay fast.</li>
+</ul></section>
+
+<section class="card"><h3>3. Publish the Dīgha Nikāya with version 2</h3><ul class="do">
+<li><span class="tag act">Action 6</span>Build DN 1–34 and the Ṭīkā Nissaya of DN 1–23, and open the result on the user's computer.</li>
+<li><span class="tag step">Step 3</span>The user reads one sutta on a computer and one on a phone, and says what is disturbing.</li>
+<li><span class="tag act">Action 7</span>After the user's yes, version 2 replaces the public reader. MN 100 stays available in it.</li>
+</ul></section>
+
+<section class="card"><h3>4. Publish the other books</h3><ul class="do">
+<li><span class="tag act">Action 8</span>Majjhima, Saṃyutta, Aṅguttara, Khuddaka, in the user's order. Each goes online as soon as its check is done.</li>
+<li><span class="tag step">Step 4</span>For each book, look at the short list of doubtful places. Decide them, or give them to Aung Thu Lin.</li>
+</ul></section>
+
+<section class="card"><h3>5. Finish the site</h3><ul class="do">
+<li><span class="tag act">Action 9</span>Dictionary across all books, final Help, and a page about the project and the source books.</li>
+<li><span class="tag act">Action 10</span>Go through the feedback Sheet when the user asks. Suggested corrections appear in the word’s popup; the team’s text stays as typed.</li>
+<li><span class="tag step">Step 5</span>Say that “Preview” may come off.</li>
+</ul></section>
+
+<section class="card"><h3>6. Add the English</h3><ul class="do">
+<li><span class="tag act">Action 11</span>Add English to one whole sutta, and measure how much working time of the digital assistant it needs.</li>
+<li><span class="tag step">Step 6</span>With that number, choose the pace and which books come first.</li>
+</ul>
+<p class="done">Why this comes last: from the two finished parts the digital assistant estimated about 20 hours of non-stop writing for the English of all words and sentences, much more than the digital assistant's working time available in a week. Repeated words help, but there are still 647,000 different word-and-meaning pairs.</p></section>
+
+<h2>Four questions</h2>
+<section class="card">
+<div class="q"><p>(1) The English cannot be ready for all books at the start. Should the books open in Pali and Burmese first, with English added later?</p><p class="soft">For example: yes, all books first; yes, but the Dīgha with English from the start; or wait until each book has English.</p><p><b>Recommended by the digital assistant:</b> all books first.</p></div>
+<div class="q"><p>(2) The Mūla beside the text needs an English translation. Bhikkhu Sujato’s English of the four Nikāyas is made by a person and is free for everyone to use (SuttaCentral, CC0). May we show it, with his name?</p><p class="soft">For example: yes, for all four Nikāyas; no, use a digital-assistant translation that follows the Aṭṭhakathā; or show the Mūla without English for now.</p><p><b>Recommended by the digital assistant:</b> yes: it is human work and saves a great deal of working time of the digital assistant. Where the Aṭṭhakathā understands a passage differently, the two may not agree.</p></div>
+<div class="q"><p>(3) The team used several nissayas. Some are not ancient: the Bhāsāṭīkā volumes used for much of the Dīgha are by Ashin Janakābhivaṃsa, a 20th-century author.</p><p>(3a) May the digital assistant name the source book and author on each page, and say “Burmese nissaya” there instead of “ancient”?</p><p class="soft">For example: yes; name the book only; or keep “ancient” everywhere.</p><p>(3b) Does the project have permission from Mahāgandhāyone, or from the publishers, to put the modern books online?</p><p class="soft">For example: yes, already given; not yet, the user will ask; or it is not needed, because of a known rule.</p></div>
+<div class="q"><p>(4) The Khuddaka is not completely finished. About an eighth of its words were typed but never proofread, and Udāna volume 1 has gaps; volume 2 is scanned but not typed. What should happen with it?</p><p class="soft">For example: publish what is typed and mark the gaps; wait until someone finishes the Udāna; or leave the Udāna out for now.</p><p><b>Recommended by the digital assistant:</b> publishing what is typed, with the gaps marked, as the user decided for the other books.</p></div>
+</section>
+
+<h2>Page numbers with no text in our files</h2>
+<section class="card"><div class="wrap"><table>
+<tr><th>Book</th><th>Pages</th></tr>
+<tr><td>DN Mahāvagga Bhāsāṭīkā 1 and 3</td><td>vol. 1: 275–276 · vol. 3: 39–44</td></tr>
+<tr><td>DN Mahāvagga Flowers 2</td><td>391–395</td></tr>
+<tr><td>DN Sīlakkhandha Bhāsāṭīkā 2 and 3</td><td>vol. 2: 312–320, 360–363 · vol. 3: 158–179</td></tr>
+<tr><td>DN Sīlakkhandha New Ṭīkā 3 and 4</td><td>vol. 3: 112–130, 566 · vol. 4: 11–12, 369</td></tr>
+<tr><td>MN Mūlapaṇṇāsa 2</td><td>265–270</td></tr>
+<tr><td>AN, five volumes</td><td>AN 1–2: 62, 327–335 · AN 3: 51–56, 79–80 · AN 3–4: 116 · AN 5–7: 53–58, 194 · AN 8–11: 162, 230, 356</td></tr>
+<tr><td>Khuddakapāṭha</td><td>510–559</td></tr>
+<tr><td>Dhammapada</td><td>first book: 467–508 · vol. 4: 328–329, 511–513</td></tr>
+<tr><td>Udāna 1</td><td>46–80, 129–136, 243–293 (23 typed files have no usable page numbers and may fill some of this)</td></tr>
+</table></div>
+<p class="done">Some of these pages may be blank, or the team may have taken that passage from another nissaya; Action 2 will tell. Two books the team used only in part (Sīlakkhandha Flowers 2 and Visuddhārāma 2) are not listed. The Saṃyutta volumes have to be checked separately, because many of its files do not name their book.</p></section>
+
+</main>
+</body>
+</html>

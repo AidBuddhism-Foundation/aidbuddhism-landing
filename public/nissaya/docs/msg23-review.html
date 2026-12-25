@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Msg 23 · what was done · Nissaya Reader</title>
+<style>
+  :root { --bg:#E6EAE2; --card:#F7F8F3; --ink:#2E3832; --soft:#4E5A52; --line:#CBD3C7; --acc:#4F7F69; --bar:#2F5E4A; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  header { background:var(--bar); color:#F1EFE4; padding:16px 24px; }
+  header h1 { margin:0; font:600 21px Cambria, Georgia, serif; }
+  header small { opacity:.85; }
+  main { max-width:1100px; margin:0 auto; padding:18px 20px 60px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:16px 0; }
+  h2 { margin:0 0 8px; font:600 18px Cambria, Georgia, serif; color:var(--bar); }
+  .ok { color:#2F6B4A; font-weight:600; } .wait { color:#9A6A1E; font-weight:600; } .no { color:#9A3B2E; font-weight:600; }
+  .shots { display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+  .shots a { display:block; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff; }
+  .shots img { display:block; height:190px; }
+  .shots .w img { height:110px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  td, th { border-bottom:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
+  .q p { margin:6px 0; }
+  code { background:#E9EDE5; padding:1px 4px; border-radius:4px; }
+  a { color:var(--bar); }
+</style></head><body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Work report, 23 December 2026. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text.</div>
+<header><h1>Msg 23 · what was done, and what is live</h1><small>23 December 2026 · published to aidbuddhism.com/nissaya/ (except the history text) · history draft separate, local only</small></header>
+<main>
+
+<section><h2>The user's requests and their state</h2>
+<table>
+<tr><th>#</th><th>Request</th><th>State</th></tr>
+<tr><td>1</td><td>Designs 1C, 2A, 3C (phone)</td><td class="ok">Live. Welcome = C on all sizes (language strip at the very top, above the green greeting). Desktop read aloud = A (in the page head). Phone/tablet = C's listen bar.</td></tr>
+<tr><td>2</td><td>Phone bar: "notes" instead of "footnotes", page/all as a sliding switch on the same row</td><td class="ok">Live. One row: Read aloud/Pause · ■ · ☐ notes · switch (knob left = "page", right = "all") · 2 / 7. The same switch is on the desktop. Tested in 17 languages at 360 and 390 px.</td></tr>
+<tr><td>3</td><td>Phone welcome: language dropdowns above "Dear good friend…"</td><td class="ok">Live, all sizes. The whole popup fits a 390×700 and 360×740 phone without scrolling.</td></tr>
+<tr><td>4</td><td>Mūlaṭīkā → Purāṇaṭīkā everywhere</td><td class="ok">Live in all 17 languages (Burmese ပုရာဏဋီကာ). The build now fails if "Mūlaṭīkā" or a bare "Ṭīkā" comes back into the interface.</td></tr>
+<tr><td>5</td><td>No 14 other languages for now; Abhinavaṭīkā in English + Vietnamese; Mūla and Purāṇaṭīkā in Burmese, English, Vietnamese</td><td class="ok">Sidebars complete and live for DN0.1, DN0.2, DN1.1–1.4 (Purāṇaṭīkā newly attached to DN0.2 and DN1.1–1.4: 1,814 sentences).</td></tr>
+<tr><td>6</td><td>Prepare Abhinavaṭīkā Introduction 2 and 3</td><td>Live in Pāḷi + Burmese. <span class="ok">Section 2: English + Vietnamese complete.</span> <span class="ok">Section 3 (302 pages, 20,064 words): English + Vietnamese complete locally (22,329 items each, 0 open; checks 0 FAIL; browser tests 0 errors), not yet online: waiting for the user's answer.</span> Translators' doubts: <code>build/review/msg23/DNT0.3_translator_doubts.txt</code> (271 lines, 44 of them digital-assistant completions copied from a nearby word).</td></tr>
+<tr><td>7</td><td>Spelling of a team member's name corrected in the Credits</td><td class="ok">Live, all languages.</td></tr>
+<tr><td>8</td><td>Donor paragraph: remove if all duplicates, then rename the pages</td><td class="no">Not removed: 5 of its 56 names appear nowhere else (a question about the donors' records, not published here).</td></tr>
+<tr><td>9</td><td>About Project: buttons "Rules This Project Followed" and "Project History"</td><td class="ok">Live. Rules page: 51 rules under 9 headings, all 17 languages. History page: "Under construction" only.</td></tr>
+<tr><td>10</td><td>History draft for the user's correction</td><td class="ok">Local draft (not published; the finished history is on the page "Project History") · 26 entries, July 2020 → 23 Dec 2026, newest at the top, 14 questions at its end.</td></tr>
+<tr><td>11</td><td>(2) Was Abhinavaṭīkā Nissaya vol. 2 pp. 1–368 typed? What is "the list of nissayas"?</td><td>Answered below.</td></tr>
+<tr><td>12</td><td>Publish everything except the history text</td><td class="ok">Done 23 Dec, commit abe1ee9; checked on the live site.</td></tr>
+</table></section>
+
+<section><h2>Welcome popup and read aloud</h2>
+<div class="shots">
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-welcome-ph390.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-welcome-ph390.jpg" alt="Phone welcome"></a>
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-welcome-vi-device-ph390.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-welcome-vi-device-ph390.jpg" alt="Phone welcome on a Vietnamese device"></a>
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-reading-ph390.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-reading-ph390.jpg" alt="Phone reading"></a>
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-switch-page-ph390.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-switch-page-ph390.jpg" alt="Switch on page"></a>
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-novoice-ph390.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-novoice-ph390.jpg" alt="No voice"></a>
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-welcome-tab.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-welcome-tab.jpg" alt="Tablet welcome"></a>
+<a class="w" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-welcome-pc.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-welcome-pc.jpg" alt="Desktop welcome"></a>
+<a class="w" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-reading-pc.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-reading-pc.jpg" alt="Desktop reading"></a>
+<a class="w" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-switch-all-pc.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-ra-switch-all-pc.jpg" alt="Desktop switch all"></a>
+</div>
+<p>Read aloud speaks only the translation, sentence by sentence, never the Pāḷi, never grey untranslated words; notes only with ☐ notes. "all" turns the pages and continues into the next part to the end of the volume. Turning a page by hand stops it. If the device has no voice for the text language, the speaker and its switches are not shown. A Help fold-out with a film was added (desktop and phone), and all 42 help films were recorded again with the new popup and names.</p>
+<p>Device language: as design C does, the first visit sets both the web language and the text language from the device; the visitor's own choice is kept afterwards.</p></section>
+
+<section><h2>Sidebars and the Abhinavaṭīkā sections</h2>
+<div class="shots">
+<a class="w" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-sidebar_puranatika_en_desktop_top.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-sidebar_puranatika_en_desktop_top.jpg" alt=""></a>
+<a class="w" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-sidebar_puranatika_vi_desktop_top.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-sidebar_puranatika_vi_desktop_top.jpg" alt=""></a>
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-sidebar_puranatika_my_phone_top.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-sidebar_puranatika_my_phone_top.jpg" alt=""></a>
+<a class="w" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-dnt_DNT0_2_en_pc.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-dnt_DNT0_2_en_pc.jpg" alt=""></a>
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-dnt_DNT0_2_vi_ph390.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-dnt_DNT0_2_vi_ph390.jpg" alt=""></a>
+<a class="w" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-dnt_DN0_2_p42_sidebar_pc.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-dnt_DN0_2_p42_sidebar_pc.jpg" alt=""></a>
+</div>
+<ul>
+<li>Purāṇaṭīkā links: 731 made; independent review found 169 wrong (23 %), all removed; 156 places that could not be found are marked as such.</li>
+<li>Abhinavaṭīkā sections 2 + 3: 671 links found, 514 kept after review, 157 removed. 432 corrections against the book, 6,823 completed shortened meanings, no missing passages. All checks: 0 FAIL.</li>
+<li>The translation notice now also stands above the Burmese sidebar sentences (they are digital-assistant translations too). Ven. Sujāto's English Mūla is labelled "Pali with English", without "(AI)".</li>
+</ul></section>
+
+<section><h2>Rules and History pages</h2>
+<div class="shots">
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-subsites_phone_about_en_bottom.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-subsites_phone_about_en_bottom.jpg" alt=""></a>
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-subsites_phone_rules_en_top.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-subsites_phone_rules_en_top.jpg" alt=""></a>
+<a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-subsites_phone_history_en_top.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-subsites_phone_history_en_top.jpg" alt=""></a>
+<a class="w" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-subsites_desktop_rules_en_mid.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg23-review-subsites_desktop_rules_en_mid.jpg" alt=""></a>
+</div>
+<p>51 rules: Honesty about AI (6) · Respect for the writing of the ancient Burmese masters (10) · Respect for the typists' work (6) · Independent checking (7) · Links between the texts (5) · Translations (5) · Access for every reader (6, including read aloud) · Donors, privacy and the gift of the Dhamma (4) · How the work is run (2). Every rule was taken from the project's own rule files; nothing that was not done is claimed. No pay amounts; the typists are called paid full-time staff, never volunteers. The rule texts were drafted from the records and are open to the user's correction.</p>
+<p>The History page online shows only "Under construction". The user's draft was kept local (not published). The history research also found an error on the Updates page: it named "Cūḷagopālaka" as the first public text; it was the Saṅgārava Sutta (MN 100). Corrected in all 17 languages and live.</p></section>
+
+<section><h2>The user's question (2): volume 2, pages 1–368</h2>
+<p><b>They were typed.</b> The digital assistant was wrong to report them as missing: the file is in the registry under the name "DN-(Tika)-1.2 စူဠသီလဝဏ္ဏနာ", a different naming pattern from the other files, and the digital assistant missed it. Pages 1–368 are one section, the Cūḷasīlavaṇṇanā (checked on the scan: p. 1 begins it, p. 368 ends it; p. 369 begins the Majjhimasīla).</p>
+<ul>
+<li>The file went through the team's usual typing and proofreading (2024–2025). Its final proofread copy was not among the project's files on the computer; it is probably with the Editor in Chief. When it is found, the Cūḷasīla Ṭīkā Nissaya will be built from the final version.</li>
+</ul>
+<p>Side finding: two Aṭṭhakathā Nissaya files (DN 1.h, pp. 106–120, and DN 2.c, pp. 277–311) carry a wrong scan name in their header pointing to the Ṭīkā vol. 2 PDF. This affects only the registry's page counting, not the texts.</p></section>
+
+<section><h2>"The list of nissayas": what it is</h2>
+<p>It is the file <code>build/registry.json</code>. The user did not give it to the digital assistant: the digital assistant made it on 21–22 December 2026 with the program <code>build/inventory.py</code>, after the user's rule that no nissaya may ever be invented. The program reads every typed .txt file in the team's source folder (read only) and writes one entry per file, taken from the Nissaya Editor header and the folder: collection (DN, DNT, MN, SN, AN, KN), proofreading stage (from the folder name), document number and title, the scan PDF it was typed from, first and last page, and counts of words, meanings and notes, plus the older rounds of the same file. It lists 1,713 parts with 1,253,623 words, and 1,479 text files without an editor header (older copies, lists). It stays inside the build folder; worker initials and rounds in it are never copied to the website.</p></section>
+
+<section class="q"><h2>Questions</h2>
+<p><i>(Question 1 concerned the donors' records and is not published here.)</i></p>
+<p><b>(2)</b> Read aloud has three open details. (2a) "all" goes on part by part to the end of the volume but stays in the same layer (Aṭṭhakathā Nissaya does not continue into the Abhinavaṭīkā). Is that right? For example: stay in the same layer; continue into the Abhinavaṭīkā afterwards; ask the reader at the end. (2b) In Burmese it reads the main meanings and skips the ဝါ "another way" meanings. Should those be read? For example: no; yes, after the main meaning; only when "notes" is ticked. (2c) On a 360 px phone in Tamil the Pause button shows only its icon while reading. Is that acceptable? For example: yes; smaller text for Tamil; a shorter Tamil word.</p>
+
+<p><b>(3)</b> The Rules page was drafted from the project's records by the digital assistant. (3a) Should the page say so in one line? For example: yes, at the end; no. (3b) Rule 13 says the typists worked "full time as the project's paid staff". Is that wording right? For example: yes; "employed staff"; leave out "paid".</p>
+
+<p><b>(4)</b> In the Abhinavaṭīkā section 3, 290 typing slips in the Pāḷi words were corrected from the Pāḷi text and the context, not from the scan (for example ဒဿေဘုံ → ဒဿေတုံ). Should they be checked on the scan as well? For example: yes, all 290; only those that change a letter's shape; no, the Pāḷi text is enough.</p>
+
+<p><b>(5)</b> About 25 times the book prints only ‥ကား where the Pāḷi has "vā" (or); the digital assistant completed it as [AI: တစ်နည်း]ကား ("another way"). Where the book prints only ‥ဆက် (ca/pana) or ‥ချဲ့ (hi), the meaning was left as printed. Are both right? For example: yes, both; complete ‥ဆက်/‥ချဲ့ too; show ‥ကား without completion.</p>
+
+<p><b>(6)</b> In DN1.4 the Mūla word "yathāvajjaṃ" is translated by Ven. Sujāto as "imitating musical instruments"; the Aṭṭhakathā explains it as imitating the defects of the blind, the lame and so on, and our Burmese and Vietnamese follow the Aṭṭhakathā. Should a short note explain the difference? For example: yes, a short note; no; ask a teacher first.</p>
+
+<p><b>(7)</b> The 89 Purāṇaṭīkā links of DN0.1 were made before this round and were not reviewed independently; in the other parts 23 % were wrong. Should they be reviewed now? For example: yes, now; with the next checker round; no.</p>
+
+<p><b>(8)</b> The translators flagged doubtful places for the next checker round. Two kinds: wrong digital-assistant completions copied from a nearby word (DNT0.3 words 1897, 1905, 2680, 4453, 4458), and slips of the book or typing (e.g. 3649 လျောက်ပတ်သော for မလျောက်ပတ်သော, 3907 a missing မ, 3439 Mahānāma for Mahānāga). Should the clear ones be corrected at once and the rest go to the next checker round? For example: yes; all to the checker round; leave them as printed.</p>
+</section>
+</main></body></html>

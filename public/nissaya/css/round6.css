@@ -747,3 +747,124 @@ body.ui-ta .ra-bar, body.ui-si .ra-bar { font-size: 12px; } body.ui-ta .ra-bar .
   .wel-nav { padding: 2px 16px 8px; } .wel-nav button, .wel-foot button { padding: 5px 10px; }
   .wel-foot { padding: 8px 16px 0; gap: 6px; }
 }
+
+/* Msg 24 (Jansen, 23 Dec 2026): the language control is two flags, Text (the translation, left, next to the Pali) and
+   Web (buttons and menus, right). On a phone the same pair stands in the bar at the top, in the place of "Language". */
+.lg2-row { display: flex; gap: 6px; }
+.lg2-b { display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: 0; padding: 0 3px; cursor: pointer; color: inherit; }
+.lg2-b .ctl-label { margin: 0 !important; }
+.lg2-f { display: inline-flex; align-items: center; justify-content: center; background: var(--card); border-radius: 7px; padding: 6px 8px; min-height: 30px; box-shadow: inset 0 0 0 2px transparent; }
+.lg2-f .sh-fl img, .lg2-f img.flag { width: 26px; height: 18px; }
+.lg2-b:hover .lg2-f, .lg2-b[aria-expanded="true"] .lg2-f { box-shadow: inset 0 0 0 2px #E7A86E; }
+.lg2-f .flag.none { font: 700 14px "Segoe UI", sans-serif; color: var(--muted); width: 26px; text-align: center; }
+.pb-lang { display: flex; flex: 2; max-width: 176px; }
+.pb-lang button { flex: 1; }
+.pb-fl { display: inline-flex; align-items: center; justify-content: center; height: 23px; }
+.pb-fl .sh-fl img, .pb-fl img.flag { width: 27px; height: 19px; }
+.pbar .pb-lang button.on .pb-fl { box-shadow: 0 0 0 2px #C0702A; border-radius: 3px; }
+
+/* Msg 25 (Jansen, 23 Dec 2026): the shelf: Layer and Piṭaka dropdowns side by side; Book (vagga) and Chapter (sutta)
+   rows fold out with a black triangle; sub-chapters the same, one step further in. */
+.sh-sels { display: flex; gap: 8px; margin: 0 0 8px; }
+.sh-sel { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sh-sel select { width: 100%; font-size: 13px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+.sh-vagga > summary::before, .sh-ch > summary::before { color: var(--ink); }
+.sh-ch { margin: 2px 0 4px 12px; }
+.sh-ch > summary { cursor: pointer; list-style: none; padding: 5px 6px; border-radius: 8px; font: 13.5px "Segoe UI", sans-serif; color: var(--ink); }
+.sh-ch > summary::-webkit-details-marker { display: none; }
+.sh-ch > summary::before { content: "▸"; display: inline-block; width: 14px; transition: transform .15s; }
+.sh-ch[open] > summary::before { transform: rotate(90deg); }
+.sh-ch > summary small { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.sh-ch > summary:hover { background: var(--hover); }
+.sh-ch > .sh-sutta { margin: 4px 0 8px 14px; }
+.sh-ch .sh-ch { margin-left: 4px; }
+
+/* ---------------- Msg 26 (Jansen, 23 Dec 2026) ---------------- */
+/* language lists: a heading instead of the Text | Web tabs, and a speaker beside every text language */
+.lg-head { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 8px; row-gap: 1px; padding: 4px 9px 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.lg-head b { font: 600 14.5px "Segoe UI", sans-serif; color: var(--accent); }
+.lg-head .flag { justify-self: end; }
+.lg-head small { grid-column: 1 / 3; font-size: 11.5px; line-height: 1.25; color: var(--muted); }
+.lang-sheet .lg-head { padding: 6px 8px 10px; margin-top: 2px; }
+.lang-sheet .lg-head b { font-size: 16px; }
+.lg-spk { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex: none; margin-left: 2px; }
+.lg-spk svg { width: 18px; height: 18px; display: block; }
+.lg-spk.on { color: var(--accent); }
+.lg-spk.on .sx { display: none; }
+.lg-spk.off { color: #A3A3A0; }
+.lg-spk.off .sv1, .lg-spk.off .sv2 { display: none; }
+.lg-spk.none { visibility: hidden; }
+body[data-theme="night"] .lg-spk.off { color: #77776F; }
+
+/* read aloud: always shown; grey (and saying why) when this device cannot read the text language */
+.ra.ra-off .ra-go { background: #9C9C97; color: #fff; cursor: not-allowed; }
+.ra.ra-off .ra-go:hover { filter: none; }
+.ra.ra-off .ra-chk, .ra.ra-off .ra-sw { opacity: .5; cursor: not-allowed; }
+.ra.ra-off .ra-chk input { cursor: not-allowed; }
+.ra.ra-off .ra-sw .ra-knob { background: #9C9C97; }
+.ra-bar.ra-off { background: color-mix(in srgb, var(--card) 92%, #888); }
+
+/* the Mūla header of a Mūla from the official Burmese Tipiṭaka */
+.pn-h small.pn-official { color: var(--accent); font-weight: 600; }
+
+/* Set: A read aloud, B Burmese font, C study marks, D start and reset */
+.setlc-card { width: min(700px, 100%); }
+.st-grid { display: grid; gap: 8px; }
+.st-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.st-l { min-width: 140px; font-size: 13.5px; color: var(--ink-soft); }
+.st-row select { flex: 1 1 220px; min-width: 0; max-width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: 13.5px "Segoe UI", sans-serif; }
+.st-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.st-seg button { border: 0; background: var(--card); color: var(--ink); padding: 6px 12px; font: 13px "Segoe UI", sans-serif; cursor: pointer; }
+.st-seg button + button { border-left: 1px solid var(--line); }
+.st-seg button.on { background: var(--accent); color: #fff; font-weight: 600; }
+.st-btn { border: 1px solid var(--accent); background: var(--card); color: var(--accent); border-radius: 9px; padding: 7px 13px; font: 600 13px "Segoe UI", sans-serif; cursor: pointer; }
+.st-btn:hover { background: var(--sel); }
+.st-btn.danger { background: #A8412A; border-color: #A8412A; color: #fff; }
+.st-sample { font-size: 17px; padding: 4px 10px; border: 1px dashed var(--line); border-radius: 8px; color: var(--ink); }
+.st-sws { display: flex; flex-direction: column; gap: 6px; }
+.st-sub { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 16px; padding-left: 16px; border-left: 2px solid var(--line); margin-left: 17px; }
+.st-sw { display: inline-flex; align-items: center; gap: 10px; border: 0; background: none; padding: 4px 0; cursor: pointer; color: var(--ink); font: 13.5px "Segoe UI", sans-serif; text-align: left; }
+.st-sw .st-knob { position: relative; flex: none; width: 36px; height: 20px; border-radius: 999px; background: #BDBDB8; transition: background .15s; }
+.st-sw .st-knob::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: left .15s; }
+.st-sw.on .st-knob { background: var(--accent); }
+.st-sw.on .st-knob::after { left: 18px; }
+.st-sw:focus-visible, .st-btn:focus-visible, .st-seg button:focus-visible, .st-row select:focus-visible { outline: 3px solid #E7A86E; outline-offset: 2px; }
+.st-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.st-ask { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--ink); background: var(--sel); border-radius: 9px; padding: 7px 10px; }
+@media (max-width: 899px) { .st-l { min-width: 0; flex: 1 1 100%; } .st-sub { margin-left: 8px; padding-left: 10px; } }
+
+/* B. Burmese font (Padauk and Noto Sans Myanmar are loaded from Google Fonts only when chosen) and line spacing */
+body.myf-padauk .my, body.myf-padauk .st-sample { font-family: "Padauk", "Myanmar Text", "Noto Sans Myanmar", sans-serif !important; }
+body.myf-noto .my, body.myf-noto .st-sample { font-family: "Noto Sans Myanmar", "Myanmar Text", "Padauk", sans-serif !important; }
+body.myf-mmtext .my, body.myf-mmtext .st-sample { font-family: "Myanmar Text", "Padauk", "Noto Sans Myanmar", sans-serif !important; }
+body.lh-wide :is([data-r="text"], [data-r="panel"], [data-r="popup"]) .my, body.lh-wide .st-sample { line-height: 2.3 !important; }
+
+/* C. study marks, each can be hidden */
+body.hide-ml .w.ml, body.hide-ml .pw-k.ml, body.hide-ml .pn-nis .pw-w.ml, body.hide-ml mark.ml { background: transparent !important; box-shadow: none !important; }
+body.hide-ml .interlinear .words .w.ml, body.hide-ml .pn-nis .pw-w.ml { background: var(--card) !important; border-color: var(--line) !important; }
+body.hide-tl .w.tl::before, body.hide-tl .pn-nis .pw-w.tl::before { display: none !important; }
+body.hide-tl.v1 .w.tl, body.hide-tl.v1 .pn-nis .pw-w.tl { box-shadow: none !important; }
+body.hide-tl.v1:not(.hide-ml) .pb:not(.words) .w.ml.tl { box-shadow: 0 0 0 1px var(--ml-edge) !important; }
+body.hide-tl.v3 .w.tl > .p, body.hide-tl.v3 .pn-nis .pw-w.tl > .p { text-decoration: none !important; }
+body.hide-tl .tik { display: none !important; }
+body.hide-fn [data-r="text"] sup.fn { display: none !important; }
+body.hide-ai .aib, body.hide-ai [data-r="text"] .br, body.hide-ai [data-r="panel"] .br, body.hide-ai .fl-mark { display: none !important; }
+/* Msg 26: the "–" placeholder of "No translation" is a span; keep it as narrow as a flag (it took half the row) */
+.lang-menu button span.flag.none, .lang-sheet .lg-list button span.flag.none { flex: none; }
+
+/* Msg 32 (Jansen, 24 Dec 2026) */
+/* the dictionary language, right above the search box */
+.dict-lang { display: flex; flex-direction: column; gap: 3px; margin: 0 0 8px; }
+.dict-lang .ctl-label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.dict-lang select { width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: inherit; font-size: 14px; }
+.dsent { padding: 6px 8px; border-radius: 8px; cursor: pointer; display: grid; gap: 2px; font-size: 13px; line-height: 1.5; }
+.dsent:hover { background: var(--hover); }
+.dsent .dsub { font-size: 11.5px; color: var(--muted); }
+.de-l .de-ln { font-weight: 600; } .de-l .de-ln small { font-weight: 400; color: var(--muted); }
+/* the Mūla / Purāṇaṭīkā in word mode: one box per Pāḷi word, a click opens its dictionary meanings */
+.pw-wd { display: inline-block; cursor: pointer; border-bottom: 1px dotted var(--muted); margin: 0 1px 4px; border-radius: 3px; }
+.pw-wd:hover { background: var(--hover); }
+.pw-fl.flash { background: var(--mark); box-shadow: 0 0 0 3px #E7A86E; border-radius: 4px; animation: pulse 1.2s ease-in-out 2; }
+.dc-h { font-size: 12.5px; color: var(--muted); margin: 6px 0 4px; }
+.dc-g { padding: 4px 0; border-bottom: 1px dashed var(--line); line-height: 1.7; font-size: 14px; }
+.dc-g small { color: var(--muted); }
