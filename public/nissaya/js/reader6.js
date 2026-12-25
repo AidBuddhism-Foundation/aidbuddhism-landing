@@ -98,13 +98,13 @@
 
   /* ---------------- tips and help ---------------- */
   const TIPS = [
-    ['Click any word', 'for its meanings, its other versions (*) and AI suggestions. The notes of the book stand under each paragraph; a circled number in the text points to them.'],
+    ['Click any word', 'for its meanings, its other versions (*) and the suggestions of the digital assistant. The notes of the book stand under each paragraph; a circled number in the text points to them.'],
     ['Mūla and Abhinavaṭīkā', 'open from the buttons in the top row. On a computer they slide in from the right; on a phone they rise from below. Click the button again to close.'],
     ['Pink-orange words', 'are quoted from the Mūla. They are marked in the text and in the Mūla panel; click one to find the other.'],
     ['Abhinavaṭīkā marks', 'show words that the Abhinavaṭīkā explains. Click one, then choose “Abhinavaṭīkā Nissaya Sidebar” (beside your text) or “Abhinavaṭīkā Nissaya Screen” (in the main screen); Back brings you back. A double-click (double-tap) opens the sidebar straight away.'],
     ['Translation after', 'each word, sentence, paragraph or page: choose in the top row. With Para it applies only to your active paragraph; with Page, everywhere.'],
     ['Pāḷi', 'can be shown in 14 scripts, or hidden. The two flags: Text = the translation (Burmese, 16 other languages, or none); Web = the buttons and menus. Set changes the colors, the voice, the Burmese font and more.'],
-    ['[Square brackets]', 'surround meanings that the book does not give and that AI added. Other AI suggestions are only in the word’s popup.'],
+    ['[Square brackets]', 'surround meanings that the book does not give and that the digital assistant added. Other suggestions of the digital assistant are only in the word’s popup.'],
     ['Pages', 'turn with ▲ ▼ on the right (at the bottom on a phone) or with the arrow keys. The small line above a paragraph names the Mūla words it is explaining.'],
     ['Found a mistake?', 'Click the word, then “Report a problem”. Or use Feedback in the top row. No login is needed.'],
     ['Dictionary', 'in the left panel searches every Pāḷi word with its meanings and shows where it is used.']];
@@ -118,16 +118,18 @@
       ['Reading', [
         ['text', 'Choose a text', 'in the left panel. On a phone, tap Search, the first button in the bar at the top. Every book and chapter starts folded: click its black triangle to open it.'],
         ['pali', 'Pāḷi', ': tick to show the Pāḷi, untick to read only the translation. The menu next to it writes the Pāḷi in 14 scripts, from Bengali to Tibetan.'],
-        ['lang', 'Text | Web', ': two flags in the top row, after the view settings (on a phone, in the bar at the top, after View). Text is the language of the translation: Burmese is the book’s own; the 16 other languages are translations from AI. Web is the language of the buttons, menus and help. A click on a flag opens only its own list. In the Text list, a colored speaker means that this device can read the language aloud; a grey one means that it has no voice for it.'],
+        ['lang', 'Text | Web', ': two flags in the top row, after the view settings (on a phone, in the bar at the top, after View). Text is the language of the translation: Burmese is the book’s own; the 16 other languages are translations from the digital assistant. Web is the language of the buttons, menus and help. A click on a flag opens only its own list. In the Text list, a colored speaker means that this device can read the language aloud; a grey one means that it has no voice for it.'],
         ['order', 'P | B', 'puts the Pāḷi first; one click puts the translation first.'],
         ['place', 'Translation after', 'each word, sentence, paragraph or page.'],
-        ['scope', 'Para ⇄ Page', ': if you select Para, your translation length (word, sentence, paragraph or page) applies only to your active paragraph. If you click Page, it applies everywhere until you change back to Para.'],
+        ['scope', 'Page ⇄ Para', ': Page is the default: your translation length (word, sentence, paragraph or page) applies everywhere. If you select Para, it applies only to your active paragraph, until you change back to Page.'],   // Msg 37 (Jansen): Page first and the default
         ['pages', 'Turning pages', ': ▲ ▼ on the right, the arrow keys, or the slider. On a phone, swipe left for the next page and right for the previous one.'],
-        ['read', 'Read aloud', ': at the top of every page (on a phone or tablet, in the bar under the page title). It reads the translation in your text language aloud with your device’s own voice, sentence by sentence, and highlights the sentence it is reading; the Pāḷi lines are not read, and Pāḷi words inside the translation are spoken as Pāḷi. Pause, then Resume, goes on from the same sentence; ■ stops. Tick “notes” to hear the notes as well. The switch: “page” reads this page; slide it to “all” and the reader turns the pages by itself and reads on into the next parts, to the end of the book. Turning a page yourself stops the reading. If your device has no voice for your language, the buttons are grey; another browser or device may have one. Set chooses the voice and the speed.']]],
+        ['read', 'Read aloud', ': at the top of every page (on a phone or tablet, in the bar under the page title). It reads the translation in your text language aloud with your device’s own voice, sentence by sentence, and highlights the sentence it is reading; the Pāḷi lines are not read, and Pāḷi words inside the translation are spoken as Pāḷi. Pause, then Resume, goes on from the same sentence; ■ stops. Tick “notes” to hear the notes as well. The switch: “page” reads this page; slide it to “all” and the reader turns the pages by itself and reads on into the next parts, to the end of the book. Turning a page yourself stops the reading. If your device has no voice for your language, the buttons are grey; another browser or device may have one. Set chooses the voice and the speed.'],
+        // Msg 37 (Jansen, 25 Dec 2026): the dropdown Notes | Pāḷi beside the speaker
+        ['', 'Notes | Pāḷi', ': the menu next to the speaker. “Notes” reads the translation; tick the box beside it to hear the notes as well. “Pāḷi” reads the Pāḷi text itself, sentence by sentence, with the voice that reads the Pāḷi words, at the “Speed of Pāḷi words” chosen in Set. While it reads, the screen stays on (Set can turn this off).']]],
       ['Words and notes', [
         ['word', 'Click any word', 'for its meaning in your language. An asterisk (*) after a word means the book gives another meaning or another reading of it: one * for each, listed when you click the word. Double-click it (double-tap on a phone) to open its sidebar straight away.'],
         ['notes', 'Notes', ': all notes of the book stand right below their paragraph, numbered. A circled number in the text shows which word a note belongs to.'],
-        ['brackets', '[Square brackets]', 'mark what AI added where the book gives nothing.']]],
+        ['brackets', '[Square brackets]', 'mark what the digital assistant added where the book gives nothing.']]],
       ['Mūla and Abhinavaṭīkā', [
         ['panel', 'Mūla and Abhinavaṭīkā', 'open from the two buttons in the top row, beside the text on a computer and from below on a phone. They use the same languages as the main text.'],
         ['mula', 'Pink-orange words', 'are quoted from the Mūla. Click one on either side to find the other.'],
@@ -157,13 +159,17 @@
   function init(cfg) {
     const V = cfg.v || 1;
     const KEY = 'nissaya-r7-' + V;
-    const DEF = { mode: 'reader', text: 'DN0.1', sub: 'about', page: 0, showPali: true, lang: 'mm', script: 'my', order: 'PT', place: 'word', scope: 'paragraph',
+    const DEF = { mode: 'reader', text: 'DN0.1', sub: 'about', page: 0, showPali: true, lang: 'mm', script: 'my', order: 'PT', place: 'word', scope: 'page',
       paraSet: {}, sel: null, dictQ: '', fs: 18, panel: null, hist: [], fwd: [],
       // Msg 26 (Jansen: "add them all"): the settings of the Set dialog; the defaults are the reader as it was
       rate: 1, voices: {}, myFont: '', lh: 'normal', marks: { ml: true, tl: true, fn: true, ai: true }, resume: true,
-      viTerms: 'namtong', hiVoice: '', paliBy: {}, paliRate: 1, trim: true };   // Msg 32: hiVoice = the Hindi voice for the Pāḷi words ('' = Madhur, then Swara, then the best). Msg 26b: Vietnamese reading of Pāḷi names and terms: 'namtong' | 'phothong' | 'off' (Jansen decides the default)
+      viTerms: 'namtong', hiVoice: '', paliBy: {}, paliRate: 1, trim: true,
+      wake: true, enIN: false };   // Msg 37: wake = keep the screen on while reading aloud; enIN = one Indian English voice for the whole English text   // Msg 32: hiVoice = the Hindi voice for the Pāḷi words ('' = Madhur, then Swara, then the best). Msg 26b: Vietnamese reading of Pāḷi names and terms: 'namtong' | 'phothong' | 'off' (Jansen decides the default)
     let S;
     try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, DEF); }
+    /* Msg 37 (Jansen, 25 Dec 2026): "Apply to" is Page ⇄ Para and Page is the default. A choice stored before (scopeV missing)
+       is reset to Page once, with its per-paragraph settings; after that the reader's own choice is remembered. */
+    if (S.scopeV !== 2) { S.scope = 'page'; S.paraSet = {}; S.scopeV = 2; }
     if (!localStorage.getItem(KEY)) { S.lang = S.want = deviceLang(); S.langSrc = 'device'; }   // first visit: the device's language (Msg 22); the welcome popup says so (Msg 23)
     S.marks = Object.assign({ ml: true, tl: true, fn: true, ai: true }, S.marks || {}); S.voices = Object.assign({}, S.voices || {});
     /* Msg 33 (Jansen's second listening review, 24 Dec 2026): paliBy = who reads the Pāḷi words, per text language, where Set
@@ -284,7 +290,9 @@
     const fbTitle = () => 'Not yet translated into ' + langName(S.lang) + '; shown in ' + 'English';
     const fbSpan = (h, my) => '<span class="tr-fb' + (my ? ' my' : '') + '" title="' + esc(my ? 'Not yet translated into ' + langName(S.lang) + '; the book’s Burmese' : fbTitle()) + '">' + h + '</span>';
     // A text is shown in the language the reader chose; where that language is not ready yet, in Burmese, with a line that says so.
-    const has = (X, l) => l === 'mm' || l === 'none' || (X.langs || []).includes(l) || (l === 'en' && X.words.some(w => w.en));
+    const HASEN = new WeakMap();                                     // Msg 37: asked about 40 times per redraw; the base data does not change
+    const hasEn = X => { if (!HASEN.has(X)) HASEN.set(X, X.words.some(w => w.en)); return HASEN.get(X); };
+    const has = (X, l) => l === 'mm' || l === 'none' || (X.langs || []).includes(l) || (l === 'en' && hasEn(X));
     function pickLang() { if (S.want == null) S.want = S.lang; S.lang = S.want; }   // Msg 19: never switch the whole text to Burmese
     const notYet = X => 'Not translated into ' + langName(S.want) + ' yet; shown in Burmese.';
     function ensureLang() {
@@ -320,15 +328,18 @@
       const pc = $('pali'); if (pc) pc.addEventListener('change', () => { S.showPali = pc.checked; save(); render(); });
       /* Msg 24 (Jansen, 23 Dec 2026): two flags instead of "Language": Text (the translation) on the left, next to the
          Pali, and Web (buttons, menus and help) on the right. Each flag opens the language panel on its own tab. */
-      const lm = $('lang-menu');
-      if (lm) {
+      /* Msg 37 (Jansen, 25 Dec 2026): on a computer Web stands to the left of Feedback, in its own box with its own menu;
+         each flag opens the menu of its own box (an older page with both flags in one box keeps the one shared menu) */
+      const lms = $$('lang-menu');
+      if (lms.length) {
+        const own = b => (b.closest('.lang-dd') || document).querySelector('[data-r="lang-menu"]') || lms[0];
         [$('lang-btn'), $('lang-web')].filter(Boolean).forEach(b => b.addEventListener('click', e => {
           e.stopPropagation();
-          const tab = b.dataset.lt || 'text', same = lm.classList.contains('show') && langTab === tab;
-          langTab = tab; renderLang(); lm.classList.toggle('show', !same);
-          [$('lang-btn'), $('lang-web')].filter(Boolean).forEach(x => x.setAttribute('aria-expanded', lm.classList.contains('show') && x.dataset.lt === langTab));
+          const lm = own(b), tab = b.dataset.lt || 'text', same = lm.classList.contains('show') && langTab === tab;
+          langTab = tab; renderLang(); lms.forEach(m => m.classList.toggle('show', m === lm && !same));
+          [$('lang-btn'), $('lang-web')].filter(Boolean).forEach(x => x.setAttribute('aria-expanded', own(x).classList.contains('show') && x.dataset.lt === langTab));
         }));
-        document.addEventListener('click', e => { if (!e.target.closest('[data-r="lang-menu"]')) lm.classList.remove('show'); });
+        document.addEventListener('click', e => { if (!e.target.closest('[data-r="lang-menu"]')) lms.forEach(m => m.classList.remove('show')); });
       }
       const sc = $('script');
       if (sc) {
@@ -462,7 +473,27 @@
     const THEMES = [['sage', 'Sage', 'The reader’s own green'], ['paper', 'Paper', 'Warm cream, like a printed page'], ['sky', 'Sky', 'Cool blue-grey'],
       ['lotus', 'Lotus', 'Soft rose'], ['night', 'Night', 'Dark, for reading at night']];
     const UIKEY = 'nissaya-ui', THKEY = 'nissaya-theme';
-    const uiLang = () => localStorage.getItem(UIKEY) || window.NISSAYA_UI_LANG || deviceLang();
+    /* Msg 37: the language whose interface words this page loaded comes first, so the Web flag always names the language
+       the buttons are in (a stored value that changed after the page loaded is followed by the reload below) */
+    const uiLang = () => window.NISSAYA_UI_LANG || localStorage.getItem(UIKEY) || deviceLang();
+    /* Msg 37 (Jansen's presentation, 25 Dec 2026: the previews "sometimes showed French or English in the Web-related labels";
+       a refresh fixed it). Two pages of the reader open at the same time in one browser (two tabs, or the Desktop and Phone
+       frames of a presentation page) share the stored settings, but each page loads the interface words only once, when it
+       opens. So when one page changed the website language, the other kept its old words (French or English) while the
+       stored setting already said Vietnamese. Now a page follows the other one at once: a new website language reloads it
+       in that language; a new text language switches its translation. */
+    window.addEventListener('storage', e => {
+      if (e.storageArea && e.storageArea !== localStorage) return;
+      if (e.key === UIKEY || e.key === null) {
+        const now = localStorage.getItem(UIKEY), loaded = window.NISSAYA_UI_LANG || 'en';
+        if (now ? now !== loaded : e.key === UIKEY) location.reload();
+        return;
+      }
+      if (e.key === KEY && e.newValue) {
+        let o = null; try { o = JSON.parse(e.newValue); } catch (x) { return; }
+        if (o && o.lang && o.lang !== S.lang && (o.lang === 'none' || LG[o.lang])) { S.lang = o.lang; S.want = o.want || o.lang; S.langSrc = o.langSrc || 'user'; if (S.lang === 'none') S.showPali = true; render(); }
+      }
+    });
     function applyTheme() { document.body.dataset.theme = localStorage.getItem(THKEY) || 'sage'; }
     /* Msg 26 (Jansen, "add them all"): Set = colors, then A. Read aloud (the device's voice for the text language, speed
        0.8x-1.2x), B. Burmese font and line spacing, C. Study marks (each on or off, or all off = a clean reading view),
@@ -491,6 +522,12 @@
        turn it off. */
     const TRIM_LABEL = 'Shorter pauses between languages';
     const TRIM_HINT = 'After the Pāḷi words the next voice starts without waiting for the silence at the end of the Hindi voice. Turn it off if the end of a Pāḷi word is cut.';
+    // Msg 37: Set, read aloud: keep the screen on (Screen Wake Lock), the Indian English voice, sentences joined
+    const WAKE_LABEL = 'Keep the screen on while reading aloud';
+    const WAKE_HINT = 'The screen does not turn off while the text is read aloud. Turn this off to save battery.';
+    const ENIN_LABEL = 'One Indian English voice for the whole text';
+    const ENIN_HINT = 'An Indian English voice reads the whole English text, the Pāḷi words included, without changing voices.';
+    const JOIN_HINT = 'Neighbouring sentences read by the same voice are read without a pause between them.';
     const RA_NOVOICE = 'Speech is not available for {1} on this device. Another browser or device may offer a voice for it. ' + RA_EDGE;
     function renderSetLC() {
       const box = $('setlc-body'); if (!box) return;
@@ -501,28 +538,40 @@
       const vs = S.lang === 'none' ? [] : voicesFor(S.lang), cur = (S.voices || {})[S.lang] || '', ln = langName(S.lang);
       const PS = window.PaliSpeech, hif = vs.length && S.lang !== 'hi' && PS && PS.usesHifihe && PS.usesHifihe(bcp(S.lang), { hindi: paliHindi() });
       const hvs = hif ? voicesFor('hi') : [], canChoose = vs.length && PS && PS.paliChoice && PS.paliChoice(bcp(S.lang));
+      const eninPb = !!(vs.length && S.lang !== 'en' && S.lang !== 'hi' && (canChoose || hvs.length) && enINVoice());   // Msg 37
       h += '<h3>Read aloud</h3><div class="st-grid">' +
         '<label class="st-row"><span class="st-l">' + esc('Voice for {1}'.replace('{1}', ln)) + '</span>' +
         (vs.length ? '<select data-st="voice" class="notr-opt">' + '<option value="">' + esc('Automatic (the best voice of this device)') + '</option>' +
           vs.map(v => '<option class="notr" value="' + esc(v.voiceURI || v.name) + '"' + ((v.voiceURI || v.name) === cur ? ' selected' : '') + '>' + esc(v.name + (v.lang ? ' · ' + v.lang : '')) + '</option>').join('') + '</select>'
           : '<select data-st="voice" disabled><option>' + esc((S.lang === 'none' ? 'Choose a text language to hear the translation read aloud.' : 'No voice for {1} on this device').replace('{1}', ln)) + '</option></select>') + '</label>' +
+        // Msg 37 (Jansen's decision on GDR question 3): English only, where the device has an Indian English voice; default off
+        (S.lang === 'en' && enINVoice() ? '<div class="st-row"><span class="st-l"></span>' + sw('enin', S.enIN === true, ENIN_LABEL) + '</div>' +
+          '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc(ENIN_HINT) + '</small></div>' : '') +
         /* Msg 33 (Jansen: "machine reader will use for Pāḷi: adjusted Hindi / Selected language"): only where the device has a
            voice for the text language and a Hindi voice, and where the language's own reading is acceptable (fr, cs, ru, vi, ja) */
-        (canChoose ? '<div class="st-row"><span class="st-l">' + esc('Pāḷi read by') + '</span><div class="st-seg st-seg-pb" role="group" aria-label="' + esc('Pāḷi read by') + '">' +
-          [['hifihe', NAMES.HINDI_HELD], ['own', 'Voice for {1}'.replace('{1}', ln)]].map(o => '<button type="button" data-pb="' + o[0] + '"' + (paliBy() === o[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + esc(o[1]) + '</button>').join('') + '</div></div>' +
-          '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc('Hindi, final a held: a Hindi voice reads the Pāḷi words in a spelling made for Pāḷi.') + '</small></div>' : '') +
+        /* Msg 37 (Jansen, GDR question 3, option A): a third choice "Indian English voice" (the English respelling, Prabhat
+           first), only where the device has an en-IN voice; also for the other languages whose Pāḷi words the Hindi voice reads
+           (then the row has "Hindi, final a held" and "Indian English voice"); English keeps its own whole-text switch */
+        (canChoose || eninPb ? '<div class="st-row"><span class="st-l">' + esc('Pāḷi read by') + '</span><div class="st-seg st-seg-pb" role="group" aria-label="' + esc('Pāḷi read by') + '">' +
+          [['hifihe', NAMES.HINDI_HELD]].concat(canChoose ? [['own', 'Voice for {1}'.replace('{1}', ln)]] : [], eninPb ? [['enin', 'Indian English voice']] : []).map(o => '<button type="button" data-pb="' + o[0] + '"' + ((paliBy() || 'hifihe') === o[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + esc(o[1]) + '</button>').join('') + '</div></div>' +
+          '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc('Hindi, final a held: a Hindi voice reads the Pāḷi words in a spelling made for Pāḷi.') + '</small></div>' +
+          (eninPb ? '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc('Indian English voice: an Indian English voice reads the Pāḷi words in an English spelling.') + '</small></div>' : '') : '') +
         // Msg 32 (Jansen's answer (5) C): the Hindi voice that reads the Pāḷi words (Hifihe), for every language that uses it
         (hvs.length ? '<label class="st-row"><span class="st-l">' + esc('Voice for Pāḷi words') + '</span><select data-st="hivoice" class="notr-opt"><option value="">' + esc('Automatic (the clearest Hindi voice of this device)') + '</option>' +
           hvs.map(v => '<option class="notr" value="' + esc(v.voiceURI || v.name) + '"' + ((v.voiceURI || v.name) === (S.hiVoice || '') ? ' selected' : '') + '>' + esc(v.name + (v.lang ? ' · ' + v.lang : '')) + '</option>').join('') + '</select></label>' +
           '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc('Pāḷi words are read by a Hindi voice, in a spelling made for Pāḷi.') + '</small></div>' : '') +
         '<div class="st-row"><span class="st-l">Speed</span><div class="st-seg" role="group" aria-label="Speed">' + RATES.map(r => '<button type="button" data-rate="' + r + '"' + (Math.abs((S.rate || 1) - r) < 0.01 ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '><span class="notr">' + r.toFixed(1) + '×</span></button>').join('') + '</div></div>' +
         // Msg 33 (Jansen: "Hindi could be slower"): the speed of the Pāḷi words, times the speed above
-        (hvs.length ? '<div class="st-row"><span class="st-l">' + esc('Speed of Pāḷi words') + '</span><div class="st-seg" role="group" aria-label="' + esc('Speed of Pāḷi words') + '">' + PRATES.map(r => '<button type="button" data-prate="' + r + '"' + (Math.abs((S.paliRate || 1) - r) < 0.01 ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '><span class="notr">' + r.toFixed(1) + '×</span></button>').join('') + '</div></div>' +
+        (hvs.length || RA.what === 'pali' || paliRoute() === 'enin' || paliBy() === 'enin' ? '<div class="st-row"><span class="st-l">' + esc('Speed of Pāḷi words') + '</span><div class="st-seg" role="group" aria-label="' + esc('Speed of Pāḷi words') + '">' + PRATES.map(r => '<button type="button" data-prate="' + r + '"' + (Math.abs((S.paliRate || 1) - r) < 0.01 ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '><span class="notr">' + r.toFixed(1) + '×</span></button>').join('') + '</div></div>' +
           '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc('Times the speed above.') + '</small></div>' : '') +
-        (hvs.length ? '<div class="st-row"><span class="st-l"></span>' + sw('trim', !!S.trim, TRIM_LABEL) + '</div>' +
-          '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc(TRIM_HINT) + '</small></div>' : '') +
+        // Msg 37: the switch also joins neighbouring sentences of one voice (decision 6A), so it is shown for every voice
+        (vs.length || hvs.length ? '<div class="st-row"><span class="st-l"></span>' + sw('trim', !!S.trim, TRIM_LABEL) + '</div>' +
+          (hvs.length ? '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc(TRIM_HINT) + '</small></div>' : '') + '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc(JOIN_HINT) + '</small></div>' : '') +
         (vs.length ? '<div class="st-row"><span class="st-l"></span><button type="button" class="st-btn" data-st="try">▶ Try the voice</button></div>' : '') +
         (!vs.length && S.lang !== 'none' ? '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc(RA_EDGE) + '</small></div>' : '') +
+        // Msg 37 (decision 5A): keep the screen on while reading (after the voice advice); only where the browser can (Screen Wake Lock)
+        (navigator.wakeLock ? '<div class="st-row"><span class="st-l"></span>' + sw('wake', S.wake !== false, WAKE_LABEL) + '</div>' +
+          '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc(WAKE_HINT) + '</small></div>' : '') +
         // Msg 26b: Vietnamese only: well-known Pāḷi names and terms read in Vietnamese, Nam Tông or phổ thông, or as Pāḷi
         (S.lang === 'vi' ? '<div class="st-row"><span class="st-l">Names and terms</span><div class="st-seg" role="group" aria-label="Names and terms">' +
           [['namtong', 'Nam Tông'], ['phothong', 'Phổ thông'], ['off', 'Pāḷi']].map(o => '<button type="button" data-vt="' + o[0] + '"' + ((S.viTerms || 'namtong') === o[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '><span class="notr">' + o[1] + '</span></button>').join('') + '</div></div>' +
@@ -564,6 +613,8 @@
         else if (k.startsWith('mk-')) S.marks[k.slice(3)] = S.marks[k.slice(3)] === false;
         else if (k === 'resume') S.resume = S.resume === false;
         else if (k === 'trim') S.trim = !S.trim;                    // Msg 33
+        else if (k === 'wake') { S.wake = S.wake === false; wakeSync(); }   // Msg 37
+        else if (k === 'enin') S.enIN = S.enIN !== true;            // Msg 37
         save(); applyLook(); renderSetLC();
         const nb = box.querySelector('[data-st="' + k + '"]'); if (nb) nb.focus();
       });
@@ -661,7 +712,7 @@
       const none = S.lang === 'none';
       const pc = $('pali'); if (pc) { pc.checked = S.showPali || none; pc.disabled = none; }
       const fl = c => LG[c] ? flagT(c) : flag('none');
-      document.querySelectorAll('[data-r="lgf-text"]').forEach(x => { x.innerHTML = fl(S.lang); x.title = 'Text: ' + langName(S.lang) + (isAI() ? ' (AI)' : ''); });
+      document.querySelectorAll('[data-r="lgf-text"]').forEach(x => { x.innerHTML = fl(S.lang); x.title = 'Text: ' + uiS(langName(S.lang), langName(S.lang)) + (isAI() ? ' (AI)' : ''); });   // Msg 37: the language name in the interface language too
       document.querySelectorAll('[data-r="lgf-web"]').forEach(x => { const u = uiLang(); x.innerHTML = fl(u); x.title = 'Web: ' + (LG[u] ? LG[u][1] : u); });
       renderLang(); renderWelLang();
       const sc = $('script'); if (sc) { sc.value = S.script; sc.disabled = !(S.showPali || none); }
@@ -673,7 +724,7 @@
       }
       const pl = $('place'); if (pl) { pl.value = cs.place; pl.disabled = none || !S.showPali; }
       const scopeOff = pageWide() || none || !S.showPali;
-      $$('scope-toggle').forEach(b => { b.disabled = scopeOff; b.innerHTML = '<span class="sa' + (S.scope === 'paragraph' ? ' on' : '') + '">Para</span><span class="sx">⇄</span><span class="sa' + (S.scope === 'page' ? ' on' : '') + '">Page</span>'; });
+      $$('scope-toggle').forEach(b => { b.disabled = scopeOff; b.innerHTML = '<span class="sa' + (S.scope === 'page' ? ' on' : '') + '" data-sc="page">Page</span><span class="sx">⇄</span><span class="sa' + (S.scope === 'paragraph' ? ' on' : '') + '" data-sc="paragraph">Para</span>'; });   // Msg 37: Page left, Para right
       const sl = $('slider'); if (sl) { sl.max = T.pages.length - 1; sl.value = S.page; }
       const pvb = $('prev'), nxb = $('next'); if (pvb) pvb.disabled = S.page <= 0; if (nxb) nxb.disabled = S.page >= T.pages.length - 1;
       $$('pagelabel').forEach(e => e.innerHTML = '<b>' + T.pages[S.page] + '</b><span>' + (S.page + 1) + ' / ' + T.pages.length + '</span>');
@@ -907,8 +958,8 @@
        stands in round brackets, (ငါ)တို့သည်; AI's in square brackets, [AI: ငါ]တို့သည်; a meaning the book lacks, [AI: …].
        In the other languages ※ before the word's translation marks an AI completion (fills.py). */
     const aiFill = w => !!(w && (w.fill ? (w.fill.by === 'ai' || w.fill.by === 'tail') : w.cut));   // Msg 26: a tail completion is AI's too
-    const fillMark = w => aiFill(w) ? '<span class="fl-mark" title="The book prints only the ending of this meaning; AI completed it">※</span>'
-      : (w && w.n && w.n.ins) ? '<span class="fl-mark" title="Retyped by AI from the printed book">※</span>' : '';   // Msg 21: words retyped from the scan
+    const fillMark = w => aiFill(w) ? '<span class="fl-mark" title="The book prints only the ending of this meaning; the digital assistant completed it">※</span>'
+      : (w && w.n && w.n.ins) ? '<span class="fl-mark" title="Retyped by the digital assistant from the printed book">※</span>' : '';   // Msg 21: words retyped from the scan
     function mmFull(w) {
       const F = w.fill, m = w.mm || '';
       if (!F) return (w.cut ? '<span class="cut" title="The book prints only the ending of this meaning">‥</span>' : '') + esc(m);
@@ -1081,7 +1132,7 @@
       renderNotes(pageNo);
       const ttl = $('title'); if (ttl) ttl.textContent = layerName(T) + ': ' + T.title;      // Msg 19: which nissaya, in the same line
       const sub = $('subtitle');
-      if (sub) sub.innerHTML = '<span class="my">' + esc(T.titleMy) + '</span> · Book pp. ' + T.pages[0] + '–' + T.pages[T.pages.length - 1] + (T.checked ? '<br><span class="chk-ai">' + esc(T.checked) + '</span>' : '') + (S.lang !== S.want ? '<br><span class="lg-not">' + esc(notYet(T)) + '</span>' : '');
+      if (sub) sub.innerHTML = '<span class="my">' + esc(T.titleMy) + '</span> · Book pp. ' + T.pages[0] + '–' + T.pages[T.pages.length - 1] + (T.checked ? '<br><span class="chk-ai">' + esc((((window.NISSAYA_UI || {}).s || {})[T.checked]) || T.checked) + '</span>' : '') + (S.lang !== S.want ? '<br><span class="lg-not">' + esc(notYet(T)) + '</span>' : '');
       const pr = $('prog'); if (pr) pr.style.width = ((S.page + 1) / T.pages.length * 100) + '%';
       // Msg 23: read aloud: a page turned by hand (or another text or language) stops it; otherwise the sentence stays lit
       if (RA.on && (RA.text !== S.text || RA.page !== S.page || RA.lang !== S.lang)) raStop(true);
@@ -1151,14 +1202,27 @@
        each part is spoken with a voice of its language (else the reader's voice). Voice and speed: Set (S.voices, S.rate). */
     const RAK = 'nissaya-ra';
     const RA = { on: false, paused: false, items: [], i: 0, text: null, page: -1, lang: null, gen: 0, utt: null, shown: null, wide: null,
-      notes: localStorage.getItem(RAK + '-notes') === '1', mode: localStorage.getItem(RAK + '-mode') === 'all' ? 'all' : 'page' };
+      notes: localStorage.getItem(RAK + '-notes') === '1', mode: localStorage.getItem(RAK + '-mode') === 'all' ? 'all' : 'page',
+      // Msg 37 (Jansen, 25 Dec 2026: "turn the 'notes' checkbox into a dropdown"): what the speaker reads: 'notes' = the
+      // translation (the notes when the checkbox beside the dropdown is ticked) | 'pali' = the Pāḷi text itself; kept on the device
+      what: localStorage.getItem(RAK + '-what') === 'pali' ? 'pali' : 'notes' };
     const TTS = () => typeof window.speechSynthesis !== 'undefined' && !!window.speechSynthesis && typeof window.SpeechSynthesisUtterance !== 'undefined';
     const bcp = c => c === 'mm' ? 'my' : c;
     const vLang = v => String((v && v.lang) || '').replace(/_/g, '-').toLowerCase();   // Msg 26b: Android reports hi_IN, vi_VN
+    /* Msg 37 (agent voices, slow old computers): every redraw asked getVoices() about 40 times (the speaker beside each of
+       the 18 languages, in two menus); with Edge's about 550 online voices that was about 110 ms per page turn with the CPU
+       4 times slower. The list is now kept until voiceschanged, or 2 s (an empty list is never kept). */
+    const VC = { at: 0, all: null, by: {} };
+    function allVoices() {
+      if (VC.all && VC.all.length && Date.now() - VC.at < 2000) return VC.all;
+      let vs = []; try { vs = Array.from(window.speechSynthesis.getVoices() || []); } catch (e) { vs = []; }
+      VC.all = vs; VC.at = Date.now(); VC.by = {}; return vs;
+    }
     function voicesFor(c) {
       if (!TTS() || !c || c === 'none') return [];
-      let vs = []; try { vs = window.speechSynthesis.getVoices() || []; } catch (e) { vs = []; }
-      return Array.from(vs).filter(v => v && !/undefined/i.test(String(v.name || '') + ' ' + vLang(v)) && vLang(v).split('-')[0] === bcp(c));   // Msg 28: Edge 150 listed broken "undefined" voices
+      const vs = allVoices();
+      if (!VC.by[c]) VC.by[c] = vs.filter(v => v && !/undefined/i.test(String(v.name || '') + ' ' + vLang(v)) && vLang(v).split('-')[0] === bcp(c));   // Msg 28: Edge 150 listed broken "undefined" voices
+      return VC.by[c].slice();
     }
     /* the reader's voice: the one chosen in Set for this language (S.voices), else the best one of the device */
     function readerVoice() { const uri = (S.voices || {})[S.lang], vs = voicesFor(S.lang); return (uri && vs.find(v => (v.voiceURI || v.name) === uri)) || bestVoice(S.lang); }
@@ -1170,9 +1234,74 @@
       // Edge names them in Latin or in Devanagari, by the browser's language ("Microsoft मधुर Online (Natural) - Hindi (India)")
       return chosen || vs.find(v => /Madhur|मधुर/i.test(v.name || '')) || vs.find(v => /Swara|स्वरा/i.test(v.name || '')) || bestVoice('hi');
     }
+    /* Msg 37: the voice routing is kept in ONE place: paliRoute() says who reads the Pāḷi, partVoice() gives the voice of a
+       part, raPlan() the spelling. 'enin' = one Indian English voice reads the whole English text, Pāḷi included (Set,
+       English only, default off; Jansen's decision on GDR question 3); 'plan' = PaliSpeech.plan's choice ("Hindi, final a
+       held", the language's own voice or its own script). A player for pre-made Pāḷi clips can be added here as one more
+       route. EN_IN_SPELL = how the Pāḷi words reach the Indian English voice (measured with build/speech/measure.py on the
+       190 words of DN 0.1, build/review/msg37/speech-modes.md): 'respell' = the reader's English respelling (phone errors:
+       Prabhat 10.5 %, Neerja 13.6 %; Pāḷi as written 31.2 %, without diacritics 16.0-17.6 %; the Devanagari spelling gives no
+       sound from the online en-IN voices; "Hindi, final a held" 5.0 %). Prabhat first: the fewer errors. */
+    const EN_IN_SPELL = 'respell';
+    function enINVoice() {
+      const vs = voicesFor('en').filter(v => vLang(v) === 'en-in'); if (!vs.length) return null;
+      const nm = v => String(v.name || '');
+      return vs.find(v => /Prabhat/i.test(nm(v))) || vs.find(v => /Neerja/i.test(nm(v)) && !/Expressive/i.test(nm(v))) || vs.find(v => /Neerja/i.test(nm(v))) ||
+        vs.slice().sort((a, b) => (/natural|neural|online|google/i.test(nm(b)) ? 1 : 0) - (/natural|neural|online|google/i.test(nm(a)) ? 1 : 0))[0];
+    }
+    const paliRoute = () => S.lang === 'en' && S.enIN === true && enINVoice() ? 'enin' : 'plan';
+    /* Msg 37 (pali-audio): pre-made Pāḷi audio (js/paliclips.js: Piper pratham + Dhamma.Gift's Pāḷi rules, one audio file per
+       printed page on Hugging Face). Jansen, 25 Dec 2026 (question 5): the male "Hindi, final a held" voice stays the
+       default; the clips are the FALLBACK where the device has NO Hindi voice (many Android phones), on by default there.
+       ?clips=1 or localStorage "nissaya-clips" = "1" turns them on on any device (test); "nissaya-clips-base" may point to
+       another folder. Used only for a part whose page index exists (PaliClips.ready): a part without one keeps the reading
+       it had before. Not for a Hindi or Burmese text, the Indian English voice, or when Set says "Voice for <language>"
+       reads the Pāḷi. Report: build/review/msg37/pali-audio.md */
+    const CLIPS = { flag: (() => { try { return /[?&]clips=1(&|$)/.test(location.search) || localStorage.getItem('nissaya-clips') === '1'; } catch (e) { return false; } })(), js: null };
+    function clipsWanted() {
+      if (S.lang === 'hi' || S.lang === 'mm' || paliRoute() === 'enin' || paliHindi() === false || paliBy() === 'enin') return false;
+      return CLIPS.flag || !voicesFor('hi').length;
+    }
+    function clipsPrep() {                                           // paliclips.js and this part's page index (a Promise)
+      const id = T && T.id;
+      if (!CLIPS.js) CLIPS.js = window.PaliClips ? Promise.resolve() : new Promise(res => {
+        const el = document.createElement('script'); el.src = 'js/paliclips.js';
+        el.onload = () => { try { const b = localStorage.getItem('nissaya-clips-base'); if (b && window.PaliClips) window.PaliClips.base = b; } catch (e) {} res(); };
+        el.onerror = () => res();
+        document.head.appendChild(el);
+      });
+      return CLIPS.js.then(() => window.PaliClips && id ? window.PaliClips.load(id) : null);
+    }
+    const clipsOn = () => clipsWanted() && !!window.PaliClips && !!T && window.PaliClips.ready(T.id);
+    /* the parts of one piece with clips: plan() gave the Pāḷi runs as written (lang 'hi'); a run with a clip keeps it in
+       .clip and gets its live form (Hifihe) as .text for the fallback; without a Hindi voice a run without a clip goes to
+       the reader's own voice (respelling) */
+    function clipParts(parts, o) {
+      const C = window.PaliClips, P = window.PaliSpeech, hasHi = voicesFor('hi').length > 0;
+      return parts.flatMap(x => {
+        if (x.lang !== 'hi') return [x];
+        const resp = () => P.plan(x.text, Object.assign({}, o, { route: 'respell', hindiStyle: undefined })).map(y => ({ text: String(y.text), lang: y.lang || null })).filter(y => y.text.trim());
+        if (C.has(x.text)) {                                         // the fallback if the clip fails: Hindi voice, else the respelling
+          if (hasHi || !P) return [{ text: C.live(x.text), lang: 'hi', clip: x.text }];
+          const r = resp(); return r.length ? [{ text: r.map(y => y.text).join(' '), lang: r[0].lang, clip: x.text }] : [];
+        }
+        if (hasHi || !P) return [{ text: C.live(x.text), lang: 'hi' }];
+        return resp();
+      });
+    }
+    /* Msg 37: the language whose Pāḷi voice reads the Pāḷi mode: the text language when this device has a voice for it,
+       else the Hindi voice ("Hindi, final a held"), else an English voice */
+    function paliLang() {
+      if (S.lang !== 'none' && voicesFor(S.lang).length) return S.lang;
+      if (voicesFor('hi').length) return 'hi';
+      return voicesFor('en').length ? 'en' : null;
+    }
     /* a voice for one part of PaliSpeech.plan(): its own language (exact region first), else the reader's voice */
     function partVoice(lang) {
+      VC.all = null;                                                 // Msg 37: speaking always asks the browser (no kept list)
+      if (paliRoute() === 'enin') return enINVoice();               // Msg 37: one Indian English voice for everything
       const l = String(lang || '').replace(/_/g, '-').toLowerCase(), base = l.split('-')[0] === 'mm' ? 'my' : l.split('-')[0];
+      if (l === 'en-in' && paliBy() === 'enin') { const e = enINVoice(); if (e) return e; }   // Msg 37: "Pāḷi read by" Indian English voice
       if (!base || base === bcp(S.lang)) return readerVoice();
       if (base === 'hi') { const h = hindiVoice(); if (h) return h; }   // Msg 32: the Pāḷi words (Hifihe): the voice chosen in Set
       const vs = voicesFor(base); if (!vs.length) return readerVoice();
@@ -1186,7 +1315,11 @@
       return vocabOf.set;
     }
     /* Msg 33: who reads the Pāḷi words where Set offers the choice: 'hifihe' | 'own' (default: PaliSpeech.PALI_CHOICE) */
-    function paliBy() { const P = window.PaliSpeech, c = (P && P.PALI_CHOICE) || {}; return c[bcp(S.lang)] ? ((S.paliBy || {})[S.lang] || c[bcp(S.lang)]) : null; }
+    /* Msg 37: 'enin' = the Indian English voice reads the Pāḷi words (Set, only where the device has an en-IN voice; without
+       one the stored choice falls back to the default) */
+    function paliBy() { const P = window.PaliSpeech, c = (P && P.PALI_CHOICE) || {}, st = (S.paliBy || {})[S.lang];
+      if (st === 'enin' && S.lang !== 'en' && S.lang !== 'hi' && enINVoice()) return 'enin';
+      return c[bcp(S.lang)] ? ((st && st !== 'enin' ? st : '') || c[bcp(S.lang)]) : null; }
     const paliHindi = () => { const b = paliBy(); return b === 'hifihe' ? true : b === 'own' ? false : undefined; };
     // the speed of one part: the Pāḷi words read by Hifihe (lang 'hi' in a text of another language) times S.paliRate
     /* Msg 35 (Jansen, 25 Dec 2026: "regardless of which I clicked - 0.8, 0.9 - 1.2, the speed was always the same"): a
@@ -1200,15 +1333,34 @@
       const k = Math.max(-10, Math.min(10, Math.round(Math.log(r) / Math.log(1.116))));
       return k ? Math.pow(10, (k + (k > 0 ? 0.25 : -0.25)) / 10) : 1;
     };
-    const partRate = (pt, v) => winRate((S.rate || 1) * (pt && pt.lang === 'hi' && S.lang !== 'hi' ? (S.paliRate || 1) : 1), v);
-    function raPlan(t) {                                             // [{text, lang}]; without palispeech.js: the piece as it is
-      const P = window.PaliSpeech;
+    // Msg 37: in the Pāḷi mode every part is Pāḷi (pt.pali), so "Speed of Pāḷi words" applies to all of it
+    const partRate = (pt, v) => winRate((S.rate || 1) * (pt && ((pt.lang === 'hi' && S.lang !== 'hi') || pt.pali) ? (S.paliRate || 1) : 1), v);
+    function raPlan(t, pali) {                                       // [{text, lang}]; without palispeech.js: the piece as it is
+      const P = window.PaliSpeech, enin = paliRoute() === 'enin', pbEnin = !enin && paliBy() === 'enin';   // Msg 37
       if (P && typeof P.plan === 'function') {
-        try { const r = P.plan(t, { lang: bcp(S.lang), pali: false, vocab: raVocab(), viTerms: S.viTerms || 'namtong', hindi: paliHindi() });
+        try {
+          const o = { lang: bcp((pali ? paliLang() : S.lang) || S.lang), pali: !!pali, vocab: raVocab(), viTerms: S.viTerms || 'namtong', hindi: paliHindi() };
+          if (enin) { o.lang = 'en'; if (EN_IN_SPELL === 'respell') o.route = 'respell'; else if (EN_IN_SPELL === 'rom') o.route = 'off'; else o.hindi = true; }
+          const clips = !enin && !pbEnin && clipsOn();                // Msg 37: pre-made Pāḷi audio (no Hindi voice / test flag)
+          if (clips || pbEnin) { o.hindiStyle = 'roman'; o.route = 'hindi'; }
+          let r = P.plan(t, o);
+          // Msg 37 ("Pāḷi read by" Indian English voice): each Pāḷi run as written -> the English respelling -> one en-IN part
+          if (pbEnin && Array.isArray(r)) r = r.flatMap(x => {
+            if (!x || x.lang !== 'hi') return [x];
+            const e = P.plan(String(x.text), { lang: 'en', pali: true, vocab: o.vocab, route: 'respell' }).map(y => String(y.text)).filter(y => y.trim());
+            return e.length ? [{ text: e.join(' '), lang: 'en-IN', pin: true }] : [];
+          });
+          if (clips && Array.isArray(r)) r = clipParts(r, o);
           // Msg 32: an empty plan means "nothing to say" (only punctuation): never fall back to the raw piece (")." was read as "dot")
-          if (Array.isArray(r)) return r.filter(x => x && String(x.text || '').trim()).map(x => ({ text: String(x.text), lang: x.lang || null })); } catch (e) {}
+          if (Array.isArray(r)) {
+            let out = r.filter(x => x && String(x.text || '').trim()).map(x => x.clip ? { text: String(x.text), lang: x.lang || null, clip: x.clip } : x.pin ? { text: String(x.text), lang: x.lang, pali: true } : { text: String(x.text), lang: x.lang || null });
+            if (enin && out.length > 1) out = [{ text: out.map(x => x.text).join(' '), lang: 'en' }];   // Msg 37: one voice, one utterance
+            if (pali) out.forEach(x => { x.pali = true; });
+            return out;
+          }
+        } catch (e) {}
       }
-      return [{ text: t, lang: null }];
+      return [{ text: t, lang: null, pali: !!pali }];
     }
     function bestVoice(c) {          // the device's own region first (vi-VN on a Vietnamese phone), then the better (online, natural) voices
       const vs = voicesFor(c); if (!vs.length) return null;
@@ -1236,8 +1388,21 @@
       if (x.kind === 'author') return aEn(T, x.w) || (n.more ? '' : mEn(T, x.w));
       return '';
     }
+    /* Msg 37, the Pāḷi mode: the Pāḷi line of the sentence (T.sentences[].pali; else the Pāḷi words of the nissaya), read
+       whole on the page where the sentence begins, like the translation */
+    function raPali(s, start) {
+      const all = sentWords(s.id); if (all.length && s.words[0].i !== all[0].i && !start) return '';
+      const st = T.sentences[s.id];
+      return (st && st.pali) || (all.length ? all : s.words).filter(w => !isAlt(w) && !w.drop && w.roman).map(w => w.roman).join(' ');
+    }
     function raItems(start) {                                        // what this page reads, in reading order
-      if (S.lang === 'none' || S.mode !== 'reader') return [];
+      if (S.mode !== 'reader') return [];
+      if (RA.what === 'pali') {                                      // Msg 37: the Pāḷi itself, no notes, in any text language
+        const { paras } = groupPage(), out = [];
+        paras.forEach(p => p.sents.forEach((s, j) => { const t = raClean(raPali(s, start && p === paras[0] && j === 0)); if (t) out.push({ s: s.id, ws: s.words.map(w => w.i), t, pali: true }); }));
+        return out;
+      }
+      if (S.lang === 'none') return [];
       const { pageNo, paras } = groupPage(), out = [];
       const notes = xs => { if (RA.notes) xs.forEach(x => { const t = raClean(raNote(x)); if (t) out.push({ n: x.k, t }); }); };
       notes(pageNotes(pageNo));
@@ -1260,15 +1425,15 @@
        Pāḷi run that crossed a cut became two Hindi utterances with about 1.2 s of silence between them. */
     // a cut part never starts with punctuation ("etc., de ceux" gave ", de ceux") and is never punctuation only
     const raCut = t => raSplit(t).map(x => x.replace(/^[\s\p{P}\p{S}]+/u, '')).filter(x => /[\p{L}\p{N}]/u.test(x));
-    function raParts(t) {
-      return raPlan(t).flatMap(p => String(p.text).replace(/\u200b/g, '').length <= MAXU ? [p] : raCut(p.text).map(x => ({ text: x, lang: p.lang })));
+    function raParts(t, pali) {
+      return raPlan(t, pali).flatMap(p => p.clip || String(p.text).replace(/\u200b/g, '').length <= MAXU ? [p] : raCut(p.text).map(x => ({ text: x, lang: p.lang, pali: p.pali })));
     }
     const raKey = x => x.s != null ? 's' + x.s : 'n' + x.n;
     function raSpeak() {
       if (!RA.on || RA.paused) return;
       if (RA.i >= RA.items.length) return raPageDone();
       if (S.trim) return raSpeakChain();                             // Msg 35: "Shorter pauses" on (default)
-      const parts = raParts(RA.items[RA.i].t), gen = ++RA.gen;
+      const parts = raParts(RA.items[RA.i].t, RA.items[RA.i].pali), gen = ++RA.gen;
       raMark(true); raPaint();
       if (!parts.length) { RA.i++; return raSpeak(); }               // Msg 32: a piece of punctuation only says nothing
       /* Msg 32 (Jansen: too long a pause between the English voice and Hifihe): all parts of the piece are given to the
@@ -1281,7 +1446,7 @@
         u.lang = v ? v.lang : bcp(S.lang); if (v) u.voice = v; u.rate = partRate(pt, v);
         u.onend = () => { if (last) next(); };
         u.onerror = e => { if (last && !/interrupted|cancel/.test((e && e.error) || '')) next(); };
-        RA.utt = u; window.speechSynthesis.speak(u);
+        RA.utt = u; raSay(u, RA.i);                                  // Msg 37: through the watchdog
       });
     }
     /* Msg 35, Set "Shorter pauses between languages" (on by default; Jansen: "I am still hearing them long"). Measured in Edge
@@ -1301,27 +1466,71 @@
        average 176 ms longer than its word lasts (Msg 33: 360). Swara needs more (Msg 33's rule was 120 ms too short for
        "sā", "taṃ"); any other Hindi voice gets Swara's rule. */
     const CUT = { madhur: { per: 190, gem: 60, add: 290 }, other: { per: 200, gem: 40, add: 490 } };
+    /* Msg 37 (agent voices; Jansen: Vietnamese DN 0.1 on a freshly opened page, the first two or three Pāḷi words were not
+       heard and the Vietnamese voice went on; from the 3rd or 4th on they were). The cut above is timed from the word
+       boundary EVENT, but the Hindi voice's sound comes later than its event: recorded in Edge on a cold page
+       (build/review/msg37/voices/coldstart/, cold_rec.py + rec_analyze.py) about 250-300 ms later on this PC, so the cut fell
+       at the end of the first Pāḷi word's sound; on a slower PC or connection the first, still cold utterances lag more and
+       the cut stops them before they are heard. So the first HIW_N Hindi parts after the page opens, and after HIW_IDLE ms
+       without the Hindi voice, are not cut: they end by themselves (about 1.1 s more silence each), as with the Set switch
+       "Shorter pauses between languages" off. */
+    const HIW = { n: 0, at: 0 }, HIW_N = 3, HIW_IDLE = 60000;
+    const hiWarm = () => HIW.n >= HIW_N && Date.now() - HIW.at < HIW_IDLE;
     const sylHi = w => { const c = Array.from(w.replace(/\u093C/g, '')); let n = 0;
       c.forEach((ch, k) => { if (/[\u0905-\u0914]/.test(ch) || (/[\u0915-\u0939\u0958-\u095F]/.test(ch) && c[k + 1] !== '\u094D')) n++; });
       return Math.max(1, n); };
+    /* Msg 37 (Jansen's decision 6A): neighbouring sentences (and notes) read by the same voice at the same speed become ONE
+       utterance while it stays within MAXU letters (Chrome stops a long utterance), so the pause between them is the voice's
+       own sentence pause instead of its end silence + the start of the next utterance (speech-pauses.md: Ava 765 ms, Hoài My
+       1,380 ms between sentences). A missing sentence end is added (". ", "। ", "။ ", "。"). The highlight follows the word
+       boundary events inside the joined utterance (offs: where each item begins); without them it moves at the next utterance. */
+    const SENT_END = /[.!?…।॥။。？！]["”’)»]*$/;
+    const sepFor = (t, lang) => SENT_END.test(t.trim()) ? ' ' : /^hi|^mr/.test(lang || '') || /[\u0900-\u097F]$/.test(t.trim()) ? '। ' :
+      /^(my|mm)/.test(lang || '') ? '။ ' : /^ja/.test(lang || '') ? '。' : '. ';
     function raSpeakChain() {
-      const gen = ++RA.gen, items = RA.items, flat = [];
-      for (let i = RA.i; i < items.length; i++) raParts(items[i].t).forEach((p, j, a) => flat.push({ text: p.text, lang: p.lang, i, first: j === 0, last: j === a.length - 1 }));
-      if (!flat.length) { RA.i = items.length; return raPageDone(); }   // punctuation only: nothing to say
+      const gen = ++RA.gen, items = RA.items, raw = [];
+      for (let i = RA.i; i < items.length; i++) raParts(items[i].t, items[i].pali).forEach((p, j, a) => raw.push({ text: p.text, lang: p.lang, pali: p.pali, clip: p.clip, i, iEnd: i, first: j === 0, last: j === a.length - 1, offs: [[0, i]] }));
+      if (!raw.length) { RA.i = items.length; return raPageDone(); }   // punctuation only: nothing to say
       const live = () => RA.on && !RA.paused && gen === RA.gen && RA.items === items;
       const show = i => { if (RA.i === i && RA.shownI === gen + ':' + i) return; RA.i = i; RA.shownI = gen + ':' + i; raMark(true); raPaint(); };
-      const vs = flat.map(p => partVoice(p.lang));
-      const cutAt = k => flat[k].lang === 'hi' && k + 1 < flat.length && flat[k + 1].lang !== 'hi' && !!vs[k] && /Online|Natural/i.test(vs[k].name || '');
-      let queued = 0;                                                // flat[0 .. queued-1] are with speechSynthesis
+      const flat = [], vs = [];
+      raw.forEach(p => {                                             // Msg 37: join the neighbours of one voice
+        const v = partVoice(p.lang), q = flat[flat.length - 1], qv = vs[vs.length - 1];
+        if (q && q.last && p.first && p.i === q.iEnd + 1 && q.lang === p.lang && qv === v && partRate(q, qv) === partRate(p, v) && !q.clip && !p.clip) {
+          const sep = sepFor(q.text, p.lang), joined = q.text.replace(/\s+$/, '') + sep + p.text;
+          if (joined.replace(/\u200b/g, '').length <= MAXU) {
+            q.offs.push([q.text.replace(/\s+$/, '').length + sep.length, p.i]); q.text = joined; q.iEnd = p.iEnd; q.last = p.last; return;
+          }
+        }
+        flat.push(p); vs.push(v);
+      });
+      RA.merged = flat.filter(p => p.offs.length > 1).length;        // for the tests
+      const cutAt = k => flat[k].lang === 'hi' && k + 1 < flat.length && (flat[k + 1].lang !== 'hi' || !!flat[k + 1].clip) && !!vs[k] && /Online|Natural/i.test(vs[k].name || '') && hiWarm();
+      let queued = 0;                                               // flat[0 .. queued-1] are with speechSynthesis
       const more = k => {                                            // after part k (the end of the queued chunk): the next chunk
         if (!live() || queued !== k + 1 || queued >= flat.length) return;
-        const from = queued, lim = flat[from].i + 1; let to = from;
-        while (to < flat.length - 1 && !cutAt(to) && !(flat[to].last && flat[to].i >= lim)) to++;
+        const from = queued, lim = flat[from].iEnd + 1; let to = from;
+        // Msg 37: a Pāḷi clip is a chunk of its own (an audio element, not speechSynthesis)
+        if (!flat[from].clip) while (to < flat.length - 1 && !cutAt(to) && !(flat[to].last && flat[to].iEnd >= lim) && !flat[to + 1].clip) to++;
         queued = to + 1;
         for (let m = from; m <= to; m++) say(m, m === to);
+        if (queued < flat.length && flat[queued].clip && window.PaliClips) window.PaliClips.prefetch(flat[queued].clip);
       };
-      const say = (k, end) => {
-        const p = flat[k], v = vs[k], u = new window.SpeechSynthesisUtterance(p.text);
+      const sayClip = k => {                                        // Msg 37: the pre-made clip; the live voice if it fails
+        const p = flat[k]; let done = false;
+        const fin = () => {
+          if (done || !live()) return; done = true;
+          if (k === flat.length - 1) { RA.i = items.length; return raPageDone(); }
+          if (p.last) show(flat[k + 1].i);
+          more(k);
+        };
+        RA.utt = null;
+        window.PaliClips.play(p.clip, { rate: (S.rate || 1) * (S.paliRate || 1), onstart: () => { if (live() && p.first) show(p.i); }, onend: fin,
+          onfail: () => { if (!done && live()) { done = true; say(k, true, true); } } });
+      };
+      const say = (k, end, noClip) => {
+        if (flat[k].clip && !noClip && window.PaliClips) return sayClip(k);
+        const p = flat[k], v = vs[k], u = new window.SpeechSynthesisUtterance(p.text), cut = end && cutAt(k);
         u.lang = v ? v.lang : bcp(S.lang); if (v) u.voice = v; u.rate = partRate(p, v);
         let done = false, timer = 0;
         const fin = () => {                                          // this part has ended or was cut
@@ -1330,10 +1539,14 @@
           if (p.last) show(flat[k + 1].i);
           if (end) more(k);
         };
-        u.onstart = () => { if (!live()) return; if (p.first) show(p.i); if (end && !cutAt(k)) more(k); };   // queue ahead
-        if (end && cutAt(k)) u.onboundary = e => {
+        u.onstart = () => { if (p.lang === 'hi') { const t = Date.now(); if (t - HIW.at >= HIW_IDLE) HIW.n = 0; HIW.n++; HIW.at = t; }   // Msg 37: warm-up count
+          if (!live()) return; if (p.first) show(p.i); if (end && !cut && !(flat[k + 1] && flat[k + 1].clip)) more(k); };   // queue ahead (not a clip: it would play at once)
+        if (cut || p.offs.length > 1) u.onboundary = e => {
           if (!live() || (e.name && e.name !== 'word')) return;
-          const i = e.charIndex || 0, L = e.charLength || (p.text.slice(i).match(/^[^\s\u200b]+/) || [''])[0].length;
+          const i = e.charIndex || 0;
+          if (p.offs.length > 1) { let it = p.offs[0][1]; p.offs.forEach(o => { if (o[0] <= i) it = o[1]; }); if (it !== p.i || p.first) show(it); }
+          if (!cut) return;
+          const L = e.charLength || (p.text.slice(i).match(/^[^\s\u200b]+/) || [''])[0].length;
           if (/[\p{L}\p{N}]/u.test(p.text.slice(i + L))) return;    // not the last word yet
           const w = p.text.substr(i, L), c = /Madhur|मधुर/i.test(v.name || '') ? CUT.madhur : CUT.other;
           const ms = (c.per * sylHi(w) + c.gem * (w.match(/\u094D/g) || []).length + c.add) / (u.rate || 1);
@@ -1342,29 +1555,58 @@
         };
         u.onend = fin;
         u.onerror = e => { if (!/interrupted|cancel/.test((e && e.error) || '')) fin(); };
-        RA.utt = u; window.speechSynthesis.speak(u);
+        RA.utt = u; raSay(u, p.i);                                   // Msg 37: through the watchdog
       };
       show(flat[0].i); more(-1);
     }
-    function raCancel() { RA.gen++; RA.utt = null; if (TTS()) try { window.speechSynthesis.cancel(); } catch (e) {} }
+    function raCancel() { RA.gen++; RA.utt = null; if (TTS()) try { window.speechSynthesis.cancel(); } catch (e) {} if (window.PaliClips) try { window.PaliClips.stop(); } catch (e) {} }
     function raWhenReady(fn, tries = 0) {                            // the part's translation file may still be loading
       const need = isAI() && T.tr && (T.langs || []).includes(S.lang) && !(((window.NISSAYA_TR || {})[T.id] || {})[S.lang]);
       if (!need || tries > 60) return fn();
       setTimeout(() => raWhenReady(fn, tries + 1), 150);
     }
     /* can this page be read aloud on this device? (Msg 26: if not, the controls are grey and say why) */
-    const raCan = () => S.mode === 'reader' && S.lang !== 'none' && has(T, S.lang) && voicesFor(S.lang).length > 0;
+    // Msg 37: the Pāḷi mode needs only a voice for the Pāḷi (paliLang), not a translation
+    const raCan = () => S.mode === 'reader' && (RA.what === 'pali' ? !!paliLang() : S.lang !== 'none' && has(T, S.lang) && voicesFor(S.lang).length > 0);
     function raWhy() {
+      if (RA.what === 'pali') return RA_NOVOICE.replace('{1}', 'Pāḷi');   // Msg 37
       if (S.lang === 'none') return 'Choose a text language to hear the translation read aloud.';
       if (!has(T, S.lang)) return 'This text is not translated into {1} yet, so it cannot be read aloud.'.replace('{1}', langName(S.lang));
       return RA_NOVOICE.replace('{1}', langName(S.lang));
     }
+    /* Msg 37 (decision 5A, Jansen: "yes while reading, with a Set switch to turn it off"): the screen stays on while the
+       speaker reads (Screen Wake Lock API): asked when the reading starts or resumes, released on pause, stop and the end,
+       asked again when the page becomes visible while the reading goes on (the browser releases it when the tab is hidden).
+       Browsers without it: nothing happens. Set: S.wake (default on). */
+    function wakeSync() {
+      const WL = RA.wl || (RA.wl = { lock: null, asking: false });   // on RA: raPaint may run before this line is reached
+      const want = RA.on && !RA.paused && S.wake !== false && document.visibilityState !== 'hidden', wl = navigator.wakeLock;
+      if (!want) { const l = WL.lock; WL.lock = null; if (l) try { const r = l.release(); if (r && r.catch) r.catch(() => {}); } catch (e) {} return; }
+      if (WL.lock || WL.asking || !wl || typeof wl.request !== 'function') return;
+      WL.asking = true;
+      let pr; try { pr = wl.request('screen'); } catch (e) { WL.asking = false; return; }
+      Promise.resolve(pr).then(l => {
+        WL.asking = false; if (!l) return; WL.lock = l;
+        try { if (l.addEventListener) l.addEventListener('release', () => { if (WL.lock === l) WL.lock = null; }); } catch (e) {}
+        wakeSync();                                                  // stopped in the meantime: released at once
+      }, () => { WL.asking = false; });
+    }
+    document.addEventListener('visibilitychange', wakeSync);
     function raStart() {
       if (!raCan()) return;
       raStop(true);
       Object.assign(RA, { on: true, paused: false, text: S.text, page: S.page, lang: S.lang, items: [], i: 0, started: true });
+      // Msg 37: pre-made Pāḷi audio where wanted (no Hindi voice, or the test flag): this part's page index first (at most
+      // 1.5 s; without it the reading is as before), audio unlocked by this tap (iPhone)
+      // (the wait only with the test flag; without a Hindi voice raPaint has asked for the index already)
+      let clipsReady = null;
+      if (clipsWanted()) {
+        if (window.PaliClips) { window.PaliClips.unlock(); Object.assign(window.PaliClips, { textId: T.id, page: T.pages[S.page] }); }
+        const pr = clipsPrep().then(() => { if (window.PaliClips) Object.assign(window.PaliClips, { textId: T.id, page: T.pages[S.page] }); });
+        if (CLIPS.flag) clipsReady = Promise.race([pr, new Promise(r => setTimeout(r, 1500))]);
+      }
       raPaint();
-      raWhenReady(() => {
+      (clipsReady ? fn => clipsReady.then(() => raWhenReady(fn)) : raWhenReady)(() => {
         if (!RA.on || RA.text !== S.text || RA.page !== S.page) return;
         RA.items = raItems(true); RA.i = 0;
         if (!RA.items.length) return raPageDone();                   // nothing to read on this page: "page" stops, "all" turns on
@@ -1372,7 +1614,7 @@
       });
     }
     function raStop(quiet) {
-      RA.on = false; RA.paused = false; RA.items = []; RA.i = 0; raCancel();
+      RA.on = false; RA.paused = false; RA.items = []; RA.i = 0; raCancel(); wakeSync();
       document.querySelectorAll('.ra-now').forEach(e => e.classList.remove('ra-now'));
       if (!quiet) raPaint();
     }
@@ -1395,7 +1637,7 @@
       if (page >= T.pages.length) {
         text = raNextPart(); page = 0;
         if (!text) return raStop();
-        if (!has(TEXTS[text], S.lang)) { raStop(); toast('Reading stopped: the next part is not translated into {1} yet.'.replace('{1}', langName(S.lang))); return; }
+        if (RA.what !== 'pali' && !has(TEXTS[text], S.lang)) { raStop(); toast('Reading stopped: the next part is not translated into {1} yet.'.replace('{1}', langName(S.lang))); return; }
       }
       RA.text = text; RA.page = page; RA.items = []; RA.i = 0; RA.started = false;   // set first: renderReader stops a reading whose page was turned by hand
       if (text !== S.text) { S.text = text; T = TEXTS[text]; S.paraSet = {}; }
@@ -1408,6 +1650,20 @@
         if (!RA.items.length) { setTimeout(raPageDone, 250); return; }
         raSpeak();
       });
+    }
+    /* Msg 37: the dropdown beside the speaker: Notes (the translation; the checkbox beside it ticks the notes) | Pāḷi (the
+       Pāḷi itself; the checkbox is hidden). During a reading it goes on from the same sentence in the other mode. */
+    function raSetWhat(w) {
+      RA.what = w === 'pali' ? 'pali' : 'notes'; localStorage.setItem(RAK + '-what', RA.what);
+      const was = RA.on && !RA.paused;
+      raMount();                                                     // the grey state and its reason follow the mode
+      if (RA.on && RA.items.length) {
+        const old = RA.items, nw = raItems(RA.started), pos = new Map(nw.map((x, j) => [raKey(x), j]));
+        let k = -1; for (let j = RA.i; j < old.length && k < 0; j++) if (pos.has(raKey(old[j]))) k = pos.get(raKey(old[j]));
+        RA.items = nw; RA.i = k < 0 ? nw.length : k;
+        if (was) { raCancel(); raSpeak(); }
+      }
+      raPaint();
     }
     function raSetMode(m) { RA.mode = m === 'all' ? 'all' : 'page'; localStorage.setItem(RAK + '-mode', RA.mode); raPaint(); }
     function raSetNotes(on) {
@@ -1448,33 +1704,46 @@
       return '<div class="ra ' + (narrow() ? 'ra-bar' : 'ra-desk') + '" data-ra role="group" aria-label="Read aloud">' +
         '<button type="button" class="ra-go" data-ra-act="toggle"></button>' +
         '<button type="button" class="ra-stop" data-ra-act="stop" title="Stop reading" aria-label="Stop reading" hidden>' + RA_I.stop + '</button>' +
-        '<label class="ra-chk" title="Also read the notes"><input type="checkbox" data-ra-act="notes"><span>notes</span></label>' +
+        // Msg 37: the dropdown Notes | Pāḷi; the notes checkbox stands beside it only with Notes
+        '<select class="ra-what" data-ra-act="what" title="What to read aloud: the translation with its notes, or the Pāḷi" aria-label="What to read aloud: the translation with its notes, or the Pāḷi">' +
+        '<option value="notes">Notes</option><option value="pali">Pāḷi</option></select>' +
+        '<label class="ra-chk" title="Also read the notes"><input type="checkbox" data-ra-act="notes" aria-label="Also read the notes"></label>' +
         '<button type="button" class="ra-sw" role="switch" aria-checked="false" data-ra-act="mode" aria-label="Read on to the end of the book" title="page: read this page · all: turn the pages and read on to the end of the book">' +
         '<span class="ra-sw-t notr" aria-hidden="true"><span class="ra-p">' + esc(uiS('page (read aloud switch)', 'page')) + '</span><span class="ra-a">' + esc(uiS('all (read aloud switch)', 'all')) + '</span></span><i class="ra-knob" aria-hidden="true"></i></button>' +
         '<span class="ra-n"></span></div>';
     }
     function raPaint() {
+      // Msg 37: a device without a Hindi voice gets this part's Pāḷi page index ready in the background (no wait at the start)
+      try { if (TTS() && allVoices().length && clipsWanted() && T && !(window.PaliClips && window.PaliClips.manifests[T.id] !== undefined)) clipsPrep(); } catch (e) {}
       document.querySelectorAll('[data-ra]').forEach(sp => {
         const off = sp.classList.contains('ra-off'), why = off ? raWhy() : '';
         const playing = RA.on && !RA.paused, word = playing ? 'Pause' : RA.on ? 'Resume' : 'Read aloud', go = sp.querySelector('.ra-go');
         if (go.dataset.w !== word) { go.dataset.w = word; go.innerHTML = (playing ? RA_I.pause : RA.on ? RA_I.play : RA_I.spk) + '<span class="ra-l">' + word + '</span>'; }
-        go.title = off ? why : RA.on ? word : 'Read the translation aloud with your device’s voice';
+        go.title = off ? why : RA.on ? word : RA.what === 'pali' ? 'Read the Pāḷi aloud with your device’s voice' : 'Read the translation aloud with your device’s voice';
         sp.querySelectorAll('button, input').forEach(x => { if (off) x.setAttribute('aria-disabled', 'true'); else x.removeAttribute('aria-disabled'); });
-        if (off) { sp.title = why; sp.querySelector('.ra-chk').title = why; sp.querySelector('.ra-sw').title = why; }
+        /* Msg 37 (Jansen, 25 Dec 2026): for a language most devices can get a voice for (VH_LANGS), the grey speaker stays a
+           button: it opens the help (vhOpen), it does not start speech */
+        const hp = off && raNoVoice() && raHelpable(); sp.classList.toggle('ra-help', hp);
+        if (hp) { go.removeAttribute('aria-disabled'); go.setAttribute('aria-haspopup', 'dialog'); go.title = uiS(VH.title, VH.title).replace('{1}', uiS(langName(S.lang), langName(S.lang)).replace(/^Tiếng /, uiLang() === 'vi' ? 'tiếng ' : 'Tiếng ')); }   // translated here: mid-sentence "tiếng Việt" else go.removeAttribute('aria-haspopup');
+        if (off) { sp.title = hp ? go.title : why; sp.querySelector('.ra-chk').title = why; sp.querySelector('.ra-sw').title = why; }
         else { sp.removeAttribute('title'); sp.querySelector('.ra-chk').title = 'Also read the notes'; sp.querySelector('.ra-sw').title = 'page: read this page · all: turn the pages and read on to the end of the book'; }
         sp.querySelector('.ra-stop').hidden = !RA.on;
         sp.querySelector('[data-ra-act="notes"]').checked = RA.notes;
+        const wh = sp.querySelector('.ra-what'); if (wh && wh.value !== RA.what) wh.value = RA.what;   // Msg 37
+        sp.querySelector('.ra-chk').hidden = RA.what === 'pali';
         const sw = sp.querySelector('.ra-sw'); sw.classList.toggle('on', RA.mode === 'all'); sw.setAttribute('aria-checked', RA.mode === 'all' ? 'true' : 'false');
         const n = RA.items.length, txt = RA.on && n ? Math.min(RA.i + 1, n) + ' / ' + n : '', c = sp.querySelector('.ra-n'); if (c.textContent !== txt) c.textContent = txt;
         sp.classList.toggle('playing', playing); sp.classList.toggle('paused', RA.on && RA.paused);
       });
-      raFit();
+      raFit(); wakeSync();
     }
     function raFit() {                                                // one row on a phone: smaller first, then the button shows only its icon
       const fit = () => document.querySelectorAll('.ra-bar').forEach(sp => {
         sp.classList.add('ra-fitting');                              // no transitions while measuring: the switch's padding would lag
-        sp.classList.remove('ra-s1', 'ra-s2');
+        sp.classList.remove('ra-s1', 'ra-s1w', 'ra-s2');
         if (sp.scrollWidth > sp.clientWidth) sp.classList.add('ra-s1');
+        // Msg 37: the Notes | Pāḷi menu is made narrower (no arrow, tighter gaps) before the button loses its word (Tamil at 390 px)
+        if (sp.scrollWidth > sp.clientWidth) sp.classList.add('ra-s1w');
         if (sp.scrollWidth > sp.clientWidth) sp.classList.add('ra-s2');
         void sp.offsetWidth; sp.classList.remove('ra-fitting');
       });
@@ -1494,9 +1763,198 @@
       raPaint();
     }
     document.addEventListener('click', e => {                        // Msg 26: grey controls do nothing but say why
-      const g = e.target.closest && e.target.closest('[data-ra].ra-off'); if (!g) return;
-      e.preventDefault(); e.stopPropagation(); toast(raWhy());
+      const g = e.target.closest && e.target.closest('[data-ra].ra-off'); if (!g || e.target.closest('.ra-what')) return;   // Msg 37: the dropdown always works
+      e.preventDefault(); e.stopPropagation();
+      if (raNoVoice() && raHelpable()) vhOpen(); else toast(raWhy());   // Msg 37: grey for want of a voice: how to get one
     }, true);
+    /* Msg 37 (agent voices; Jansen's Vietnamese testers, 25 Dec 2026: "ok on Windows 11 but grey speaker", "Xiaomi -
+       doesn't work"): a grey speaker that is grey for want of a voice opens a short help (vhOpen): the steps for THIS
+       device (Windows without Edge: open the page in Edge, or add a Windows voice; Windows with Edge: be online, or add a
+       Windows voice; Android: Speech Services by Google + voice data, with the Xiaomi way there; iPhone/iPad; Mac), and
+       the voices the device reports, with "Copy the voice list" so testers can send it back.
+       Why (build/review/msg37/voices.md): Chrome, Opera and Firefox on Windows list only the voices installed in Windows
+       (Chrome reads HKLM\SOFTWARE\Microsoft\Speech_OneCore\Voices: tts_win.cc), and Windows has a Vietnamese voice only
+       when it was added; Edge adds Microsoft's online voices. Chrome on Android lists only the languages of the phone's
+       PREFERRED engine (TtsPlatformImpl.java: isLanguageAvailable(locale) > 0), so a Xiaomi engine without Vietnamese
+       gives no Vietnamese voice. The help is translated here (uiS) and marked notr: the language name and menu names are
+       put in by this code. Texts: build/i18n/add_msg37_voices.py. Tested by build/tests/voice_help_test.js. */
+    const VH = {
+      title: 'How to get a voice for {1}',
+      intro: 'This device has no voice for {1}, so the speaker is grey. You can still read everything; only reading aloud needs a voice.',
+      edgeH: 'Easiest: open this page in Microsoft Edge',
+      edgeP: 'Microsoft Edge has free online voices for {1}.',
+      edge1: 'Press “Copy the link” below.',
+      edge2: 'Open Microsoft Edge (the blue and green wave icon on the taskbar or in the Start menu).',
+      edge3: 'Click the address bar at the top, press Ctrl+V, then press Enter.',
+      copyLink: 'Copy the link', linkOk: 'Link copied.',
+      winH: 'Or install a voice in Windows (for Chrome, Firefox, Opera and other browsers)',
+      win1: 'Press the Windows key and I together to open Settings.',
+      win2: 'Click “Time & language”, then “Speech”.',
+      win3: 'Under “Manage voices”, click “Add voices”.',
+      win4: 'Type {1} in the search box, tick it and click “Add”.',
+      win5: 'Wait until the voice is installed, then close the browser completely and open it again.',
+      winNo: 'If Windows offers no voice for {1}, use Microsoft Edge.',
+      eOnline: 'Microsoft Edge reads {1} with its free online voices, which need an internet connection.',
+      eOnline1: 'Check that the computer is online, then reload this page (press F5).',
+      eWinH: 'If the speaker is still grey: install a voice in Windows',
+      and1: 'Open the phone’s Settings.',
+      and2: 'Tap the search box at the top of Settings and type “text-to-speech”.',
+      and3: 'Open “Text-to-speech output”.',
+      and4: 'Tap “Preferred engine” and choose “Speech Services by Google”.',
+      and5: 'Tap the gear icon next to “Speech Services by Google”, then “Install voice data”.',
+      and6: 'Tap {1}, then the download icon next to a voice. Wait until it has finished.',
+      and7: 'Close Chrome completely (swipe it away in the list of open apps), then open this page again.',
+      and8: 'If “Speech Services by Google” is not in the list, install it from the Play Store, then start again at step 1.',
+      xiH: 'Xiaomi, Redmi and POCO phones',
+      xi1: 'These phones often use Xiaomi’s own speech engine, which has no voice for {1}. If the search in step 2 finds nothing:',
+      xi2: 'Open Settings, then “Additional settings”, then “Languages & input”, then “Text-to-speech output”.',
+      xi3: 'On some models it is under “Additional settings”, then “Accessibility”, then “Vision”, then “Text-to-speech output”.',
+      xi4: 'Then go on with step 4 above.',
+      ios1: 'Open the Settings app.',
+      ios2: 'Tap “Accessibility”, then “Read & Speak” (on older iOS: “Spoken Content”), then “Voices”.',
+      ios3: 'Tap {1}, then a voice, then the download icon. Wait until it has finished.',
+      ios4: 'Close Safari completely, then open this page again.',
+      mac1: 'On a Mac: open System Settings, then “Accessibility”, then “Read & Speak” (or “Spoken Content”); next to “System voice” choose “Manage Voices…” and tick a voice for {1}.',
+      other1: 'On other devices: open this page on a phone, or in Microsoft Edge on a Windows computer.',
+      names: 'Menu names can differ a little between devices and versions.',
+      dH: 'Voices this device reports',
+      dNone: 'Voices for {1}: none', dSome: 'Voices for {1}: {2}', dAll: 'All voices: {1}',
+      dShow: 'Show the list', copyList: 'Copy the voice list', sendFb: 'Send it with ✎ Feedback',
+      copied: 'Copied. Please paste it into your message to us (email, chat or ✎ Feedback).',
+      copyBad: 'Copying did not work: please select the text in the box and copy it.',
+      close: 'Close',
+      stall: 'The voice did not start within 3 seconds, so reading goes on with the next sentence.',
+      stallStop: 'The voice of this device does not start, so reading has stopped.',
+      setBtn: 'Voice help and voice list',
+      hiNote: 'For the Pāḷi words, add Hindi the same way as well: a Hindi voice then reads them. Without a Hindi voice the {1} voice reads them in its own spelling.',
+      hpH: 'No voice for reading aloud?',
+      hpP: 'If the speaker at the top of the page is grey, this device has no voice for your text language. The help shows how to add one and lists the voices this device reports.' };
+    const vhT = (k, a, b) => uiS(VH[k], VH[k]).split('{1}').join(a == null ? '' : a).split('{2}').join(b == null ? '' : b);
+    function vhPlatform() {
+      const ua = navigator.userAgent || '', mac = /Macintosh/.test(ua);
+      if (/iPhone|iPad|iPod/.test(ua) || (mac && navigator.maxTouchPoints > 1)) return 'ios';
+      if (/Android/.test(ua)) return 'android';
+      if (/Windows/.test(ua)) return /Edg\//.test(ua) ? 'win-edge' : 'win';
+      return mac ? 'mac' : 'other';
+    }
+    const vhXiaomi = () => /Xiaomi|Redmi|POCO|MIUI|HyperOS/i.test(navigator.userAgent || '') || /^(Xiaomi|Redmi|POCO|Mi )/i.test(VHI.model || '');
+    const VHI = { model: '', winVer: '' };                         // from navigator.userAgentData (Chromium), once
+    function vhHigh(then) {
+      const d = navigator.userAgentData; if (!d || !d.getHighEntropyValues || VHI.asked) return;
+      VHI.asked = true;
+      d.getHighEntropyValues(['model', 'platformVersion']).then(v => {
+        VHI.model = v.model || ''; if (v.platform === 'Windows' && v.platformVersion) VHI.winVer = parseInt(v.platformVersion, 10) >= 13 ? 'Windows 11' : 'Windows 10';
+        then();
+      }).catch(() => {});
+    }
+    // the text to send back: what getVoices() returns here (VMC.lord's question), the browser, and the stalls
+    function vhList() {
+      let all = []; try { all = TTS() ? Array.from(window.speechSynthesis.getVoices() || []) : []; } catch (e) { all = []; }
+      const c = S.lang, mine = voicesFor(c), by = {};
+      all.forEach(v => { const l = String(v.lang || '?'); by[l] = (by[l] || 0) + 1; });
+      const row = v => '  ' + v.name + ' | ' + v.lang + ' | ' + (v.localService === false ? 'online' : 'local') + (v.default ? ' | default' : '');
+      const L = ['Nissaya Reader voice list (' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC)',
+        'Page: ' + location.href.split('#')[0],
+        'Browser: ' + navigator.userAgent + (VHI.model ? ' | model ' + VHI.model : '') + (VHI.winVer ? ' | ' + VHI.winVer : ''),
+        'Seen as: ' + vhPlatform() + ' · screen language ' + uiLang() + ' · text language ' + c + ' (' + langName(c) + ')',
+        'speechSynthesis: ' + (TTS() ? 'yes' : 'no') + ' · voice did not start: ' + WD.total + ' times',
+        'Voices for ' + langName(c) + ': ' + mine.length].concat(mine.map(row),
+        ['All voices: ' + all.length + ' in ' + Object.keys(by).length + ' languages: ' + Object.keys(by).sort().map(l => l + ' ' + by[l]).join(', ')],
+        all.length && all.length <= 40 ? all.filter(v => !mine.includes(v)).map(row) : []);
+      return L.join('\n').slice(0, 2900);
+    }
+    function vhCopy(text, st, ok) {
+      const done = good => { st.textContent = good ? ok : vhT('copyBad'); };
+      const old = () => { try { const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); const r = document.execCommand('copy'); ta.remove(); done(r); } catch (e) { done(false); } };
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), old); else old(); } catch (e) { old(); }
+    }
+    function vhHtml() {
+      // the language's name in the interface language ("tiếng Việt" inside a Vietnamese sentence); where the device shows
+      // a list of languages (win4, and6, ios3, mac1) also its English name, as a device set to English shows it
+      const en = langName(S.lang), own = uiS(en, en).replace(/^Tiếng /, uiLang() === 'vi' ? 'tiếng ' : 'Tiếng '), both = own === en ? en : own + ' / ' + en;
+      const P = vhPlatform(), hasV = voicesFor(S.lang).length > 0, nm = k => /^(win4|and6|ios3|mac1)$/.test(k) ? both : own;
+      const li = (...ks) => '<ol>' + ks.map(k => '<li>' + esc(vhT(k, nm(k))) + '</li>').join('') + '</ol>';
+      const p = (k, cls) => '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(vhT(k, nm(k))) + '</p>';
+      const h3 = k => '<h3>' + esc(vhT(k, own)) + '</h3>', ln = own;
+      const win = li('win1', 'win2', 'win3', 'win4', 'win5');
+      let h = '<button type="button" class="vh-x" data-vh="close" aria-label="' + esc(vhT('close')) + '">×</button><h2 id="vh-title">' + esc(vhT(hasV ? 'setBtn' : 'title', ln)) + '</h2>' + (hasV ? '' : p('intro'));
+      if (!hasV) {
+        // Msg 37 (Jansen's question): the Pāḷi words are read by a Hindi voice only where the device has one ("Hindi, final a
+        // held"); without it the text language's voice reads them respelled (PaliSpeech hindiOn). So: add Hindi as well.
+        const hi = S.lang !== 'hi' && S.lang !== 'ja' ? p('hiNote') : '';
+        if (P === 'win') h += h3('edgeH') + p('edgeP') + li('edge1', 'edge2', 'edge3') + '<div class="vh-btns"><button type="button" class="vh-main" data-vh="link">' + esc(vhT('copyLink')) + '</button><span class="vh-st" data-vh="link-st" role="status"></span></div>' + h3('winH') + win + hi + p('winNo');
+        else if (P === 'win-edge') h += p('eOnline') + li('eOnline1') + h3('eWinH') + win + hi;
+        else if (P === 'android') h += li('and1', 'and2', 'and3', 'and4', 'and5', 'and6', 'and7') + hi + p('and8') +
+          '<details data-vh="xiaomi"' + (vhXiaomi() ? ' open' : '') + '><summary>' + esc(vhT('xiH')) + '</summary>' + p('xi1') + li('xi2', 'xi3', 'xi4') + '</details>';
+        else if (P === 'ios') h += li('ios1', 'ios2', 'ios3', 'ios4') + hi;
+        else h += p('mac1') + p('other1');
+        h += p('names', 'vh-st');
+      }
+      const mine = voicesFor(S.lang); let n = 0; try { n = TTS() ? (window.speechSynthesis.getVoices() || []).length : 0; } catch (e) {}
+      h += '<div class="vh-diag">' + h3('dH') + '<p>' + esc(mine.length ? vhT('dSome', ln, mine.map(v => v.name).join(', ')) : vhT('dNone', ln)) + '</p><p>' + esc(vhT('dAll', n)) + '</p>' +
+        '<details><summary>' + esc(vhT('dShow')) + '</summary><textarea readonly data-vh="list" aria-label="' + esc(vhT('dH')) + '"></textarea></details>' +
+        '<div class="vh-btns"><button type="button" class="vh-main" data-vh="copy">' + esc(vhT('copyList')) + '</button><button type="button" data-vh="fb">' + esc(vhT('sendFb')) + '</button><span class="vh-st" data-vh="copy-st" role="status"></span></div></div>' +
+        '<div class="vh-foot"><button type="button" data-vh="close">' + esc(vhT('close')) + '</button></div>';
+      return h;
+    }
+    let vhBack = null;
+    function vhClose() { const w = $('vhelp'); if (w) w.remove(); if (vhBack && vhBack.focus) try { vhBack.focus(); } catch (e) {} vhBack = null; }
+    function vhOpen() {
+      vhClose(); vhBack = document.activeElement;
+      const w = document.createElement('div'); w.dataset.r = 'vhelp'; w.className = 'notr';
+      w.innerHTML = '<div class="vh-card" role="dialog" aria-modal="true" aria-labelledby="vh-title" tabindex="-1"></div>';
+      document.body.appendChild(w);
+      const card = w.firstChild, draw = () => {
+        card.innerHTML = vhHtml();
+        const ta = card.querySelector('[data-vh="list"]'); if (ta) ta.value = vhList();
+        card.querySelectorAll('[data-vh="close"]').forEach(b => b.onclick = vhClose);
+        const lk = card.querySelector('[data-vh="link"]'); if (lk) lk.onclick = () => vhCopy(location.href.split('#')[0], card.querySelector('[data-vh="link-st"]'), vhT('linkOk'));
+        card.querySelector('[data-vh="copy"]').onclick = () => vhCopy(vhList(), card.querySelector('[data-vh="copy-st"]'), vhT('copied'));
+        card.querySelector('[data-vh="fb"]').onclick = () => {
+          const t = vhList(); vhClose(); openFeedback();
+          const m = $('fb-msg'); if (m) { m.value = t + '\n\n' + (m.value || ''); m.dispatchEvent(new Event('input', { bubbles: true })); }
+        };
+      };
+      draw(); vhHigh(() => { if (w.isConnected) { const ta = card.querySelector('[data-vh="list"]'); if (ta) ta.value = vhList(); const x = card.querySelector('[data-vh="xiaomi"]'); if (x && vhXiaomi()) x.open = true; } });
+      w.addEventListener('click', e => { if (e.target === w) vhClose(); });
+      w.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); vhClose(); } });
+      card.focus();
+    }
+    // the grey speaker is grey for want of a voice (not because the text is untranslated or no language is chosen)
+    const raNoVoice = () => S.mode === 'reader' && RA.what !== 'pali' && S.lang !== 'none' && has(T, S.lang) && voicesFor(S.lang).length === 0;
+    /* Msg 37 (Jansen, 25 Dec 2026: "only for languages where most devices can easily get a voice ... NOT for Sinhala, Tamil,
+       Hungarian, Thai, Marathi, Khmer and similar"): the grey speaker opens the help only for these; the others keep the
+       plain grey speaker that says why (build/review/msg37/voices.md, the table per language) */
+    const VH_LANGS = new Set(['en', 'fr', 'de', 'it', 'cs', 'ru', 'vi', 'hi', 'ja']);
+    const raHelpable = () => VH_LANGS.has(S.lang);
+    /* Msg 37 watchdog (GDR item 53: "if an utterance does not start within about 3 s, go on"): every utterance goes
+       through raSay(u, item). The first one that is waiting must fire onstart within 3 s (6 s before any voice of this
+       page has started: engines warm up); if not, the reader says so, cancels it and goes on with the next item; after
+       3 such items in a row it stops and says so. A browser that ends utterances without onstart turns it off. */
+    const WD = { t: 0, q: [], stalls: 0, total: 0, warm: false, startless: false, ms: 3000, first: 6000 };
+    function raArm() {
+      clearTimeout(WD.t);
+      const h = WD.q[0]; if (!h || h.started || WD.startless) return;
+      WD.t = setTimeout(() => raStall(h), WD.warm ? WD.ms : WD.first);
+    }
+    function raSay(u, i) {
+      WD.q = WD.q.filter(x => x.gen === RA.gen);                     // older ones ended or were cancelled
+      const e = { u, i, gen: RA.gen, started: false }; WD.q.push(e);
+      const os = u.onstart, oe = u.onend, oer = u.onerror;
+      const gone = () => { const k = WD.q.indexOf(e); if (k >= 0) WD.q.splice(k, 1); raArm(); };
+      u.onstart = ev => { e.started = true; WD.warm = true; WD.stalls = 0; clearTimeout(WD.t); if (os) os.call(u, ev); };
+      u.onend = ev => { if (!e.started && WD.q[0] === e) WD.startless = true; gone(); if (oe) oe.call(u, ev); };
+      u.onerror = ev => { gone(); if (oer) oer.call(u, ev); };
+      if (WD.q.length === 1) raArm();
+      window.speechSynthesis.speak(u);
+    }
+    function raStall(h) {
+      if (h.gen !== RA.gen || !RA.on || RA.paused || h.started || WD.q[0] !== h) return;
+      WD.stalls++; WD.total++; WD.q = [];
+      if (WD.stalls >= 3) { raStop(); toast(VH.stallStop); return; }
+      toast(VH.stall);
+      raCancel(); RA.i = Math.min((h.i != null ? h.i : RA.i) + 1, RA.items.length); raSpeak();
+    }
     document.addEventListener('click', e => {
       const a = e.target.closest && e.target.closest('[data-ra] [data-ra-act]'); if (!a || a.tagName === 'INPUT') return;
       e.stopPropagation();
@@ -1504,12 +1962,14 @@
       if (act === 'toggle') raToggle(); else if (act === 'stop') raStop(); else if (act === 'mode') raSetMode(RA.mode === 'all' ? 'page' : 'all');
     });
     document.addEventListener('change', e => { const a = e.target.closest && e.target.closest('[data-ra] [data-ra-act="notes"]'); if (a) raSetNotes(a.checked); });
+    document.addEventListener('change', e => { const a = e.target.closest && e.target.closest('[data-ra] .ra-what'); if (a) raSetWhat(a.value); });   // Msg 37
     document.addEventListener('keydown', e => {                       // on the switch, ← = page and → = all (the arrows do not turn the page there)
       const sw = e.target.closest && e.target.closest('.ra-sw'); if (!sw || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
       e.preventDefault(); e.stopPropagation(); if (sw.closest('.ra-off')) return; raSetMode(e.key === 'ArrowRight' ? 'all' : 'page');
     }, true);
     if (TTS()) {
       const onVoices = () => {                                       // the voices arrive late: the speaker icons, the grey state and Set follow
+        VC.all = null;                                               // Msg 37: the kept voice list is out of date
         if (S.mode === 'reader' && RA.shown !== raCan()) raMount();
         if (document.querySelector('.lg-spk')) renderLang();
         const m = $('setlc'); if (m && m.classList.contains('show') && !resetAsk) renderSetLC();
@@ -1525,8 +1985,9 @@
     }
     window.addEventListener('pagehide', () => raStop(true));
     window.NissayaReadAloud = { where: () => ({ text: S.text, page: S.page, lang: S.lang, mode: S.mode }), state: RA, items: () => raItems(), start: raStart, stop: () => raStop(), toggle: raToggle, setMode: raSetMode, setNotes: raSetNotes, voice: c => (c && c !== S.lang ? bestVoice(c) : readerVoice()), next: raNextPart,
-      can: () => raCan(), why: () => raWhy(), plan: t => raPlan(t), partVoice: l => partVoice(l), settings: () => ({ rate: S.rate, voices: S.voices, myFont: S.myFont, lh: S.lh, marks: S.marks, resume: S.resume, viTerms: S.viTerms, paliBy: S.paliBy, paliRate: S.paliRate, trim: S.trim, hiVoice: S.hiVoice }),
-      parts: t => raParts(t), paliBy: () => paliBy() };
+      can: () => raCan(), why: () => raWhy(), plan: t => raPlan(t), partVoice: l => partVoice(l), settings: () => ({ rate: S.rate, voices: S.voices, myFont: S.myFont, lh: S.lh, marks: S.marks, resume: S.resume, viTerms: S.viTerms, paliBy: S.paliBy, paliRate: S.paliRate, trim: S.trim, hiVoice: S.hiVoice, wake: S.wake, enIN: S.enIN }),
+      parts: (t, pali) => raParts(t, pali), paliBy: () => paliBy(), setWhat: raSetWhat, route: () => paliRoute(), enINVoice: () => enINVoice(), wake: () => RA.wl };   // Msg 37: setWhat, route, wake
+    Object.assign(window.NissayaReadAloud, { voiceHelp: () => vhOpen(), voiceList: () => vhList(), watchdog: WD, noVoice: () => raNoVoice(), hiWarm: HIW });   // Msg 37 (agent voices)
 
     /* ---------------- side panel: Mūla, Ṭīkā, or the other nissaya ----------------
        The panel uses the same languages, letters and order as the main view. */
@@ -1637,7 +2098,7 @@
       const aiAll = S.lang !== 'none' && !(name === 'mula' && c === 'en') && !(mmOfficial(name) && c === 'mm') ?   // Msg 23: the Burmese sentences here are AI too (Msg 26: not the official Burmese Tipiṭaka's)
         '<div class="ai-all">' + esc((name === 'dtd'   // Msg 35 round 4 (Jansen): one clear line at the top of the Purāṇaṭīkā sidebar, so no "[AI: …]" inside it
           ? 'The {1} translation of the ' + MULATIKA + ' below, sentences and word meanings, was made by the digital assistant.'
-          : 'All of the {1} translations below were generated by AI.').replace('{1}', langName(c))) + '</div>' : '';
+          : 'All of the {1} translations below were made by the digital assistant.').replace('{1}', langName(c))) + '</div>' : '';
       return aiAll + wordNote + body;
     }
     // the sentence translation of X in language l, if there is one
@@ -1801,8 +2262,8 @@
       lastWord = i;
       const notes = [];                                              // only what the marks on the word mean; notes stand below the paragraph
       const showMm = S.lang === 'mm' || !isAI(), F = w.fill;
-      if (F && F.by === 'tail' && w.cut) notes.push(showMm ? 'The book prints only the beginning of this meaning; AI completed its end, [AI: …].' : '※ The book prints only the beginning of this word’s Burmese meaning; AI completed it.');
-      if (F && F.by === 'ai' && w.cut) notes.push(showMm ? 'The book prints only the ending of this meaning; AI completed it, [AI: …].' : '※ The book prints only the ending of this word’s Burmese meaning; AI completed it.');
+      if (F && F.by === 'tail' && w.cut) notes.push(showMm ? 'The book prints only the beginning of this meaning; the digital assistant completed its end, [AI: …].' : '※ The book prints only the beginning of this word’s Burmese meaning; the digital assistant completed it.');
+      if (F && F.by === 'ai' && w.cut) notes.push(showMm ? 'The book prints only the ending of this meaning; the digital assistant completed it, [AI: …].' : '※ The book prints only the ending of this word’s Burmese meaning; the digital assistant completed it.');
       else if (w.cut && !F) notes.push('The book prints only the ending of this meaning (‥); the full meaning is the one given earlier.');
       if (F && F.by === 't' && showMm) notes.push(F.s ? 'The book prints only the ending of this meaning; the part in brackets ( ) was completed by the typists with the meaning given to this Pāḷi word earlier in the text.' : 'The book abbreviates this meaning; the typists completed it with the meaning given to this Pāḷi word earlier in the text.');
       if (n.paren) notes.push('The book prints this word in brackets.');
@@ -1820,7 +2281,7 @@
       if (lp.length) notes.push('More notes on this word are printed on p. {1}.'.replace('{1}', lp.join(', ')));
       if (n.spell) { const se = isAI() ? (spEn(T, w) || enNote(T, 'sp', w.i)) : ''; notes.push('<span>Spelling note of the typists:</span> <span class="my">' + esc(n.spell) + '</span>' + (se ? ' <span class="lg-' + S.lang + '">(' + esc(se) + ')</span>' : '')); }
       let ai = '';
-      if (w.fix) ai = '<div class="ai"><div class="ai-h">AI suggestion <small>(Claude, compared with the printed book; not yet checked by a person)</small></div>' +
+      if (w.fix) ai = '<div class="ai"><div class="ai-h">Suggestion of the digital assistant <small>(Claude, compared with the printed book; not yet checked by a person)</small></div>' +
         (w.fix.pali ? '<div><span class="k">Pāḷi</span> <span class="my p">' + esc(w.fix.pali) + '</span></div>' : '') + (w.fix.mm ? '<div><span class="k">Burmese</span> <span class="my t">' + esc(w.fix.mm) + '</span></div>' : '') +
         '<div class="why">' + esc(w.fix.why || '') + '</div></div>';
       const btn = [];
@@ -1913,8 +2374,10 @@
        when that language is chosen (the reader's own files data/<part>.<lang>.js). Measured: review/msg32/dict_measure.py. */
     // the results and the entry are outside ui.js's reach (they hold Pāḷi and translations), so their few interface words are translated here
     const uiT = x => (window.NissayaUI && window.NissayaUI.tr && window.NissayaUI.tr(x)) || x;
-    const keyOf = w => fold(w.roman).replace(/[^a-z]/g, '');
-    const keyRo = ro => fold(ro).replace(/[^a-z]/g, '');
+    // Msg 37: the same forms come back many times (about 85,000 words); folding each once made the first search 0.4 s faster (CPU x4)
+    const KEYM = new Map();
+    const keyRo = ro => { let k = KEYM.get(ro); if (k === undefined) { k = fold(ro).replace(/[^a-z]/g, ''); if (KEYM.size < 400000) KEYM.set(ro, k); } return k; };
+    const keyOf = w => keyRo(w.roman);
     const PUNCT = /[‘’“”"'.,;:?!–—()[\]{}။၊]/g;
     let DICT = null, DMAP = null;
     const dLayer = (t, nm) => nm === 'mula' ? 'Mūla' : nm === 'dtd' ? MULATIKA : ((TEXTS[t] || {}).tikaName || MULATIKA);
@@ -1942,7 +2405,12 @@
     const TRX = (t, l) => ((window.NISSAYA_TR || {})[t] || {})[l] || {};
     const trWord = (t, i, l) => { const w = TEXTS[t].words[i]; return (l === 'en' && w.en) ? w.en : (TRX(t, l).w || {})[i] || ''; };
     // the languages the dictionary can search: Pāḷi, Burmese, and every language some part is translated into
+    let DLANGS = null;                                            // Msg 37: asked several times per redraw; the texts do not change
     function dictLangs() {
+      const nT = Object.keys(TEXTS).length; if (DLANGS && DLANGS.n === nT) return DLANGS.v.slice();
+      const v = dictLangs0(); DLANGS = { n: nT, v }; return v.slice();
+    }
+    function dictLangs0() {
       const have = new Set();
       Object.values(TEXTS).forEach(t => { (t.langs || []).forEach(l => have.add(l)); if ((t.words || []).some(w => w.en) || (t.sentences || []).some(s => s.en)) have.add('en'); });
       return ['pali', 'mm'].concat(LANGS.map(x => x[0]).filter(l => l !== 'mm' && have.has(l)));
@@ -2119,7 +2587,7 @@
           (!r.bad && !r.e.length && !r.s.length ? '<div class="dhint">' + esc(uiT((TS ? 'Nothing found for “{1}” in your books.' : 'Nothing found for “{1}” in {2}.').replace('{1}', q).replace('{2}', dlName(l)))) +
             (TS && r.all ? ' <a data-all="1">' + esc(uiT('Search all texts')) + '</a>' : '') + '</div>' : '') +
           (r.e.length ? '<div class="dcount">' + esc(TS ? uiT('Pāḷi words in your books: {1} (in all texts: {2})'.replace('{1}', pw).replace('{2}', r.all > 80 ? '80+' : r.all)) : uiT('Pāḷi words: {1}'.replace('{1}', pw))) + '</div>' : '') +
-          dGroup(r.e, e => '<div class="dres' + (e.key === openKey ? ' on' : '') + '" data-k="' + e.key + '"><span class="dw ' + pcls() + '">' + esc(lw(e.roman, e.pali)) + '</span><span class="dsub">' + esc(S.script === 'ro' ? e.pali : e.roman) + '</span>' + glOf(e) + dNum(e) + '</div>') +
+          dGroup(r.e, e => '<div class="dres' + (e.key === openKey ? ' on' : '') + '" data-k="' + e.key + '"><span class="dw ' + pcls() + '">' + esc(dLw(e)) + '</span>' + (dSub(e) ? '<span class="dsub' + (S.script === 'ro' ? ' my' : '') + '">' + esc(dSub(e)) + '</span>' : '') + glOf(e) + dNum(e) + '</div>') +
           (r.s.length ? '<div class="dcount">' + esc(uiT('In sentences and notes: {1}'.replace('{1}', r.s.length))) + '</div>' +
             r.s.slice(0, 150).map((x, j) => '<div class="dsent" data-h="' + j + '"><span class="dst ' + (l === 'mm' ? 'my' : 'lg-' + l) + '">' + emph(snip(x[0], q, l, M ? Math.max(0, M.find(x[0])) : null)) + '</span><span class="dsub">' + esc(x[1]) + '</span></div>').join('') : '');
       }
@@ -2144,22 +2612,38 @@
     }
     // the meanings shown with an entry: Burmese, and the dictionary's language (in Pāḷi or Burmese: the reader's text
     // language; none when the reader reads in Burmese, so that no translation files are loaded for nothing)
-    const entryLang = () => { const l = dl(); return l !== 'pali' && l !== 'mm' ? l : (S.lang && S.lang !== 'mm' && S.lang !== 'none' && dictLangs().includes(S.lang) ? S.lang : null); };
+    /* Msg 37 (Jansen, 25 Dec 2026): "All the Burmese-script Pali and the Burmese words just need to be removed for all
+       non-Burmese translations. It must appear if the text language is set to Burmese." The Pāḷi stands only in the
+       script the reader chose; the Burmese meanings only when the Text language is Burmese (or the dictionary searches in
+       Burmese); the meanings are in the Text language, English where that language has none (also with "No translation"). */
+    const entryLang = () => { const l = dl(); if (l !== 'pali' && l !== 'mm') return l; if (S.lang === 'mm') return null;
+      return S.lang && S.lang !== 'none' && dictLangs().includes(S.lang) ? S.lang : 'en'; };
+    const dictMy = () => S.lang === 'mm' || dl() === 'mm';         // Burmese meaning words are shown
+    // the Pāḷi of an entry in the chosen script, and under it the Roman form (another script) or, with Roman letters, the Myanmar form for a Burmese reader
+    // a phrase entry may carry the Myanmar marks of the book ("yogissalaṅkāro ၊pe၊ maṇḍane"): Roman punctuation when it is not shown in Myanmar letters
+    const dRo = s => String(s || '').replace(/\s*၊\s*pe\s*၊\s*/g, ' …pe… ').replace(/\s*၊\s*/g, ', ').replace(/\s*။\s*/g, '. ').trim();
+    const dLw = e => S.script === 'my' ? lw(e.roman, e.pali) : lw(dRo(e.roman), e.pali);
+    const dSub = e => S.script !== 'ro' ? dRo(e.roman) : S.lang === 'mm' ? e.pali : '';
+    const trsOf = (g, tl) => { if (!tl) return [];                  // up to 3 meanings of a group in language tl, English where tl has none
+      const of = x => Array.from(new Set(g.refs.map(r => trWord(r.t, r.i, x)).filter(Boolean))).slice(0, 3).map(t => [x, t]);
+      const a = of(tl); return a.length || tl === 'en' ? a : of('en'); };
     function openEntry(k) {
       const e = dictEntry(k); if (!e) return;
       openKey = k;
       document.querySelectorAll('.dres').forEach(d => d.classList.toggle('on', d.dataset.k === k));
       const v = $('dict-view'); if (!v) return;
       const tl = entryLang();
-      if (tl && !dictReady(tl)) dictLoad(tl, () => { if (openKey === k && S.mode === 'dict') openEntry(k); });
+      [tl, tl ? 'en' : null].forEach(x => { if (x && !dictReady(x)) dictLoad(x, () => { if (openKey === k && S.mode === 'dict') openEntry(k); }); });
+      const my = dictMy();
       // Msg 35: with a Target, "Where it is used" lists the places in the chosen books; the others fold away below
       const TS = tgUnits(), inA = r => !TS || TS.has(r.t), inL = r => !TS || TS.has(r.t + '|' + r.nm);
       const block = (gls, lrs) => {
         const byPart = {};
         lrs.forEach(r => { const id = r.t + '|' + r.nm; (byPart[id] = byPart[id] || []).push(r); });
         return gls.map((g, j) => {
-          const trs = tl ? Array.from(new Set(g.refs.map(r => trWord(r.t, r.i, tl)).filter(Boolean))).slice(0, 3) : [];
-          return '<div class="de-g"><div class="de-num">' + (j + 1) + '</div><div><div class="t my">' + esc(g.mm) + '</div>' + trs.map(x => '<div class="t en lg-' + tl + '">' + emph(x) + '</div>').join('') +
+          const trs = trsOf(g, tl);
+          return '<div class="de-g"><div class="de-num">' + (j + 1) + '</div><div>' + (my ? '<div class="t my">' + esc(g.mm) + '</div>' : '') + trs.map(x => '<div class="t en lg-' + x[0] + '">' + emph(x[1]) + '</div>').join('') +
+            (!my && !trs.length ? '<div class="t dnone">' + esc(uiT('(no meaning yet)')) + '</div>' : '') +
             '<div class="refs">' + g.refs.map(r => '<a data-i="' + r.i + '" data-t="' + r.t + '">' + esc(TEXTS[r.t].short.split(' ').slice(0, 2).join(' ')) + ' · p. ' + r.page + '</a>').join('') + '</div></div></div>';
         }).join('') +
         Object.keys(byPart).map(id => { const rs = byPart[id], r0 = rs[0];
@@ -2171,9 +2655,10 @@
       const gOut = TS ? gAll.map(g => ({ mm: g.mm, refs: g.refs.filter(r => !inA(r)) })).filter(g => g.refs.length) : [], lOut = TS ? e.lr.filter(r => !inL(r)) : [];
       const nIn = gIn.reduce((s, g) => s + g.refs.length, 0) + lIn.length, nOut = gOut.reduce((s, g) => s + g.refs.length, 0) + lOut.length;
       const R = dpdRoot(k);
-      v.innerHTML = '<div class="de"><div class="de-h"><div class="pp my">' + esc(e.pali) + '</div><div class="pr">' + esc(e.roman) + '</div>' +
+      const sub = dSub(e);
+      v.innerHTML = '<div class="de"><div class="de-h"><div class="pp ' + pcls() + '">' + esc(dLw(e)) + '</div>' + (sub ? '<div class="pr' + (S.script === 'ro' ? ' my' : '') + '">' + esc(sub) + '</div>' : '') +
         (R ? '<div class="de-root" title="' + esc(uiT('Root (Digital Pāḷi Dictionary)')) + '"><span class="notr">' + esc(R.r) + '</span> · ' + esc(R.m) + ' <small class="notr">DPD</small></div>' : '') + '<div class="de-n">' +
-        (TS ? esc(uiT('{1} occurrences in your books ({2} in all texts)'.replace('{1}', nIn).replace('{2}', e.n))) : e.n + (e.n === 1 ? ' occurrence' : ' occurrences') + ' in this preview') + '</div></div>' +
+        (TS ? esc(uiT('{1} occurrences in your books ({2} in all texts)'.replace('{1}', nIn).replace('{2}', e.n))) : esc(uiT('Places in all texts')) + ': ' + e.n) + '</div></div>' +   // Msg 37: in the interface language (it was English "79 occurrences in this preview")
         (TS ? '<div class="de-wh">' + esc(uiT('Where it is used in your {1}'.replace('{1}', nBooks(S.dt.sel.length)))) + '</div>' : '') +
         (nIn ? block(gIn, lIn) : '<div class="dhint">' + esc(uiT('Not in your books.')) + '</div>') +
         (nOut ? '<details class="de-out"><summary>' + esc(uiT('{1} more places outside your books'.replace('{1}', nOut))) + '</summary>' + block(gOut, lOut) + '</details>' : '') + '</div>';
@@ -2183,14 +2668,14 @@
     // Msg 32: a Pāḷi word of the Mūla / Purāṇaṭīkā in word mode: its meanings from the dictionary, in a small card
     function showDictCard(k, anchor) {
       const pop = $('popup'); if (!pop) return;
-      const e = dictEntry(k), tl = S.lang === 'mm' || S.lang === 'none' ? null : S.lang;
-      if (tl && !dictReady(tl)) dictLoad(tl, () => { if (pop.classList.contains('show') && pop.dataset.dk === k && pop.querySelector('.dc-h')) showDictCard(k, anchor); });
+      const e = dictEntry(k), tl = S.lang === 'mm' ? null : (S.lang !== 'none' && dictLangs().includes(S.lang) ? S.lang : 'en'), my = S.lang === 'mm';   // Msg 37: Burmese only for a Burmese reader
+      [tl, tl && tl !== 'en' ? 'en' : null].forEach(x => { if (x && !dictReady(x)) dictLoad(x, () => { if (pop.classList.contains('show') && pop.dataset.dk === k && pop.querySelector('.dc-h')) showDictCard(k, anchor); }); });
       pop.dataset.dk = k;
       const gls = e ? Array.from(e.gl.values()).sort((a, b) => b.refs.length - a.refs.length).slice(0, 4) : [];
-      pop.innerHTML = '<button class="x" aria-label="Close">×</button><div class="sc-h ' + pcls() + '">' + esc(e ? lw(e.roman, e.pali) : k) + '</div>' +
+      pop.innerHTML = '<button class="x" aria-label="Close">×</button><div class="sc-h ' + pcls() + '">' + esc(e ? dLw(e) : k) + '</div>' +
         (gls.length ? '<div class="dc-h">' + esc('Meanings the nissayas give for this word (dictionary):') + '</div>' + gls.map(g => {
-          const x = tl ? Array.from(new Set(g.refs.map(r => trWord(r.t, r.i, tl)).filter(Boolean)))[0] : '';
-          return '<div class="dc-g"><span class="my">' + esc(g.mm) + '</span>' + (x ? '<br><span class="lg-' + tl + '">' + emph(x) + '</span>' : '') + ' <small class="notr">(' + g.refs.length + ')</small></div>'; }).join('')
+          const x = trsOf(g, tl)[0];
+          return '<div class="dc-g">' + (my ? '<span class="my">' + esc(g.mm) + '</span>' : '') + (x ? (my ? '<br>' : '') + '<span class="lg-' + x[0] + '">' + emph(x[1]) + '</span>' : my ? '' : '<span class="dnone">' + esc(uiT('(no meaning yet)')) + '</span>') + ' <small class="notr">(' + g.refs.length + ')</small></div>'; }).join('')
           : '<div class="dc-h">' + esc('The nissayas give no meaning for this word form.') + '</div>') +
         (e ? '<div class="pop-btns"><button class="look dict">Look up in the dictionary</button></div>' : '');
       pop.classList.add('show');
@@ -2731,7 +3216,7 @@
     function renderSub() {
       const v = $('sub-view'), D = window.NISSAYA_SUB || {}; if (!v) return;
       const k = D[S.sub] ? S.sub : 'about', tab = subTab(k);
-      v.innerHTML = '<nav class="subtabs2"><button type="button" class="rd" data-back="1">← Back to the text</button>' +
+      v.innerHTML = '<nav class="subtabs2"><button type="button" class="rd" data-back="1">' + esc(uiS('← Back to the text', '← Back to the text')) + '</button>' +   // Msg 37: the project pages are not translated by ui.js (.subview), so the button takes its word from the interface pack
         Object.keys(D).filter(x => !SUB_CHILD[x]).map(x => '<button type="button" data-sub="' + x + '"' + (x === tab ? ' class="on" aria-current="page"' : '') + '>' + esc(D[x].title) + '</button>').join('') + '</nav>' +
         '<article class="subpage"><h1>' + esc(D[k].title) + '</h1>' + D[k].html + '</article>';
       v.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openSub(b.dataset.sub); }));
@@ -2751,6 +3236,9 @@
     const gb = $('guide-body');
     if (gb) {
       gb.innerHTML = helpHtml(V);
+      // Msg 37 (Jansen, 25 Dec 2026): the voice help is also on the help page, at its bottom
+      gb.insertAdjacentHTML('beforeend', '<h3 class="vh-hph">' + esc(VH.hpH) + '</h3><p class="vh-hpp">' + esc(VH.hpP) + '</p><p><button type="button" class="st-btn" data-r="vh-open">' + esc(VH.setBtn) + '</button></p>');
+      gb.querySelector('[data-r="vh-open"]').onclick = () => { showGuide(false); vhOpen(); };
       gb.querySelectorAll('details.hp').forEach(d => d.addEventListener('toggle', () => {
         if (!d.open) return;
         gb.querySelectorAll('details.hp[open]').forEach(o => { if (o !== d) o.open = false; });   // one point open at a time
@@ -2758,8 +3246,12 @@
         // Msg 22 (Jansen): the phone layout shows the phone films (help/phone/<id>.gif); the computer film if one is missing
         if (!d.dataset.gif) return;                          // Msg 35: a point that is only text
         const gif = d.dataset.gif + '.gif?' + Date.now();   // restarts the animation
-        box.innerHTML = '<img src="help/' + (narrow() ? 'phone/' : '') + gif + '" alt="How it is done: ' + esc(d.querySelector('b').textContent) + '">';
-        const im = box.querySelector('img'); if (narrow()) im.onerror = () => { im.onerror = null; im.src = 'help/' + gif; };
+        /* Msg 37: the films in the interface language where they are recorded (help/vi/…, build/make_help_gifs.js --ui=vi),
+           else the English ones; the phone film first in the phone layout, else the computer film */
+        const ul = uiLang(), ph = narrow() ? 'phone/' : '', HELP_UI = ['vi'];   // the interface languages with their own films
+        const srcs = [ul !== 'en' && HELP_UI.includes(ul) ? 'help/' + ul + '/' + ph + gif : '', 'help/' + ph + gif, ph ? 'help/' + gif : ''].filter(Boolean);
+        box.innerHTML = '<img src="' + srcs[0] + '" alt="How it is done: ' + esc(d.querySelector('b').textContent) + '">';
+        const im = box.querySelector('img'); let si = 0; im.onerror = () => { si++; if (srcs[si]) im.src = srcs[si]; else im.onerror = null; };
       }));
     }
     bind(); render();

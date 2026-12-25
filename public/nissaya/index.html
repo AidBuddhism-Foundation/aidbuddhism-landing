@@ -32,11 +32,10 @@
   <div class="vsep"></div>
   <div class="pali-ctl"><span class="ctl-label"><b>Pāḷi</b></span><input type="checkbox" data-r="pali" title="Show the Pāḷi">
     <select data-r="script" title="Pāḷi script: 14 scripts, converted letter by letter"><option value="my">Myanmar</option><option value="ro">Roman</option></select></div>
-  <!-- Msg 32 (Jansen, 24 Dec 2026): the two language switchers Text and Web stand right after the Pāḷi script, as before Msg 26;
+  <!-- Msg 32 (Jansen, 24 Dec 2026): the two language switchers Text and Web stand right after the Pāḷi script, as before Msg 26 (Msg 37: Web moved to the left of Feedback);
        then Order, Translation after, Apply to, Text size (the phone bar keeps Search, View, Languages, Help) -->
   <div class="lang-ctl2 lg2"><div class="lang-dd"><div class="lg2-row">
     <button type="button" class="lg2-b" data-r="lang-btn" data-lt="text" aria-haspopup="listbox" aria-expanded="false" title="Text language: the translation"><span class="ctl-label">Text</span><span class="lg2-f" data-r="lgf-text"></span></button>
-    <button type="button" class="lg2-b" data-r="lang-web" data-lt="web" aria-haspopup="listbox" aria-expanded="false" title="Website language: buttons, menus and help"><span class="ctl-label">Web</span><span class="lg2-f" data-r="lgf-web"></span></button>
     </div><div class="lang-menu" data-r="lang-menu" role="listbox"></div></div></div>
   <div class="tool"><span class="ctl-label">Order</span><button data-r="order"></button></div>
   <div class="tool"><span class="ctl-label">Translation after</span>
@@ -45,6 +44,10 @@
   <div class="tool"><span class="ctl-label">Text size</span><div class="fsz"><button data-r="font-dec" title="Smaller text">A−</button><button data-r="font-inc" title="Larger text">A+</button></div></div>
   </div>
   <div class="grow"></div>
+  <!-- Msg 37 (Jansen, 25 Dec 2026): on a computer the Web language switcher stands to the left of Feedback (the phone bar is unchanged) -->
+  <div class="lang-ctl2 lg2 lg2-web"><div class="lang-dd"><div class="lg2-row">
+    <button type="button" class="lg2-b" data-r="lang-web" data-lt="web" aria-haspopup="listbox" aria-expanded="false" title="Website language: buttons, menus and help"><span class="ctl-label">Web</span><span class="lg2-f" data-r="lgf-web"></span></button>
+    </div><div class="lang-menu" data-r="lang-menu" role="listbox"></div></div></div>
   <button class="bar-btn" data-r="feedback-open" title="Feedback">✎<span class="lbl"> Feedback</span></button>
   <button class="bar-btn setlc-btn" data-r="setlc-open" title="Colors">Set</button>
   <button class="bar-btn solid" data-r="guide-open" title="Help">?<span class="lbl"> Help</span></button>
