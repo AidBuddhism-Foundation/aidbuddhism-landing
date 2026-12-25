@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pāḷi read aloud: third listening review</title>
+<!-- built by build/review/msg33/make_speech_review3.js from speech_review3.template.html; edit the template, not this file -->
+<style>
+  body { font-family: "Segoe UI", system-ui, sans-serif; margin: 0; background: #f6f7f4; color: #1d2a22; line-height: 1.45; }
+  main { max-width: 1080px; margin: 0 auto; padding: 18px 20px 80px; }
+  h1 { font-size: 1.5rem; margin: 0 0 8px; }
+  h2 { font-size: 1.2rem; margin: 28px 0 4px; padding-top: 10px; border-top: 3px solid #23573b; }
+  h3 { font-size: 1rem; margin: 4px 0; }
+  .intro { background: #fff; border: 1px solid #d5ddd5; border-radius: 10px; padding: 12px 16px; }
+  .intro p { margin: 6px 0; }
+  .bar { position: sticky; top: 0; z-index: 5; background: #eef3ee; border-bottom: 1px solid #c9d6cb; padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .bar label { font-size: .9rem; }
+  button { font: inherit; border: 1px solid #23573b; background: #fff; color: #23573b; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button.main { background: #23573b; color: #fff; }
+  button.stop { border-color: #a33; color: #a33; }
+  button.play.on { background: #23573b; color: #fff; }
+  button.play.now { border-width: 2px; }
+  .novoice { color: #8a948c; background: #eceeea; border: 1px dashed #b9c0b9; border-radius: 8px; padding: 8px 12px; margin-top: 10px; font-size: .92rem; }
+  .ex { background: #fff; border: 1px solid #d5ddd5; border-radius: 10px; padding: 10px 14px; margin: 10px 0 16px; }
+  .where { font-size: .85rem; color: #5b6b60; }
+  .remark { margin: 6px 0; padding: 6px 10px; background: #fff8e6; border-left: 3px solid #d9a520; font-size: .92rem; }
+  .what { margin: 6px 0; padding: 6px 10px; background: #eef5ff; border-left: 3px solid #4a7bc0; font-size: .92rem; }
+  .orig { margin: 6px 0 8px; padding: 8px 10px; background: #fbfcfa; border-left: 3px solid #9fbfa9; }
+  .ver { border-top: 1px solid #e3e8e3; padding: 8px 0; display: grid; grid-template-columns: 250px 1fr; gap: 6px 14px; }
+  .ver .sent { font-size: .82rem; color: #6d776f; white-space: pre-wrap; word-break: break-word; }
+  .ver .sent .hi { background: #fff3d9; color: #6a5520; }
+  .ver .sent .cut { color: #b33; font-weight: 700; }
+  .rate { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: .9rem; }
+  .rate textarea { flex: 1 1 100%; min-height: 34px; font: inherit; font-size: .9rem; border: 1px solid #c9d1c9; border-radius: 6px; padding: 4px 6px; }
+  .voicesel { font-size: .85rem; max-width: 260px; }
+  .muted { color: #5b6b60; font-size: .85rem; }
+  .saved { color: #23573b; font-size: .85rem; }
+  @media (max-width: 700px) { .ver { grid-template-columns: 1fr; } .rate { grid-column: 1; } main { padding: 12px 10px 60px; } }
+</style>
+</head>
+<body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Listening review, 24 December 2026. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text.</div>
+<div class="bar">
+  <label>Speed <input id="rate" type="range" min="0.8" max="1.2" step="0.05" value="1"> <span id="rateV">1.00×</span></label>
+  <label>Speed of Pāḷi words <select id="prate"><option>0.7</option><option>0.8</option><option>0.9</option><option selected>1</option><option>1.1</option></select>×</label>
+  <label><input type="checkbox" id="trim" checked> Shorter pauses between languages</label>
+  <button class="stop" id="stop">■ Stop</button>
+  <label>Hindi voice <select id="hvoice" class="voicesel"></select></label>
+  
+  
+  <span class="saved" id="savedNote"></span>
+</div>
+<main>
+<h1>Pāḷi read aloud: third listening review (after the user's review 2 of 24 Dec)</h1>
+<div class="intro">
+  <p>Only the items the user marked <b>Could be improved</b> or <b>Not understandable</b>, or wrote a remark on, are here. The user's remark is in
+     the yellow box, what was changed in the blue box. Every item has <b>Msg 31</b> (what the user heard as “New” on review 2) and
+     <b>Now</b>. For French, Czech, Russian and Vietnamese, “Now” has two buttons: the two choices of the new Set switch
+     <b>Pāḷi read by</b> (“Hindi, final a held”, or the language’s own voice).</p>
+  <p>The grey text under each button is exactly what is sent to the voices; parts on a yellow background go to the Hindi voice.
+     The page plays the parts the way the reader does now: all parts of a piece are queued at once, and a run of Pāḷi words
+     stays one utterance. <b>Speed of Pāḷi words</b> and <b>Shorter pauses between languages</b> are new Set options (the second
+     is on by default: after the Pāḷi words the next voice starts without the Hindi voice’s silence of about 1 second);
+     try them here.</p>
+  <p>The listening review itself was done by the user (the review boxes of the working page are removed in this record); its findings led to the changes in the reader's speech module.</p>
+  <p class="muted">The digital assistant cannot hear audio; the numbers in the blue boxes come from a phoneme recogniser that listened to the
+     Microsoft online voices. Page built <span id="built"></span>.</p>
+</div>
+<div id="novoice" class="novoice" hidden></div>
+<div id="items"></div>
+</main>
+
+<script src="../js/palispeech.js"></script>
+<script>
+(function () {
+  'use strict';
+  const DATA = {"names":{"vi":"Vietnamese","en":"English","fr":"French","de":"German","it":"Italian","cs":"Czech","ru":"Russian","ja":"Japanese","hi":"Hindi"},"items":[{"group":"French voice","item":"dukkha","version":"Before (24 Dec)","marks":"could be improved","note":"I hear \"duka\", that's wrong. Need to pause for a split second on \"k\" and pronounce \"ha\".","kind":"word","lang":"fr","text":"dukkha"},{"group":"Czech voice","item":"sammāsambuddha","version":"Before (24 Dec)","marks":"","note":"sammá became samá, which is not correct. Must wait a split second when the consonant is double.","kind":"word","lang":"cs","text":"sammāsambuddha"},{"group":"Russian voice","item":"vinicchaya","version":"New","marks":"could be improved, not understandable","note":"I hear vinicche. \"ya\" is missing.","kind":"word","lang":"ru","text":"vinicchaya"},{"group":"Russian voice","item":"nibbāna","version":"Before (24 Dec)","marks":"could be improved","note":"ni became ñi, must be corrected.","kind":"word","lang":"ru","text":"nibbāna"},{"group":"Russian voice","item":"dīpa","version":"Before (24 Dec)","marks":"","note":"dipa became soft \"j\" - jīpa. Must be corrected.","kind":"word","lang":"ru","text":"dīpa"},{"group":"English","item":"1","version":"New: Pāḷi voice (Hindi, final a held), fixed","marks":"could be improved","note":"The sound is clear. But there is a pause that needs to be shortened between the time English ends and “Hindi, final a held” starts. Also, I hear \"quote\" read at the end, which should not be pronounced. Also, in this example Hindi could be slower.","kind":"example","lang":"en","n":1,"ex":{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"This way of drawing the connection agrees with the words in the Old Sīlakkhandha Ṭīkā that show the benefit of the act of homage: “Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā”","vocab":["atha","vā","ca","yaṃ","esa"]}},{"group":"English","item":"2","version":"New: Pāḷi voice (Hindi, final a held), fixed","marks":"could be improved","note":"Need to shorten the pauses. Otherwise excellent.","kind":"example","lang":"en","n":2,"ex":{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"Note: by this statement, “it must not contradict the view of the venerable ones such as Tipiṭaka Cūḷanāga”, he shows that in this new Aṭṭhakathā there is no atthadosa (fault in the explanation of the meaning): atthadosābhāva. Indeed, because it does not contradict the view of those venerable ones, this new Aṭṭhakathā will also show the Theravāda views that are the doctrines of those venerable ones.","vocab":["aṭṭhakathā"]}},{"group":"English","item":"3","version":"New: Pāḷi voice (Hindi, final a held), fixed","marks":"","note":"Chalabhiññatāya - here the ḷ is read more like \"lala\". See if it can read \"l\" clearly and simply. For example, when it reads karuṇāsītalahadayaṃ, loka, malaṃ - the \"l\" there is clear and simple.","kind":"example","lang":"en","n":3,"ex":{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi: chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (because, having the six direct knowledges, they are endowed with supreme mastery of mind) jhānādīsu pañcavidhavasitāsabbhāvato ca (and because the five kinds of mastery, such as adverting and attaining, are present in jhāna and so on) vasino (they are called masters). — Ṭīkā. Vasīnaṃ + satāni vasisatāni (hundreds of masters).","vocab":["vasisatehi","ca","idha"]}},{"group":"English","item":"4","version":"New: Pāḷi voice (Hindi, final a held), fixed","marks":"","note":"I heard \"dot\" at the end, that must be removed & avoided. Otherwise excellent.","kind":"example","lang":"en","n":4,"ex":{"id":"DN0.1","where":"DN 0.1, the first two Pāḷi verses (the Pāḷi line, as the reader would read it)","pali":true,"text":"Karuṇāsītalahadayaṃ, paññāpajjotavihatamohatamaṃ; Sanarāmaralokagaruṃ, vande sugataṃ gativimuttaṃ. Buddhopi buddhabhāvaṃ, bhāvetvā ceva sacchikatvā ca; Yaṃ upagato gatamalaṃ, vande tamanuttaraṃ dhammaṃ.","vocab":["karuṇāsītalahadayaṃ","paññāpajjotavihatamohatamaṃ","sanarāmaralokagaruṃ","vande","sugataṃ","gativimuttaṃ","buddhopi","buddhabhāvaṃ","bhāvetvā","ceva","sacchikatvā","ca","yaṃ","upagato","gatamalaṃ","tamanuttaraṃ","dhammaṃ","narāmaralokagaruṃ","anuttaraṃ","taṃ"]}},{"group":"Hindi","item":"4","version":"New: Pāḷi voice (Hindi, final a held), fixed","marks":"clear","note":"The pause between gatamalaṃ and vande is long. Any way to prevent long pauses in the reading system? What would be the suggestion for the exact time of maximum pauses allowed?","kind":"example","lang":"hi","n":4,"ex":{"id":"DN0.1","where":"DN 0.1, the first two Pāḷi verses (the Pāḷi line, as the reader would read it)","pali":true,"text":"Karuṇāsītalahadayaṃ, paññāpajjotavihatamohatamaṃ; Sanarāmaralokagaruṃ, vande sugataṃ gativimuttaṃ. Buddhopi buddhabhāvaṃ, bhāvetvā ceva sacchikatvā ca; Yaṃ upagato gatamalaṃ, vande tamanuttaraṃ dhammaṃ.","vocab":["karuṇāsītalahadayaṃ","paññāpajjotavihatamohatamaṃ","sanarāmaralokagaruṃ","vande","sugataṃ","gativimuttaṃ","buddhopi","buddhabhāvaṃ","bhāvetvā","ceva","sacchikatvā","ca","yaṃ","upagato","gatamalaṃ","tamanuttaraṃ","dhammaṃ","narāmaralokagaruṃ","anuttaraṃ","taṃ"]}},{"group":"German","item":"2","version":"New: Pāḷi voice (Hindi, final a held), fixed","marks":"could be improved","note":"Seems like the ḷ is really needing improvement, as I hear \"lala\" so far.","kind":"example","lang":"de","n":2,"ex":{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"Anmerkung: Durch diese Aussage, „sie darf der Ansicht der Ehrwürdigen wie Tipiṭaka Cūḷanāga nicht widersprechen“, zeigt er, dass es in dieser neuen Aṭṭhakathā keinen atthadosa (Fehler in der Erklärung der Bedeutung) gibt: atthadosābhāva. In der Tat wird diese neue Aṭṭhakathā, weil sie der Ansicht jener Ehrwürdigen nicht widerspricht, auch die Theravāda-Ansichten zeigen, die die Lehrmeinungen jener Ehrwürdigen sind.","vocab":["aṭṭhakathā"]}},{"group":"German","item":"3","version":"New: Pāḷi voice (Hindi, final a held), fixed","marks":"","note":"The German reader reads \"punkt\" at the end. Seems like the dots & brackets reading is shared among French & German speech.","kind":"example","lang":"de","n":3,"ex":{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi: chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (weil sie, da sie die sechs höheren Geisteskräfte besitzen, mit höchster Meisterschaft über den Geist ausgestattet sind) jhānādīsu pañcavidhavasitāsabbhāvato ca (und weil die fünf Arten der Meisterschaft, wie Hinwenden und Eintreten, in jhāna usw. vorhanden sind) vasino (heißen sie Meister). – Ṭīkā.","vocab":["vasisatehi","ca","idha"]}},{"group":"German","item":"4","version":"New: Pāḷi voice (Hindi, final a held), fixed","marks":"could be improved","note":"Again, \"punkt\" at the end. Also, too long pause between gatamalaṃ & vande.","kind":"example","lang":"de","n":4,"ex":{"id":"DN0.1","where":"DN 0.1, the first two Pāḷi verses (the Pāḷi line, as the reader would read it)","pali":true,"text":"Karuṇāsītalahadayaṃ, paññāpajjotavihatamohatamaṃ; Sanarāmaralokagaruṃ, vande sugataṃ gativimuttaṃ. Buddhopi buddhabhāvaṃ, bhāvetvā ceva sacchikatvā ca; Yaṃ upagato gatamalaṃ, vande tamanuttaraṃ dhammaṃ.","vocab":["karuṇāsītalahadayaṃ","paññāpajjotavihatamohatamaṃ","sanarāmaralokagaruṃ","vande","sugataṃ","gativimuttaṃ","buddhopi","buddhabhāvaṃ","bhāvetvā","ceva","sacchikatvā","ca","yaṃ","upagato","gatamalaṃ","tamanuttaraṃ","dhammaṃ","narāmaralokagaruṃ","anuttaraṃ","taṃ"]}},{"group":"Italian","item":"2","version":"New: Pāḷi voice (Hindi, final a held), fixed","marks":"","note":"ḷ - lala problem. Otherwise excellent.","kind":"example","lang":"it","n":2,"ex":{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"Osservazione: con questa affermazione, «non deve contraddire l’opinione dei venerabili come Tipiṭaka Cūḷanāga», mostra che in questa nuova Aṭṭhakathā non c’è atthadosa (difetto nella spiegazione del significato): atthadosābhāva. Infatti, poiché non contraddice l’opinione di quei venerabili, questa nuova Aṭṭhakathā mostrerà anche le opinioni del Theravāda che sono le dottrine di quei venerabili.","vocab":["aṭṭhakathā"]}},{"group":"Italian","item":"3","version":"New: Pāḷi voice (Hindi, final a held), fixed","marks":"","note":"ḷ -> lala problem. si -> se (this is a minor problem and does not have to be corrected if not possible), but I heard elsewhere that ha was read as he by this very model. So \"a\" could be more enforced, but try to find which \"a\" we talk about, mostly \"a\" is pronounced perfectly.","kind":"example","lang":"it","n":3,"ex":{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi: chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (poiché, possedendo le sei conoscenze superiori, sono dotati della suprema padronanza della mente) jhānādīsu pañcavidhavasitāsabbhāvato ca (e poiché i cinque tipi di padronanza, come l’avvertenza e l’entrata, sono presenti nel jhāna, ecc.) vasino (sono chiamati dotati di padronanza). — Ṭīkā.","vocab":["vasisatehi","ca","idha"]}},{"group":"Italian","item":"4","version":"New: Pāḷi voice (Hindi, final a held), fixed","marks":"could be improved","note":"I heard \"punkto\" at the end. Otherwise excellent.","kind":"example","lang":"it","n":4,"ex":{"id":"DN0.1","where":"DN 0.1, the first two Pāḷi verses (the Pāḷi line, as the reader would read it)","pali":true,"text":"Karuṇāsītalahadayaṃ, paññāpajjotavihatamohatamaṃ; Sanarāmaralokagaruṃ, vande sugataṃ gativimuttaṃ. Buddhopi buddhabhāvaṃ, bhāvetvā ceva sacchikatvā ca; Yaṃ upagato gatamalaṃ, vande tamanuttaraṃ dhammaṃ.","vocab":["karuṇāsītalahadayaṃ","paññāpajjotavihatamohatamaṃ","sanarāmaralokagaruṃ","vande","sugataṃ","gativimuttaṃ","buddhopi","buddhabhāvaṃ","bhāvetvā","ceva","sacchikatvā","ca","yaṃ","upagato","gatamalaṃ","tamanuttaraṃ","dhammaṃ","narāmaralokagaruṃ","anuttaraṃ","taṃ"]}},{"group":"French","item":"1","version":"Before (24 Dec): respelled","marks":"clear","note":"I wonder if we could add a switch to to our Set button, where people can set \"machine reader will use for Pali:\" adjusted Hindi / Selected language. This switch would not be available for people whose machine does not read the set language (such as Hungarian, Tamil, etc.) and also for those where original language's pronunciation is not acceptable anyway (such as English). Show me the preview of this choice button when done, publish with this anyway.","kind":"example","lang":"fr","n":1,"ex":{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"Cette manière d’établir le lien s’accorde avec les paroles de l’Ancienne Ṭīkā du Sīlakkhandha qui montrent le bienfait de l’acte d’hommage : « Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā","vocab":["atha","vā","ca","yaṃ","esa"]}},{"group":"French","item":"2","version":"Before (24 Dec): respelled","marks":"could be improved","note":"\"h\" of aspirated syllables is missing - Aṭṭhakathā -> Attakatā, Theravāda -> Teravāda.","kind":"example","lang":"fr","n":2,"ex":{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"Remarque : par cet énoncé, « elle ne doit pas contredire l’opinion des vénérables tels que Tipiṭaka Cūḷanāga », il montre que dans cette nouvelle Aṭṭhakathā il n’y a pas d’atthadosa (défaut dans l’explication du sens) : atthadosābhāva. En effet, parce qu’elle ne contredit pas l’opinion de ces vénérables, cette nouvelle Aṭṭhakathā présentera aussi les opinions du Theravāda qui sont les doctrines de ces vénérables.","vocab":["aṭṭhakathā"]}},{"group":"French","item":"3","version":"Before (24 Dec): respelled","marks":"could be improved","note":"jhāna -> jāna","kind":"example","lang":"fr","n":3,"ex":{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi : chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (parce que, possédant les six connaissances supérieures, ils sont dotés de la maîtrise suprême de l’esprit) jhānādīsu pañcavidhavasitāsabbhāvato ca (et parce que les cinq sortes de maîtrise, telles que l’advertance et l’entrée, sont présentes à l’égard des absorptions, etc.) vasino (ils sont appelés maîtres). — Ṭīkā.","vocab":["vasisatehi","me","ca","idha"]}},{"group":"French","item":"4","version":"New: respelled, with the tweaks","marks":"could be improved","note":"vande -> vea-en-de, in both cases, must be corrected.","kind":"example","lang":"fr","n":4,"ex":{"id":"DN0.1","where":"DN 0.1, the first two Pāḷi verses (the Pāḷi line, as the reader would read it)","pali":true,"text":"Karuṇāsītalahadayaṃ, paññāpajjotavihatamohatamaṃ; Sanarāmaralokagaruṃ, vande sugataṃ gativimuttaṃ. Buddhopi buddhabhāvaṃ, bhāvetvā ceva sacchikatvā ca; Yaṃ upagato gatamalaṃ, vande tamanuttaraṃ dhammaṃ.","vocab":["karuṇāsītalahadayaṃ","paññāpajjotavihatamohatamaṃ","sanarāmaralokagaruṃ","vande","sugataṃ","gativimuttaṃ","buddhopi","buddhabhāvaṃ","bhāvetvā","ceva","sacchikatvā","ca","yaṃ","upagato","gatamalaṃ","tamanuttaraṃ","dhammaṃ","narāmaralokagaruṃ","anuttaraṃ","taṃ"]}},{"group":"Czech","item":"1","version":"New: respelled, with the tweaks","marks":"could be improved","note":"Tīkā was declined like a Czech noun. That is not acceptable. Pali words should not be declined in our Czech translations, please, recheck to what extend has this been followed or not and tell me what kinds of words (do not list them) could be of concern, we can make exceptions - such as Buddha, Theravāda, kamma, etc.","kind":"example","lang":"cs","n":1,"ex":{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"Tento způsob navazování souvislosti se shoduje se slovy ve staré Ṭīce k Sīlakkhandhavaggu, která ukazují užitek úkonu pocty: „Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā","vocab":["atha","vā","ca","yaṃ","esa"]}},{"group":"Czech","item":"2","version":"Before (24 Dec): respelled","marks":"could be improved","note":"Cūlanāga -> Če-úlanága. That is not acceptable. Must be Čúlanága. Aṭṭhakathā -> Ahakatě (must not be declined and \"tt\" is missing).","kind":"example","lang":"cs","n":2,"ex":{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"Poznámka. Tímto výrokem, „nesmí odporovat názoru ctihodných, jako je Tipiṭaka Cūḷanāga“, ukazuje, že v této nové Aṭṭhakatě není atthadosa (vada ve výkladu smyslu): atthadosābhāva. Vskutku, protože neodporuje názoru těchto ctihodných, ukáže tato nová Aṭṭhakathā i názory Theravādy, které jsou naukami těchto ctihodných.","vocab":["tato","aṭṭhakathā"]}},{"group":"Czech","item":"3","version":"Before (24 Dec): respelled","marks":"clear","note":"But note that the text itself is missing an equal sign: =. It should be Vasīnaṃ + satāni = vasisatāni (stovky vládců). Let me know whether the equal sign is similarly missing elsewhere across our texts.","kind":"example","lang":"cs","n":3,"ex":{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi: chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (protože, majíce šest přímých poznání, jsou obdařeni nejvyšší vládou nad myslí) jhānādīsu pañcavidhavasitāsabbhāvato ca (a protože je u nich v jhānách a dalším přítomno pět druhů vlády, jako je obrácení pozornosti a vstupování) vasino (nazývají se vládci). – Ṭīkā. Vasīnaṃ + satāni vasisatāni (stovky vládců).","vocab":["vasisatehi","ca","idha"]}},{"group":"Czech","item":"4","version":"Before (24 Dec): respelled","marks":"could be improved","note":"Buddhopi -> Buddhehatopi, buddhabhvāvaṃ -> buddhahabhvāvaṃ. (seems that ddha is hard to pronounce). tamanuttaraṃ -> tamanutaraṃ. (double consonant needs a split-second rest).","kind":"example","lang":"cs","n":4,"ex":{"id":"DN0.1","where":"DN 0.1, the first two Pāḷi verses (the Pāḷi line, as the reader would read it)","pali":true,"text":"Karuṇāsītalahadayaṃ, paññāpajjotavihatamohatamaṃ; Sanarāmaralokagaruṃ, vande sugataṃ gativimuttaṃ. Buddhopi buddhabhāvaṃ, bhāvetvā ceva sacchikatvā ca; Yaṃ upagato gatamalaṃ, vande tamanuttaraṃ dhammaṃ.","vocab":["karuṇāsītalahadayaṃ","paññāpajjotavihatamohatamaṃ","sanarāmaralokagaruṃ","vande","sugataṃ","gativimuttaṃ","buddhopi","buddhabhāvaṃ","bhāvetvā","ceva","sacchikatvā","ca","yaṃ","upagato","gatamalaṃ","tamanuttaraṃ","dhammaṃ","narāmaralokagaruṃ","anuttaraṃ","taṃ"]}},{"group":"Russian","item":"1","version":"New: respelled, with the tweaks","marks":"clear","note":"Pretty good except the long pause between saṃvaṇṇanāyaṃ and ratanattayapaṇāmakiriyā.","kind":"example","lang":"ru","n":1,"ex":{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"Этот способ установления связи согласуется со словами Древней Тики к Sīlakkhandha, показывающими пользу акта почитания: «Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā»","vocab":["atha","vā","ca","yaṃ","esa"]}},{"group":"Russian","item":"2","version":"Before (24 Dec): respelled","marks":"could be improved","note":"Ti became soft \"j\" = ji, like in Czech we say \"roboti\" or \"třetina\" - this \"ti\" is different from the hard \"ti\" like in English \"tin\" or \"ti\" in \"liberty\". In Czech we distinguish \"soft i\" and \"hard i\" - we say \"ti\" in words like roboti, but \"ty\" (like in liberty) in words like špagetti.","kind":"example","lang":"ru","n":2,"ex":{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"Примечание: этим высказыванием — «она не должна противоречить воззрению достопочтенных, таких как Tipiṭaka Cūḷanāga», — он показывает, что в этой новой Аттхакатхе нет atthadosa (изъяна в изъяснении смысла): atthadosābhāva. Действительно, поскольку она не противоречит воззрению этих достопочтенных, эта новая Аттхакатха покажет и воззрения Theravāda, являющиеся учениями этих достопочтенных.","vocab":[]}},{"group":"Russian","item":"3","version":"New: respelled, with the tweaks","marks":"could be improved","note":"Ti here is again soft.","kind":"example","lang":"ru","n":3,"ex":{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi: chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (поскольку, обладая шестью сверхзнаниями, они наделены высшим владением умом) jhānādīsu pañcavidhavasitāsabbhāvato ca (и поскольку в джханах и прочем у них присутствуют пять видов владения, такие как обращение внимания и вхождение) vasino (они называются владеющими, vasī). — Тика. Vasīnaṃ + satāni vasisatāni (сотни владеющих).","vocab":["vasisatehi","ca","idha"]}},{"group":"Russian","item":"4","version":"New: respelled, with the tweaks","marks":"could be improved","note":"An error that was not there before - -ṃ is now read as -mam such as in hadayaṃ, this issue appears everywhere, while before it was a clear -am. Also, ceva = chevayaya, the same problem in both the before and new versions.","kind":"example","lang":"ru","n":4,"ex":{"id":"DN0.1","where":"DN 0.1, the first two Pāḷi verses (the Pāḷi line, as the reader would read it)","pali":true,"text":"Karuṇāsītalahadayaṃ, paññāpajjotavihatamohatamaṃ; Sanarāmaralokagaruṃ, vande sugataṃ gativimuttaṃ. Buddhopi buddhabhāvaṃ, bhāvetvā ceva sacchikatvā ca; Yaṃ upagato gatamalaṃ, vande tamanuttaraṃ dhammaṃ.","vocab":["karuṇāsītalahadayaṃ","paññāpajjotavihatamohatamaṃ","sanarāmaralokagaruṃ","vande","sugataṃ","gativimuttaṃ","buddhopi","buddhabhāvaṃ","bhāvetvā","ceva","sacchikatvā","ca","yaṃ","upagato","gatamalaṃ","tamanuttaraṃ","dhammaṃ","narāmaralokagaruṃ","anuttaraṃ","taṃ"]}},{"group":"Vietnamese","item":"1","version":"Before (24 Dec)","marks":"clear","note":"this is good, we leave it, but in the Set menu we allow people to set the Hilife reading if they want.","kind":"example","lang":"vi","n":1,"ex":{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"cách nối kết mạch văn này phù hợp với lời nói về lợi ích của việc đảnh lễ trong bộ Phụ chú giải xưa của Sīlakkhandhavagga, bắt đầu bằng: \"atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā\"","vocab":["atha","vā","ca","yaṃ","esa"]}}],"built":"2026-12-24 23:15"};
+  const KEY = null;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  $('built').textContent = DATA.built;
+  let store = {};
+  store = {};
+  if (!store.answers) store.answers = {};
+  const saveStore = () => {};
+  const info = {};
+
+  /* what was done, per item (Msg 33, build/review/msg31/speech_fixes.md) */
+  const DONE = {
+    'French voice|dukkha': 'Not possible with the French voice: the recogniser heard no “h” after k in any of the spellings tried (doukkha, doukk-ha, …). Choose ““Hindi, final a held”” (now the French default) to hear the h.',
+    'Czech voice|sammāsambuddha': 'Double consonants are now split by a hyphen: “sam-másambud-da”. The double sound was measured 95 ms longer (median) than a single one; before, 0 ms.',
+    'Russian voice|vinicchaya': 'Now “виниччайа” (cch like паччайа, which the user heard clear). The recogniser still did not hear the final “a” in any of 8 spellings tried; “Hindi, final a held” (the Russian default) reads it.',
+    'Russian voice|nibbāna': 'Not possible with the Russian voice: every Cyrillic spelling tried is read with a soft n before i. “Hindi, final a held” (the Russian default) reads a hard n.',
+    'Russian voice|dīpa': 'Not possible with the Russian voice (soft d before i in every spelling tried). “Hindi, final a held” (the Russian default) reads a hard d.',
+    'English|1': 'The closing quote is no longer sent to the voice. The Pāḷi run stays one Hindi utterance (pause see the report). “Speed of Pāḷi words” is a new Set option; the recogniser heard slower Hindi slightly worse (91.3 % → 90.9 % at 0.9×), so the default stays 1.0×.',
+    'English|2': 'Each Pāḷi run is now one utterance (before, the reader cut it at ; and : into several Hindi utterances with about 1.2 s between them). The new “Shorter pauses” (on by default) also removes most of the Hindi voice’s silence after the Pāḷi words.',
+    'English|3': 'ḷ is now written ल़ for the Hindi voice: the recogniser heard “l” in 34 of 34 ḷ words (before, with ळ: 3 of 34).',
+    'English|4': 'The final full stop is no longer sent to the voice.',
+    'Hindi|4': 'The verse is now one Hindi utterance: no pause from cutting at the comma after gatamalaṃ (the review page cut long texts at commas).',
+    'German|2': 'ḷ is now ल़ (see English 3).', 'German|3': 'No “punkt”: punctuation is never sent to the voice.', 'German|4': 'No “punkt”; the verse is one utterance.',
+    'Italian|2': 'ḷ is now ल़.', 'Italian|3': 'ḷ is now ल़. Short i before a double consonant (closed syllable) is now written ī for the Hindi voice: “i” heard as “e” fell from 36 % to 12 % there. The “ha → he” was not found again by the recogniser (a heard as e: 0.2 %).', 'Italian|4': 'No “punkto”.',
+    'French|1': 'The Set switch “Pāḷi read by” is made: see build/review/msg33/set_switch_preview.html.',
+    'French|2': 'With “Hindi, final a held” (the French default) the h is read. With the French voice the h is not possible (0 % in every spelling).', 'French|3': 'jhāna: as French 2.',
+    'French|4': 'vande is now “vann-dé” for the French voice: the n was heard 13 of 13 times (before, 1 of 13). “Hindi, final a held” reads वन्दे.',
+    'Czech|1': 'A Pāḷi word with a Czech ending (Ṭīce, Aṭṭhakatě) is now read whole by “Hindi, final a held”; the text itself still has the Czech ending (content question, see the report).',
+    'Czech|2': 'Cūḷanāga: ū is now “ů” for the Czech voice (“Čůlanága”); tt is now “t-t”. “Hindi, final a held” (Czech default) reads चूल़नागा.',
+    'Czech|3': 'The equal sign: a content question for the translations, see the report.',
+    'Czech|4': 'Czech voice: dh and bh are now plain d and b (“Bud-dópi”, “bud-dabávam”): extra sounds fell from 17 to 4; double consonants have a hyphen.',
+    'Russian|1': 'The Pāḷi run is one utterance now.', 'Russian|2': 'Soft ti: not possible with the Russian voice; “Hindi, final a held” (Russian default) reads a hard t.', 'Russian|3': 'As Russian 2.',
+    'Russian|4': 'Final ṃ is a single м again (“хадаям”, “-ам”); ceva is now “чева”.',
+    'Vietnamese|1': 'The Set switch “Pāḷi read by” offers “Hindi, final a held” for Vietnamese; the default stays the Vietnamese voice.'
+  };
+
+  /* ---------- voices ---------- */
+  const good = v => /natural|neural|online|enhanced|premium|wavenet/i.test(v.name || '') ? 3 : /google/i.test(v.name || '') ? 2 : v.localService === false ? 1 : 0;
+  const allVoices = () => { try { return (speechSynthesis.getVoices() || []).filter(v => v && v.name && v.lang && !/undefined/i.test(v.name)); } catch (e) { return []; } };
+  const voicesOf = l => allVoices().filter(v => v.lang.replace(/_/g, '-').toLowerCase().split('-')[0] === l).sort((a, b) => good(b) - good(a));
+  const hindiPref = v => /madhur/i.test(v.name) ? 2 : /swara/i.test(v.name) ? 1 : 0;
+  const chosen = {};
+  const voiceFor = l => { const vs = voicesOf(l); return vs.find(v => v.name === chosen[l]) || vs[0] || null; };
+  const hindiVoice = () => { const vs = voicesOf('hi').sort((a, b) => hindiPref(b) - hindiPref(a)); return vs.find(v => v.name === $('hvoice').value) || vs[0] || null; };
+  const FAKE = l => [{ lang: 'hi-IN', name: 'Hindi' }, { lang: l + '-XX', name: l }];
+
+  /* ---------- the versions ---------- */
+  const NAME = { fr: 'French', cs: 'Czech', ru: 'Russian', vi: 'Vietnamese' };
+  function versions(it) {
+    const l = it.lang, ex = it.kind === 'word' ? { text: it.text, pali: true, vocab: [] } : it.ex;
+    const o = extra => Object.assign({ lang: l, vocab: new Set(ex.vocab || []), pali: !!ex.pali, voices: FAKE(l), viTerms: 'namtong' }, extra || {});
+    const M = window.PaliSpeechMsg31, N = window.PaliSpeech;
+    const out = [{ id: 'msg31', label: 'Msg 31', f: () => M.plan(ex.text, it.kind === 'word' ? o({ route: 'respell' }) : o()) }];
+    if (N.PALI_CHOICE[l]) {
+      const def = N.PALI_CHOICE[l];
+      const a = { id: 'now-hifihe', label: 'Now: “Hindi, final a held”' + (def === 'hifihe' ? ' (default)' : ' (Set choice)'), f: () => N.plan(ex.text, o({ hindi: true })), now: true };
+      const b = { id: 'now-own', label: 'Now: ' + NAME[l] + ' voice' + (def === 'own' ? ' (default)' : ' (Set choice)'), f: () => N.plan(ex.text, o({ hindi: false })), now: true };
+      out.push(...(def === 'hifihe' ? [a, b] : [b, a]));
+    } else out.push({ id: 'now', label: 'Now', f: () => N.plan(ex.text, o()), now: true });
+    return out.map(x => { let parts; try { parts = x.f(); } catch (e) { parts = [{ text: 'ERROR: ' + e.message, lang: l }]; } return Object.assign(x, { parts: cutParts(parts) }); });
+  }
+  /* the reader's raParts/raCut (reader6.js, Msg 33): a part longer than 220 letters is cut at full stops, then commas */
+  const MAXU = 220;
+  function raSplit(t) {
+    const join = (bits, max) => bits.reduce((a, x) => { x = x.trim(); if (!x) return a; if (a.length && (a[a.length - 1] + ' ' + x).length <= max) a[a.length - 1] += ' ' + x; else a.push(x); return a; }, []);
+    if (t.length <= MAXU) return [t];
+    return join(t.match(/[^.!?;:।။]+[.!?;:।။]*["”’)»]*\s*/g) || [t], MAXU).flatMap(x => x.length <= 320 ? [x] : join(x.match(/[^,၊、，]+[,၊、，]*\s*/g) || [x], MAXU));
+  }
+  const raCut = t => raSplit(t).map(x => x.replace(/^[\s\p{P}\p{S}]+/u, '')).filter(x => /[\p{L}\p{N}]/u.test(x));
+  const cutParts = ps => ps.filter(p => p && String(p.text || '').trim()).flatMap(p => String(p.text).replace(/\u200b/g, '').length <= MAXU ? [p] : raCut(p.text).map(x => ({ text: x, lang: p.lang })));
+
+  /* ---------- playing: queued like the reader; "Shorter pauses" like reader6.js raSpeakTrim ---------- */
+  const TRIM_MS = { hi: 410, en: 270, de: 134, it: 228, fr: 248 };
+  const sylHi = w => { const c = Array.from(w.replace(/\u093C/g, '')); let n = 0; c.forEach((ch, k) => { if (/[\u0905-\u0914]/.test(ch) || (/[\u0915-\u0939\u0958-\u095F]/.test(ch) && c[k + 1] !== '\u094D')) n++; }); return Math.max(1, n); };
+  let gen = 0, playingBtn = null;
+  function stop() { gen++; try { speechSynthesis.cancel(); } catch (e) {} if (playingBtn) playingBtn.classList.remove('on'); playingBtn = null; }
+  function utt(l, p) {
+    const hi = p.lang === 'hi', v = hi ? hindiVoice() : voiceFor(l), u = new SpeechSynthesisUtterance(p.text);
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = hi ? 'hi-IN' : l;
+    u.rate = +$('rate').value * (hi && l !== 'hi' ? +$('prate').value : 1);
+    return { u, v };
+  }
+  function play(l, parts, btn) {
+    stop(); const g = gen; playingBtn = btn; btn.classList.add('on');
+    const fin = () => { if (g === gen) { btn.classList.remove('on'); playingBtn = null; } };
+    if (!$('trim').checked) {
+      parts.forEach((p, j) => { const { u } = utt(l, p); if (j === parts.length - 1) { u.onend = fin; u.onerror = fin; } speechSynthesis.speak(u); });
+      return;
+    }
+    const go = j => {
+      if (g !== gen) return;
+      if (j >= parts.length) return fin();
+      const p = parts[j], { u, v } = utt(l, p);
+      let done = false, timer = 0;
+      const adv = () => { if (done || g !== gen) return; done = true; clearTimeout(timer); go(j + 1); };
+      const cut = p.lang === 'hi' && j + 1 < parts.length && parts[j + 1].lang !== 'hi' && v && /Online|Natural/i.test(v.name || '');
+      if (cut) u.onboundary = e => {
+        if (e.name && e.name !== 'word') return;
+        const i = e.charIndex || 0, L = e.charLength || (p.text.slice(i).match(/^[^\s\u200b]+/) || [''])[0].length;
+        if (/[\p{L}\p{N}]/u.test(p.text.slice(i + L))) return;
+        const w = p.text.substr(i, L), per = TRIM_MS[p.lang === 'hi' ? 'hi' : l] || 270;
+        const ms = (p.lang === 'hi' ? per * sylHi(w) : per * Math.max(1, w.replace(/[^\p{L}]/gu, '').length)) / (u.rate || 1) + 100;
+        clearTimeout(timer);
+        timer = setTimeout(() => { if (done || g !== gen) return; done = true; try { speechSynthesis.cancel(); } catch (x) {} go(j + 1); }, ms);
+      };
+      u.onend = adv; u.onerror = e => { if (!/interrupted|cancel/.test((e && e.error) || '')) adv(); };
+      speechSynthesis.speak(u);
+    };
+    go(0);
+  }
+
+  /* ---------- rating ---------- */
+  function rateBox(key) { return ''; }
+  document.addEventListener('input', e => {
+    const box = e.target.closest('.rate'); if (!box) return;
+    const k = box.dataset.key, a = store.answers[k] || (store.answers[k] = {}), f = e.target.dataset.f;
+    a[f] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+    a.at = new Date().toISOString(); saveStore(); $('savedNote').textContent = 'saved in this browser';
+  });
+  const sentHtml = parts => parts.map((p, i) => (i ? '<span class="cut"> | </span>' : '') + (p.lang === 'hi' ? '<span class="hi">' + esc(p.text) + '</span>' : esc(p.text))).join('');
+  const sentTxt = parts => parts.map(p => (p.lang === 'hi' ? '[Hindi voice] ' : '') + p.text).join(' | ');
+
+  /* ---------- page ---------- */
+  function render() {
+    const langs = [...new Set(DATA.items.map(x => x.lang))], none = langs.filter(l => !voicesOf(l).length);
+    const nv = $('novoice'); nv.hidden = !none.length;
+    nv.innerHTML = '<b>No voice on this device:</b> ' + none.map(l => esc(DATA.names[l] || l)).join(', ') + '. Microsoft Edge on Windows has free online voices for them.';
+    const hv = $('hvoice'), old = hv.value; hv.innerHTML = '';
+    voicesOf('hi').sort((a, b) => hindiPref(b) - hindiPref(a)).forEach(v => hv.add(new Option(v.name.replace(/^Microsoft /, '').replace(/ - Hindi.*$/, ''), v.name)));
+    if (old) hv.value = old;
+    if (!hv.options.length) hv.add(new Option('none on this device', ''));
+    let html = '', last = '';
+    DATA.items.forEach((it, n) => {
+      const head = it.kind === 'word' ? it.group : (DATA.names[it.lang] || it.group);
+      if (head !== last) {
+        const v = voiceFor(it.lang), vs = voicesOf(it.lang);
+        html += '<h2>' + esc(head) + ' <span class="muted">— voice: ' + esc(v ? v.name : 'none') + '</span></h2>';
+        if (vs.length > 1) html += '<label class="muted">Voice <select class="voicesel" data-lang="' + it.lang + '">' + vs.map(x => '<option' + (v && x.name === v.name ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></label>';
+        last = head;
+      }
+      const id = it.group + '|' + it.item, done = DONE[id] || '';
+      html += '<div class="ex"><h3>' + esc(it.kind === 'word' ? it.text : 'Example ' + it.n) + '</h3>' +
+        (it.kind === 'example' ? '<div class="where">' + esc(it.ex.where) + '</div><div class="orig">' + esc(it.ex.text) + '</div>' : '') +
+        '<div class="remark"><b>The user\'s review 2 (' + esc(it.version) + '):</b> ' + esc([it.marks, it.note].filter(Boolean).join(' — ')) + '</div>' +
+        (done ? '<div class="what"><b>Msg 33:</b> ' + esc(done) + '</div>' : '');
+      versions(it).forEach(w => {
+        const key = 'i' + n + '|' + w.id;
+        info[key] = { lang: it.lang, parts: w.parts, item: id, way: w.label, sent: sentTxt(w.parts) };
+        html += '<div class="ver"><div><button class="play' + (w.now ? ' now' : '') + '" data-key="' + esc(key) + '">▶ ' + esc(w.label) + '</button></div>' +
+          '<div class="sent">' + sentHtml(w.parts) + '</div>' + (w.now ? rateBox(key) : '') + '</div>';
+      });
+      html += '</div>';
+    });
+    $('items').innerHTML = html;
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('button.play'); if (!b) return; const x = info[b.dataset.key]; if (x) play(x.lang, x.parts, b); });
+  document.addEventListener('change', e => { if (e.target.matches('select.voicesel[data-lang]')) { chosen[e.target.dataset.lang] = e.target.value; render(); } });
+  $('stop').addEventListener('click', stop);
+  $('rate').addEventListener('input', () => { $('rateV').textContent = (+$('rate').value).toFixed(2) + '×'; });
+
+  function rows() {
+    return Object.entries(store.answers).filter(([k, a]) => a && (a.clear || a.improve || a.not || (a.note || '').trim()))
+      .map(([k, a]) => { const x = info[k] || {}; return { key: k, item: x.item || k, way: x.way, sent_to_voice: x.sent,
+        clear: !!a.clear, could_be_improved: !!a.improve, not_understandable: !!a.not, what_can_be_done: a.note || '', answered: a.at || '' }; });
+  }
+  window.__review = { rows, info: () => info };
+  let drawn = false;
+  const draw = () => { drawn = true; render(); };
+  if (allVoices().length) draw(); else setTimeout(() => { if (!drawn) draw(); }, 2500);
+  try { speechSynthesis.addEventListener('voiceschanged', draw); } catch (e) {}
+})();
+</script>
+</body>
+</html>
