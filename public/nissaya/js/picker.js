@@ -14,7 +14,7 @@
   (function walk(list, path, abbr) {
     list.forEach(n => {
       const p = path.concat([n]);
-      const ab = (n.s && /^(DN|MN|SN|AN|KN|DNṬ)$/.test(n.s)) ? n.s : abbr;
+      const ab = (n.s && /^(DN|MN|SN|AN|KN)(Ṭ[ap])?$/.test(n.s)) ? n.s : abbr;
       ALL.push({ n, path: p, key: fold(n.t + ' ' + (ab && n.n ? ab + ' ' + n.n + ' ' + ab + n.n : '') + ' ' + (n.my || '')) });
       if (n.c) walk(n.c, p, ab);
     });
