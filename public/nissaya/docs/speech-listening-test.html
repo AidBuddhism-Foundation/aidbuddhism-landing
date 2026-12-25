@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pāḷi read aloud: listening test (Msg 26)</title>
+<style>
+  body { font: 16px/1.5 "Segoe UI", system-ui, sans-serif; margin: 0; background: #f6f7f4; color: #1d2a22; }
+  main { max-width: 980px; margin: 0 auto; padding: 18px 16px 60px; }
+  h1 { font-size: 1.35rem; margin: 0 0 6px; color: #23573b; }
+  .intro { background: #fff; border: 1px solid #d5ddd5; border-radius: 10px; padding: 12px 16px; }
+  .intro p { margin: 6px 0; }
+  .intro ol { margin: 6px 0 6px 20px; padding: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; margin: 16px 0 8px; }
+  label { display: flex; flex-direction: column; font-size: .85rem; color: #4b5d51; gap: 3px; }
+  select, input[type=range] { font: inherit; padding: 4px 6px; min-width: 150px; }
+  #sample { min-width: 320px; max-width: 100%; }
+  .text { background: #fff; border: 1px solid #d5ddd5; border-radius: 10px; padding: 10px 14px; white-space: pre-wrap; margin: 8px 0 14px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+  button { font: inherit; border: 1px solid #23573b; background: #fff; color: #23573b; border-radius: 8px; padding: 8px 14px; cursor: pointer; text-align: left; }
+  button b { display: block; }
+  button span { font-size: .8rem; color: #5b6b60; }
+  button.on { background: #23573b; color: #fff; }
+  button.on span { color: #dfeee4; }
+  button.stop { border-color: #a33; color: #a33; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: .92rem; }
+  td, th { border: 1px solid #d5ddd5; padding: 5px 8px; vertical-align: top; text-align: left; }
+  th { background: #eef3ee; }
+  td.lang { width: 60px; font-weight: 600; }
+  .hi { background: #fff7e6; }
+  .warn { color: #a33; font-weight: 600; }
+  .muted { color: #5b6b60; font-size: .85rem; }
+  #voicesNote { margin-top: 6px; }
+</style>
+</head>
+<body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Listening test, 23 December 2026. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text.</div>
+<main>
+<h1>Pāḷi read aloud: listening test</h1>
+<div class="intro">
+  <p>This page sends Pāḷi words to the voices of this browser in different ways, so a listener can hear which way is clearest.
+     Nothing on the website is changed by it. The digital assistant cannot hear audio, so this listening test was done by the user.</p>
+  <ol>
+    <li>Choose a <b>language</b> and a <b>sample</b> (DN 0.1: the Pāḷi lines, the translations and notes, or a list of 48 Pāḷi words).</li>
+    <li>Press <b>(a)</b>, <b>(b)</b>, <b>(c)</b> and <b>(d)</b> one after the other and compare. For Vietnamese also <b>(e)</b> and <b>(f)</b>, for Czech also <b>(g)</b>.</li>
+  </ol>
+  <p><b>(a) As now</b>: the text goes to the voice unchanged (how Read aloud works today).<br>
+     <b>(b) Respelled</b>: each Pāḷi word is respelled for this language's voice (e.g. English "ca" → "cha", Vietnamese "Brahmajāla" → "bờ ra ma gia la", Czech "paṭiccasamuppāda" → "patyčča-samuppáda").<br>
+     <b>(c) Hindi voice</b>: each Pāḷi word is written in Devanagari and read by a Hindi voice; the rest stays with the language's voice.<br>
+     <b>(d) Hindi voice, final a held</b>: as (c), but a short a at the end of a word is written long (धम्म → धम्मा), because Hindi voices tend to drop it ("dhamm").</p>
+  <p><b>Vietnamese</b> (changed 23 Dec after the Gemini report "Nissaya Pāḷi Terms in Vietnamese TTS"): the respelling is now made for
+     the Northern voices that browsers offer (Edge HoaiMy and NamMinh, Google vi-VN): paccaya → "pách cha ia", saṅgīti → "xăng ghi ti",
+     arahaṃ → "a ra hăng". In every Vietnamese way a Pāḷi gloss in brackets after Vietnamese words is not read, hyphens are read as
+     spaces (Tỳ-khưu → Tỳ khưu) and headings in capitals are read in normal letters.<br>
+     <b>(b) Respelled</b>: every Pāḷi word respelled, no Vietnamese names.<br>
+     <b>(e) Vietnamese names, Nam Tông</b> (the reader's default for now): about 200 well-known names, titles and terms are read in their
+     Vietnamese form (Brahmajāla → Phạm Võng, Mahākassapa → Đại Ca Diếp, Rājagaha → Vương Xá, bhikkhu → Tỳ khưu, nibbāna → Níp bàn);
+     the other Pāḷi words are respelled.<br>
+     <b>(f) Vietnamese names, phổ thông</b>: as (e), with Tỳ kheo and Niết bàn.<br>
+     <b>(c)</b> and <b>(d)</b> for Vietnamese: the names as in (e), the other Pāḷi words with the Hindi voice. The reader itself no
+     longer does this for Vietnamese (changed 23 Dec after the third Gemini report: a change of voice inside a sentence is
+     harder to follow); (c) and (d) stay here only for comparison.</p>
+  <p><b>Czech</b> (changed 23 Dec after the third Gemini report "Making Browser Text-to-Speech Pronounce Pāḷi Words Correctly"):
+     <b>(b) Respelled</b> now writes the Pāḷi in full Czech spelling: ā → á, ī → í, ū → ú, e/o → é/ó where long, c → č (never ch,
+     which Czech says as in "chleba"), j → dž, y → j, ñ → ň, ti/di/ni → ty/dy/ny (so the voice does not soften them), ṃ → m (n before
+     k/g); dh, bh, gh stay as Czech books write them (Dhamma, bhikkhu). A long word gets at most ONE hyphen, at the boundary of a
+     compound (paṭiccasamuppāda → "patyčča-samuppáda").<br>
+     <b>(g) Czech, earlier way</b>: the same letters, but long words in groups of two syllables with spaces ("patyč časa muppáda"). The
+     report says spaces give every group its own first-syllable stress, which sounds choppy; please compare (b) and (g), and (c) for
+     the Hindi voice. The sample "Long Pāḷi words (Czech set)" has 16 long words.</p>
+  <p class="muted">The table under the buttons shows exactly what is sent to each voice. Rows marked yellow go to the Hindi voice.</p>
+</div>
+
+<div class="row">
+  <label>Language <select id="lang"></select></label>
+  <label>Sample <select id="sample"></select></label>
+</div>
+<div class="row">
+  <label>Voice for this language <select id="voice"></select></label>
+  <label>Hindi voice <select id="hvoice"></select></label>
+  <label>Speed <input id="rate" type="range" min="0.6" max="1.2" step="0.05" value="0.9"></label>
+</div>
+<div id="voicesNote" class="muted"></div>
+
+<div class="text" id="shown"></div>
+<div class="btns">
+  <button data-mode="off"><b>(a) As now</b><span>text unchanged</span></button>
+  <button data-mode="respell"><b>(b) Respelled</b><span>for this language's voice</span></button>
+  <button data-mode="hindi"><b>(c) Hindi voice</b><span>Pāḷi in Devanagari</span></button>
+  <button data-mode="hindiA"><b>(d) Hindi voice, final a held</b><span>धम्म → धम्मा</span></button>
+  <button data-mode="vint" class="vi-only"><b>(e) Vietnamese names, Nam Tông</b><span>Phạm Võng, Tỳ khưu, Níp bàn</span></button>
+  <button data-mode="vipt" class="vi-only"><b>(f) Vietnamese names, phổ thông</b><span>Phạm Võng, Tỳ kheo, Niết bàn</span></button>
+  <button data-mode="csgroups" class="cs-only"><b>(g) Czech, earlier way</b><span>groups of two syllables with spaces</span></button>
+  <button class="stop" id="stop"><b>■ Stop</b><span>&nbsp;</span></button>
+</div>
+<table><thead><tr><th>Voice</th><th>Text sent to the voice</th></tr></thead><tbody id="parts"></tbody></table>
+<p class="muted">Files: site/js/palispeech.js (the module), build/tests/palispeech_test.js (tests), build/review/msg26/speech_solutions.md (the options).</p>
+</main>
+
+<script src="../js/palispeech.js"></script>
+<script src="../data/dn0_1.js"></script>
+<script>
+(function () {
+  'use strict';
+  const LANGS = [['vi', 'Vietnamese'], ['en', 'English'], ['fr', 'French'], ['de', 'German'], ['it', 'Italian'], ['cs', 'Czech'], ['hu', 'Hungarian'],
+    ['ru', 'Russian'], ['ja', 'Japanese'], ['hi', 'Hindi'], ['mr', 'Marathi'], ['bn', 'Bengali'], ['ta', 'Tamil'], ['si', 'Sinhala'], ['th', 'Thai'],
+    ['km', 'Khmer'], ['my', 'Burmese']];
+  const WORDS = ['Brahmajāla', 'cakkhu', 'ca', 'paccaya', 'gatiyā', 'anusandhi', 'saṅgītikathā', 'Mahākassapa', 'sammāsambuddha', 'accanta',
+    'Karuṇāsītalahadayaṃ', 'paññāpajjotavihatamohatamaṃ', 'Sanarāmaralokagaruṃ', 'vande', 'sugataṃ', 'gativimuttaṃ', 'Buddhopi', 'buddhabhāvaṃ',
+    'bhāvetvā', 'ceva', 'sacchikatvā', 'dhammaṃ', 'Sugatassa', 'orasānaṃ', 'mārasenamathanānaṃ', 'Aṭṭhannampi', 'ariyasaṅghaṃ', 'ratanattayavandanāmayaṃ',
+    'puññaṃ', 'Dīghassa', 'āgamavarassa', 'Atthappakāsanatthaṃ', 'aṭṭhakathā', 'Sīhaḷadīpaṃ', 'mahāmahindena', 'Mahāvihāra', 'vinicchaya', 'Sāriputta',
+    'saṃsāra', 'avijjā', 'vijjā', 'nibbāna', 'iti', 'ñāṇa', 'bhikkhave', 'Tathāgata', 'yathā', 'evaṃ'];
+  const CS_WORDS = ['paṭiccasamuppāda', 'satipaṭṭhāna', 'sammāsambuddha', 'saṅgītikathā', 'Mahākassapa', 'Brahmajālasutta', 'Karuṇāsītalahadayaṃ',
+    'Sanarāmaralokagaruṃ', 'ratanattayavandanāmayaṃ', 'mārasenamathanānaṃ', 'Atthappakāsanatthaṃ', 'Sīhaḷadīpaṃ', 'gativimuttaṃ', 'buddhabhāvaṃ',
+    'dhammacakkappavattana', 'ariyasaṅghaṃ'];
+  const T = window.NISSAYA_TEXTS['DN0.1'];
+  const vocab = new Set();
+  const addV = s => String(s || '').normalize('NFC').toLowerCase().split(/[^a-zāīūṃṁṅñṭḍṇḷ]+/).forEach(w => w && vocab.add(w));
+  T.words.forEach(w => addV(w.roman)); T.sentences.forEach(s => addV(s.pali));
+  const $ = id => document.getElementById(id);
+  const tr = l => ((window.NISSAYA_TR || {})['DN0.1'] || {})[l];
+  let samples = [];
+
+  LANGS.forEach(([c, n]) => $('lang').add(new Option(n + ' (' + c + ')', c)));
+  function load(l, cb) {
+    if (l === 'my' || tr(l)) return cb();
+    const s = document.createElement('script'); s.src = '../data/dn0_1.' + l + '.js';
+    s.onload = cb; s.onerror = cb; document.head.appendChild(s);
+  }
+  function buildSamples() {
+    const l = $('lang').value, x = tr(l), out = [];
+    document.querySelectorAll('.vi-only').forEach(b => { b.hidden = l !== 'vi'; });
+    document.querySelectorAll('.cs-only').forEach(b => { b.hidden = l !== 'cs'; });
+    if (l === 'cs') out.push({ label: 'Long Pāḷi words (Czech set, 16 words)', text: CS_WORDS.join(', '), pali: true });
+    out.push({ label: 'Pāḷi word list (48 words)', text: WORDS.join(', '), pali: true });
+    [0, 1, 2, 3].forEach(i => out.push({ label: 'Pāḷi line, sentence ' + (i + 1) + ' (p. ' + (T.words.find(w => w.sent === i) || {}).page + ')', text: T.sentences[i].pali, pali: true }));
+    if (x) {
+      [0, 1, 2, 3].forEach(i => x.s && x.s[i] && out.push({ label: 'Translation, sentence ' + (i + 1), text: x.s[i] }));
+      const notes = T.footnotes.filter(f => f.page === 1).slice(0, 3).map(f => f.id).concat([24, 49, 86]);
+      notes.forEach(id => x.f && x.f[id] && out.push({ label: 'Note ' + id + (id < 3 ? ' (p. 1)' : ' (with Pāḷi words)'), text: x.f[id] }));
+      if (l === 'vi' && x.s) {                     // Vietnamese: sentences with well-known names and with brackets
+        const all = Object.values(x.s).concat(Object.values(x.f || {}));
+        [['Mahākassapa', 'Mahākassapa'], ['Sāriputta', 'Sāriputta'], ['Brahmajāla', 'Brahmajāla'], ['Niết-bàn', 'Niết-bàn'], ['(', 'a Pāḷi gloss in brackets']].forEach(([w, what]) => {
+          const t = all.filter(v => String(v).includes(w) && (w !== '(' || /\([^()]*[āīūṃṅñṭḍṇḷ][^()]*\)/.test(v))).sort((p, q) => String(p).length - String(q).length)[0];
+          if (t) out.push({ label: 'Translation with ' + what, text: t });
+        });
+      }
+    }
+    samples = out;
+    const sel = $('sample'), keep = sel.selectedIndex; sel.innerHTML = '';
+    out.forEach((s, i) => sel.add(new Option(s.label, i)));
+    sel.selectedIndex = keep >= 0 && keep < out.length ? keep : 0;
+    show();
+  }
+  function fillVoices() {
+    const l = $('lang').value, vs = PaliSpeech.voicesFor(l), hv = PaliSpeech.voicesFor('hi');
+    const fill = (sel, list) => { const old = sel.value; sel.innerHTML = ''; list.forEach(v => sel.add(new Option(v.name + ' [' + v.lang + ']' + (v.localService ? '' : ' online'), v.name))); if (list.some(v => v.name === old)) sel.value = old; else { const good = list.findIndex(v => /natural|online|neural/i.test(v.name)); if (good >= 0) sel.selectedIndex = good; } };
+    fill($('voice'), vs); fill($('hvoice'), hv);
+    const all = speechSynthesis.getVoices();
+    $('voicesNote').innerHTML = 'This browser has ' + all.length + ' voices. ' +
+      (vs.length ? '' : '<span class="warn">No voice for this language: (a) and (b) cannot be heard here. </span>') +
+      (hv.length ? '' : '<span class="warn">No Hindi voice: (c) and (d) cannot be heard here. </span>');
+  }
+  function plan(mode) {
+    const s = samples[$('sample').value], l = $('lang').value;
+    if (!s) return [];
+    if (mode === 'off') return [{ text: s.text, lang: l }];
+    const vit = mode === 'vint' || mode === 'vipt';
+    const o = { lang: l, pali: !!s.pali, vocab, route: mode === 'respell' || vit || mode === 'csgroups' ? 'respell' : 'hindi', hindiFinalA: mode === 'hindiA',
+      groups: mode === 'csgroups' ? 2 : 0,
+      viTerms: mode === 'respell' ? 'off' : mode === 'vipt' ? 'phothong' : 'namtong' };
+    return PaliSpeech.plan(s.text, o);
+  }
+  function show(mode) {
+    const s = samples[$('sample').value];
+    $('shown').textContent = s ? s.text : '';
+    const ps = plan(mode || 'respell'), tb = $('parts'); tb.innerHTML = '';
+    ps.forEach(p => { const tr = document.createElement('tr'); if (p.lang === 'hi' && $('lang').value !== 'hi') tr.className = 'hi'; tr.innerHTML = '<td class="lang"></td><td></td>'; tr.children[0].textContent = p.lang === 'hi' && $('lang').value !== 'hi' ? 'Hindi' : p.lang; tr.children[1].textContent = p.text; tb.appendChild(tr); });
+  }
+  const MAXU = 220;
+  const split = t => { if (t.length <= MAXU) return [t]; const out = []; let cur = ''; (t.match(/[^.!?;:,।။、，]+[.!?;:,।။、，]*\s*/g) || [t]).forEach(b => { if ((cur + b).length > MAXU && cur) { out.push(cur); cur = ''; } cur += b; }); if (cur) out.push(cur); return out; };
+  let gen = 0;
+  function speak(mode) {
+    speechSynthesis.cancel(); const g = ++gen;
+    document.querySelectorAll('button[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+    show(mode);
+    const l = $('lang').value, ps = plan(mode).flatMap(p => split(p.text).map(t => ({ text: t, lang: p.lang })));
+    const byName = n => speechSynthesis.getVoices().find(v => v.name === n);
+    let i = 0;
+    const next = () => {
+      if (g !== gen || i >= ps.length) { if (g === gen) document.querySelectorAll('button[data-mode]').forEach(b => b.classList.remove('on')); return; }
+      const p = ps[i++];
+      if (!p.text.trim()) return next();
+      const u = new SpeechSynthesisUtterance(p.text);
+      const v = p.lang === 'hi' && l !== 'hi' ? byName($('hvoice').value) : byName($('voice').value);
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = p.lang === 'mm' ? 'my' : p.lang;
+      u.rate = +$('rate').value;
+      u.onend = next; u.onerror = next;
+      speechSynthesis.speak(u);
+    };
+    next();
+  }
+  document.querySelectorAll('button[data-mode]').forEach(b => b.addEventListener('click', () => speak(b.dataset.mode)));
+  $('stop').addEventListener('click', () => { gen++; speechSynthesis.cancel(); document.querySelectorAll('button[data-mode]').forEach(b => b.classList.remove('on')); });
+  $('sample').addEventListener('change', () => show());
+  $('lang').addEventListener('change', () => load($('lang').value, () => { buildSamples(); fillVoices(); }));
+  speechSynthesis.addEventListener('voiceschanged', fillVoices);
+  load($('lang').value, () => { buildSamples(); fillVoices(); });
+  setTimeout(fillVoices, 800);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Msg 22 · three designs: languages in the welcome popup + read aloud · preview</title>
+<style>
+  :root { --bg: #E6EAE2; --card: #F7F8F3; --ink: #2E3832; --soft: #4E5A52; --muted: #7D887F; --line: #CBD3C7; --bar: #2F5E4A; --bar-ink: #F1EFE4; --accent: #4F7F69; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { background: var(--bar); color: var(--bar-ink); padding: 14px 22px; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  header h1 { margin: 0; font: 600 20px Cambria, Georgia, serif; }
+  header small { color: #A9C2B5; }
+  header a { color: var(--bar-ink); margin-left: auto; border: 1.5px solid rgba(241,239,228,.6); border-radius: 10px; padding: 5px 12px; text-decoration: none; font-weight: 600; }
+  .intro { max-width: 1500px; margin: 14px auto 0; padding: 0 18px; color: var(--soft); }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 14px 18px 30px; max-width: 1500px; margin: 0 auto; }
+  @media (max-width: 1100px) { .cols { grid-template-columns: 1fr; max-width: 640px; } }
+  .col { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .col h2 { margin: 0; font: 600 18px Cambria, Georgia, serif; }
+  .col h2 span { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: var(--bar); color: var(--bar-ink); align-items: center; justify-content: center; margin-right: 8px; font: 700 15px "Segoe UI", sans-serif; }
+  .lab { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 4px 0 -4px; }
+  a.shot { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  a.shot img { display: block; width: 100%; height: auto; }
+  .small3 { display: grid; grid-template-columns: 1.15fr .55fr .55fr; gap: 8px; align-items: start; }
+  .cap { border-top: 1px solid var(--line); padding-top: 10px; }
+  .cap p { margin: 0 0 6px; }
+  .cap b { color: var(--accent); }
+  .open { display: flex; gap: 6px; flex-wrap: wrap; }
+  .open a { font-size: 13px; border: 1px solid var(--accent); color: var(--accent); border-radius: 9px; padding: 3px 10px; text-decoration: none; font-weight: 600; }
+  .open a:hover { background: var(--accent); color: #fff; }
+  .note { max-width: 1500px; margin: 0 auto 30px; padding: 0 18px; color: var(--soft); font-size: 13px; }
+  .note li { margin-bottom: 4px; }
+</style></head>
+<body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Decision page, 22 December 2026. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text.</div>
+<header><h1>Three designs · language switches in the welcome popup + read aloud</h1><small>Msg 22 · preview, not published · nothing in the live reader was changed</small></header>
+<p class="intro">Each design is the real reader (layers-2) with the new parts added, so colours, fonts and the header are the reader's own. Each design was a working mock-up (not published): the dropdowns worked, the interface switched language, and the speaker read the page's translation with the device's voices (never the Pali). Pictures below: desktop 1260×740, tablet 820×1100, phone 390×700. Click a picture to see it full size.</p>
+
+<div class="cols">
+  <section class="col">
+    <h2><span>A</span>The owner's line</h2>
+    <div class="lab">Desktop · welcome, text language opened</div>
+    <a class="shot" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-a-desktop-2-welcome-open.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-a-desktop-2-welcome-open.jpg" alt="Design A, desktop, welcome popup with the text language list open"></a>
+    <div class="lab">Desktop · reading aloud</div>
+    <a class="shot" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-a-desktop-3-page-reading.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-a-desktop-3-page-reading.jpg" alt="Design A, desktop, reading aloud"></a>
+    <div class="lab">Tablet · phone welcome · phone reading</div>
+    <div class="small3"><a class="shot" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-a-tablet-3-page-reading.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-a-tablet-3-page-reading.jpg" alt=""></a><a class="shot" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-a-phone-1-welcome.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-a-phone-1-welcome.jpg" alt=""></a><a class="shot" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-a-phone-3-page-reading.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-a-phone-3-page-reading.jpg" alt=""></a></div>
+    <div class="cap">
+      <p><b>Idea.</b> The user's own sketch, as it stands: right under the greeting, "🌐 Language: web | text", and below it two dropdowns side by side, with flags and each language's own name. The speaker sits in the head line of every page: <i>Read aloud</i>, ☐ footnotes, and a small <i>page | all</i> switch, always in view.</p>
+      <p><b>Trade-off.</b> The simplest and the closest to what the user asked; but the 17-row list has to be scrolled, and on phones the speaker row adds one line to every page head.</p>
+      <div class="open"></div>
+    </div>
+  </section>
+
+  <section class="col">
+    <h2><span>B</span>Flags first</h2>
+    <div class="lab">Desktop · welcome, text language opened</div>
+    <a class="shot" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-b-desktop-2-welcome-open.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-b-desktop-2-welcome-open.jpg" alt="Design B, desktop, flag tiles"></a>
+    <div class="lab">Desktop · reading aloud, the small player open</div>
+    <a class="shot" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-b-desktop-3-page-reading.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-b-desktop-3-page-reading.jpg" alt="Design B, desktop, reading aloud"></a>
+    <div class="lab">Tablet · phone welcome · phone reading</div>
+    <div class="small3"><a class="shot" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-b-tablet-3-page-reading.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-b-tablet-3-page-reading.jpg" alt=""></a><a class="shot" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-b-phone-2-welcome-open.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-b-phone-2-welcome-open.jpg" alt=""></a><a class="shot" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-b-phone-3-page-reading.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-b-phone-3-page-reading.jpg" alt=""></a></div>
+    <div class="cap">
+      <p><b>Idea.</b> Two pills in the green band, "web" and "text". Tapping one opens a grid of 17 flag tiles with the languages' own names: a reader who knows no English finds their flag at once, and the tiles are big enough for a thumb. The speaker is a round button at the top right of the page that stays in view while scrolling; it opens a small player with Pause, Stop, footnotes, a <i>page ⟷ all</i> switch and the voice's name.</p>
+      <p><b>Trade-off.</b> The most visual, and the page itself stays clean. But the switches are one tap away, and while the tiles are open they take the tips' place.</p>
+      <div class="open"></div>
+    </div>
+  </section>
+
+  <section class="col">
+    <h2><span>C</span>From the device</h2>
+    <div class="lab">Desktop · welcome after choosing Vietnamese text</div>
+    <a class="shot" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-c-desktop-2-welcome-vi.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-c-desktop-2-welcome-vi.jpg" alt="Design C, desktop, language strip above the greeting"></a>
+    <div class="lab">Desktop · reading aloud, the listen bar</div>
+    <a class="shot" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-c-desktop-3-page-reading.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-c-desktop-3-page-reading.jpg" alt="Design C, desktop, listen bar"></a>
+    <div class="lab">Tablet · a Vietnamese phone · phone reading</div>
+    <div class="small3"><a class="shot" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-c-tablet-3-page-reading.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-c-tablet-3-page-reading.jpg" alt=""></a><a class="shot" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-c-phone-5-vietnamese-device.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-c-phone-5-vietnamese-device.jpg" alt=""></a><a class="shot" href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-c-phone-3-page-reading.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-designs-design-c-phone-3-page-reading.jpg" alt=""></a></div>
+    <div class="cap">
+      <p><b>Idea.</b> The language row stands first, above the greeting, already filled in from the device ("✓ from your device: vi-VN"), and its label is written in two languages, for example "Ngôn ngữ · Language". The two choosers are the device's own pickers. The speaker is a "listen bar" under the page head that stays at the top while scrolling, with page / all buttons and a count (3 / 24).</p>
+      <p><b>Trade-off.</b> The phone's own picker is the one people already know, and most readers never need to touch it. But it cannot show flags in the list, and on a computer it looks plain. The listen bar takes the most room.</p>
+      <div class="open"></div>
+    </div>
+  </section>
+</div>
+
+<div class="note"><b>The same in all three:</b>
+<ul>
+  <li>On the first visit both languages follow the device (here, Edge's language list); after that the reader's own choice is kept. Choosing the web language reloads the interface in that language; choosing the text language changes the translation at once.</li>
+  <li>Only the translation in the chosen language is read: the Pali never, words shown in grey (not yet translated) never, the notes only with ☐ footnotes. With <i>all</i> it turns the page by itself and goes on to the end of the part; turning the page by hand stops it.</li>
+  <li>If the device has no voice for the text language (or "No translation" is chosen), the speaker and its switches disappear. The pictures "4-no-voice-german" show it: this computer has no German voice.</li>
+  <li>The new words (Language, web, text, Read aloud, footnotes, page, all…) are in all 17 interface languages, made by the digital assistant.</li>
+</ul></div>
+</body></html>

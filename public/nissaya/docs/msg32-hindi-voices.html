@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pāḷi voice (Hifihe): Madhur or Swara?</title>
+<style>
+ body { font: 16px/1.5 "Segoe UI", system-ui, sans-serif; margin: 0; background: #f6f4ee; color: #222; }
+ header { position: sticky; top: 0; background: #2f4f3a; color: #fff; padding: 10px 18px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; z-index: 2; }
+ header h1 { font-size: 18px; margin: 0 18px 0 0; }
+ header button { font: inherit; padding: 4px 14px; border-radius: 6px; border: 0; background: #c0392b; color: #fff; cursor: pointer; }
+ main { max-width: 1000px; margin: 0 auto; padding: 14px 18px 60px; }
+ .note { background: #fff; border-left: 4px solid #2f4f3a; padding: 8px 14px; margin: 12px 0; }
+ table { border-collapse: collapse; width: 100%; background: #fff; }
+ td, th { border-bottom: 1px solid #e3ded2; padding: 5px 8px; text-align: left; vertical-align: top; }
+ th { background: #ebe6da; font-weight: 600; }
+ .dv { font-family: "Nirmala UI", "Mangal", sans-serif; color: #555; font-size: 14px; }
+ .vb { font: inherit; font-size: 14px; padding: 2px 10px; margin: 2px 4px 2px 0; border-radius: 5px; border: 1px solid #2f4f3a; background: #fff; cursor: pointer; }
+ .vb.now { background: #2f4f3a; color: #fff; }
+ .ex { background: #fff; padding: 10px 14px; margin: 12px 0; border-radius: 6px; }
+ .ex p { margin: 4px 0; }
+ .warn { color: #a33; font-weight: 600; }
+</style></head>
+<body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Work report, 24 December 2026, 12:58. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text.</div>
+<header>
+ <h1>Pāḷi voice (Hifihe): Madhur or Swara?</h1>
+ <label>Speed <input id="rate" type="range" min="0.6" max="1.4" step="0.1" value="1"> <span id="rv">1.0×</span></label>
+ <button id="stop" type="button">■ Stop</button>
+</header>
+<main>
+ <div class="note">
+  <p>Every Pāḷi word and example below has one ▶ button per Hindi voice of this device. The grey line is exactly what is
+  sent to the voice (the Hifihe spelling of 24 Dec, Msg 31). In the reader, the voice is chosen in <b>Set → Read aloud →
+  Voice for Pāḷi words</b>; “Automatic” takes Madhur, then Swara.</p>
+  <p>The recogniser’s scores (190 words, syllables said in full): Madhur 90.9 %, Swara 82.8 % (24 Dec before the fixes: 72.4 % and 67.9 %).
+  The ear decides.</p>
+  <p id="novoice" class="warn" hidden>This browser has no Hindi voice. Please open this page in Microsoft Edge on Windows: it has the
+  online voices Microsoft Madhur and Microsoft Swara.</p>
+ </div>
+ <h2>Three longer examples (DN 0.1, the first Pāḷi lines)</h2>
+ <div id="examples"></div>
+ <h2>The Pāḷi word list of the earlier tests (48 words)</h2>
+ <p><span id="allbtns"></span> the whole list, one word after the other</p>
+ <table><thead><tr><th>#</th><th>Pāḷi</th><th>Sent to the voice</th><th>Listen</th></tr></thead><tbody id="words"></tbody></table>
+</main>
+<script src="../js/palispeech.js"></script>
+<script src="../data/dn0_1.js"></script>
+<script>
+(function () {
+  'use strict';
+  const P = window.PaliSpeech, T = window.NISSAYA_TEXTS['DN0.1'];
+  const WORDS = ['Brahmajāla', 'cakkhu', 'ca', 'paccaya', 'gatiyā', 'anusandhi', 'saṅgītikathā', 'Mahākassapa', 'sammāsambuddha', 'accanta',
+    'Karuṇāsītalahadayaṃ', 'paññāpajjotavihatamohatamaṃ', 'Sanarāmaralokagaruṃ', 'vande', 'sugataṃ', 'gativimuttaṃ', 'Buddhopi', 'buddhabhāvaṃ',
+    'bhāvetvā', 'ceva', 'sacchikatvā', 'dhammaṃ', 'Sugatassa', 'orasānaṃ', 'mārasenamathanānaṃ', 'Aṭṭhannampi', 'ariyasaṅghaṃ', 'ratanattayavandanāmayaṃ',
+    'puññaṃ', 'Dīghassa', 'āgamavarassa', 'Atthappakāsanatthaṃ', 'aṭṭhakathā', 'Sīhaḷadīpaṃ', 'mahāmahindena', 'Mahāvihāra', 'vinicchaya', 'Sāriputta',
+    'saṃsāra', 'avijjā', 'vijjā', 'nibbāna', 'iti', 'ñāṇa', 'bhikkhave', 'Tathāgata', 'yathā', 'evaṃ'];   // build/review/msg26/speech_compare.html
+  const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const show = s => s.replace(/\u200B/g, '·');                     // the zero-width spaces shown as a dot
+  const hiText = line => P.plan(line, { lang: 'en', pali: true, route: 'hindi', voices: [{ lang: 'hi-IN' }] }).map(p => p.text).join(' ');
+  const EX = [0, 1, 2].map(i => ({ pali: T.sentences[i].pali, hi: hiText(T.sentences[i].pali) }));
+  let voices = [], btnNow = null;
+  const NAMES = { 'मधुर': 'Madhur', 'स्वरा': 'Swara' };   // Edge names the Hindi voices in Devanagari when its own language is not English
+  const short = v => { const n = (v.name.match(/Microsoft (\S+)/) || [0, v.name])[1]; return (NAMES[n] ? NAMES[n] + ' (' + n + ')' : n) + (/Online|Natural/.test(v.name) ? '' : ' (offline)'); };
+  function stop() { speechSynthesis.cancel(); if (btnNow) btnNow.classList.remove('now'); btnNow = null; }
+  function say(texts, v, btn) {
+    stop(); btnNow = btn; btn.classList.add('now');
+    texts.forEach((t, i) => {
+      const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = +$('rate').value;
+      if (i === texts.length - 1) u.onend = u.onerror = () => { if (btnNow === btn) { btn.classList.remove('now'); btnNow = null; } };
+      speechSynthesis.speak(u);
+    });
+  }
+  const buttons = texts => voices.map((v, k) => '<button type="button" class="vb" data-v="' + k + '" data-t="' + esc(JSON.stringify(texts)) + '">▶ ' + esc(short(v)) + '</button>').join('');
+  function draw() {
+    const all = speechSynthesis.getVoices().filter(v => /^hi[-_]/i.test(v.lang));
+    const rank = v => /Madhur|मधुर/.test(v.name) ? 0 : /Swara|स्वरा/.test(v.name) ? 1 : /Online|Natural/.test(v.name) ? 2 : 3;
+    voices = all.sort((a, b) => rank(a) - rank(b));
+    $('novoice').hidden = voices.length > 0;
+    $('examples').innerHTML = EX.map((e, i) => '<div class="ex"><p><b>Example ' + (i + 1) + '.</b> ' + esc(e.pali) + '</p><p class="dv">' + esc(show(e.hi)) + '</p><p>' + buttons([e.hi]) + '</p></div>').join('');
+    $('words').innerHTML = WORDS.map((w, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(w) + '</td><td class="dv">' + esc(show(P.hifihe(w))) + '</td><td>' + buttons([P.hifihe(w)]) + '</td></tr>').join('');
+    $('allbtns').innerHTML = buttons(WORDS.map(w => P.hifihe(w)));
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('.vb'); if (b) say(JSON.parse(b.dataset.t), voices[+b.dataset.v], b); });
+  $('stop').onclick = stop;
+  $('rate').oninput = () => { $('rv').textContent = (+$('rate').value).toFixed(1) + '×'; };
+  draw(); speechSynthesis.onvoiceschanged = draw;
+})();
+</script>
+</body></html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Msg 24 and 25 · what was done · Nissaya Reader</title>
+<style>
+  :root { --bg:#E6EAE2; --card:#F7F8F3; --ink:#2E3832; --soft:#4E5A52; --line:#CBD3C7; --acc:#4F7F69; --bar:#2F5E4A; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  header { background:var(--bar); color:#F1EFE4; padding:16px 24px; }
+  header h1 { margin:0; font:600 21px Cambria, Georgia, serif; }
+  header small { opacity:.85; }
+  main { max-width:1100px; margin:0 auto; padding:18px 20px 60px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:16px 0; }
+  h2 { margin:0 0 8px; font:600 18px Cambria, Georgia, serif; color:var(--bar); }
+  h3 { margin:14px 0 4px; font:600 15.5px "Segoe UI", sans-serif; color:var(--bar); }
+  .ok { color:#2F6B4A; font-weight:600; } .wait { color:#9A6A1E; font-weight:600; } .no { color:#9A3B2E; font-weight:600; }
+  .shots { display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+  .shots a { display:block; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff; font-size:12px; color:var(--soft); text-decoration:none; }
+  .shots img { display:block; height:180px; }
+  .shots span { display:block; padding:3px 6px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  td, th { border-bottom:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
+  .q p { margin:6px 0; }
+  ol li { margin:3px 0; }
+  code { background:#E9EDE5; padding:1px 4px; border-radius:4px; }
+  a { color:var(--bar); }
+</style></head><body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Work report, 23 December 2026. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text.</div>
+<header><h1>Msg 24 and 25 · what was done</h1><small>23 December 2026 · everything below was local; nothing was published yet</small></header>
+<main>
+
+<section><h2>The user's requests and their state</h2>
+<table>
+<tr><th>#</th><th>Request</th><th>State</th></tr>
+<tr><td>24.1</td><td>Translation missing on DN0.1 p. 1 in sentence / paragraph / page; find the cause; a checker</td><td class="ok">Fixed locally; checker added (see 1)</td></tr>
+<tr><td>24.2</td><td>No language in the Set L/C button; ideas for the Set button</td><td class="ok">Done: the button is now “Set” with the colors only. Four ideas in question (9)</td></tr>
+<tr><td>24.3</td><td>Purāṇaṭīkā always by sentence; what does the Mūla do?</td><td class="ok">Answered and changed: both now follow “Translation after” (see 3)</td></tr>
+<tr><td>24.4</td><td>Sidebar says “Pali with French” while it shows English</td><td class="ok">Fixed; tested on 48 sidebars (see 4)</td></tr>
+<tr><td>24.5</td><td>Language switcher: two flags, Text left, Web right</td><td class="ok">Done on computer and phone (see 5)</td></tr>
+<tr><td>24.6</td><td>History: the user's answers (1)–(14)</td><td class="ok">Draft rewritten, local only (the finished history is on the page "Project History")</td></tr>
+<tr><td>25.1</td><td>Prepare Brahmajāla Abhinavaṭīkā section 1</td><td id="dnt11-state" class="ok">Built in Pāḷi + Burmese as two parts; completions and translation wait (see 25.1)</td></tr>
+<tr><td>25.2</td><td>Shelf: All languages, Search book, Layer, Piṭaka, Nikāya buttons, then Book ▸ Chapter ▸ sub-chapter</td><td class="ok">Done (see 9)</td></tr>
+<tr><td>25.3</td><td>600 errors: more check rounds? 0.01 %? Small sections, then report</td><td class="ok">Pilot round run on 15 pages; results and a plan in 10</td></tr>
+</table>
+</section>
+
+<section><h2>1 · Why the translation was missing on page 1</h2>
+<p><b>Cause.</b> DN0.1 p. 1 ends in the middle of a sentence, and the sentence ends on p. 2. The reader had one rule for such sentences: the translation stands only on the page where the sentence ends. The page where it begins showed only “The translation of this sentence: on p. 2 →”. Read aloud reads a sentence on the page where it begins, so it read a translation that was not shown. Burmese was not affected, because in Burmese the line under the Pāḷi is made from the meanings of the words on that page. This rule touched 723 sentences in the 12 sections (about 23 % of all sentences); one sentence runs over 6 pages, so some pages showed no translation at all.</p>
+<p><b>Fix.</b> A sentence that crosses a page break now shows its whole translation on every page it touches, under its Pāḷi there, with a small note: “(the sentence goes on, p. 2 →)” or “(sentence began on p. 1)”. Read aloud still reads each sentence once. Where a page holds only an author’s note mark of a sentence (no Pāḷi word), no translation is repeated there. In Burmese, Pāḷi the book gives no meaning for now shows “—” as it does in word mode.</p>
+<p><b>Checker.</b> <code>build/tests/split_tr_test.js</code> opens every page that holds part of a crossing sentence, in sentence, paragraph and page mode, in English, in a second language translated by the digital assistant and in Burmese, and fails if a sentence on the page has no translation under it, or if the old pointer text appears. First run: 17,864 sentence places checked, 3 faults (the three Burmese places without a meaning), now fixed; the final run is in the test table at the end.</p>
+<div class="shots"><a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-p1_paragraph_fr.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-p1_paragraph_fr.jpg"><span>DN0.1 p. 1, paragraph, French</span></a><a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-p1_paragraph_en.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-p1_paragraph_en.jpg"><span>DN0.1 p. 1, paragraph, English</span></a></div>
+</section>
+
+<section><h2>3 · The Purāṇaṭīkā and the Mūla by sentence</h2>
+<p>It was not a decision to mark the Purāṇaṭīkā as “not a nissaya”. The sidebar for the Mūla and the Purāṇaṭīkā was written to show each Pāḷi sentence with its translation, because these two texts have no word-by-word meanings; the Mūla behaved the same way. Now both follow “Translation after”: <b>sentence</b> = each Pāḷi sentence with its translation; <b>paragraph</b> = the Pāḷi of a paragraph, then its translation; <b>page</b> = the same as paragraph, with one line that says why (these two texts have no printed pages in our data); <b>word</b> = sentence by sentence, with the line “has no word-by-word translation”.</p>
+<div class="shots"><a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-side_dtd_en_paragraph.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-side_dtd_en_paragraph.jpg"><span>Purāṇaṭīkā, paragraph, English</span></a><a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-side_dtd_mm_paragraph.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-side_dtd_mm_paragraph.jpg"><span>Purāṇaṭīkā, paragraph, Burmese</span></a></div>
+</section>
+
+<section><h2>4 · The sidebar names the language it really shows</h2>
+<p>The header was made from the chosen language only. Now the sidebar first counts what it shows (the chosen language, grey English, or grey Burmese) and the header and the translation notice are made from that count: with French chosen and no French there, it says “Pali with English (AI)”; for the Mūla it says “Pali with English” (Venerable Sujāto’s English, not the digital assistant's). This holds for the Mūla, the Purāṇaṭīkā and the other nissaya. <b>How it stays right:</b> part “label” of the same checker opens the sidebars of every section in French and in Italian and fails if the header names a language that is not shown: 48 sidebars, 0 faults.</p>
+<div class="shots"><a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-side_dtd_fr_sentence.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-side_dtd_fr_sentence.jpg"><span>French chosen: “Pali with English (AI)”</span></a></div>
+</section>
+
+<section><h2>5 · Text and Web flags</h2>
+<p>The word “Language” and the single button are gone. In the top row stand two flags with their labels: <b>Text</b> on the left (next to the Pāḷi) and <b>Web</b> on the right. Each flag opens the language panel on its own tab; the tabs are in the same order. On a phone the two flags stand in the bar at the top, in the place of “Language”. The welcome popup lists Text first, then Web. Set no longer has languages.</p>
+<div class="shots"><a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-topbar_flags.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-topbar_flags.jpg" style="height:60px"><span>top row (Vietnamese interface)</span></a><a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-langmenu_web.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-langmenu_web.jpg"><span>Web tab</span></a><a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-phone_web.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-phone_web.jpg"><span>phone</span></a><a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-set.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-set.jpg"><span>Set: colors only</span></a></div>
+</section>
+
+<section><h2>9 · The shelf</h2>
+<p>Top to bottom: <b>Search by language</b> (dropdown with flags) · <b>Search book</b> (field) · <b>Layer</b> (dropdown) and <b>Piṭaka</b> (dropdown, Vinaya and Abhidhamma marked “not yet”) side by side · the <b>Nikāya</b> buttons (DN) · then each <b>Book</b> (Sīlakkhandhavagga, Mahāvagga, Pāthikavagga) and inside it each <b>Chapter</b> (Introduction, DN 1 Brahmajāla Sutta …) with a black triangle that folds out; a chapter with sub-chapters will fold out the same way. The chapter with the open text opens by itself. One change to the user's words: the Layer dropdown offers <i>All layers · Aṭṭhakathā · Abhinavaṭīkā · Purāṇaṭīkā</i>, because the user's rule of 22 December forbids a bare “Ṭīkā” in the interface, and the test for that rule failed with a plain “Ṭīkā”.</p>
+<div class="shots"><a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-shelf.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-shelf.jpg"><span>shelf</span></a><a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-shelf_tika.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-shelf_tika.jpg"><span>Layer: Abhinavaṭīkā</span></a><a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-phone_shelf.jpg"><img src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg24-review-phone_shelf.jpg"><span>phone</span></a></div>
+</section>
+
+<section><h2>10 · The “600 errors” and checking until zero</h2>
+<p><b>What the numbers were.</b> The large numbers on the Msg 23 page were not errors that a check found and left: 671 Abhinavaṭīkā links were made and an independent review removed 157; of 731 Purāṇaṭīkā links 169 were removed; 432 corrections against the book and 6,823 completed short meanings were <i>made</i>. The checks that said “0 FAIL” test that the data and the pages are consistent (every page opens, every note is shown, no word is left untranslated, the names are right); they do not read the text against the book.</p>
+<p><b>Pilot round.</b> To answer the user's question, the digital assistant had two independent checkers read DNT0.3 pages 149–163 (933 words), a section that had passed every automatic check:</p>
+<table>
+<tr><th>Check</th><th>Checked</th><th>Errors (sure + likely)</th><th>Per 10,000</th></tr>
+<tr><td>A · Pāḷi, Burmese and digital-assistant completions against the scan</td><td>2,522 tokens (933 words), 15 scan pages</td><td>21 + 13 (6 more doubtful)</td><td>83 sure; 135 with likely</td></tr>
+<tr><td>B · English and Vietnamese against the Burmese and Pāḷi</td><td>1,029 items per language</td><td>en 4 likely (+2 doubt); vi 2 likely</td><td>en 39; vi 19</td></tr>
+<tr><td>B · Aṭṭhakathā ↔ Abhinavaṭīkā links and topic lines</td><td>44</td><td>7 wrong, 12 missing</td><td>about 4,300</td></tr>
+</table>
+<p>Examples: a Pāḷi correction made from context that the scan shows to be wrong (unit 402); a correction applied to one of two identical words but not the other (603/604, 89/96); “(?)” marks of the typists left in notes; a digital-assistant completion copied from word 280 to words 308 and 312 where it does not fit; letter slips such as ပစ္ဆိမဟာမ for ပစ္ဆိမယာမ, ခန္ဓပပါဠိ for ခန္ဓကပါဠိ, သင်္ဂါတနာ for သင်္ဂါယနာ; ten misprints of the book itself copied faithfully. Files: <code>build/review/msg25/pilotA.json</code>, <code>pilotB.json</code>.</p>
+<p><b>What this means.</b> Yes, more rounds are needed, and repeating the automatic checks will not find these errors: they are visible only against the scan and the meaning. The target of 0.01 % (1 in 10,000) is 80 times below what one round left. These findings are themselves digital-assistant readings and must be confirmed before anything is changed. A plan that can reach the target, section by section of about 15 pages:</p>
+<ol>
+<li>Reader A (scan) and reader B (meaning, links) read the section independently.</li>
+<li>A third reader confirms each finding on the scan; only confirmed findings are corrected, and every correction is applied to every word with the same Pāḷi.</li>
+<li>Fixes in the build itself: search all sections for leftover “(?)”; find digital-assistant completions copied between words; the link builder learns the nissaya word order, sandhi (-ñhi) and ṭīkā lemmas without ‘‘…’’ marks.</li>
+<li>A fresh round on the same pages. The section is finished when two rounds in a row find no confirmed error. The number of errors the second round still finds tells how many the first round missed.</li>
+</ol>
+<p>Time: one reading of 15 pages took about 13 minutes. DNT0.3 (302 pages) is about 20 sections; with three readers per section and at least two rounds, that is about 120 checker runs for this one section. See question (16).</p>
+</section>
+
+<section id="dnt11"><h2>25.1 · Brahmajāla Abhinavaṭīkā, first section</h2>
+<p>Built in Pāḷi and Burmese from the registry file “DNT_01_1_ပရိဗ္ဗာဇကကထာ_ဝဏ္ဏနာ_451_724” (Paribbājakakathāvaṇṇanā, book pp. 451–724, the latest round). The file explains two Aṭṭhakathā parts, and its start and end match them exactly, so it stands in the shelf as two parts under DN 1 Brahmajāla Sutta:</p>
+<table>
+<tr><th>Part</th><th>Book pages</th><th>Words</th><th>Explains</th><th>Links to the Aṭṭhakathā</th></tr>
+<tr><td>Abhinavaṭīkā part 1</td><td>451–685 (235 pages)</td><td>15,136</td><td>Aṭṭhakathā part 1 (DN1.1)</td><td>601 made; an independent review kept 474, moved 5, removed 127; 186 places marked “could not be found”</td></tr>
+<tr><td>Abhinavaṭīkā part 2</td><td>685–724 (40 pages)</td><td>2,698</td><td>Aṭṭhakathā part 2 (DN1.2)</td><td>123 made; kept 108, moved 8, removed 15; 57 marked</td></tr>
+</table>
+<p>16 typing marks were corrected (missing or swapped * and ^). Not done yet: 5,491 + 1,093 shortened meanings are not completed (as was done for section 3), and there is no English or Vietnamese yet; 12 translation batches per language are prepared but not run. See question (17).</p>
+</section>
+
+<section><h2>Tests</h2>
+<table id="tests">
+<tr><th>Test</th><th>Result</th></tr>
+<tr><td>build/checks.py (data and names)</td><td class="ok">0 FAIL, 10 WARN (the open completions of the new parts; footnotes printed before their word, to compare with the scan; translator flags)</td></tr>
+<tr><td>split_tr_test.js (new: translation under every page; sidebar labels)</td><td class="ok">25,568 sentence places in 14 sections, 0 faults; 56 sidebars, 0 faults</td></tr>
+<tr><td>reader_test.js (17 interface languages, notes, no bare Ṭīkā)</td><td class="ok">errors []</td></tr>
+<tr><td>panel_test.js (every page of every section, computer and phone)</td><td class="ok">B1 0 for all sections incl. the new Abhinavaṭīkā parts 1 (235 pages) and 2 (40 pages); script errors []</td></tr>
+<tr><td>readaloud_test.js</td><td class="ok">errors []</td></tr>
+<tr><td>screenshots (msg24_shots.js)</td><td class="ok">no script errors</td></tr>
+</table>
+</section>
+
+<section class="q"><h2>Questions</h2>
+<p><b>New</b></p>
+<p>(9) The Set button now holds only the five colors. Four settings could join it:<br>
+A. Read aloud: choose the voice (many devices have several per language) and the speed (0.8× to 1.2×). Useful because the voice chosen by itself can be poor, and slower speech helps learners.<br>
+B. Burmese font and line spacing (Padauk, Myanmar Text, Noto Sans Myanmar). Useful because stacked Burmese letters look different on each device, and older readers need more space.<br>
+C. Study marks on or off: the Mūla color, the Abhinavaṭīkā mark, the note numbers and the [AI] brackets, for a clean reading view. Useful for plain reading or chanting, while study keeps all marks.<br>
+D. Start and reset: “open where I stopped” or “open at the start”, “show the welcome again”, “reset all settings”. Useful on shared devices, for example in a monastery.<br>
+Which of them should go into Set? For example: A, B and C; all four; only A.</p>
+<p><i>(Questions 10–15 concerned the history draft, the names behind workers' initials and private accounts; they are not published here.)</i></p>
+<p>(16) One check round on 15 pages found 21 sure and 13 likely errors in text that every automatic check had passed. How should checking go on? For example: the plan in section 10 on DNT0.3 first, section by section, until two rounds in a row find nothing; the same plan but only for pages already published; first a second pilot round on the same 15 pages to see how many the first round missed.</p>
+<p>(17) The Brahmajāla Abhinavaṭīkā parts 1 and 2 are built in Pāḷi and Burmese. Before English and Vietnamese, 6,584 shortened meanings need digital-assistant completions, as in section 3. When should the completions and the translations run? For example: now, then the check rounds; only after the check plan of question (16) has run on these pages; completions now, translations later.</p>
+<p>(18) Should the work of this message (the page-break fix, Text | Web flags, Set, sidebars, shelf, Brahmajāla Abhinavaṭīkā parts 1–2 in Pāḷi + Burmese, and DNT0.3 English + Vietnamese from Msg 23) be published now, or after the check rounds of question (16)? For example: publish all now; publish the reader fixes now and the texts after checking; wait.</p>
+<p><b>Still open from Msg 23</b></p>
+<p><i>(Question 1 concerned the donors' records and is not published here.)</i></p>
+
+<p>(2) Read aloud has three open details.<br>
+(2a) “all” goes on part by part to the end of the volume but stays in the same layer (Aṭṭhakathā Nissaya does not continue into the Abhinavaṭīkā). Is that right? For example: stay in the same layer; continue into the Abhinavaṭīkā afterwards; ask the reader at the end.<br>
+(2b) In Burmese it reads the main meanings and skips the ဝါ “another way” meanings. Should those be read? For example: no; yes, after the main meaning; only when “notes” is ticked.<br>
+(2c) On a 360 px phone in Tamil the Pause button shows only its icon while reading. Is that acceptable? For example: yes; smaller text for Tamil; a shorter Tamil word.</p>
+<p>(3) The Rules page was drafted from the project’s records by the digital assistant.<br>
+(3a) Should the page say so in one line? For example: yes, at the end; no.<br>
+(3b) Rule 13 says the typists worked “full time as the project’s paid staff”. Is that wording right? For example: yes; “employed staff”; leave out “paid”.</p>
+<p>(4) In the Abhinavaṭīkā section 3, 290 typing slips in the Pāḷi words were corrected from the Pāḷi text and the context, not from the scan (for example ဒဿေဘုံ → ဒဿေတုံ). The pilot found one such correction that the scan shows to be wrong. Should they be checked on the scan as well? For example: yes, all 290; only those that change a letter’s shape; no, the Pāḷi text is enough.</p>
+<p>(5) About 25 times the book prints only ‥ကား where the Pāḷi has “vā” (or); the digital assistant completed it as [AI: တစ်နည်း]ကား (“another way”). Where the book prints only ‥ဆက် (ca/pana) or ‥ချဲ့ (hi), the meaning was left as printed. Are both right? For example: yes, both; complete ‥ဆက်/‥ချဲ့ too; show ‥ကား without completion.</p>
+<p>(6) In DN1.4 the Mūla word “yathāvajjaṃ” is translated by Ven. Sujāto as “imitating musical instruments”; the Aṭṭhakathā explains it as imitating the defects of the blind, the lame and so on, and our Burmese and Vietnamese follow the Aṭṭhakathā. Should a short note explain the difference? For example: yes, a short note; no; ask a teacher first.</p>
+<p>(7) The 89 Purāṇaṭīkā links of DN0.1 were made before this round and were not reviewed independently; in the other parts 23 % were wrong, and the pilot found 19 of 44 Abhinavaṭīkā link places wrong or missing. Should they be reviewed now? For example: yes, now; with the next checker round; no.</p>
+<p>(8) The translators flagged doubtful places for the next checker round. Two kinds: wrong digital-assistant completions copied from a nearby word (DNT0.3 words 1897, 1905, 2680, 4453, 4458), and slips of the book or typing (e.g. 3649 လျောက်ပတ်သော for မလျောက်ပတ်သော, 3907 a missing မ, 3439 Mahānāma for Mahānāga). Should the clear ones be corrected at once and the rest go to the next checker round? For example: yes; all to the checker round; leave them as printed.</p>
+</section>
+
+</main></body></html>

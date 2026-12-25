@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pāḷi read aloud: listening review</title>
+<!-- built by build/review/msg29/make_speech_review.js from speech_review.template.html; edit the template, not this file -->
+<style>
+  body { font-family: "Segoe UI", system-ui, sans-serif; margin: 0; background: #f6f7f4; color: #1d2a22; line-height: 1.45; }
+  main { max-width: 1060px; margin: 0 auto; padding: 18px 20px 80px; }
+  h1 { font-size: 1.5rem; margin: 0 0 8px; }
+  h2 { font-size: 1.2rem; margin: 28px 0 4px; padding-top: 10px; border-top: 3px solid #23573b; }
+  h3 { font-size: 1rem; margin: 18px 0 4px; }
+  .intro { background: #fff; border: 1px solid #d5ddd5; border-radius: 10px; padding: 12px 16px; }
+  .intro p { margin: 6px 0; }
+  .bar { position: sticky; top: 0; z-index: 5; background: #eef3ee; border-bottom: 1px solid #c9d6cb; padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .bar label { font-size: .9rem; }
+  button { font: inherit; border: 1px solid #23573b; background: #fff; color: #23573b; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button.main { background: #23573b; color: #fff; }
+  button.stop { border-color: #a33; color: #a33; }
+  button.play.on { background: #23573b; color: #fff; }
+  .novoice { color: #8a948c; background: #eceeea; border: 1px dashed #b9c0b9; border-radius: 8px; padding: 8px 12px; margin-top: 10px; font-size: .92rem; }
+  .novoice b { color: #6b746d; }
+  .ex { background: #fff; border: 1px solid #d5ddd5; border-radius: 10px; padding: 10px 14px; margin: 10px 0 16px; }
+  .where { font-size: .85rem; color: #5b6b60; }
+  .orig { margin: 6px 0 8px; padding: 8px 10px; background: #fbfcfa; border-left: 3px solid #9fbfa9; }
+  .ver { border-top: 1px solid #e3e8e3; padding: 8px 0; display: grid; grid-template-columns: 230px 1fr; gap: 6px 14px; }
+  .ver .sent { font-size: .82rem; color: #6d776f; white-space: pre-wrap; word-break: break-word; }
+  .ver .sent .hi { background: #fff3d9; color: #6a5520; }
+  .same { font-size: .85rem; color: #7a847c; font-style: italic; }
+  .rate { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: .9rem; }
+  .rate textarea { flex: 1 1 100%; min-height: 34px; font: inherit; font-size: .9rem; border: 1px solid #c9d1c9; border-radius: 6px; padding: 4px 6px; }
+  .overall { background: #f3f6f2; border-radius: 8px; padding: 6px 10px; margin-top: 6px; display: grid; grid-template-columns: 230px 1fr; gap: 6px 14px; }
+  .voicesel { font-size: .85rem; }
+  .muted { color: #5b6b60; font-size: .85rem; }
+  .saved { color: #23573b; font-size: .85rem; }
+  @media (max-width: 700px) { .ver, .overall { grid-template-columns: 1fr; } .rate { grid-column: 1; } }
+</style>
+</head>
+<body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Listening review, 24 December 2026. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text.</div>
+<div class="bar">
+  <label>Speed <input id="rate" type="range" min="0.8" max="1.2" step="0.05" value="1"> <span id="rateV">1.00×</span></label>
+  <button class="stop" id="stop">■ Stop</button>
+  <label>Hindi voice <select id="hvoice" class="voicesel"></select></label>
+  
+  
+  <span class="saved" id="savedNote"></span>
+</div>
+<main>
+<h1>Pāḷi read aloud: listening review</h1>
+<div class="intro">
+  <p>This page plays longer examples (up to about 20 seconds each) the way the reader’s <b>Read aloud</b> reads them: the
+     translation in the language’s voice, with the Pāḷi words inside it prepared by the reader’s speech module
+     (<code>site/js/palispeech.js</code>). Under every play button, the grey text is exactly what is sent to the voice; parts on a
+     yellow background go to the Hindi voice.</p>
+  <p>For each language: example 1 is DN 0.1, page 1, note 2 (a long Pāḷi quotation from the Old Ṭīkā); example 2 has several
+     Pāḷi names; example 3 has long Pāḷi compounds; English and Vietnamese have a 4th from the Abhinavaṭīkā introduction.
+     Where there are several ways to read the Pāḷi, each way has its own button: <b>As now</b> (what the reader does today),
+     <b>Respelled, one voice</b>, <b>Plain</b> (the text unchanged), <b>Hindi voice for the Pāḷi</b>; for Vietnamese the names
+     in Nam Tông, phổ thông or Pāḷi sound; for Czech the new way (one hyphen) and the earlier way (groups with spaces).</p>
+  <p>The listening review itself was done by the user (the review boxes of the working page are removed in this record); its findings led to the changes in the reader's speech module.</p>
+  <p class="muted">The digital assistant cannot hear audio; this listening was done by the user. The voices are those of this browser
+     (Microsoft Edge has free online voices for most of these languages). Page built <span id="built"></span>.</p>
+</div>
+<div id="novoice" class="novoice" hidden></div>
+<div id="langs"></div>
+</main>
+<script src="../js/palispeech.js"></script>
+<script>
+(function () {
+  'use strict';
+  const DATA = {"names":{"vi":"Vietnamese","en":"English","fr":"French","de":"German","it":"Italian","cs":"Czech","hu":"Hungarian","ru":"Russian","ja":"Japanese","hi":"Hindi","mr":"Marathi","bn":"Bengali","ta":"Tamil","si":"Sinhala","th":"Thai","km":"Khmer","mm":"Burmese"},"examples":{"vi":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"cách nối kết mạch văn này phù hợp với lời nói về lợi ích của việc đảnh lễ trong bộ Phụ chú giải xưa của Sīlakkhandhavagga, bắt đầu bằng: \"atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā\"","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"Ghi chú: bằng lời này, \"không được trái với quan điểm của các Tôn giả như Tipiṭaka Cūḷanāga\", ngài cho thấy trong Chú giải mới này không có atthadosa (lỗi trong việc giải thích ý nghĩa): atthadosābhāva. Thật vậy, vì không trái với quan điểm của các Tôn giả ấy, Chú giải mới này cũng sẽ trình bày các quan điểm Theravāda là học thuyết của các Tôn giả ấy.","vocab":[]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi: chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (vì có sáu thắng trí nên đầy đủ sự làm chủ tâm tối thượng) jhānādīsu pañcavidhavasitāsabbhāvato ca (và vì có năm loại thuần thục như hướng tâm, nhập định trong các tầng thiền và các pháp khác) vasino (các vị ấy được gọi là bậc thuần thục). – Phụ chú giải. Vasīnaṃ + satāni vasisatāni (hàng trăm bậc thuần thục).","vocab":["vasisatehi","ca","idha"]},{"id":"DNT0.3","where":"DNT 0.3 (Abhinavaṭīkā, Introduction), sentence 1004: long compounds","text":"Trong các quan điểm của các vị trì tụng Trường Bộ và các vị trì tụng Trung Bộ đã được nói ở phần trước, vì quan điểm của các vị trì tụng Trung Bộ là thích hợp hơn, nên để chỉ ra rằng cả các bộ bắt đầu là Khuddakapāṭha cũng được gộp vào Tạng Kinh, ngài đã nói “khuddaka…pe… suttantapiṭakaṃ nāma” (Tiểu Bộ …pe… gọi là Tạng Kinh).","vocab":["ra","khuddaka","pe","suttantapiṭakaṃ","nāma","ti","api","piṭakaṃ","kaṃ","piṭa","piṭaka","sutta","khu","suttantapiṭaka","suttanta"]}],"en":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"This way of drawing the connection agrees with the words in the Old Sīlakkhandha Ṭīkā that show the benefit of the act of homage: “Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā”","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"Note: by this statement, “it must not contradict the view of the venerable ones such as Tipiṭaka Cūḷanāga”, he shows that in this new Aṭṭhakathā there is no atthadosa (fault in the explanation of the meaning): atthadosābhāva. Indeed, because it does not contradict the view of those venerable ones, this new Aṭṭhakathā will also show the Theravāda views that are the doctrines of those venerable ones.","vocab":["aṭṭhakathā"]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi: chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (because, having the six direct knowledges, they are endowed with supreme mastery of mind) jhānādīsu pañcavidhavasitāsabbhāvato ca (and because the five kinds of mastery, such as adverting and attaining, are present in jhāna and so on) vasino (they are called masters). — Ṭīkā. Vasīnaṃ + satāni vasisatāni (hundreds of masters).","vocab":["vasisatehi","ca","idha"]},{"id":"DNT0.3","where":"DNT 0.3 (Abhinavaṭīkā, Introduction), sentence 1004: long compounds","text":"Since, among the views of the Dīghabhāṇakas and the Majjhimabhāṇakas stated below, the view of the Majjhimabhāṇakas alone is the more fitting, he said “khuddaka…pe… suttantapiṭakaṃ nāma” (the Khuddaka … is called the Suttanta Piṭaka), showing the Khuddakapāṭha and the rest as included in the Suttanta Piṭaka itself.","vocab":["khuddaka","pe","suttantapiṭakaṃ","nāma","suttanta","piṭaka","api","piṭakaṃ","kaṃ","piṭa","ima","sutta","khu","suttantapiṭaka","dīgha"]}],"fr":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"Cette manière d’établir le lien s’accorde avec les paroles de l’Ancienne Ṭīkā du Sīlakkhandha qui montrent le bienfait de l’acte d’hommage : « Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"Remarque : par cet énoncé, « elle ne doit pas contredire l’opinion des vénérables tels que Tipiṭaka Cūḷanāga », il montre que dans cette nouvelle Aṭṭhakathā il n’y a pas d’atthadosa (défaut dans l’explication du sens) : atthadosābhāva. En effet, parce qu’elle ne contredit pas l’opinion de ces vénérables, cette nouvelle Aṭṭhakathā présentera aussi les opinions du Theravāda qui sont les doctrines de ces vénérables.","vocab":["aṭṭhakathā"]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi : chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (parce que, possédant les six connaissances supérieures, ils sont dotés de la maîtrise suprême de l’esprit) jhānādīsu pañcavidhavasitāsabbhāvato ca (et parce que les cinq sortes de maîtrise, telles que l’advertance et l’entrée, sont présentes à l’égard des absorptions, etc.) vasino (ils sont appelés maîtres). — Ṭīkā.","vocab":["vasisatehi","me","ca","idha"]}],"de":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"Diese Art, den Zusammenhang herzustellen, stimmt mit den Worten der Alten Sīlakkhandha-Ṭīkā überein, die den Nutzen der Handlung der Verehrung zeigen: „Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"Anmerkung: Durch diese Aussage, „sie darf der Ansicht der Ehrwürdigen wie Tipiṭaka Cūḷanāga nicht widersprechen“, zeigt er, dass es in dieser neuen Aṭṭhakathā keinen atthadosa (Fehler in der Erklärung der Bedeutung) gibt: atthadosābhāva. In der Tat wird diese neue Aṭṭhakathā, weil sie der Ansicht jener Ehrwürdigen nicht widerspricht, auch die Theravāda-Ansichten zeigen, die die Lehrmeinungen jener Ehrwürdigen sind.","vocab":["aṭṭhakathā"]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi: chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (weil sie, da sie die sechs höheren Geisteskräfte besitzen, mit höchster Meisterschaft über den Geist ausgestattet sind) jhānādīsu pañcavidhavasitāsabbhāvato ca (und weil die fünf Arten der Meisterschaft, wie Hinwenden und Eintreten, in jhāna usw. vorhanden sind) vasino (heißen sie Meister). – Ṭīkā.","vocab":["vasisatehi","ca","idha"]}],"it":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"Questo modo di stabilire il collegamento concorda con le parole dell’Antica Ṭīkā del Sīlakkhandha che mostrano il beneficio dell’atto di omaggio: «Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā»","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"Osservazione: con questa affermazione, «non deve contraddire l’opinione dei venerabili come Tipiṭaka Cūḷanāga», mostra che in questa nuova Aṭṭhakathā non c’è atthadosa (difetto nella spiegazione del significato): atthadosābhāva. Infatti, poiché non contraddice l’opinione di quei venerabili, questa nuova Aṭṭhakathā mostrerà anche le opinioni del Theravāda che sono le dottrine di quei venerabili.","vocab":["aṭṭhakathā"]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi: chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (poiché, possedendo le sei conoscenze superiori, sono dotati della suprema padronanza della mente) jhānādīsu pañcavidhavasitāsabbhāvato ca (e poiché i cinque tipi di padronanza, come l’avvertenza e l’entrata, sono presenti nel jhāna, ecc.) vasino (sono chiamati dotati di padronanza). — Ṭīkā.","vocab":["vasisatehi","ca","idha"]}],"cs":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"Tento způsob navazování souvislosti se shoduje se slovy ve staré Ṭīce k Sīlakkhandhavaggu, která ukazují užitek úkonu pocty: „Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"Poznámka. Tímto výrokem, „nesmí odporovat názoru ctihodných, jako je Tipiṭaka Cūḷanāga“, ukazuje, že v této nové Aṭṭhakatě není atthadosa (vada ve výkladu smyslu): atthadosābhāva. Vskutku, protože neodporuje názoru těchto ctihodných, ukáže tato nová Aṭṭhakathā i názory Theravādy, které jsou naukami těchto ctihodných.","vocab":["tato","aṭṭhakathā"]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi: chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (protože, majíce šest přímých poznání, jsou obdařeni nejvyšší vládou nad myslí) jhānādīsu pañcavidhavasitāsabbhāvato ca (a protože je u nich v jhānách a dalším přítomno pět druhů vlády, jako je obrácení pozornosti a vstupování) vasino (nazývají se vládci). – Ṭīkā. Vasīnaṃ + satāni vasisatāni (stovky vládců).","vocab":["vasisatehi","ca","idha"]}],"hu":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"Az összefüggés levonásának ez a módja egyezik a Régi Sīlakkhandha-Ṭīkā azon szavaival, amelyek a hódolat cselekedetének hasznát mutatják meg: „Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā”","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"Megjegyzés. Ezzel a kijelentéssel, hogy „nem mondhat ellent az olyan tiszteletreméltók nézetének, mint Tipiṭaka Cūḷanāga”, azt mutatja meg, hogy ebben az új Aṭṭhakathāban nincs atthadosa (hiba az értelem magyarázatában): atthadosābhāva.","vocab":["aṭṭhakathā"]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi. Chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (mivel a hat természetfeletti tudással rendelkezve az elme feletti legfőbb uralommal bírnak) jhānādīsu pañcavidhavasitāsabbhāvato ca (és mivel a jhānában és a többiben jelen van az ötféle uralom, mint a ráirányulás és az elérés) vasino (mestereknek nevezik őket). – Ṭīkā. Vasīnaṃ + satāni vasisatāni (mesterek százai).","vocab":["vasisatehi","ca","idha"]}],"ru":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"Этот способ установления связи согласуется со словами Древней Тики к Sīlakkhandha, показывающими пользу акта почитания: «Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā»","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"Примечание: этим высказыванием — «она не должна противоречить воззрению достопочтенных, таких как Tipiṭaka Cūḷanāga», — он показывает, что в этой новой Аттхакатхе нет atthadosa (изъяна в изъяснении смысла): atthadosābhāva. Действительно, поскольку она не противоречит воззрению этих достопочтенных, эта новая Аттхакатха покажет и воззрения Theravāda, являющиеся учениями этих достопочтенных.","vocab":[]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi: chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (поскольку, обладая шестью сверхзнаниями, они наделены высшим владением умом) jhānādīsu pañcavidhavasitāsabbhāvato ca (и поскольку в джханах и прочем у них присутствуют пять видов владения, такие как обращение внимания и вхождение) vasino (они называются владеющими, vasī). — Тика. Vasīnaṃ + satāni vasisatāni (сотни владеющих).","vocab":["vasisatehi","ca","idha"]}],"ja":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"この文脈のつなぎの取り方は、旧『戒蘊品復註（シーラッカンダ・ティーカー）』において礼拝の行為の利益を示す言葉、「Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"注記：「ティピタカ・チューラナーガをはじめとする尊者たちの見解と矛盾させてはならない」というこの言葉によって、この新しい註釈書には atthadosa（意味の解説の過失）がないこと（atthadosābhāva）を示している。まことに、その尊者たちの見解と矛盾しないので、この新しい註釈書には、その尊者たちの説である上座部（theravāda）の諸説も示されるであろう。","vocab":[]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi：chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā（六神通をもつので、最上の心の自在を具えているゆえに）jhānādīsu pañcavidhavasitāsabbhāvato ca（また禅定などにおいて、転向・入定などの五種の自在があるゆえに）vasino（自在者と呼ばれる）。――復註。Vasīnaṃ＋satāni vasisatāni（数百の自在者たち）。","vocab":["vasisatehi","ca","idha"]}],"hi":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"प्रसंग-संबंध निकालने का यह ढंग सीलक्खन्ध की पुरानी टीका के उन शब्दों से मेल खाता है जो वंदना-कर्म का फल दिखाते हैं: \"Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā\"","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"टिप्पणी। — \"तिपिटक चूळनाग आदि आयुष्मानों के मत का विरोध नहीं होना चाहिए\" — इस कथन से यह दिखाया गया है कि इस नई अट्ठकथा में अत्थदोस (atthadosa – अर्थ-व्याख्या का दोष) नहीं है: atthadosābhāva। सचमुच, उन आयुष्मानों के मत का विरोध न करने के कारण यह नई अट्ठकथा उन आयुष्मानों के वाद-रूप थेरवाद मतों को भी दिखाएगी।","vocab":[]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi। — chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (छह अभिञ्ञाओं से युक्त होने के कारण वे चित्त पर परम वशीभाव से संपन्न हैं, इसलिए) jhānādīsu pañcavidhavasitāsabbhāvato ca (और ध्यान आदि में आवर्जन, समापज्जन आदि पाँच प्रकार के वशीभाव विद्यमान होने के कारण) vasino (वे वशी कहलाते हैं)। — टीका। Vasīnaṃ + satāni vasisatāni (सैकड़ों वशी)।","vocab":["vasisatehi","ca","idha"]}],"mr":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"अनुसन्धी जोडण्याची ही पद्धत सीलक्खन्धाच्या जुन्या टीकेतील, वंदन-क्रियेचे फल दाखविणाऱ्या या वचनाशी जुळते: \"Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā\"","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"टिप्पणी. — \"तिपिटक चूळनाग इत्यादी पूज्य थेरांच्या मताशी विरोध होऊ नये\" या वचनाने हे दाखविले आहे की या नव्या अट्ठकथेत अर्थ-दोष (atthadosa – अर्थाच्या स्पष्टीकरणातील दोष) नाही: अत्थदोसाभाव (atthadosābhāva). खरोखर, त्या पूज्य थेरांच्या मताशी विरोध नसल्यामुळे ही नवी अट्ठकथा त्या पूज्य थेरांचे सिद्धान्त असलेली थेरवाद-मतेही दाखवील.","vocab":[]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi. — chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (सहा अभिज्ञा असल्यामुळे चित्तावरील परम वशीभावाने संपन्न असल्याकारणाने) jhānādīsu pañcavidhavasitāsabbhāvato ca (आणि ध्यान इत्यादींमध्ये आवर्जन, समापज्जन इत्यादी पाच प्रकारचा वशीभाव विद्यमान असल्यामुळे) vasino (त्यांना वशी म्हणतात). — टीका. Vasīnaṃ + satāni vasisatāni (शेकडो वशी).","vocab":["vasisatehi","ca","idha"]}],"bn":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"সংযোগ স্থাপনের এই রীতি পুরাতন সীলক্খন্ধ-টীকায় প্রণাম-ক্রিয়ার উপকার প্রদর্শনকারী এই উক্তির সঙ্গে মেলে: \"Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā\"","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"টীকা-মন্তব্য। — \"তিপিটক চূলনাগ প্রমুখ আয়ুষ্মানগণের মতের সঙ্গে বিরোধ করা চলবে না\" — এই উক্তি দ্বারা দেখানো হয় যে এই নতুন অট্ঠকথায় অর্থদোষ (atthadosa, অর্থ-ব্যাখ্যার দোষ) নেই: atthadosābhāva। বাস্তবিক, সেই আয়ুষ্মানগণের মতের সঙ্গে বিরোধ না করার কারণে এই নতুন অট্ঠকথা সেই আয়ুষ্মানগণের মতবাদরূপ থেরবাদ-মতসমূহও দেখাবে।","vocab":[]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi। — chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (ছয়টি অভিজ্ঞাসম্পন্ন হওয়ায় তাঁরা চিত্তের পরম বশীভাবে সমন্বিত বলে) jhānādīsu pañcavidhavasitāsabbhāvato ca (এবং ঝান প্রভৃতিতে আবর্জন, সমাপজ্জন প্রভৃতি পাঁচ প্রকার বশীভাব বিদ্যমান থাকায়) vasino (তাঁদের বশী বলা হয়)। – টীকা। Vasīnaṃ + satāni vasisatāni (শত শত বশী)।","vocab":["vasisatehi","ca","idha"]}],"ta":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"இந்தத் தொடர்பு இணைக்கும் முறை, பழைய சீலக்கந்த டீகையில் வணக்கச் செயலின் பலனைக் காட்டும் கூற்றுடன் இசைகிறது: \"Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā\"","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"குறிப்பு. — \"திபிடக சூளநாகர் முதலிய மேன்மைமிக்கவர்களின் கொள்கைக்கு முரண்படக் கூடாது\" என்னும் இக்கூற்றால், இந்தப் புதிய அட்டகதையில் atthadosa (பொருள் விளக்கத்தில் குற்றம்) இல்லை என்பதை — atthadosābhāva — காட்டுகிறார். உண்மையில், அந்த மேன்மைமிக்கவர்களின் கொள்கைக்கு முரண்படாததால், இந்தப் புதிய அட்டகதை அந்த மேன்மைமிக்கவர்களின் கொள்கைகளாகிய தேரவாதக் கருத்துகளையும் காட்டும்.","vocab":[]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi. — chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (ஆறு அபிஞ்ஞைகள் உடையவர்களாதலால், மனத்தின் மீதான மிக உயர்ந்த ஆட்சியுடன் கூடியிருப்பதாலும்) jhānādīsu pañcavidhavasitāsabbhāvato ca (தியானம் முதலியவற்றில் ஆவஜ்ஜனம் (கவனம் திருப்புதல்), சமாபஜ்ஜனம் (அடைதல்) முதலிய ஐவகை ஆட்சி இருப்பதாலும்) vasino (அவர்கள் ஆட்சியாளர்கள் (vasī) என்று அழைக்கப்படுகின்றனர்). — டீகை.","vocab":["vasisatehi","ca","idha"]}],"si":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"සම්බන්ධය ගෙන ඒමේ මේ ක්‍රමය, නමස්කාර ක්‍රියාවේ ප්‍රයෝජනය දක්වන පැරණි සීලක්ඛන්ධ ටීකාවේ වචන සමඟ ගැළපේ: \"Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā\"","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"සටහන: \"තිපිටක චූළනාග ආදී තෙරුන් වහන්සේලාගේ මතයට විරුද්ධ නොවිය යුතුයි\" යන මේ වචනයෙන්, මේ නව අටුවාවෙහි අර්ථ දෝෂයක් (atthadosa – අර්ථ විවරණයේ දෝෂය) නැති බව, එනම් atthadosābhāva, දක්වයි. සැබැවින්ම, ඒ තෙරුන් වහන්සේලාගේ මතයට විරුද්ධ නොවන බැවින්, මේ නව අටුවාව ඒ තෙරුන් වහන්සේලාගේ වාද වූ ථෙරවාද මත ද දක්වනු ඇත.","vocab":[]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi: chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (ෂඩ් අභිඥා ඇති බැවින් උතුම් චිත්ත වශීභාවයෙන් සමන්විත වූ බැවින්) jhānādīsu pañcavidhavasitāsabbhāvato ca (ධ්‍යාන ආදියෙහි ආවර්ජනය, සමාපජ්ජනය ආදී පඤ්චවිධ වශිතා ඇති බැවින් ද) vasino (වශීන් යයි කියනු ලැබෙති). – ටීකා. Vasīnaṃ + satāni vasisatāni (වශීන් සිය ගණන්).","vocab":["vasisatehi","ca","idha"]}],"th":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"ความลงกันกับคัมภีร์: วิธีโยงอนุสนธิ (anusandhi) ที่แสดงไว้ข้างต้น เป็นวิธีของอาจารย์โบราณทั้งหลาย มีท่านผู้รจนากัจจานสังขิปเป็นต้น วิธีโยงอนุสนธินี้ ลงกันกับถ้อยคำในสีลักขันธฎีกาเก่าที่แสดงประโยชน์ของการนอบน้อมว่า \"Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā\"","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"หมายเหตุ: ด้วยถ้อยคำนี้ว่า \"ไม่ให้ขัดแย้งกับมติของพระเถระผู้ประเสริฐทั้งหลาย มีพระติปิฎกจูฬนาคะเป็นต้น\" ย่อมแสดงความไม่มีอัตถโทสะ (โทษแห่งการอธิบายเนื้อความ) คือ atthadosābhāva ในอรรถกถาใหม่นี้ จริงอยู่ เพราะไม่ขัดแย้งกับมติของพระเถระเหล่านั้น ในอรรถกถาใหม่นี้จักแสดงเถรวาททั้งหลายอันเป็นวาทะของพระเถระเหล่านั้นไว้ด้วย","vocab":[]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi: chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (เพราะเป็นผู้มีอภิญญา ๖ ประกอบด้วยความชำนาญแห่งจิตอย่างยิ่ง) jhānādīsu pañcavidhavasitāsabbhāvato ca (และเพราะมีวสี ๕ ประการ มีอาวัชชนวสีและสมาปัชชนวสีเป็นต้น ในฌานเป็นต้น) vasino (จึงเรียกว่าผู้มีความชำนาญ) – ฎีกา Vasīnaṃ + satāni vasisatāni (ผู้ชำนาญหลายร้อย)","vocab":["vasisatehi","ca","idha"]}],"km":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2, the part with the long Pāḷi quotation from the Old Ṭīkā","text":"របៀបភ្ជាប់សេចក្ដីនេះ ស្របនឹងពាក្យក្នុងសីលក្ខន្ធដីកាចាស់ ដែលបង្ហាញប្រយោជន៍នៃការថ្វាយបង្គំ ថា \"Atha vā maṅgalabhāvato sabbakiriyāsu pubbakiccabhāvato paṇḍitehi sammācaritabhāvato āyatiṃ paresaṃ diṭṭhānugatiāpajjanato ca saṃvaṇṇanāyaṃ ratanattayapaṇāmakiriyā\"","vocab":["atha","vā","ca","yaṃ","esa"]},{"id":"DN0.1","where":"DN 0.1, note 170.2: several Pāḷi names","text":"កំណត់សម្គាល់៖ ដោយពាក្យនេះថា \"មិនត្រូវឲ្យផ្ទុយនឹងមតិនៃព្រះថេរៈទាំងឡាយ មានព្រះតិបិដកចូឡនាគជាដើម\" លោកបង្ហាញថា ក្នុងអដ្ឋកថាថ្មីនេះ មិនមាន atthadosa (ទោសក្នុងការពន្យល់អត្ថ) គឺ atthadosābhāva។ ពិតមែន ព្រោះមិនផ្ទុយនឹងមតិនៃព្រះថេរៈទាំងនោះ អដ្ឋកថាថ្មីនេះ នឹងបង្ហាញសូម្បីថេរវាទទាំងឡាយ ដែលជាវាទៈនៃព្រះថេរៈទាំងនោះដែរ។","vocab":[]},{"id":"DN0.1","where":"DN 0.1, note 96.1: long Pāḷi compounds","text":"Vasisatehi៖ chaḷabhiññatāya paramena cittavasibhāvena samannāgatattā (ព្រោះជាអ្នកមានអភិញ្ញា ៦ ទើបប្រកបដោយភាពជាអ្នកមានវសីលើចិត្តដ៏ប្រសើរបំផុត) jhānādīsu pañcavidhavasitāsabbhāvato ca (និងព្រោះមានវសី ៥ យ៉ាង មានអាវជ្ជនវសី និងសមាបជ្ជនវសីជាដើម ក្នុងឈានជាដើម) vasino (ទើបឈ្មោះថា vasī អ្នកមានវសី)។ – ដីកា។ Vasīnaṃ + satāni vasisatāni (វសីបុគ្គលរាប់រយ)។","vocab":["vasisatehi","ca","idha"]}],"mm":[{"id":"DN0.1","where":"DN 0.1, p. 1, note 2 (the book’s Burmese with the Pāḷi quotation)","text":"ကျမ်းဂန်းနှင့် ညီပုံ။ ။ဤပြခဲ့သော အနုသန္ဓေ တက်ပုံသည် ကစ္စာနသံခိပ်ဆရာတော်စသော ရှေးဆရာတို့၏တက်ပုံတည်း၊ဤ အနုသန္ဓေတက်ပုံသည် သီလက္ခန်ဋီကာဟောင်းဝယ်\"အထ ဝါ မင်္ဂလဘာဝတော သဗ္ဗကိရိယာသု ပုဗ္ဗကိစ္စဘာဝတော ပဏ္ဍိတေဟိ သမ္မာစရိတဘာဝတော အာယတိံ ပရေသံ ဒိဋ္ဌာနုဂတိအာပဇ္ဇနတောစ သံဝဏ္ဏနာယံ ရတနတ္တယပဏာမကိရိယာ\"စသော ပဏာမကိရိယ၏ အကျိုးပြစကားနှင့် ညီပါသည်။","vocab":[]},{"id":"DN0.1","where":"DN 0.1, p. 1, note 1 (the book’s Burmese)","text":"အနုသန္ဓေ။ ။ခပ်သိမ်းသော ကျမ်းပြုဆရာ ပညဝါတို့သည် ဦးစွာပဌမ ကျမ်း၏အစ၌အန္တရာယနိဝါရဏ ဂန္ထပရိသမာပနအကျိုး မြှော်ကိုး တောင်းတ လိုရှိကြ၍ ပဏာမင်္ဂလာကိုပြုကြသည်အားလျော်စွာ အရှင် ဗုဒ္ဓဃောသဆရာ ထေရ်မဟာသည်လည်း ထုံးစဉ်လာနည်းအကျ ပဏာမမင်္ဂလာကိုပြုတော်မူလိုရကား \"ကရုဏာသီတလဟဒယံ\"စသော ဂါထာ ၃-ရပ်ကိုမိန့်ဆိုအပ်သတည်း၊ထိုတွင် ပဌမဂါထာ၏.","vocab":[]},{"id":"DN1.1","where":"DN 1.1, sentences 4–9: the book’s Burmese meanings","text":"ဤနည်းဖြင့် ပဒတ္ထမှ ရှေးဦးစွာ ပုဒ်တို့၏ ဝေဖန်အပ်သော အထူးအပြားကို သိအပ်၏ အဖို့တစ်ပါးကား ပုဒ်၏ အနက်အားဖြင့် မေ သုတံ စသည်တို့မှ ရှေးဦးစွာ ညွှန်ပြအပ်သော ဧဝံသဒ္ဒါသည် ဥပမာအနက်, ဥပဒေသအနက်, သမ္ပဟံသနအနက်, ဂရဟဏအနက်, ဝစန သမ္ပဋိဂ္ဂဟအနက်, အာကာရအနက်, နိဒဿနအနက်, အဝဓာရဏအနက် အစရှိသော တစ်ပါးမက များသော အနက်အပြားရှိ၏ ထိုစကားမှန်၏ ထိုစကားကိုချဲ့ဦးအံ့ ဤဧဝံသဒ္ဒါသည် ဧဝံဇာတေနမစ္စေန.","vocab":[]}]},"built":"2026-12-24 13:08"};
+  const KEY = null;
+  const ORDER = ['vi', 'en', 'fr', 'de', 'it', 'cs', 'hu', 'ru', 'ja', 'hi', 'mr', 'bn', 'ta', 'si', 'th', 'km', 'mm'];
+  const LATIN_HI = new Set(['en', 'fr', 'de', 'it', 'cs', 'hu', 'ru', 'ja', 'vi']);    // languages where a Hindi voice can read the Pāḷi
+  const ALL = /[?&]all=1/.test(location.search);                                     // test mode: every language, voices or not
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const vcode = l => l === 'mm' ? 'my' : l;
+  $('built').textContent = DATA.built;
+
+  /* ---------- answers ---------- */
+  let store = {};
+  store = {};
+  if (!store.answers) store.answers = {};
+  const saveStore = () => {};
+  const info = {};                     // key -> {lang, example, where, version, label, sent}
+
+  /* ---------- voices ---------- */
+  const good = v => /natural|neural|online|enhanced|premium|wavenet/i.test(v.name || '') ? 3 : /google/i.test(v.name || '') ? 2 : v.localService === false ? 1 : 0;
+  const allVoices = () => { try { return (speechSynthesis.getVoices() || []).filter(v => v && v.name && v.lang && !/undefined/i.test(v.name)); } catch (e) { return []; } };
+  const voicesOf = l => allVoices().filter(v => v.lang.replace(/_/g, '-').toLowerCase().split('-')[0] === vcode(l)).sort((a, b) => good(b) - good(a));
+  const chosen = {};                   // lang -> voice name
+  const voiceFor = l => { const vs = voicesOf(l); return vs.find(v => v.name === chosen[l]) || vs[0] || null; };
+
+  /* ---------- the ways to read ---------- */
+  function ways(l, ex) {
+    const base = { lang: l, vocab: new Set(ex.vocab) };
+    const P = window.PaliSpeech, hasHi = voicesOf('hi').length > 0 || ALL;
+    const w = [{ id: 'now', label: l === 'vi' ? 'As now (names in Nam Tông)' : l === 'cs' ? 'As now (Czech spelling, one hyphen)' : 'As now', o: {} }];
+    if (l === 'vi') {
+      w.push({ id: 'pt', label: 'Names in phổ thông (Tỳ kheo, Niết bàn)', o: { viTerms: 'phothong' } });
+      w.push({ id: 'pali', label: 'Names in Pāḷi sound (respelled)', o: { viTerms: 'off' } });
+    }
+    if (l === 'cs') w.push({ id: 'groups', label: 'Earlier way (groups with spaces)', o: { route: 'respell', groups: 2 } });
+    w.push({ id: 'one', label: 'Respelled, one voice', o: { route: 'respell' } });
+    w.push({ id: 'plain', label: 'Plain (text unchanged)', o: { route: 'off' } });
+    if (LATIN_HI.has(l) && hasHi) w.push({ id: 'hindi', label: 'Hindi voice for the Pāḷi', o: { route: 'hindi' } });
+    const seen = [];
+    return w.map(x => {
+      let parts;
+      try { parts = P.plan(ex.text, Object.assign({}, base, x.o)); } catch (e) { parts = [{ text: 'ERROR: ' + e.message, lang: l }]; }
+      const sig = JSON.stringify(parts);
+      const same = seen.find(s => s.sig === sig);
+      seen.push({ sig, label: x.label });
+      return Object.assign(x, { parts, same: same ? same.label : null });
+    });
+  }
+
+  /* ---------- playing ---------- */
+  let gen = 0, playingBtn = null;
+  const split = t => { const out = []; let s = t; while (s.length > 200) { let i = Math.max(s.lastIndexOf('. ', 200), s.lastIndexOf(', ', 200), s.lastIndexOf('; ', 200)); if (i < 60) i = s.lastIndexOf(' ', 200); if (i < 1) i = 200; out.push(s.slice(0, i + 1)); s = s.slice(i + 1); } if (s.trim()) out.push(s); return out; };
+  function stop() { gen++; try { speechSynthesis.cancel(); } catch (e) {} if (playingBtn) playingBtn.classList.remove('on'); playingBtn = null; }
+  function play(l, parts, btn) {
+    stop(); const g = gen; playingBtn = btn; btn.classList.add('on');
+    const q = parts.flatMap(p => split(p.text).map(t => ({ t, lang: p.lang })));
+    let i = 0;
+    const next = () => {
+      if (g !== gen) return;
+      if (i >= q.length) { btn.classList.remove('on'); playingBtn = null; return; }
+      const p = q[i++], hi = p.lang === 'hi' && l !== 'hi';
+      const v = hi ? (voicesOf('hi').find(x => x.name === $('hvoice').value) || voicesOf('hi')[0]) : voiceFor(l);
+      const u = new SpeechSynthesisUtterance(p.t);
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = vcode(l);
+      u.rate = +$('rate').value;
+      u.onend = next; u.onerror = e => { if (!/interrupted|cancel/.test((e && e.error) || '')) next(); };
+      speechSynthesis.speak(u);
+    };
+    next();
+  }
+
+  /* ---------- rating widgets ---------- */
+  function rateBox(key) { return ''; }
+  document.addEventListener('input', e => {
+    const box = e.target.closest('.rate'); if (!box) return;
+    const k = box.dataset.key, a = store.answers[k] || (store.answers[k] = {}), f = e.target.dataset.f;
+    a[f] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+    a.at = new Date().toISOString();
+    saveStore(); $('savedNote').textContent = 'saved in this browser';
+  });
+
+  /* ---------- page ---------- */
+  function render() {
+    const have = ORDER.filter(l => ALL || voicesOf(l).length), none = ORDER.filter(l => !have.includes(l));
+    const nv = $('novoice');
+    nv.hidden = !none.length;
+    nv.innerHTML = '<b>No voice on this device:</b> ' + none.map(l => esc(DATA.names[l])).join(', ') +
+      '. These languages cannot be heard in this browser; Microsoft Edge on Windows has free online voices for most of them.';
+    const hv = $('hvoice'), old = hv.value; hv.innerHTML = '';
+    voicesOf('hi').forEach(v => hv.add(new Option(v.name + ' [' + v.lang + ']', v.name)));
+    if (old) hv.value = old;
+    if (!hv.options.length) hv.add(new Option('none on this device', ''));
+    let html = '';
+    have.forEach(l => {
+      const vs = voicesOf(l), v = voiceFor(l);
+      html += '<h2 id="lang-' + l + '">' + esc(DATA.names[l]) + ' <span class="muted">— voice: ' + esc(v ? v.name + ' [' + v.lang + ']' : 'none') + '</span></h2>';
+      if (vs.length > 1) html += '<label class="muted">Voice for ' + esc(DATA.names[l]) + ' <select class="voicesel" data-lang="' + l + '">' +
+        vs.map(x => '<option' + (v && x.name === v.name ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></label>';
+      (DATA.examples[l] || []).forEach((ex, n) => {
+        html += '<div class="ex"><h3>Example ' + (n + 1) + '</h3><div class="where">' + esc(ex.where) + '</div>' +
+          '<div class="orig" lang="' + vcode(l) + '">' + esc(ex.text) + '</div>';
+        ways(l, ex).forEach(w => {
+          const key = l + '|' + (n + 1) + '|' + w.id;
+          info[key] = { lang: l, language: DATA.names[l], example: n + 1, where: ex.where, way: w.label, sent: w.parts.map(p => (p.lang === 'hi' && l !== 'hi' ? '[Hindi voice] ' : '') + p.text).join(' | ') };
+          html += '<div class="ver"><div><button class="play" data-key="' + esc(key) + '">▶ ' + esc(w.label) + '</button></div>' +
+            (w.same ? '<div class="same">Same text as “' + esc(w.same) + '” for this example; it sounds the same, so it needs no separate answer.</div>'
+              : '<div class="sent">' + w.parts.map(p => p.lang === 'hi' && l !== 'hi' ? '<span class="hi">' + esc(p.text) + '</span>' : esc(p.text)).join('') + '</div>' + rateBox(key)) + '</div>';
+          info[key].parts = w.parts;
+        });
+        const ok = l + '|' + (n + 1) + '|overall';
+        info[ok] = { lang: l, language: DATA.names[l], example: n + 1, where: ex.where, way: 'Example as a whole', sent: '' };
+        html += '</div>';
+      });
+    });
+    $('langs').innerHTML = html;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button.play'); if (!b) return;
+    const k = b.dataset.key, x = info[k]; if (x) play(x.lang, x.parts, b);
+  });
+  document.addEventListener('change', e => {
+    if (e.target.matches('select.voicesel[data-lang]')) { chosen[e.target.dataset.lang] = e.target.value; render(); }
+  });
+  $('stop').addEventListener('click', stop);
+  $('rate').addEventListener('input', () => { $('rateV').textContent = (+$('rate').value).toFixed(2) + '×'; });
+
+  /* ---------- export ---------- */
+  function rows() {
+    return Object.entries(store.answers).filter(([k, a]) => a && (a.clear || a.improve || a.not || (a.note || '').trim()))
+      .map(([k, a]) => { const x = info[k] || {}; return { key: k, language: x.language || k.split('|')[0], example: x.example, where: x.where, way: x.way,
+        sent_to_voice: x.sent, voice: x.lang ? ((voiceFor(x.lang) || {}).name || '') : '', clear: !!a.clear, could_be_improved: !!a.improve,
+        not_understandable: !!a.not, what_can_be_done: a.note || '', answered: a.at || '' }; });
+  }
+  window.__review = { rows, info: () => info };
+
+  /* ---------- start: wait for the voices (getVoices is often empty at first) ---------- */
+  let drawn = false;
+  const draw = () => { drawn = true; render(); };
+  if (allVoices().length) draw();
+  else setTimeout(() => { if (!drawn) draw(); }, 2500);
+  try { speechSynthesis.addEventListener('voiceschanged', draw); } catch (e) {}
+})();
+</script>
+</body>
+</html>

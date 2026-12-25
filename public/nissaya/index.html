@@ -15,25 +15,29 @@
 <body class="v2">
 <!-- built by build/make_layers.py; version 2: Both in one sidebar, floating back button -->
 <nav class="pbar" aria-label="Reader">
+  <!-- Msg 26 (Jansen): Search, View, Languages (Text | Web), Help; "Home" is now "Search" (it opens the texts, the search and the project pages) -->
+  <button data-r="pb" data-k="home" title="Texts, search and the project pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/></svg><span>Search</span></button>
   <button data-r="pb" data-k="view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>View</span></button>
-  <button data-r="pb" data-k="lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19"/></svg><span>Language</span></button>
+  <div class="pb-lang"><button data-r="pb" data-k="lang" data-lt="text" title="Text language: the translation"><span class="pb-fl" data-r="lgf-text"></span><span>Text</span></button><button data-r="pb" data-k="lang" data-lt="web" title="Website language: buttons, menus and help"><span class="pb-fl" data-r="lgf-web"></span><span>Web</span></button></div>
   <button data-r="pb" data-k="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg><span>Help</span></button>
-  <button data-r="pb" data-k="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></svg><span>Home</span></button>
 </nav>
 <header class="topbar">
   <button class="sheet-back" data-r="sheet-back">← Back to the text</button>
   <button class="bar-btn books-btn" data-r="books-btn" title="Texts and dictionary">☰<span class="lbl"> Texts</span></button>
-  <a class="brand" href="/" title="Back to AidBuddhism.com" style="text-decoration:none;color:inherit"><div class="nlogo l3" style="--s:42px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div><div><b>Nissaya Reader</b><small>Pali · Burmese word by word · preview</small></div></a>
+  <a class="brand" href="/" title="Back to AidBuddhism.com" style="text-decoration:none;color:inherit"><div class="nlogo l3" style="--s:42px"><span class="ni">နိ</span><span class="tha">ဿ</span><span class="ya">ယ</span></div><div><b>Nissaya Reader</b><small>Pāḷi · Burmese word by word · preview</small></div></a>
   <div class="layer-btns"><button class="pbtn mula" data-r="panel-btn" data-p="mula" title="Show or hide the Mūla beside the text"><i></i>Mūla</button><button class="pbtn tika" data-r="panel-btn" data-p="tika" title="Show or hide the Abhinavaṭīkā beside the text"><i></i>Abhinavaṭīkā</button></div>
   
   <button class="bar-btn set-btn" data-r="set-btn" title="Show or hide the reading settings" aria-expanded="false">Aa<span class="lbl"> Settings</span></button>
   <div class="settings" data-r="settings">
   <div class="vsep"></div>
-  <div class="pali-ctl"><span class="ctl-label"><b>Pali</b></span><input type="checkbox" data-r="pali" title="Show the Pali">
-    <select data-r="script" title="Pali script: 14 scripts, converted letter by letter"><option value="my">Myanmar</option><option value="ro">Roman</option></select></div>
-  <div class="lang-ctl2"><span class="ctl-label">Language</span>
-    <div class="lang-dd"><button type="button" class="lang-btn" data-r="lang-btn" aria-haspopup="listbox" aria-expanded="false"></button><div class="lang-menu" data-r="lang-menu" role="listbox"></div></div></div>
-  <div class="vsep"></div>
+  <div class="pali-ctl"><span class="ctl-label"><b>Pāḷi</b></span><input type="checkbox" data-r="pali" title="Show the Pāḷi">
+    <select data-r="script" title="Pāḷi script: 14 scripts, converted letter by letter"><option value="my">Myanmar</option><option value="ro">Roman</option></select></div>
+  <!-- Msg 32 (Jansen, 24 Dec 2026): the two language switchers Text and Web stand right after the Pāḷi script, as before Msg 26;
+       then Order, Translation after, Apply to, Text size (the phone bar keeps Search, View, Languages, Help) -->
+  <div class="lang-ctl2 lg2"><div class="lang-dd"><div class="lg2-row">
+    <button type="button" class="lg2-b" data-r="lang-btn" data-lt="text" aria-haspopup="listbox" aria-expanded="false" title="Text language: the translation"><span class="ctl-label">Text</span><span class="lg2-f" data-r="lgf-text"></span></button>
+    <button type="button" class="lg2-b" data-r="lang-web" data-lt="web" aria-haspopup="listbox" aria-expanded="false" title="Website language: buttons, menus and help"><span class="ctl-label">Web</span><span class="lg2-f" data-r="lgf-web"></span></button>
+    </div><div class="lang-menu" data-r="lang-menu" role="listbox"></div></div></div>
   <div class="tool"><span class="ctl-label">Order</span><button data-r="order"></button></div>
   <div class="tool"><span class="ctl-label">Translation after</span>
     <select data-r="place" title="Where the translation goes"><option value="word">word</option><option value="sentence">sentence</option><option value="paragraph">paragraph</option><option value="page">page</option></select></div>
@@ -42,7 +46,7 @@
   </div>
   <div class="grow"></div>
   <button class="bar-btn" data-r="feedback-open" title="Feedback">✎<span class="lbl"> Feedback</span></button>
-  <button class="bar-btn setlc-btn" data-r="setlc-open" title="Settings of Language (interface) and Color">Set L/C</button>
+  <button class="bar-btn setlc-btn" data-r="setlc-open" title="Colors">Set</button>
   <button class="bar-btn solid" data-r="guide-open" title="Help">?<span class="lbl"> Help</span></button>
 </header>
 <div class="progress" title="How far you are in this text"><i id="prog" data-r="prog"></i></div>
@@ -52,10 +56,12 @@
   <div class="tabs"><button data-r="tab" data-mode="reader">Texts</button><button data-r="tab" data-mode="dict">Dictionary</button><button data-r="aside-x" aria-label="Close">×</button></div>
   <div class="panel-body">
     <div class="only-reader" data-r="books"></div>
-    <div class="only-dict"><input data-r="dict-q" type="search" placeholder="Search Pali, Burmese or English…" style="margin-bottom:8px"><div data-r="dict-results"></div></div>
+    <div class="only-dict"><!-- Msg 32 (Jansen): the dictionary language right above the search box; a search runs in that language only -->
+      <label class="dict-lang"><span class="ctl-label">Dictionary language</span><select data-r="dict-lang" title="The language you search in"><option value="pali">Pāḷi</option></select></label>
+      <input data-r="dict-q" type="search" placeholder="Type a word in Pāḷi…" style="margin-bottom:8px"><div data-r="dict-results"></div></div>
   </div>
-  <nav class="subnav" aria-label="About the Nissaya project"><a href="#about" data-r="sub-link" data-sub="about">About Project</a><a href="#updates" data-r="sub-link" data-sub="updates">Updates and news</a><a href="#donations" data-r="sub-link" data-sub="donations">Donations</a><a href="#credits" data-r="sub-link" data-sub="credits">Credits and Donors</a></nav>
-  <div class="home-extra"><button data-r="setlc-open">Set L/C</button><button data-r="feedback-open">✎ Feedback</button></div>
+  <nav class="subnav" aria-label="About the Nissaya project"><a href="#about" data-r="sub-link" data-sub="about">About Project</a><a href="#updates" data-r="sub-link" data-sub="updates">Updates and news</a><a href="#donations" data-r="sub-link" data-sub="donations">Donors and Donations</a><a href="#credits" data-r="sub-link" data-sub="credits">Credits</a></nav>
+  <div class="home-extra"><button data-r="setlc-open">Set</button><button data-r="feedback-open">✎ Feedback</button></div>
 </aside>
 
 <main>
@@ -75,8 +81,8 @@
 
 <div data-r="popup"></div>
 <div class="lang-sheet" data-r="lang-sheet"></div>
-<div data-r="setlc"><div class="setlc-card" role="dialog" aria-label="Settings of Language and Color">
-  <h2>Settings · Language and Color</h2><div data-r="setlc-body"></div>
+<div data-r="setlc"><div class="setlc-card" role="dialog" aria-label="Settings">
+  <h2>Settings</h2><div data-r="setlc-body"></div>
   <div class="guide-foot"><button data-r="setlc-close">Close</button></div></div></div>
 <div data-r="toast"></div>
 <div data-r="guide"><div class="guide-card"><div data-r="guide-body"></div>
@@ -112,13 +118,17 @@
 <script src="data/dnt0_2.js"></script>
 <script src="data/dn1_1.js"></script>
 <script src="data/dn1_2.js"></script>
+<script src="data/dnt1_1.js"></script>
+<script src="data/dnt1_2.js"></script>
 <script src="data/dn1_3.js"></script>
+<script src="data/dnt1_3.js"></script>
 <script src="data/dn1_4.js"></script>
 <script src="data/dn31_2.js"></script>
 <script src="data/dn16_25.js"></script>
 <script src="data/subsites.js"></script>
 <script>(function () { var l = window.NISSAYA_UI_LANG; if (l && l !== 'en') document.write('<script src="data/subsites.' + l + '.js"><\/script>'); })();</script>
 <script src="js/scripts.js"></script>
+<script src="js/palispeech.js"></script>
 <script src="js/reader6.js"></script>
 <script>NissayaReader6.init({ v: 2, feedbackEndpoint: 'https://script.google.com/macros/s/AKfycbwsW5wqqgxXTQxdGbQot2vHT81vGgtTrje2MesoF0tNtBxGoAqVhePFWWuugVuUSH-Wsg/exec' }); NissayaUI.start();</script>
 </body>

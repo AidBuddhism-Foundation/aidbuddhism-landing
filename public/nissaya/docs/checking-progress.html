@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><title>Checking rounds: progress</title>
+<style>body{font:15px/1.5 system-ui,Segoe UI,sans-serif;max-width:1200px;margin:20px auto;padding:0 14px}table{border-collapse:collapse;width:100%;margin-bottom:22px}
+td,th{border:1px solid #bbb;padding:4px 7px;text-align:left;vertical-align:top}th{background:#eef3ee}</style></head><body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Progress report, 24 December 2026, 13:16. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text.</div>
+<h1>Checking rounds: progress</h1><p>Updated 2026-12-24 13:16. Each chunk is read again in new rounds until two rounds in a row have zero
+confirmed findings (plan: check_plan.html). Readers: S = the text against the scan, T = English and Vietnamese, L = links.
+A finding counts only after a second reader (the confirmer) checked it on the scan; Python then applies it.</p>
+<p><b>In plain words.</b> 5 rounds have been recorded so far, on two chunks (Abhinavaṭīkā Nissaya pp.149-163 and pp.145-149). The readers reported 234 findings; a second reader confirmed 189 of them on the scan and 45 were not confirmed (rejected, duplicates or filtered as known non-errors). All 189 confirmed findings were applied. Over all recorded rounds that is 548.6 confirmed mistakes per 10,000 words read. The count falls from round to round on the same chunk (pp.149-163: 89, then 43, then 10), but no chunk has yet had two rounds in a row with zero, so no page is finished. 3 further rounds are in progress (table 3).</p>
+<h2>1. Per section</h2>
+<table><tr><th>Section</th><th>Words</th><th>Printed pages</th><th>Pages read in a recorded round</th><th>Pages finished</th><th>Rounds</th><th>Confirmed</th><th>Confirmed per 10,000 words read</th></tr>
+<tr><td>DN0.1</td><td>250</td><td>1-35 (35)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>DN0.2</td><td>4828</td><td>36-144 (109)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>DNT0.1</td><td>6677</td><td>9-144 (136)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>DNT0.2</td><td>323</td><td>145-149 (5)</td><td>5</td><td>0</td><td>2</td><td>47</td><td>727.6</td></tr>
+<tr><td>DNT0.3</td><td>20063</td><td>149-450 (302)</td><td>15</td><td>0</td><td>3</td><td>142</td><td>507.3</td></tr>
+<tr><td>DN1.1</td><td>5214</td><td>145-314 (170)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>DN1.2</td><td>927</td><td>315-350 (36)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>DN1.3</td><td>4540</td><td>351-508 (158)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td></tr>
+<tr><td>DN1.4</td><td>1740</td><td>508-558 (51)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-</td></tr></table>
+<h2>2. Recorded rounds, per chunk, round and reader</h2>
+<table><tr><th>Chunk</th><th>Round</th><th>Words</th><th>Found S / T / L</th><th>Confirmed S / T / L</th><th>Not confirmed S / T / L</th><th>Confirmed</th><th>Fixed</th><th>Per 10,000 words</th><th>Note</th><th>State</th></tr>
+<tr><td>DNT0.3:149-163</td><td>1</td><td>933</td><td>60 / 8 / 22</td><td>60 / 7 / 22</td><td>0 / 1 / 0</td><td><b>89</b></td><td>89</td><td>953.9</td><td>Msg 25 pilot (S = pilot A, T and L = pilot B) + 8 translators' flags (pp. 177-214); 3 confirmers on the scan; all 89 applied</td><td></td></tr>
+<tr><td>DNT0.3:149-163</td><td>2</td><td>933</td><td>34 / 34 / 8</td><td>22 / 13 / 8</td><td>12 / 21 / 0</td><td><b>43</b></td><td>43</td><td>460.9</td><td></td><td></td></tr>
+<tr><td>DNT0.3:149-163</td><td>3</td><td>933</td><td>4 / 3 / 5</td><td>4 / 3 / 3</td><td>0 / 0 / 2</td><td><b>10</b></td><td>10</td><td>107.2</td><td></td><td>open: needs another round</td></tr>
+<tr><td>DNT0.2:145-149</td><td>1</td><td>323</td><td>26 / 8 / 12</td><td>25 / 2 / 12</td><td>1 / 6 / 0</td><td><b>39</b></td><td>39</td><td>1207.4</td><td></td><td></td></tr>
+<tr><td>DNT0.2:145-149</td><td>2</td><td>323</td><td>7 / 2 / 1</td><td>5 / 2 / 1</td><td>2 / 0 / 0</td><td><b>8</b></td><td>8</td><td>247.7</td><td></td><td>open: needs another round</td></tr>
+<tr><th>Total</th><th></th><th>3445</th><th>234</th><th>189</th><th>45</th><th>189</th><th>189</th><th>548.6</th><th></th><th></th></tr></table>
+<h2>3. Rounds in progress (not yet recorded)</h2>
+<table><tr><th>Chunk</th><th>Round</th><th>Found S / T / L</th><th>Confirmed</th><th>Confirmed with a change</th><th>Rejected</th><th>Filtered by G16/G22 before confirming</th><th>State</th></tr>
+<tr><td>DN0.1:1-35</td><td>1</td><td>53 / 2 / 80</td><td>121</td><td>13</td><td>1</td><td>0</td><td>confirmed, not yet applied</td></tr>
+<tr><td>DNT0.2:145-149</td><td>3</td><td>2 / 2 / 1</td><td>4</td><td>0</td><td>0</td><td>0</td><td>confirmed, not yet applied</td></tr>
+<tr><td>DNT0.3:149-163</td><td>4</td><td>30 / 2 / 4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>readers finished; confirmers not yet run</td></tr></table>
+<h2>4. Targeted readings (only the flagged words were read on the scan)</h2>
+<p>A targeted reading is not a full round: the readers read only the words that a guardrail flagged, so the counts are not
+rates per 10,000 words of the section. Flag sources: G1 = Pāḷi word not in the Pāḷi lexicon, G2 = Burmese word not in the
+Burmese word list, T8 = the typists' doubt mark "(?)", WL = work list. Precision (typing slip) = typing slips / items decided;
+useful = all decided items except "the book's reading, no error".</p>
+<table><tr><th>Chunk</th><th>Date</th><th>Flag source</th><th>Items</th><th>Typing slip (corrected)</th><th>Book's unusual Pāḷi (remark)</th>
+<th>Book misprint (corrected)</th><th>Book's reading, no error</th><th>Unreadable</th><th>Not settled</th><th>Precision (typing slip)</th><th>Useful</th></tr>
+<tr><td>DNT1.3:1-368</td><td>2026-12-24</td><td>G1</td><td>735</td><td>399</td><td>207</td><td>1</td><td>79</td><td>28</td><td>21</td><td>58.2 %</td><td>88.5 %</td></tr>
+<tr><td></td><td></td><td>G2</td><td>228</td><td>109</td><td>4</td><td>27</td><td>81</td><td>5</td><td>2</td><td>49.3 %</td><td>63.3 %</td></tr>
+<tr><td></td><td></td><td>T8</td><td>288</td><td>235</td><td>7</td><td>7</td><td>1</td><td>36</td><td>2</td><td>94.0 %</td><td>99.6 %</td></tr>
+<tr><td></td><td></td><td>WL</td><td>5</td><td>1</td><td>0</td><td>0</td><td>3</td><td>1</td><td>0</td><td>25.0 %</td><td>25.0 %</td></tr>
+<tr><td></td><td></td><td>All</td><td>1197</td><td>702</td><td>209</td><td>33</td><td>162</td><td>67</td><td>24</td><td>-</td><td>-</td></tr>
+<tr><td colspan=12>12 readers and 6 confirmers. An item can carry several flags (it is counted once under All). 95 further mistakes that the readers found next to a flagged word: 91 confirmed, 3 confirmed with a change, 1 rejected. 1,039 correction rows applied (Pāḷi typing 425, Burmese typing 328, Burmese grammar 35, Burmese meaning 2, notes 217, author 15, more 8, footnotes 9). Details: review/msg30/dnt13_targeted_scan.md.</td></tr></table></body></html>
