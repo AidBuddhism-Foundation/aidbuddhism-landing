@@ -133,11 +133,15 @@
       paraSet: {}, sel: null, dictQ: '', fs: 18, panel: null, hist: [], fwd: [],
       // Msg 26 (Jansen: "add them all"): the settings of the Set dialog; the defaults are the reader as it was
       rate: 1, voices: {}, myFont: '', lh: 'normal', marks: { ml: true, tl: true, fn: true, ai: true }, resume: true,
-      viTerms: 'namtong', hiVoice: '' };   // Msg 32: hiVoice = the Hindi voice for the Pāḷi words ('' = Madhur, then Swara, then the best). Msg 26b: Vietnamese reading of Pāḷi names and terms: 'namtong' | 'phothong' | 'off' (Jansen decides the default)
+      viTerms: 'namtong', hiVoice: '', paliBy: {}, paliRate: 1, trim: true };   // Msg 32: hiVoice = the Hindi voice for the Pāḷi words ('' = Madhur, then Swara, then the best). Msg 26b: Vietnamese reading of Pāḷi names and terms: 'namtong' | 'phothong' | 'off' (Jansen decides the default)
     let S;
     try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, DEF); }
     if (!localStorage.getItem(KEY)) { S.lang = S.want = deviceLang(); S.langSrc = 'device'; }   // first visit: the device's language (Msg 22); the welcome popup says so (Msg 23)
     S.marks = Object.assign({ ml: true, tl: true, fn: true, ai: true }, S.marks || {}); S.voices = Object.assign({}, S.voices || {});
+    /* Msg 33 (Jansen's second listening review, 24 Dec 2026): paliBy = who reads the Pāḷi words, per text language, where Set
+       offers the choice (PaliSpeech.PALI_CHOICE: fr, cs, ru, vi, ja): 'hifihe' | 'own'; paliRate = the speed of the Pāḷi words
+       (Hifihe) times the reading speed; trim = shorter pauses between the voices (build/review/msg31/speech_fixes.md, Msg 33) */
+    S.paliBy = Object.assign({}, S.paliBy || {});
     S.shelfOpen = undefined;                                         // Msg 26: the shelf remembers its open fold-outs only during one visit
     // Msg 26 (Set, "Open where I stopped" off): every visit starts at the beginning of the first text
     if (S.resume === false && localStorage.getItem(KEY)) Object.assign(S, { mode: 'reader', text: DEF.text, page: 0, sel: null, paraSet: {}, panel: null, hist: [], fwd: [] });
@@ -438,7 +442,7 @@
        the reader as it was before. */
     const MYFONTS = [['', 'Device default'], ['padauk', 'Padauk'], ['noto', 'Noto Sans Myanmar'], ['mmtext', 'Myanmar Text (Windows)']];
     const MARKS = [['ml', 'Mūla color'], ['tl', 'Abhinavaṭīkā mark'], ['fn', 'Note numbers'], ['ai', 'AI marks: [AI: …] and ※']];
-    const RATES = [0.8, 0.9, 1, 1.1, 1.2];
+    const RATES = [0.8, 0.9, 1, 1.1, 1.2], PRATES = [0.7, 0.8, 0.9, 1, 1.1];   // Msg 33: PRATES = speed of the Pāḷi words, times RATES
     let resetAsk = false;
     function applyLook() {                                           // B and C: classes on <body>, read by round6.css
       const b = document.body, f = MYFONTS.some(x => x[0] === S.myFont) ? S.myFont : '';
@@ -454,6 +458,11 @@
     const sw = (k, on, label, extra) => '<button type="button" class="st-sw' + (on ? ' on' : '') + '" role="switch" aria-checked="' + on + '" data-st="' + k + '"' + (extra || '') + '><i class="st-knob" aria-hidden="true"></i><span>' + esc(label) + '</span></button>';
     // Msg 26b (Gemini report on browser voices): Edge's free online voices cover these languages; phones can install voices
     const RA_EDGE = 'On a Windows computer, Microsoft Edge has free voices for Burmese, Khmer, Marathi, Bengali, Tamil, Thai, Hungarian and Vietnamese. On a phone, a voice can be installed in the phone’s speech settings.';
+    /* Msg 33: after a Hifihe part the next voice starts once the last Pāḷi word has had time to be said, without the about
+       960 ms of silence the Hindi voice adds at its end (build/speech/trim_report.py, trim_recog.py): on by default, Set can
+       turn it off. */
+    const TRIM_LABEL = 'Shorter pauses between languages';
+    const TRIM_HINT = 'After the Pāḷi words the next voice starts without waiting for the silence at the end of the Hindi voice. Turn it off if the end of a Pāḷi word is cut.';
     const RA_NOVOICE = 'Speech is not available for {1} on this device. Another browser or device may offer a voice for it. ' + RA_EDGE;
     function renderSetLC() {
       const box = $('setlc-body'); if (!box) return;
@@ -462,17 +471,28 @@
       let h = '<h3>Colors</h3><div class="themes">' + THEMES.map(t => '<button type="button" data-th="' + t[0] + '"' + (t[0] === th ? ' class="on"' : '') + '><span class="sw sw-' + t[0] + '"><i></i><i></i><i></i></span><b>' + t[1] + '</b><small>' + t[2] + '</small></button>').join('') + '</div>';
       // A. read aloud
       const vs = S.lang === 'none' ? [] : voicesFor(S.lang), cur = (S.voices || {})[S.lang] || '', ln = langName(S.lang);
-      const PS = window.PaliSpeech, hvs = vs.length && S.lang !== 'hi' && PS && PS.usesHifihe && PS.usesHifihe(bcp(S.lang)) ? voicesFor('hi') : [];
+      const PS = window.PaliSpeech, hif = vs.length && S.lang !== 'hi' && PS && PS.usesHifihe && PS.usesHifihe(bcp(S.lang), { hindi: paliHindi() });
+      const hvs = hif ? voicesFor('hi') : [], canChoose = vs.length && PS && PS.paliChoice && PS.paliChoice(bcp(S.lang));
       h += '<h3>Read aloud</h3><div class="st-grid">' +
         '<label class="st-row"><span class="st-l">' + esc('Voice for {1}'.replace('{1}', ln)) + '</span>' +
         (vs.length ? '<select data-st="voice" class="notr-opt">' + '<option value="">' + esc('Automatic (the best voice of this device)') + '</option>' +
           vs.map(v => '<option class="notr" value="' + esc(v.voiceURI || v.name) + '"' + ((v.voiceURI || v.name) === cur ? ' selected' : '') + '>' + esc(v.name + (v.lang ? ' · ' + v.lang : '')) + '</option>').join('') + '</select>'
           : '<select data-st="voice" disabled><option>' + esc((S.lang === 'none' ? 'Choose a text language to hear the translation read aloud.' : 'No voice for {1} on this device').replace('{1}', ln)) + '</option></select>') + '</label>' +
+        /* Msg 33 (Jansen: "machine reader will use for Pāḷi: adjusted Hindi / Selected language"): only where the device has a
+           voice for the text language and a Hindi voice, and where the language's own reading is acceptable (fr, cs, ru, vi, ja) */
+        (canChoose ? '<div class="st-row"><span class="st-l">' + esc('Pāḷi read by') + '</span><div class="st-seg st-seg-pb" role="group" aria-label="' + esc('Pāḷi read by') + '">' +
+          [['hifihe', 'Hifihe (adjusted Hindi)'], ['own', 'Voice for {1}'.replace('{1}', ln)]].map(o => '<button type="button" data-pb="' + o[0] + '"' + (paliBy() === o[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + esc(o[1]) + '</button>').join('') + '</div></div>' +
+          '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc('Hifihe: a Hindi voice reads the Pāḷi words in a spelling made for Pāḷi.') + '</small></div>' : '') +
         // Msg 32 (Jansen's answer (5) C): the Hindi voice that reads the Pāḷi words (Hifihe), for every language that uses it
         (hvs.length ? '<label class="st-row"><span class="st-l">' + esc('Voice for Pāḷi words') + '</span><select data-st="hivoice" class="notr-opt"><option value="">' + esc('Automatic (the clearest Hindi voice of this device)') + '</option>' +
           hvs.map(v => '<option class="notr" value="' + esc(v.voiceURI || v.name) + '"' + ((v.voiceURI || v.name) === (S.hiVoice || '') ? ' selected' : '') + '>' + esc(v.name + (v.lang ? ' · ' + v.lang : '')) + '</option>').join('') + '</select></label>' +
           '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc('Pāḷi words are read by a Hindi voice, in a spelling made for Pāḷi.') + '</small></div>' : '') +
         '<div class="st-row"><span class="st-l">Speed</span><div class="st-seg" role="group" aria-label="Speed">' + RATES.map(r => '<button type="button" data-rate="' + r + '"' + (Math.abs((S.rate || 1) - r) < 0.01 ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '><span class="notr">' + r.toFixed(1) + '×</span></button>').join('') + '</div></div>' +
+        // Msg 33 (Jansen: "Hindi could be slower"): the speed of the Pāḷi words, times the speed above
+        (hvs.length ? '<div class="st-row"><span class="st-l">' + esc('Speed of Pāḷi words') + '</span><div class="st-seg" role="group" aria-label="' + esc('Speed of Pāḷi words') + '">' + PRATES.map(r => '<button type="button" data-prate="' + r + '"' + (Math.abs((S.paliRate || 1) - r) < 0.01 ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '><span class="notr">' + r.toFixed(1) + '×</span></button>').join('') + '</div></div>' +
+          '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc('Times the speed above.') + '</small></div>' : '') +
+        (hvs.length ? '<div class="st-row"><span class="st-l"></span>' + sw('trim', !!S.trim, TRIM_LABEL) + '</div>' +
+          '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc(TRIM_HINT) + '</small></div>' : '') +
         (vs.length ? '<div class="st-row"><span class="st-l"></span><button type="button" class="st-btn" data-st="try">▶ Try the voice</button></div>' : '') +
         (!vs.length && S.lang !== 'none' ? '<div class="st-row"><span class="st-l"></span><small class="st-hint" style="flex:1 1 220px;color:var(--ink-soft);font-size:12.5px">' + esc(RA_EDGE) + '</small></div>' : '') +
         // Msg 26b: Vietnamese only: well-known Pāḷi names and terms read in Vietnamese, Nam Tông or phổ thông, or as Pāḷi
@@ -498,13 +518,15 @@
       const q = s => box.querySelector(s);
       const vSel = q('select[data-st="voice"]'); if (vSel && !vSel.disabled) vSel.onchange = () => { S.voices = Object.assign({}, S.voices, { [S.lang]: vSel.value }); if (!vSel.value) delete S.voices[S.lang]; save(); };
       const hSel = q('select[data-st="hivoice"]'); if (hSel) hSel.onchange = () => { S.hiVoice = hSel.value || ''; save(); };   // Msg 32
+      box.querySelectorAll('[data-pb]').forEach(b => b.onclick = () => { S.paliBy = Object.assign({}, S.paliBy, { [S.lang]: b.dataset.pb }); save(); renderSetLC(); const nb = box.querySelector('[data-pb="' + b.dataset.pb + '"]'); if (nb) nb.focus(); });   // Msg 33
+      box.querySelectorAll('[data-prate]').forEach(b => b.onclick = () => { S.paliRate = +b.dataset.prate; save(); renderSetLC(); const nb = box.querySelector('[data-prate="' + b.dataset.prate + '"]'); if (nb) nb.focus(); });
       box.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => { S.rate = +b.dataset.rate; save(); renderSetLC(); });
       box.querySelectorAll('[data-vt]').forEach(b => b.onclick = () => { S.viTerms = b.dataset.vt; save(); renderSetLC(); const nb = box.querySelector('[data-vt="' + S.viTerms + '"]'); if (nb) nb.focus(); });
       if (q('[data-st="try"]')) q('[data-st="try"]').onclick = () => {
         raStop(); const it = raItems()[0], t = it ? raSplit(it.t)[0] : '';
         if (!t || !TTS()) { toast('Nothing to read on this page.'); return; }
         try { window.speechSynthesis.cancel(); } catch (e) {}
-        const parts = raPlan(t); parts.forEach(pt => { const u = new window.SpeechSynthesisUtterance(pt.text), v = partVoice(pt.lang); u.lang = v ? v.lang : bcp(S.lang); if (v) u.voice = v; u.rate = S.rate || 1; window.speechSynthesis.speak(u); });
+        const parts = raParts(t); parts.forEach(pt => { const u = new window.SpeechSynthesisUtterance(pt.text), v = partVoice(pt.lang); u.lang = v ? v.lang : bcp(S.lang); if (v) u.voice = v; u.rate = partRate(pt); window.speechSynthesis.speak(u); });
       };
       q('select[data-st="font"]').onchange = e => { S.myFont = e.target.value; save(); applyLook(); };
       box.querySelectorAll('[data-lh]').forEach(b => b.onclick = () => { S.lh = b.dataset.lh; save(); applyLook(); renderSetLC(); });
@@ -513,6 +535,7 @@
         if (k === 'clean') { const off = !MARKS.every(m => S.marks[m[0]] === false); MARKS.forEach(m => { S.marks[m[0]] = !off; }); }
         else if (k.startsWith('mk-')) S.marks[k.slice(3)] = S.marks[k.slice(3)] === false;
         else if (k === 'resume') S.resume = S.resume === false;
+        else if (k === 'trim') S.trim = !S.trim;                    // Msg 33
         save(); applyLook(); renderSetLC();
         const nb = box.querySelector('[data-st="' + k + '"]'); if (nb) nb.focus();
       });
@@ -1134,10 +1157,15 @@
         .normalize('NFC').toLowerCase().split(/[^a-zāīūṃṁṅñṭḍṇḷ]+/).filter(x => x.length > 1)) };
       return vocabOf.set;
     }
+    /* Msg 33: who reads the Pāḷi words where Set offers the choice: 'hifihe' | 'own' (default: PaliSpeech.PALI_CHOICE) */
+    function paliBy() { const P = window.PaliSpeech, c = (P && P.PALI_CHOICE) || {}; return c[bcp(S.lang)] ? ((S.paliBy || {})[S.lang] || c[bcp(S.lang)]) : null; }
+    const paliHindi = () => { const b = paliBy(); return b === 'hifihe' ? true : b === 'own' ? false : undefined; };
+    // the speed of one part: the Pāḷi words read by Hifihe (lang 'hi' in a text of another language) times S.paliRate
+    const partRate = pt => (S.rate || 1) * (pt && pt.lang === 'hi' && S.lang !== 'hi' ? (S.paliRate || 1) : 1);
     function raPlan(t) {                                             // [{text, lang}]; without palispeech.js: the piece as it is
       const P = window.PaliSpeech;
       if (P && typeof P.plan === 'function') {
-        try { const r = P.plan(t, { lang: bcp(S.lang), pali: false, vocab: raVocab(), viTerms: S.viTerms || 'namtong' });
+        try { const r = P.plan(t, { lang: bcp(S.lang), pali: false, vocab: raVocab(), viTerms: S.viTerms || 'namtong', hindi: paliHindi() });
           // Msg 32: an empty plan means "nothing to say" (only punctuation): never fall back to the raw piece (")." was read as "dot")
           if (Array.isArray(r)) return r.filter(x => x && String(x.text || '').trim()).map(x => ({ text: String(x.text), lang: x.lang || null })); } catch (e) {}
       }
@@ -1187,11 +1215,20 @@
       if (t.length <= MAXU) return [t];
       return join(t.match(/[^.!?;:।။]+[.!?;:।။]*["”’)»]*\s*/g) || [t], MAXU).flatMap(x => x.length <= 320 ? [x] : join(x.match(/[^,၊、，]+[,၊、，]*\s*/g) || [x], MAXU));
     }
+    /* Msg 33 (Jansen: long pauses between gatamalaṃ and vande, saṃvaṇṇanāyaṃ and ratanattayapaṇāmakiriyā): the whole piece is
+       planned first, so the Pāḷi words of one run stay ONE utterance of one voice; only a part longer than MAXU (zero-width
+       spaces not counted) is cut, at full stops, then commas. Until Msg 32 the piece was cut first (also at ; and :), and a
+       Pāḷi run that crossed a cut became two Hindi utterances with about 1.2 s of silence between them. */
+    // a cut part never starts with punctuation ("etc., de ceux" gave ", de ceux") and is never punctuation only
+    const raCut = t => raSplit(t).map(x => x.replace(/^[\s\p{P}\p{S}]+/u, '')).filter(x => /[\p{L}\p{N}]/u.test(x));
+    function raParts(t) {
+      return raPlan(t).flatMap(p => String(p.text).replace(/\u200b/g, '').length <= MAXU ? [p] : raCut(p.text).map(x => ({ text: x, lang: p.lang })));
+    }
     const raKey = x => x.s != null ? 's' + x.s : 'n' + x.n;
     function raSpeak() {
       if (!RA.on || RA.paused) return;
       if (RA.i >= RA.items.length) return raPageDone();
-      const parts = raSplit(RA.items[RA.i].t).flatMap(raPlan), gen = ++RA.gen;
+      const parts = raParts(RA.items[RA.i].t), gen = ++RA.gen;
       raMark(true); raPaint();
       if (!parts.length) { RA.i++; return raSpeak(); }               // Msg 32: a piece of punctuation only says nothing
       /* Msg 32 (Jansen: too long a pause between the English voice and Hifihe): all parts of the piece are given to the
@@ -1199,13 +1236,50 @@
          trip. Measured in Edge (build/speech/pause_probe.py, build/review/msg31/speech_fixes.md): the gap between two
          parts fell from about 300 ms to about 150 ms. The next piece still starts at the end of the last part. */
       const next = () => { if (RA.on && !RA.paused && gen === RA.gen) { RA.i++; raSpeak(); } };
+      if (S.trim && parts.length > 1) return raSpeakTrim(parts, gen, next);
       parts.forEach((pt, j) => {
         const u = new window.SpeechSynthesisUtterance(pt.text), v = partVoice(pt.lang), last = j === parts.length - 1;
-        u.lang = v ? v.lang : bcp(S.lang); if (v) u.voice = v; u.rate = S.rate || 1;
+        u.lang = v ? v.lang : bcp(S.lang); if (v) u.voice = v; u.rate = partRate(pt);
         u.onend = () => { if (last) next(); };
         u.onerror = e => { if (last && !/interrupted|cancel/.test((e && e.error) || '')) next(); };
         RA.utt = u; window.speechSynthesis.speak(u);
       });
+    }
+    /* Msg 33, Set "Shorter pauses between languages" (on by default): the parts are spoken one by one; after a Hifihe part
+       the next part starts once the last Pāḷi word has had time to be said, instead of after the about 960 ms of silence
+       the Hindi voice adds at its end. Time allowed after the last word's boundary event = 410 ms per written syllable +
+       100 ms (the longest Madhur needed in 74 measured utterances). Measured: the recogniser heard no syllable lost in
+       129 cut utterances (build/speech/trim_recog.py, the cut audio followed by silence); in Edge the pause after Hifihe
+       fell from 1288-1422 ms (median, en de it fr) to 919-988 ms, 0 of 64 cuts clipped (trim_report.py). The other
+       voices' tails are short (Ava 360 ms) and cutting them gained nothing in Edge, so they are not cut. Only for
+       Microsoft online voices, whose boundary events were measured in step with the sound (-50 ms median). */
+    const TRIM_MS = { hi: 410, en: 270, de: 134, it: 228, fr: 248 };
+    const sylHi = w => { const c = Array.from(w.replace(/\u093C/g, '')); let n = 0;
+      c.forEach((ch, k) => { if (/[\u0905-\u0914]/.test(ch) || (/[\u0915-\u0939\u0958-\u095F]/.test(ch) && c[k + 1] !== '\u094D')) n++; });
+      return Math.max(1, n); };
+    function raSpeakTrim(parts, gen, next) {
+      const go = j => {
+        if (!RA.on || RA.paused || gen !== RA.gen) return;
+        if (j >= parts.length) return next();
+        const pt = parts[j], u = new window.SpeechSynthesisUtterance(pt.text), v = partVoice(pt.lang);
+        u.lang = v ? v.lang : bcp(S.lang); if (v) u.voice = v; u.rate = partRate(pt);
+        let done = false, timer = 0;
+        const adv = () => { if (done || gen !== RA.gen) return; done = true; clearTimeout(timer); go(j + 1); };
+        const cut = pt.lang === 'hi' && j + 1 < parts.length && parts[j + 1].lang !== 'hi' && v && /Online|Natural/i.test(v.name || '');
+        if (cut) u.onboundary = e => {
+          if (e.name && e.name !== 'word') return;
+          const i = e.charIndex || 0, L = e.charLength || (pt.text.slice(i).match(/^[^\s\u200b]+/) || [''])[0].length;
+          if (/[\p{L}\p{N}]/u.test(pt.text.slice(i + L))) return;               // not the last word yet
+          const w = pt.text.substr(i, L), per = TRIM_MS[pt.lang] || 270;
+          const ms = (pt.lang === 'hi' ? per * sylHi(w) : per * Math.max(1, w.replace(/[^\p{L}]/gu, '').length)) / (u.rate || 1) + 100;
+          clearTimeout(timer);
+          timer = setTimeout(() => { if (done || gen !== RA.gen) return; done = true; try { window.speechSynthesis.cancel(); } catch (x) {} go(j + 1); }, ms);
+        };
+        u.onend = adv;
+        u.onerror = e => { if (!/interrupted|cancel/.test((e && e.error) || '')) adv(); };
+        RA.utt = u; window.speechSynthesis.speak(u);
+      };
+      go(0);
     }
     function raCancel() { RA.gen++; RA.utt = null; if (TTS()) try { window.speechSynthesis.cancel(); } catch (e) {} }
     function raWhenReady(fn, tries = 0) {                            // the part's translation file may still be loading
@@ -1384,7 +1458,8 @@
     }
     window.addEventListener('pagehide', () => raStop(true));
     window.NissayaReadAloud = { where: () => ({ text: S.text, page: S.page, lang: S.lang, mode: S.mode }), state: RA, items: () => raItems(), start: raStart, stop: () => raStop(), toggle: raToggle, setMode: raSetMode, setNotes: raSetNotes, voice: c => (c && c !== S.lang ? bestVoice(c) : readerVoice()), next: raNextPart,
-      can: () => raCan(), why: () => raWhy(), plan: t => raPlan(t), partVoice: l => partVoice(l), settings: () => ({ rate: S.rate, voices: S.voices, myFont: S.myFont, lh: S.lh, marks: S.marks, resume: S.resume, viTerms: S.viTerms }) };
+      can: () => raCan(), why: () => raWhy(), plan: t => raPlan(t), partVoice: l => partVoice(l), settings: () => ({ rate: S.rate, voices: S.voices, myFont: S.myFont, lh: S.lh, marks: S.marks, resume: S.resume, viTerms: S.viTerms, paliBy: S.paliBy, paliRate: S.paliRate, trim: S.trim, hiVoice: S.hiVoice }),
+      parts: t => raParts(t), paliBy: () => paliBy() };
 
     /* ---------------- side panel: Mūla, Ṭīkā, or the other nissaya ----------------
        The panel uses the same languages, letters and order as the main view. */

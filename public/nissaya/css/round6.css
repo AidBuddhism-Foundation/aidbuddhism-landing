@@ -809,7 +809,8 @@ body[data-theme="night"] .lg-spk.off { color: #77776F; }
 
 /* Set: A read aloud, B Burmese font, C study marks, D start and reset */
 .setlc-card { width: min(700px, 100%); }
-.st-grid { display: grid; gap: 8px; }
+.st-grid { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }   /* Msg 33: a long select or hint never widens the phone dialog */
+.st-grid > * { min-width: 0; }
 .st-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .st-l { min-width: 140px; font-size: 13.5px; color: var(--ink-soft); }
 .st-row select { flex: 1 1 220px; min-width: 0; max-width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: 13.5px "Segoe UI", sans-serif; }
@@ -832,6 +833,8 @@ body[data-theme="night"] .lg-spk.off { color: #77776F; }
 .st-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
 .st-ask { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--ink); background: var(--sel); border-radius: 9px; padding: 7px 10px; }
 @media (max-width: 899px) { .st-l { min-width: 0; flex: 1 1 100%; } .st-sub { margin-left: 8px; padding-left: 10px; } }
+/* Msg 33: "Pāḷi read by": on a phone the two long choices stand one under the other */
+@media (max-width: 899px) { .st-seg.st-seg-pb { display: flex; flex-direction: column; flex: 1 1 100%; border-radius: 12px; } .st-seg-pb button { text-align: left; padding: 8px 12px; } .st-seg-pb button + button { border-left: 0; border-top: 1px solid var(--line); } }
 
 /* B. Burmese font (Padauk and Noto Sans Myanmar are loaded from Google Fonts only when chosen) and line spacing */
 body.myf-padauk .my, body.myf-padauk .st-sample { font-family: "Padauk", "Myanmar Text", "Noto Sans Myanmar", sans-serif !important; }
