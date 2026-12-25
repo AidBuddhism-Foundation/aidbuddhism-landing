@@ -574,6 +574,7 @@ window.NISSAYA_UI = {
 ": beside each result. 1/59 means: 1 place in the books chosen in “Target”, 59 places in all texts. With “All” only the total is shown.": ": accanto a ogni risultato. 1/59 significa: 1 occorrenza nei libri scelti in «Obiettivo», 59 in tutti i testi. Con «Tutti» si vede solo il totale.",
 "Roots": "Radici",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": le forme di una stessa radice stanno insieme sotto la radice, ad es. √dhar. Le radici provengono dal Digital Pāḷi Dictionary di Bodhirasa Bhikkhu (licenza CC BY-NC-SA 4.0).",
+"Pāḷi · Burmese word by word": "Pāḷi · birmano parola per parola",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= spiegato in questa pagina dell’Abhinavaṭīkā · clicchi una parola segnata per trovarla",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= spiegato in questa pagina della Purāṇaṭīkā · clicchi una parola segnata per trovarla",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "è un angolino verde acqua sulla parola. Clicchi sulla parola, poi scelga «Mostra nel Abhinavaṭīkā Nissaya accanto al testo» o «Passa al Abhinavaṭīkā Nissaya».",

@@ -554,7 +554,7 @@
         raStop(); const it = raItems()[0], t = it ? raSplit(it.t)[0] : '';
         if (!t || !TTS()) { toast('Nothing to read on this page.'); return; }
         try { window.speechSynthesis.cancel(); } catch (e) {}
-        const parts = raParts(t); parts.forEach(pt => { const u = new window.SpeechSynthesisUtterance(pt.text), v = partVoice(pt.lang); u.lang = v ? v.lang : bcp(S.lang); if (v) u.voice = v; u.rate = partRate(pt); window.speechSynthesis.speak(u); });
+        const parts = raParts(t); parts.forEach(pt => { const u = new window.SpeechSynthesisUtterance(pt.text), v = partVoice(pt.lang); u.lang = v ? v.lang : bcp(S.lang); if (v) u.voice = v; u.rate = partRate(pt, v); window.speechSynthesis.speak(u); });
       };
       q('select[data-st="font"]').onchange = e => { S.myFont = e.target.value; save(); applyLook(); };
       box.querySelectorAll('[data-lh]').forEach(b => b.onclick = () => { S.lh = b.dataset.lh; save(); applyLook(); renderSetLC(); });
@@ -1189,7 +1189,18 @@
     function paliBy() { const P = window.PaliSpeech, c = (P && P.PALI_CHOICE) || {}; return c[bcp(S.lang)] ? ((S.paliBy || {})[S.lang] || c[bcp(S.lang)]) : null; }
     const paliHindi = () => { const b = paliBy(); return b === 'hifihe' ? true : b === 'own' ? false : undefined; };
     // the speed of one part: the Pāḷi words read by Hifihe (lang 'hi' in a text of another language) times S.paliRate
-    const partRate = pt => (S.rate || 1) * (pt && pt.lang === 'hi' && S.lang !== 'hi' ? (S.paliRate || 1) : 1);
+    /* Msg 35 (Jansen, 25 Dec 2026: "regardless of which I clicked - 0.8, 0.9 - 1.2, the speed was always the same"): a
+       Windows voice of the device (Microsoft An, David, Zira ...: local, not "Online") gets the speed from the browser as a
+       whole Windows step, 10·log10(rate): Chrome cuts it toward zero, so 0.8 to 1.2 were all step 0 (measured with Microsoft
+       An, the only Vietnamese voice of Chrome on Windows: 5349 ms at every speed); Edge rounds it (0.9 and 1.1 = 1.0). One
+       step is about 11.6 % (build/review/msg35/vi-speech.md). Such a voice gets the nearest whole step, placed so that both
+       browsers take it: 0.8 -> 0.596 (measured 1.25 times as long), 0.9 -> 0.75, 1.1 -> 1.334, 1.2 -> 1.679 (0.81 times). */
+    const winRate = (r, v) => {
+      if (!v || v.localService === false || !/^Microsoft /.test(v.name || '') || /Online|Natural/i.test(v.name || '')) return r;
+      const k = Math.max(-10, Math.min(10, Math.round(Math.log(r) / Math.log(1.116))));
+      return k ? Math.pow(10, (k + (k > 0 ? 0.25 : -0.25)) / 10) : 1;
+    };
+    const partRate = (pt, v) => winRate((S.rate || 1) * (pt && pt.lang === 'hi' && S.lang !== 'hi' ? (S.paliRate || 1) : 1), v);
     function raPlan(t) {                                             // [{text, lang}]; without palispeech.js: the piece as it is
       const P = window.PaliSpeech;
       if (P && typeof P.plan === 'function') {
@@ -1267,7 +1278,7 @@
       const next = () => { if (RA.on && !RA.paused && gen === RA.gen) { RA.i++; raSpeak(); } };
       parts.forEach((pt, j) => {
         const u = new window.SpeechSynthesisUtterance(pt.text), v = partVoice(pt.lang), last = j === parts.length - 1;
-        u.lang = v ? v.lang : bcp(S.lang); if (v) u.voice = v; u.rate = partRate(pt);
+        u.lang = v ? v.lang : bcp(S.lang); if (v) u.voice = v; u.rate = partRate(pt, v);
         u.onend = () => { if (last) next(); };
         u.onerror = e => { if (last && !/interrupted|cancel/.test((e && e.error) || '')) next(); };
         RA.utt = u; window.speechSynthesis.speak(u);
@@ -1311,7 +1322,7 @@
       };
       const say = (k, end) => {
         const p = flat[k], v = vs[k], u = new window.SpeechSynthesisUtterance(p.text);
-        u.lang = v ? v.lang : bcp(S.lang); if (v) u.voice = v; u.rate = partRate(p);
+        u.lang = v ? v.lang : bcp(S.lang); if (v) u.voice = v; u.rate = partRate(p, v);
         let done = false, timer = 0;
         const fin = () => {                                          // this part has ended or was cut
           if (done || !live()) return; done = true; clearTimeout(timer);

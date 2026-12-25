@@ -574,6 +574,7 @@ window.NISSAYA_UI = {
 ": beside each result. 1/59 means: 1 place in the books chosen in “Target”, 59 places in all texts. With “All” only the total is shown.": ": อยู่ข้างผลลัพธ์แต่ละรายการ 1/59 หมายถึง พบ 1 แห่งในหนังสือที่เลือกใน “เป้าหมาย” และ 59 แห่งในทุกคัมภีร์ เมื่อเป็น “ทั้งหมด” จะแสดงเฉพาะจำนวนรวม",
 "Roots": "ธาตุ",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": รูปคำของธาตุเดียวกันจะอยู่รวมกันใต้ธาตุนั้น เช่น √dhar ธาตุเหล่านี้มาจาก Digital Pāḷi Dictionary ของ Bodhirasa Bhikkhu (สัญญาอนุญาต CC BY-NC-SA 4.0)",
+"Pāḷi · Burmese word by word": "บาลี · พม่าทีละคำ",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= อธิบายไว้ในหน้า Abhinavaṭīkā นี้ · คลิกคำที่มีเครื่องหมายเพื่อค้นหา",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= อธิบายไว้ในหน้า Purāṇaṭīkā นี้ · คลิกคำที่มีเครื่องหมายเพื่อค้นหา",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "คือมุมสีเขียวอมฟ้าบนคำ คลิกคำนั้น แล้วเลือก “แสดงใน Abhinavaṭīkā Nissaya ข้างข้อความ” หรือ “สลับไปที่ Abhinavaṭīkā Nissaya”",

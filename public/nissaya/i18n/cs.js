@@ -574,6 +574,7 @@ window.NISSAYA_UI = {
 ": beside each result. 1/59 means: 1 place in the books chosen in “Target”, 59 places in all texts. With “All” only the total is shown.": ": u každého výsledku. 1/59 znamená: 1 výskyt v knihách vybraných v „Cíl“, 59 výskytů ve všech textech. Při „Vše“ se ukazuje jen celkový počet.",
 "Roots": "Kořeny",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": tvary jednoho kořene stojí pohromadě pod kořenem, např. √dhar. Kořeny pocházejí z Digital Pāḷi Dictionary, jejímž autorem je Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).",
+"Pāḷi · Burmese word by word": "Pāḷi · barmsky slovo po slově",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= vysvětleno na této stránce Abhinavaṭīkā · klikněte na označené slovo a najdete ho",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= vysvětleno na této stránce Purāṇaṭīkā · klikněte na označené slovo a najdete ho",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "je tyrkysový roh u slova. Klikněte na slovo a zvolte „Zobrazit v Abhinavaṭīkā Nissaya vedle textu“ nebo „Přepnout na Abhinavaṭīkā Nissaya“.",

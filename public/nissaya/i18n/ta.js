@@ -574,6 +574,7 @@ window.NISSAYA_UI = {
 ": beside each result. 1/59 means: 1 place in the books chosen in “Target”, 59 places in all texts. With “All” only the total is shown.": ": ஒவ்வொரு முடிவுக்கும் அருகில். 1/59 என்பதன் பொருள்: “இலக்கு” இல் தேர்ந்தெடுத்த நூல்களில் 1 இடம், எல்லா நூல்களிலும் 59 இடங்கள். “அனைத்தும்” என்றால் மொத்த எண்ணிக்கை மட்டும் காட்டப்படும்.",
 "Roots": "வேர்ச்சொற்கள்",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": ஒரே வேர்ச்சொல்லின் வடிவங்கள் அந்த வேர்ச்சொல்லின் கீழ் ஒன்றாக நிற்கும், எ.கா. √dhar. வேர்ச்சொற்கள் Bodhirasa Bhikkhu அவர்களின் Digital Pāḷi Dictionary இலிருந்து எடுக்கப்பட்டவை (உரிமம் CC BY-NC-SA 4.0).",
+"Pāḷi · Burmese word by word": "பாளி · பர்மியம் சொல்லுக்குச் சொல்",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= இந்த Abhinavaṭīkā பக்கத்தில் விளக்கப்பட்டது · கண்டுபிடிக்க குறியிட்ட சொல்லைக் கிளிக் செய்யவும்",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= இந்த Purāṇaṭīkā பக்கத்தில் விளக்கப்பட்டது · கண்டுபிடிக்க குறியிட்ட சொல்லைக் கிளிக் செய்யவும்",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "என்பது சொல்லின் மேல் உள்ள நீலப்பச்சை மூலை. சொல்லைக் கிளிக் செய்து, “உரையின் அருகில் Abhinavaṭīkā Nissaya-வில் காட்டு” அல்லது “Abhinavaṭīkā Nissaya-க்கு மாறு” என்பதைத் தேர்ந்தெடுக்கவும்.",

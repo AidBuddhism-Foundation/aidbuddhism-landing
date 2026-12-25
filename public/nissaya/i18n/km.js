@@ -574,6 +574,7 @@ window.NISSAYA_UI = {
 ": beside each result. 1/59 means: 1 place in the books chosen in “Target”, 59 places in all texts. With “All” only the total is shown.": "៖ នៅក្បែរលទ្ធផលនីមួយៗ។ 1/59 មានន័យថា៖ 1 កន្លែងក្នុងសៀវភៅដែលបានជ្រើសក្នុង «គោលដៅ» និង 59 កន្លែងក្នុងអត្ថបទទាំងអស់។ ពេល «ទាំងអស់» បង្ហាញតែចំនួនសរុប។",
 "Roots": "ធាតុ",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": "៖ ទម្រង់នៃធាតុតែមួយ ស្ថិតនៅជាមួយគ្នាក្រោមធាតុនោះ ឧ. √dhar។ ធាតុទាំងនេះមកពី Digital Pāḷi Dictionary របស់ Bodhirasa Bhikkhu (អាជ្ញាប័ណ្ណ CC BY-NC-SA 4.0)។",
+"Pāḷi · Burmese word by word": "បាលី · ភូមាពាក្យម្តងៗ",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= ពន្យល់នៅលើទំព័រ Abhinavaṭīkā នេះ · ចុចពាក្យដែលមានសញ្ញាដើម្បីរកវា",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= ពន្យល់នៅលើទំព័រ Purāṇaṭīkā នេះ · ចុចពាក្យដែលមានសញ្ញាដើម្បីរកវា",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "គឺជាជ្រុងពណ៌ខៀវបៃតងនៅលើពាក្យ។ ចុចពាក្យនោះ រួចជ្រើស “បង្ហាញក្នុង Abhinavaṭīkā Nissaya ក្បែរអត្ថបទ” ឬ “ប្តូរទៅ Abhinavaṭīkā Nissaya”។",

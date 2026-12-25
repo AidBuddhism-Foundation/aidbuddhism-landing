@@ -601,8 +601,11 @@
      - every other language (English, German, Italian, Hindi, Hungarian and any language added later): Hifihe, the Hindi
        voice with the final a held and the Msg 31 fixes, when the device has a Hindi voice; otherwise the own respelling.
      Msg 32 (Jansen, 24 Dec 2026: "The Hifihe is perfect and must be used"): Hifihe for every language except Japanese and
-     Vietnamese, so also for Czech, French and Russian; their respellings stay as the fallback without a Hindi voice. */
-  const OWN_VOICE = new Set(['vi', 'ja']);
+     Vietnamese, so also for Czech, French and Russian; their respellings stay as the fallback without a Hindi voice.
+     Msg 35 (Jansen, 25 Dec 2026: "the Vietnamese speech is unable to read a word that starts by yassa... we need to set
+     Hifihe as the default Pāḷi speaker"): Vietnamese too gets Hifihe by default; Set still offers its own voice. Only
+     Japanese keeps its own voice. */
+  const OWN_VOICE = new Set(['ja']);
   const OWN_SCRIPT = new Set(['mr', 'ne', 'bn', 'si', 'th', 'km', 'ta', 'my']);
 
   function convert(word, code, opt) {                        // one Pāḷi word in a script / respelling
@@ -991,11 +994,13 @@
     /* Msg 31: never for Vietnamese (Jansen, 24 Dec 2026: the Nam Tông and phổ thông readings are excellent, the Hindi voice
        must not be used); the own-script languages keep their own voice; Hindi text is read by the Hindi voice anyway.
        Msg 33 (Jansen: "in the Set menu we allow people to set the Hifihe reading if they want"): Vietnamese gets Hifihe only
-       when the reader chooses it in Set (opts.hindi === true). */
+       when the reader chooses it in Set (opts.hindi === true).
+       Msg 35 (Jansen, 25 Dec 2026): Vietnamese gets Hifihe by default like the other languages; its own voice only when
+       the reader chooses it in Set (opts.hindi === false). */
     if (l === 'hi' || OWN_SCRIPT.has(l)) return false;
     const set = opts && opts.hindi != null ? opts.hindi : API.useHindi;
-    if (set === false || (l === 'vi' && set !== true)) return false;
-    if (set === 'auto' && OWN_VOICE.has(l)) return false;           // Msg 32: only ja (and vi above) keep their own voice
+    if (set === false) return false;
+    if (set === 'auto' && OWN_VOICE.has(l)) return false;           // Msg 32/35: only ja keeps its own voice
     return voicesFor('hi', opts).length > 0;
   }
   const hindiStyleOf = opts => {                                  // 'hifihe' (default) | 'finalA' (24 Dec) | 'plain'
@@ -1026,8 +1031,8 @@
     if (!src) return [];
     const route = opts.route || 'auto';
     if (route === 'off') return speakableParts([{ text: src, lang }]);
-    // Msg 31: route 'hindi' forces Hifihe for every language except Vietnamese and the own-script languages
-    const toHindi = route === 'hindi' ? l !== 'vi' && !OWN_SCRIPT.has(l) : route === 'respell' ? false : hindiOn(lang, opts);
+    // Msg 31: route 'hindi' forces Hifihe for every language except the own-script languages (Msg 35: Vietnamese too)
+    const toHindi = route === 'hindi' ? !OWN_SCRIPT.has(l) : route === 'respell' ? false : hindiOn(lang, opts);
     const hStyle = hindiStyleOf(opts);
     const vocab = vocabOf(opts.vocab);
     if (!opts.pali) {
@@ -1178,15 +1183,15 @@
   /* Msg 33 (Jansen's review, 24 Dec 2026): Set -> Read aloud -> "Pāḷi read by: Hifihe (adjusted Hindi) / <language> voice".
      Offered only for the languages whose own voice reads Pāḷi acceptably (not English, German, Italian; not Hindi), and only
      when the device has a voice for the language and a Hindi voice. The value is the default; the reader's choice is passed
-     to plan() as opts.hindi (true = Hifihe, false = the language's own voice and respelling). */
-  const PALI_CHOICE = { fr: 'hifihe', cs: 'hifihe', ru: 'hifihe', vi: 'own', ja: 'own' };
+     to plan() as opts.hindi (true = Hifihe, false = the language's own voice and respelling). Msg 35: vi 'hifihe'. */
+  const PALI_CHOICE = { fr: 'hifihe', cs: 'hifihe', ru: 'hifihe', vi: 'hifihe', ja: 'own' };
 
   const API = {
     plan, voicesFor, convert, respell, syllabify, tokens, hifihe: w => hifihe(low(w)),
     isPali: (tok, lang, vocab) => judge(tok, bcp(lang || 'en'), vocabOf(vocab)) === 2,
     hindiAvailable: opts => voicesFor('hi', opts).length > 0,
-    // 'auto' = Hifihe for every language except ja and vi (Msg 32) when the device has a Hindi voice; true = also for ja;
-    // false = never. Never for Vietnamese.
+    // 'auto' = Hifihe for every language except ja (Msg 32; Msg 35: vi too) when the device has a Hindi voice; true = also
+    // for ja; false = never.
     useHindi: 'auto',
     usesHifihe: (lang, opts) => { const l = bcp(lang || 'en'); return l === 'hi' || hindiOn(l, Object.assign({}, opts)); },
     PALI_CHOICE,
@@ -1196,7 +1201,7 @@
     viTerms: 'namtong',        // Vietnamese reading: 'namtong' (Tỳ khưu, Níp bàn), 'phothong' (Tỳ kheo, Niết bàn), 'off' (respell all)
     VI_TERMS, viPrep: (t, vocab, mode) => viPrep(norm(t), vocabOf(vocab), mode),
     LANGS: ['en', 'fr', 'de', 'it', 'cs', 'hu', 'ru', 'hi', 'mr', 'bn', 'ta', 'si', 'th', 'km', 'ja', 'vi', 'my'],
-    version: '2026-12-24 msg33'
+    version: '2026-12-25 msg35'
   };
   root.PaliSpeech = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;

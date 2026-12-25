@@ -574,6 +574,7 @@ window.NISSAYA_UI = {
 ": beside each result. 1/59 means: 1 place in the books chosen in “Target”, 59 places in all texts. With “All” only the total is shown.": ": ရလဒ်တစ်ခုစီ၏ ဘေးတွင်။ 1/59 ဆိုသည်မှာ- “ပစ်မှတ်” တွင် ရွေးထားသော စာအုပ်များ၌ နေရာ 1 ခု၊ စာအားလုံးတွင် နေရာ 59 ခု။ “အားလုံး” ဖြစ်လျှင် စုစုပေါင်းကိုသာ ပြသည်။",
 "Roots": "ဓာတ်များ",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": ဓာတ်တစ်ခုတည်း၏ ပုံစံများသည် ထိုဓာတ်အောက်တွင် အတူတကွ ရှိသည်၊ ဥပမာ √dhar။ ဓာတ်များသည် Bodhirasa Bhikkhu ၏ Digital Pāḷi Dictionary မှ ဖြစ်သည် (လိုင်စင် CC BY-NC-SA 4.0)။",
+"Pāḷi · Burmese word by word": "ပါဠိ · မြန်မာ စကားလုံးအလိုက်",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= ဤအဘိနဝဋီကာစာမျက်နှာတွင် ရှင်းပြထားသည် · ရှာရန် အမှတ်ပါ စကားလုံးကို နှိပ်ပါ",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= ဤပုရာဏဋီကာစာမျက်နှာတွင် ရှင်းပြထားသည် · ရှာရန် အမှတ်ပါ စကားလုံးကို နှိပ်ပါ",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "သည် စကားလုံးပေါ်ရှိ စိမ်းပြာရောင် ထောင့်ကလေး ဖြစ်သည်။ စကားလုံးကို နှိပ်ပြီး “အဘိနဝဋီကာနိဿယတွင် စာသားဘေး၌ ပြရန်” သို့မဟုတ် “အဘိနဝဋီကာနိဿယသို့ ပြောင်းရန်” ကို ရွေးပါ။",

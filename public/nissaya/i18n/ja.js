@@ -574,6 +574,7 @@ window.NISSAYA_UI = {
 ": beside each result. 1/59 means: 1 place in the books chosen in “Target”, 59 places in all texts. With “All” only the total is shown.": "：各結果の横に表示されます。1/59 は、「対象」で選んだ本に 1 か所、すべてのテキストに 59 か所という意味です。「すべて」のときは合計だけを表示します。",
 "Roots": "語根",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": "：同じ語根の形は、その語根（例：√dhar）の下にまとめて表示されます。語根は Bodhirasa Bhikkhu による Digital Pāḷi Dictionary（ライセンス CC BY-NC-SA 4.0）によります。",
+"Pāḷi · Burmese word by word": "パーリ語 · ビルマ語逐語訳",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= この Abhinavaṭīkā のページで説明 · 印の付いた語をクリックすると見つかります",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= この Purāṇaṭīkā のページで説明 · 印の付いた語をクリックすると見つかります",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "は語の角に付く青緑の印です。語をクリックして、「Abhinavaṭīkā Nissaya で本文の横に表示」または「Abhinavaṭīkā Nissaya に切り替え」を選んでください。",
