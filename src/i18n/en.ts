@@ -104,6 +104,9 @@ export const en = {
   about_lang: "The course is offered in 17 languages. Most translations were made by volunteers. Where no volunteer translation exists yet, the lecture was translated by AI, and this is marked in purple in the lecture table. The videos are in English.",
   about_made_h: "Who made it",
   about_made: "The course is taught by Hsaya Jansen, who lived as the monk Ashin Sarana in the Burmese tradition for 15 years. It was filmed, drawn and animated in Myanmar, paid for by donors in Myanmar and many other countries. AidBuddhism Foundation, a 501(c)(3) charity in the USA, runs the project. All names are on the page Credits and Donors.",
+  about_places_h: "Where it was filmed",
+  about_places:
+    "The lectures were filmed in Myanmar from December 2017 to May 2020 at three places: Sakhangyi Tawya monastery in Hlegu Township (Yangon Region) and the forest near it; Shwe Nyaung Pin monastery at mile 26 of the Yangon–Bago road; and the monastery of Hsaya Jansen’s preceptor, Venerable Paññāvaṃsa, at mile 106 in Bago Region. Which lectures were filmed where is listed in the History on the page Updates.",
   about_free_h: "Free for everyone",
   about_free: "The whole course is free and without advertising. Gifts are welcome but never required; every gift is used only for the course, and every expense is shown on the page Donations.",
   // VMC course page
@@ -235,6 +238,9 @@ export const en = {
   hist1_when: "2018 to 2020",
   hist1:
     "Lectures 1 to 10 were written and translated. Filming, studio sound recording, drawings, paintings and animations were paid for by donors in Myanmar and many other countries: 326 donations, about 129 million kyat (roughly USD 90,000 at the exchange rates of that time). Lectures 1 to 4 were finished and published on YouTube.",
+  hist0_when: "December 2017 to May 2020",
+  hist0:
+    "Filming in Myanmar, at three places. Sakhangyi Tawya monastery, Hlegu Township, Yangon Region: December 2017 and February 2018 (lectures 1, 2, 3, 6, 7 and 8), and January 2019 in the forest near the monastery (lectures 2, 3, 5, 6 and 7). Shwe Nyaung Pin monastery, mile 26 of the Yangon–Bago road: March and April 2019 (lectures 1, 3, 4, 8 and 9). The monastery of Venerable Paññāvaṃsa, Hsaya Jansen’s preceptor, at mile 106 in Bago Region: February to May 2020, in the first months of Covid (lectures 4, 8B, 9B, 10A and 10B). In the great heat of the hot season, these last recordings have the weakest sound. Several lectures were filmed more than once.",
 
   // donations page
   donations: "Donations",
