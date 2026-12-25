@@ -575,6 +575,7 @@ window.NISSAYA_UI = {
 "Roots": "Ngữ căn",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": các dạng của cùng một ngữ căn đứng chung dưới ngữ căn đó, ví dụ √dhar. Các ngữ căn lấy từ Digital Pāḷi Dictionary của Bodhirasa Bhikkhu (giấy phép CC BY-NC-SA 4.0).",
 "Pāḷi · Burmese word by word": "Pāḷi · tiếng Miến Điện từng từ",
+"The {1} translation of the Ṭīkā below, sentences and word meanings, was made by the digital assistant.": "Bản dịch {1} của Ṭīkā dưới đây, gồm các câu và nghĩa từng từ, do trợ lý số thực hiện.",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= được giải thích trên trang Abhinavaṭīkā này · bấm vào từ có đánh dấu để tìm nó",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= được giải thích trên trang Purāṇaṭīkā này · bấm vào từ có đánh dấu để tìm nó",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "là một góc màu xanh mòng két trên từ. Bấm vào từ, rồi chọn “Hiện trong Abhinavaṭīkā Nissaya bên cạnh văn bản” hoặc “Chuyển sang Abhinavaṭīkā Nissaya”.",
@@ -674,6 +675,8 @@ window.NISSAYA_UI = {
 "Abhinavaṭīkā mark": "Dấu Abhinavaṭīkā",
 "Purāṇaṭīkā mark": "Dấu Purāṇaṭīkā",
 "The Abhinavaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Abhinavaṭīkā không có nghĩa từng từ: không có nissaya nào của nó. Bấm vào một từ Pāḷi để xem nghĩa trong từ điển; bản dịch theo sau mỗi câu.",
-"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Purāṇaṭīkā không có nghĩa từng từ: không có nissaya nào của nó. Bấm vào một từ Pāḷi để xem nghĩa trong từ điển; bản dịch theo sau mỗi câu."
+"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Purāṇaṭīkā không có nghĩa từng từ: không có nissaya nào của nó. Bấm vào một từ Pāḷi để xem nghĩa trong từ điển; bản dịch theo sau mỗi câu.",
+"The {1} translation of the Abhinavaṭīkā below, sentences and word meanings, was made by the digital assistant.": "Bản dịch {1} của Abhinavaṭīkā dưới đây, gồm các câu và nghĩa từng từ, do trợ lý số thực hiện.",
+"The {1} translation of the Purāṇaṭīkā below, sentences and word meanings, was made by the digital assistant.": "Bản dịch {1} của Purāṇaṭīkā dưới đây, gồm các câu và nghĩa từng từ, do trợ lý số thực hiện."
 }
 };

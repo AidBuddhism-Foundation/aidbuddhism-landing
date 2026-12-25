@@ -575,6 +575,7 @@ window.NISSAYA_UI = {
 "Roots": "ဓာတ်များ",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": ဓာတ်တစ်ခုတည်း၏ ပုံစံများသည် ထိုဓာတ်အောက်တွင် အတူတကွ ရှိသည်၊ ဥပမာ √dhar။ ဓာတ်များသည် Bodhirasa Bhikkhu ၏ Digital Pāḷi Dictionary မှ ဖြစ်သည် (လိုင်စင် CC BY-NC-SA 4.0)။",
 "Pāḷi · Burmese word by word": "ပါဠိ · မြန်မာ စကားလုံးအလိုက်",
+"The {1} translation of the Ṭīkā below, sentences and word meanings, was made by the digital assistant.": "အောက်ပါ ဋီကာ၏ {1} ဘာသာပြန် (ဝါကျများနှင့် ပုဒ်အနက်များ) ကို ဒစ်ဂျစ်တယ် လက်ထောက်က ပြုလုပ်ထားသည်။",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= ဤအဘိနဝဋီကာစာမျက်နှာတွင် ရှင်းပြထားသည် · ရှာရန် အမှတ်ပါ စကားလုံးကို နှိပ်ပါ",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= ဤပုရာဏဋီကာစာမျက်နှာတွင် ရှင်းပြထားသည် · ရှာရန် အမှတ်ပါ စကားလုံးကို နှိပ်ပါ",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "သည် စကားလုံးပေါ်ရှိ စိမ်းပြာရောင် ထောင့်ကလေး ဖြစ်သည်။ စကားလုံးကို နှိပ်ပြီး “အဘိနဝဋီကာနိဿယတွင် စာသားဘေး၌ ပြရန်” သို့မဟုတ် “အဘိနဝဋီကာနိဿယသို့ ပြောင်းရန်” ကို ရွေးပါ။",
@@ -674,6 +675,8 @@ window.NISSAYA_UI = {
 "Abhinavaṭīkā mark": "အဘိနဝဋီကာ အမှတ်အသား",
 "Purāṇaṭīkā mark": "ပုရာဏဋီကာ အမှတ်အသား",
 "The Abhinavaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "အဘိနဝဋီကာအတွက် ပုဒ်အလိုက် အနက် မရှိပါ၊ ၎င်း၏ နိဿယ မရရှိနိုင်ပါ။ အဘိဓာန်ရှိ အနက်များကို ကြည့်ရန် ပါဠိစကားလုံးကို နှိပ်ပါ၊ ဘာသာပြန်သည် ဝါကျတိုင်း၏ နောက်တွင် လိုက်ပါသည်။",
-"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "ပုရာဏဋီကာအတွက် ပုဒ်အလိုက် အနက် မရှိပါ၊ ၎င်း၏ နိဿယ မရရှိနိုင်ပါ။ အဘိဓာန်ရှိ အနက်များကို ကြည့်ရန် ပါဠိစကားလုံးကို နှိပ်ပါ၊ ဘာသာပြန်သည် ဝါကျတိုင်း၏ နောက်တွင် လိုက်ပါသည်။"
+"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "ပုရာဏဋီကာအတွက် ပုဒ်အလိုက် အနက် မရှိပါ၊ ၎င်း၏ နိဿယ မရရှိနိုင်ပါ။ အဘိဓာန်ရှိ အနက်များကို ကြည့်ရန် ပါဠိစကားလုံးကို နှိပ်ပါ၊ ဘာသာပြန်သည် ဝါကျတိုင်း၏ နောက်တွင် လိုက်ပါသည်။",
+"The {1} translation of the Abhinavaṭīkā below, sentences and word meanings, was made by the digital assistant.": "အောက်ပါ အဘိနဝဋီကာ၏ {1} ဘာသာပြန် (ဝါကျများနှင့် ပုဒ်အနက်များ) ကို ဒစ်ဂျစ်တယ် လက်ထောက်က ပြုလုပ်ထားသည်။",
+"The {1} translation of the Purāṇaṭīkā below, sentences and word meanings, was made by the digital assistant.": "အောက်ပါ ပုရာဏဋီကာ၏ {1} ဘာသာပြန် (ဝါကျများနှင့် ပုဒ်အနက်များ) ကို ဒစ်ဂျစ်တယ် လက်ထောက်က ပြုလုပ်ထားသည်။"
 }
 };

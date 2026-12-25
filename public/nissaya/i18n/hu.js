@@ -575,6 +575,7 @@ window.NISSAYA_UI = {
 "Roots": "Gyökök",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": egy gyök alakjai együtt állnak a gyök alatt, pl. √dhar. A gyökök a Digital Pāḷi Dictionary szótárból származnak (Bodhirasa Bhikkhu; licenc: CC BY-NC-SA 4.0).",
 "Pāḷi · Burmese word by word": "Pāḷi · burmai szóról szóra",
+"The {1} translation of the Ṭīkā below, sentences and word meanings, was made by the digital assistant.": "Az alábbi Ṭīkā fordítását ({1}), a mondatokat és a szójelentéseket, a digitális asszisztens készítette.",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= ezen az Abhinavaṭīkā-oldalon magyarázva · kattintson egy jelölt szóra, hogy megtalálja",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= ezen a Purāṇaṭīkā-oldalon magyarázva · kattintson egy jelölt szóra, hogy megtalálja",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "egy türkiz sarok a szón. Kattintson a szóra, majd válassza a „Megjelenítés a szöveg mellett: Abhinavaṭīkā Nissaya” vagy a „Váltás erre: Abhinavaṭīkā Nissaya” lehetőséget.",
@@ -674,6 +675,8 @@ window.NISSAYA_UI = {
 "Abhinavaṭīkā mark": "Az Abhinavaṭīkā jelölése",
 "Purāṇaṭīkā mark": "A Purāṇaṭīkā jelölése",
 "The Abhinavaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Az Abhinavaṭīkānak nincsenek szóról szóra jelentései: nincs hozzá elérhető nissaya. Kattintson egy páli szóra a szótárbeli jelentéseiért; a fordítás minden mondat után következik.",
-"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "A Purāṇaṭīkānak nincsenek szóról szóra jelentései: nincs hozzá elérhető nissaya. Kattintson egy páli szóra a szótárbeli jelentéseiért; a fordítás minden mondat után következik."
+"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "A Purāṇaṭīkānak nincsenek szóról szóra jelentései: nincs hozzá elérhető nissaya. Kattintson egy páli szóra a szótárbeli jelentéseiért; a fordítás minden mondat után következik.",
+"The {1} translation of the Abhinavaṭīkā below, sentences and word meanings, was made by the digital assistant.": "Az alábbi Abhinavaṭīkā fordítását ({1}), a mondatokat és a szójelentéseket, a digitális asszisztens készítette.",
+"The {1} translation of the Purāṇaṭīkā below, sentences and word meanings, was made by the digital assistant.": "Az alábbi Purāṇaṭīkā fordítását ({1}), a mondatokat és a szójelentéseket, a digitális asszisztens készítette."
 }
 };

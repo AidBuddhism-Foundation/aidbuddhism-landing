@@ -575,6 +575,7 @@ window.NISSAYA_UI = {
 "Roots": "ธาตุ",
 ": the forms of one root stand together under the root, e.g. √dhar. The roots come from the Digital Pāḷi Dictionary by Bodhirasa Bhikkhu (licence CC BY-NC-SA 4.0).": ": รูปคำของธาตุเดียวกันจะอยู่รวมกันใต้ธาตุนั้น เช่น √dhar ธาตุเหล่านี้มาจาก Digital Pāḷi Dictionary ของ Bodhirasa Bhikkhu (สัญญาอนุญาต CC BY-NC-SA 4.0)",
 "Pāḷi · Burmese word by word": "บาลี · พม่าทีละคำ",
+"The {1} translation of the Ṭīkā below, sentences and word meanings, was made by the digital assistant.": "คำแปล{1}ของ Ṭīkā ด้านล่าง ทั้งประโยคและความหมายของคำ จัดทำโดยผู้ช่วยดิจิทัล",
 "= explained on this Abhinavaṭīkā page · click a marked word to find it": "= อธิบายไว้ในหน้า Abhinavaṭīkā นี้ · คลิกคำที่มีเครื่องหมายเพื่อค้นหา",
 "= explained on this Purāṇaṭīkā page · click a marked word to find it": "= อธิบายไว้ในหน้า Purāṇaṭīkā นี้ · คลิกคำที่มีเครื่องหมายเพื่อค้นหา",
 "is a teal corner on the word. Click the word, then choose “Show in the Abhinavaṭīkā Nissaya beside the text” or “Switch to the Abhinavaṭīkā Nissaya”.": "คือมุมสีเขียวอมฟ้าบนคำ คลิกคำนั้น แล้วเลือก “แสดงใน Abhinavaṭīkā Nissaya ข้างข้อความ” หรือ “สลับไปที่ Abhinavaṭīkā Nissaya”",
@@ -674,6 +675,8 @@ window.NISSAYA_UI = {
 "Abhinavaṭīkā mark": "เครื่องหมาย Abhinavaṭīkā",
 "Purāṇaṭīkā mark": "เครื่องหมาย Purāṇaṭīkā",
 "The Abhinavaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Abhinavaṭīkā ไม่มีความหมายแบบคำต่อคำ: ไม่มีนิสสยะของคัมภีร์นี้ คลิกคำบาลีเพื่อดูความหมายในพจนานุกรม คำแปลตามหลังแต่ละประโยค",
-"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Purāṇaṭīkā ไม่มีความหมายแบบคำต่อคำ: ไม่มีนิสสยะของคัมภีร์นี้ คลิกคำบาลีเพื่อดูความหมายในพจนานุกรม คำแปลตามหลังแต่ละประโยค"
+"The Purāṇaṭīkā has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.": "Purāṇaṭīkā ไม่มีความหมายแบบคำต่อคำ: ไม่มีนิสสยะของคัมภีร์นี้ คลิกคำบาลีเพื่อดูความหมายในพจนานุกรม คำแปลตามหลังแต่ละประโยค",
+"The {1} translation of the Abhinavaṭīkā below, sentences and word meanings, was made by the digital assistant.": "คำแปล{1}ของ Abhinavaṭīkā ด้านล่าง ทั้งประโยคและความหมายของคำ จัดทำโดยผู้ช่วยดิจิทัล",
+"The {1} translation of the Purāṇaṭīkā below, sentences and word meanings, was made by the digital assistant.": "คำแปล{1}ของ Purāṇaṭīkā ด้านล่าง ทั้งประโยคและความหมายของคำ จัดทำโดยผู้ช่วยดิจิทัล"
 }
 };
