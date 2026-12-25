@@ -12,9 +12,13 @@
     '.sh-sn,.sh-h,[data-r="dict-results"],.de-g,.de-n,.de-h,.dmain-pali,script,style,textarea,[data-r="fb-ctx-text"],.ph .pn,[data-r="tips"] .my';
   const ATTRS = ['title', 'placeholder', 'aria-label'];
   let exact = null, pats = [];
+  /* Msg 37 (agent voices, slow old computers): tr() is asked for the same strings again and again (every redraw); the
+     answers are kept, and prepare() (thousands of patterns) runs once instead of on every call of NissayaUI.tr. Measured
+     with the CPU 4 times slower: the first dictionary search spent 1.7 s in prepare(), now about 1 ms. */
+  let memo = new Map();
 
   function prepare() {
-    exact = {}; pats = [];
+    exact = {}; pats = []; memo = new Map();
     Object.keys(D.s).forEach(k => {
       if (/\{\d\}/.test(k)) {
         const names = [];
@@ -25,6 +29,10 @@
     pats.sort((a, b) => b[0].source.length - a[0].source.length);        // the most specific pattern first
   }
   function tr(en) {
+    if (memo.has(en)) return memo.get(en);
+    const r = tr0(en); if (memo.size < 20000) memo.set(en, r); return r;
+  }
+  function tr0(en) {
     const t = en.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
     let out = exact[t];
     if (out == null) {
@@ -74,5 +82,5 @@
       if (m.type === 'characterData' && !skipped(m.target.parentElement)) doText(m.target);
     })).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   }
-  window.NissayaUI = { start, skip: SKIP, attrs: ATTRS, tr: s => (D ? (prepare(), tr(s)) : null) };
+  window.NissayaUI = { start, skip: SKIP, attrs: ATTRS, tr: s => (D ? (exact || prepare(), tr(s)) : null) };
 })();
