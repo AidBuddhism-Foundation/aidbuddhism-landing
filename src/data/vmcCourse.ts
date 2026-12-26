@@ -924,7 +924,7 @@ export const videos: Record<number, Video[]> = {
 export type VoicePart = { label: string; src: string };
 
 /* Recorded computer-voice readings of the lecture texts (Microsoft Azure neural voices), by language and lecture.
-   Burmese: Thiha and Nilar take turns by paragraph, Thiha first. Czech: Antonín and Vlasta take turns every few sentences. Lectures without a recording use the device's own voice. */
+   Burmese: Thiha and Nilar take turns by paragraph, Thiha first. Czech: Antonín and Vlasta take turns every few sentences. Vietnamese (25 Dec 2026): Nam Minh and Hoài My take turns every few sentences. Lectures without a recording use the device's own voice. */
 export type Reading = { src: string; voices: string };
 export const readings: Record<string, Record<number, Reading>> = {
  my: {
@@ -933,11 +933,23 @@ export const readings: Record<string, Record<number, Reading>> = {
   3: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/3.m4a", voices: "Thiha and Nilar" },
   4: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/4.m4a", voices: "Thiha and Nilar" },
   5: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/5.m4a", voices: "Thiha and Nilar" },
-  6: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/6.m4a", voices: "Thiha and Nilar" },
+  6: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/6.m4a?v=261225", voices: "Thiha and Nilar" },
   7: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/7.m4a", voices: "Thiha and Nilar" },
-  8: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/8.m4a", voices: "Thiha and Nilar" },
-  9: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/9.m4a", voices: "Thiha and Nilar" },
+  8: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/8.m4a?v=261225", voices: "Thiha and Nilar" },
+  9: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/9.m4a?v=261225", voices: "Thiha and Nilar" },
   10: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/my/10.m4a", voices: "Thiha and Nilar" },
+ },
+ vi: {
+  1: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/vi/1.m4a", voices: "Nam Minh và Hoài My" },
+  2: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/vi/2.m4a", voices: "Nam Minh và Hoài My" },
+  3: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/vi/3.m4a", voices: "Nam Minh và Hoài My" },
+  4: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/vi/4.m4a", voices: "Nam Minh và Hoài My" },
+  5: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/vi/5.m4a", voices: "Nam Minh và Hoài My" },
+  6: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/vi/6.m4a", voices: "Nam Minh và Hoài My" },
+  7: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/vi/7.m4a", voices: "Nam Minh và Hoài My" },
+  8: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/vi/8.m4a", voices: "Nam Minh và Hoài My" },
+  9: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/vi/9.m4a", voices: "Nam Minh và Hoài My" },
+  10: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/vi/10.m4a", voices: "Nam Minh và Hoài My" },
  },
  cs: {
   2: { src: "https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/cs/2.m4a", voices: "Antonín a Vlasta" },
