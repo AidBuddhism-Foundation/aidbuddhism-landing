@@ -702,6 +702,12 @@ body[data-theme="night"] .ai-all { background: #22313D; color: #C9D6E2; }
 .ra-stop[hidden] { display: none; }
 .ra-chk { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; flex: none; }
 .ra-chk input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; cursor: pointer; }
+/* Msg 37: the dropdown Notes | Pāḷi beside the speaker; the notes checkbox stands beside it only with Notes */
+.ra-chk[hidden] { display: none; }
+.ra-what { flex: none; font: inherit; font-size: 13px; height: 26px; padding: 0 4px 0 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; max-width: 9.5em; }
+.ra-what:focus-visible { outline: 3px solid #E7A86E; outline-offset: 2px; }
+.ra-bar.ra-s1 .ra-what { font-size: 12px; height: 24px; padding: 0 2px 0 5px; }
+.ra-bar.ra-s2 .ra-what { max-width: 6.5em; }
 /* the page | all switch: an oval track with a round knob; off = knob left and "page" in the track, on = knob right and "all" */
 .ra-sw { position: relative; display: inline-flex; align-items: center; flex: none; height: 26px; padding: 0 9px 0 28px; border-radius: 999px; border: 1px solid var(--line);
   background: var(--page); color: var(--ink-soft); cursor: pointer; font-size: 12.5px; font-weight: 600; transition: background .2s, padding .2s, color .2s; }
@@ -725,6 +731,11 @@ body[data-theme="night"] .ai-all { background: #22313D; color: #C9D6E2; }
 .ra-bar.ra-s1 .ra-go { padding: 4px 7px 4px 5px; font-size: 12.5px; gap: 3px; }
 .ra-bar.ra-s1 .ra-sw { padding: 0 7px 0 26px; font-size: 12px; }
 .ra-bar.ra-s1 .ra-sw.on { padding: 0 26px 0 7px; }
+/* Msg 37: step between ra-s1 and ra-s2 (reader6.js raFit): the menu without its arrow, tighter gaps and paddings */
+.ra-bar.ra-s1w { gap: 3px; }
+.ra-bar.ra-s1w .ra-what { -webkit-appearance: none; appearance: none; padding: 0 6px; font-size: 11.5px; max-width: 5.6em; text-overflow: ellipsis; text-align: center; }
+.ra-bar.ra-s1w .ra-go { padding: 4px 5px 4px 4px; }
+.ra-bar.ra-s1w .ra-sw { padding: 0 5px 0 24px; } .ra-bar.ra-s1w .ra-sw.on { padding: 0 24px 0 5px; }
 .ra-bar.ra-s2 .ra-go .ra-l { display: none; }
 .ra-bar.ra-s2 .ra-go { padding: 4px 8px; }
 /* the sentence (or note) being read */
@@ -1049,3 +1060,31 @@ body[data-theme="night"] .tg-pop .grey .tg-row-n, body[data-theme="night"] .tg-p
 @media (max-width: 899px) { .tg-selp .tg-fh small { display: none; } }   /* its "→ and ←" belongs to the computer; the phone box text names ↓ */
 /* Msg 35: the Purāṇaṭīkā word by word (reader6.js layerHtml, .pw-dw): the boxes of the Abhinavaṭīkā Nissaya sidebar (.pn-nis .pw-w); a click opens the dictionary meanings */
 .pn-nis .pw-w.pw-dw { cursor: pointer; } .pn-nis .pw-w.pw-dw:hover { border-color: var(--accent); }
+/* Msg 37 (Jansen, 25 Dec 2026): on a computer the Web language switcher stands to the left of Feedback, its menu opens
+   to the left so it stays on the screen; on a phone the topbar hides .lang-ctl2 (the bar at the top keeps Text | Web) */
+.topbar .lg2-web { align-self: center; margin-right: 2px; }
+.lg2-web .lang-menu { left: auto; right: 0; }
+.de-g .dnone, .dc-g .dnone { font-style: italic; color: var(--muted); }   /* Msg 37: a meaning group with no meaning in the reader's language */
+
+/* Msg 37 (agent voices): the help that a grey speaker opens when this device has no voice for the text language,
+   with the voices the device reports (reader6.js vhOpen) */
+[data-r="vhelp"] { position: fixed; inset: 0; z-index: 80; background: rgba(20,20,20,.38); display: flex; align-items: center; justify-content: center; padding: 12px; }
+.vh-card { width: min(560px, 100%); max-height: 92vh; max-height: 92dvh; overflow: auto; background: var(--card); color: var(--ink); border-radius: 16px; padding: 16px 20px 12px; box-shadow: 0 20px 60px rgba(0,0,0,.3); font-size: 14.5px; line-height: 1.5; outline: none; }
+.vh-card h2 { margin: 0 28px 6px 0; font: 600 19px Cambria, Georgia, serif; color: var(--accent); }
+.vh-card h3 { margin: 14px 0 4px; font-size: 15px; }
+.vh-card p { margin: 6px 0; }
+.vh-card ol { margin: 4px 0 6px; padding-left: 24px; }
+.vh-card li { margin: 3px 0; }
+.vh-card details { margin: 8px 0; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.vh-card summary { cursor: pointer; font-weight: 600; }
+.vh-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 4px; }
+.vh-card button { font: inherit; font-size: 14px; border: 1px solid var(--accent); background: transparent; color: var(--accent); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+.vh-card button.vh-main { background: var(--accent); color: #fff; }
+.vh-card .vh-x { position: sticky; top: 0; float: right; border: 0; padding: 0 4px; font-size: 24px; line-height: 1; color: var(--ink-soft); }
+.vh-st { font-size: 13px; color: var(--ink-soft); }
+.vh-diag { margin-top: 12px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 13.5px; }
+.vh-diag textarea { width: 100%; box-sizing: border-box; height: 130px; margin-top: 6px; font: 12px/1.35 Consolas, "Courier New", monospace; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.vh-foot { display: flex; justify-content: flex-end; margin-top: 10px; }
+/* Msg 37 (Jansen): a grey speaker that opens the voice help is still a button */
+.ra.ra-off.ra-help .ra-go { cursor: pointer; }
+.ra.ra-off.ra-help .ra-go:hover { filter: brightness(1.12); text-decoration: underline; }
