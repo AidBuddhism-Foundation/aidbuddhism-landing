@@ -24,7 +24,7 @@
   ol li { margin:3px 0; }
   code { background:#E9EDE5; padding:1px 4px; border-radius:4px; }
   a { color:var(--bar); }
-</style></head><body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Work report, 23 December 2026. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text.</div>
+</style></head><body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Work report, 23 December 2026. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. The digital assistant is one: where a page names its readers, checkers, confirmers, judges, translators or agents, these are separate passes (runs) of the one digital assistant, each started fresh. Links to internal files that are not published were removed; their names stay as text.</div>
 <header><h1>Msg 24 and 25 · what was done</h1><small>23 December 2026 · everything below was local; nothing was published yet</small></header>
 <main>
 
@@ -72,7 +72,7 @@
 
 <section><h2>10 · The “600 errors” and checking until zero</h2>
 <p><b>What the numbers were.</b> The large numbers on the Msg 23 page were not errors that a check found and left: 671 Abhinavaṭīkā links were made and an independent review removed 157; of 731 Purāṇaṭīkā links 169 were removed; 432 corrections against the book and 6,823 completed short meanings were <i>made</i>. The checks that said “0 FAIL” test that the data and the pages are consistent (every page opens, every note is shown, no word is left untranslated, the names are right); they do not read the text against the book.</p>
-<p><b>Pilot round.</b> To answer the user's question, the digital assistant had two independent checkers read DNṬa 0.3 pages 149–163 (933 words), a section that had passed every automatic check:</p>
+<p><b>Pilot round.</b> To answer the user's question, the digital assistant had two independent checking passes read DNṬa 0.3 pages 149–163 (933 words), a section that had passed every automatic check:</p>
 <table>
 <tr><th>Check</th><th>Checked</th><th>Errors (sure + likely)</th><th>Per 10,000</th></tr>
 <tr><td>A · Pāḷi, Burmese and digital-assistant completions against the scan</td><td>2,522 tokens (933 words), 15 scan pages</td><td>21 + 13 (6 more doubtful)</td><td>83 sure; 135 with likely</td></tr>
@@ -87,7 +87,7 @@
 <li>Fixes in the build itself: search all sections for leftover “(?)”; find digital-assistant completions copied between words; the link builder learns the nissaya word order, sandhi (-ñhi) and ṭīkā lemmas without ‘‘…’’ marks.</li>
 <li>A fresh round on the same pages. The section is finished when two rounds in a row find no confirmed error. The number of errors the second round still finds tells how many the first round missed.</li>
 </ol>
-<p>Time: one reading of 15 pages took about 13 minutes. DNṬa 0.3 (302 pages) is about 20 sections; with three readers per section and at least two rounds, that is about 120 checker runs for this one section. See question (16).</p>
+<p>Time: one reading of 15 pages took about 13 minutes. DNṬa 0.3 (302 pages) is about 20 sections; with three reading passes per section and at least two rounds, that is about 120 checker runs for this one section. See question (16).</p>
 </section>
 
 <section id="dnt11"><h2>25.1 · Brahmajāla Abhinavaṭīkā, first section</h2>
@@ -138,7 +138,7 @@ Which of them should go into Set? For example: A, B and C; all four; only A.</p>
 <p>(5) About 25 times the book prints only ‥ကား where the Pāḷi has “vā” (or); the digital assistant completed it as [AI: တစ်နည်း]ကား (“another way”). Where the book prints only ‥ဆက် (ca/pana) or ‥ချဲ့ (hi), the meaning was left as printed. Are both right? For example: yes, both; complete ‥ဆက်/‥ချဲ့ too; show ‥ကား without completion.</p>
 <p>(6) In DN1.4 the Mūla word “yathāvajjaṃ” is translated by Ven. Sujāto as “imitating musical instruments”; the Aṭṭhakathā explains it as imitating the defects of the blind, the lame and so on, and our Burmese and Vietnamese follow the Aṭṭhakathā. Should a short note explain the difference? For example: yes, a short note; no; ask a teacher first.</p>
 <p>(7) The 89 Purāṇaṭīkā links of DN0.1 were made before this round and were not reviewed independently; in the other parts 23 % were wrong, and the pilot found 19 of 44 Abhinavaṭīkā link places wrong or missing. Should they be reviewed now? For example: yes, now; with the next checker round; no.</p>
-<p>(8) The translators flagged doubtful places for the next checker round. Two kinds: wrong digital-assistant completions copied from a nearby word (DNṬa 0.3 words 1897, 1905, 2680, 4453, 4458), and slips of the book or typing (e.g. 3649 လျောက်ပတ်သော for မလျောက်ပတ်သော, 3907 a missing မ, 3439 Mahānāma for Mahānāga). Should the clear ones be corrected at once and the rest go to the next checker round? For example: yes; all to the checker round; leave them as printed.</p>
+<p>(8) The translation passes flagged doubtful places for the next checker round. Two kinds: wrong digital-assistant completions copied from a nearby word (DNṬa 0.3 words 1897, 1905, 2680, 4453, 4458), and slips of the book or typing (e.g. 3649 လျောက်ပတ်သော for မလျောက်ပတ်သော, 3907 a missing မ, 3439 Mahānāma for Mahānāga). Should the clear ones be corrected at once and the rest go to the next checker round? For example: yes; all to the checker round; leave them as printed.</p>
 </section>
 
 </main></body></html>

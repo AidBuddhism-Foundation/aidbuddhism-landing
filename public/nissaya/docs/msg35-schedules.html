@@ -7,19 +7,18 @@ h1{font-size:1.6em}h2{margin-top:1.8em;border-bottom:2px solid #ccd;padding-bott
 table{border-collapse:collapse;margin:10px 0;font-size:.92em}td,th{border:1px solid #bbc;padding:4px 7px;vertical-align:top}
 th{background:#eef0f6;text-align:left}.box{background:#f4f7ec;border:1px solid #c9d6a8;padding:10px 14px;border-radius:6px}
 .warn{background:#fff6e6;border:1px solid #e8c88a;padding:10px 14px;border-radius:6px}small{color:#555}code{background:#f1f1f1;padding:0 3px}
-</style></head><body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Work report, 25 December 2026, 00:10. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text.</div>
+</style></head><body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Work report, 25 December 2026, 00:10. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. The digital assistant is one: where a page names its readers, checkers, confirmers, judges, translators or agents, these are separate passes (runs) of the one digital assistant, each started fresh. Links to internal files that are not published were removed; their names stay as text.</div>
 <h1>Checking schedules: the order of Python guardrails and digital-assistant rounds</h1>
-<p>Msg 35, 24 Dec 2026. Text: Abhinavaṭīkā Nissaya (DNṬa 1.3, Cūḷasīla). Written for the user and the editors. The digital-assistant
-readers, confirmers and judges below are separate instances of the same model (Opus 5.5), each started fresh.</p>
+<p>Msg 35, 24 Dec 2026. Text: Abhinavaṭīkā Nissaya (DNṬa 1.3, Cūḷasīla). Written for the user and the editors. The readers, confirming passes and judging passes below are roles of the one digital assistant: separate runs of the same model (Opus 5.5), each started fresh.</p>
 
 <div class="box"><b>Summary.</b>
 <ol>
 <li>Ten runs (5 schedules × without / with the five new guardrails) checked the same hardest passage (614 word lines, 69 sentences, 20 notes)
-from the same starting state with 48 fresh digital-assistant agents (45 in the runs, 3 judges). A separate judge settled every claim that was not a known mistake.
+from the same starting state with 48 fresh runs of the digital assistant (45 in the runs, 3 judging passes). A separate judge settled every claim that was not a known mistake.
 The reference has <b>178</b> errors in that state (103 known + 75 found by the readers and called errors by the judge).</li>
 <li>No schedule comes near the targets after one pass. The best run left 67 of 178 reference errors (1.9 % of 3527 checked units,
 a lower bound, since errors that no reader saw are not in the reference). All ten runs together still left 20.</li>
-<li>Pooled over both guardrail variants, <b>S3 Parallel</b> (targeted reader + two blind checkers at the same time, one confirmer) fixed the most
+<li>Pooled over both guardrail variants, <b>S3 Parallel</b> (targeted reader + two blind checking passes at the same time, one confirmer) fixed the most
 (recall 0.621) with the shortest wall time; S1 Assistant first was close (0.607); the current order S0 had 0.562;
 S2 Guided was the weakest (0.522; S3 vs S2: z = 2.7, a real difference; S3 vs S0: z ≈ 1.6, not proven).</li>
 <li>The five new guardrails did not change the overall result: 513 vs 516 fixed places of 890 (paired McNemar z = 0.28).
@@ -33,35 +32,35 @@ They helped notes (57 → 66 of 100, z = 1.3) and Burmese fit (93 → 105 of 185
 <td>FAIL rules (broken data, wrong links, missing marks) stop the build; FLAG rules (likely typing slips G1/G2/G5, unexplained quoted Pāḷi G12,
 literal-line gaps G14, and since Msg 35 G18b, G25-G28) only go to <code>review/guardrails/report.html</code></td>
 <td>–</td><td>nothing is changed by Python; a FAIL must be fixed before publishing</td></tr>
-<tr><td>1. Targeted scan reading (Msg 30, before round 6 on DNṬa 1.3)</td><td>digital-assistant scan readers</td>
+<tr><td>1. Targeted scan reading (Msg 30, before round 6 on DNṬa 1.3)</td><td>scan-reading passes of the digital assistant</td>
 <td>only the places that G1/G2/G5 flagged, on the scan of the printed page</td><td>the scan reader itself decides on the paper</td>
 <td>typing slips go into <code>corrections/book_corrections.tsv</code> before the first checker round</td></tr>
-<tr><td>2. Checker round N (rounds 1-7)</td><td>fresh blind checkers (<code>verify.py export</code>), one per slice of about 1,300 word lines</td>
+<tr><td>2. Checker round N (rounds 1-7)</td><td>fresh blind checking passes (<code>verify.py export</code>), one per slice of about 1,300 word lines</td>
 <td>every item A1-A16 on every word line, sentence and note; the checker never sees earlier findings or the Python flags</td>
 <td>rounds 1-5: none (the findings were applied directly); rounds 6-7: G16 drops known non-errors, then a second independent agent:
 a scan reader for printed-text items (A15, A16, completions, slips; G17) and a text confirmer for translation items</td>
 <td>after the confirmation: <code>verify.py apply N</code> writes the translation files, literal lines, fills and correction rows;
 G18 marks the translations that a corrected Burmese meaning made stale; they are retranslated before the next round</td></tr>
-<tr><td>3. Next round</td><td>new fresh checkers</td><td>the corrected text, again blind</td><td>as in step 2</td><td>as in step 2</td></tr>
+<tr><td>3. Next round</td><td>new fresh checking passes</td><td>the corrected text, again blind</td><td>as in step 2</td><td>as in step 2</td></tr>
 </table>
 <p>So the current order is: Python flags first (targeted scan reading), then blind assistant rounds, each followed by a confirmer and the
-application of the confirmed fixes; Python runs again after every apply (checks.py), but its FLAGs are not shown to the next checkers.</p>
+application of the confirmed fixes; Python runs again after every apply (checks.py), but its FLAGs are not shown to the next checking passes.</p>
 
 <h2>2. Independence of the 7 rounds (task A)</h2>
-<p>What already makes the rounds independent: every round uses new agents with no memory; the slices show the text as it is, with no trace of
+<p>What already makes the rounds independent: every round uses new runs with no memory; the slices show the text as it is, with no trace of
 earlier findings, marks or verdicts; the findings of a round are only applied, never shown. Three points weakened the independence:</p>
 <ol>
 <li><b>The confirmation of round 7 reused round-6 verdicts.</b> <code>review/msg32/r7_confirm.py</code> skipped 489 round-7 claims because a round-6
 scan reader had already decided the same place. That makes the round-7 confirmation depend on round 6: a wrong round-6 verdict could not be caught.</li>
 <li><b>Same prompt, same slices, same model in every round.</b> Blind spots of the model repeat; the experiment shows the size of this effect:
 the same role with the same text found 26 literal-line errors in one run and 6 in another (S4o X2 vs S4n X2).</li>
-<li><b>Lessons with item examples</b> (<code>verify/COMMON.txt</code>, "LESSONS OF ROUND n") tell later checkers about earlier decisions. They are rules,
+<li><b>Lessons with item examples</b> (<code>verify/COMMON.txt</code>, "LESSONS OF ROUND n") tell later checking passes about earlier decisions. They are rules,
 not findings, and stay; they must not list places still to be checked.</li>
 </ol>
-<p><b>Standing rule</b> (written into <code>RULES.md</code> as rule 18): each of the 7 rounds uses fresh agents that see only the text and the brief;
+<p><b>Standing rule</b> (written into <code>RULES.md</code> as rule 18): each of the 7 rounds uses fresh runs that see only the text and the brief;
 no checker, confirmer or judge sees the findings, flags-with-verdicts or verdicts of another round; a confirmer decides every claim of its own round
 again (an earlier decision of the user stays binding; an earlier agent verdict does not); slice boundaries move by half a slice in even rounds,
-so that the same word is never read twice in the same surroundings; checkers must not use outside sources beyond the brief, the job and the scan.</p>
+so that the same word is never read twice in the same surroundings; checking passes must not use outside sources beyond the brief, the job and the scan.</p>
 
 <h2>3. The five new guardrails (task C)</h2>
 <p>Each is a module in <code>build/guardrails/</code> with its own test (<code>build/tests/g25_test.py</code> … <code>g18b_test.py</code>, all pass) and
@@ -77,22 +76,22 @@ G18b 0 (baseline written).</p>
 <ul>
 <li><b>Passage</b>: DNṬa 1.3 words 14316-14929, sentences 1001-1069, printed pages 230-239: the 600-word window with the most confirmed errors after round 5
 (78 in rounds 6-7). Size: 614 word lines, 69 sentences, 20 notes, 259 completions by the digital assistant; 3527 checked units in all.</li>
-<li><b>Starting state</b>: the text as the first independent checkers of DNṬa 1.3 saw it (round-6 slices), with the 31 typing slips that the Msg 30 targeted
+<li><b>Starting state</b>: the text as the first independent checking passes of DNṬa 1.3 saw it (round-6 slices), with the 31 typing slips that the Msg 30 targeted
 scan reading had corrected put back (1 could not be put back). Known mistakes in that state: 103.</li>
-<li><b>Runs</b>: 5 schedules × 2 (o = existing guardrails G1, G2, G5, G12, G14; n = these plus G18b, G25-G28), each on its own copy, every agent fresh,
-45 agents in groups of about 7, all Opus 5.5; readers saw only the brief, their job file and the scan bands.</li>
-<li><b>Reference</b>: the 103 known mistakes plus every other claimed place that a separate judge (3 judge agents, not readers or confirmers) called an error
+<li><b>Runs</b>: 5 schedules × 2 (o = existing guardrails G1, G2, G5, G12, G14; n = these plus G18b, G25-G28), each on its own copy, every run fresh,
+45 runs in groups of about 7, all Opus 5.5; reading passes saw only the brief, their job file and the scan bands.</li>
+<li><b>Reference</b>: the 103 known mistakes plus every other claimed place that a separate judge (3 judging runs, not readers or confirming passes) called an error
 on the original text: 75. Judged: error 75, no error 21.</li>
 <li><b>Measures</b>: found (all claims), confirmed (places the confirmer accepted), fixed (confirmed places in the reference), false alarms (confirmed places
-the judge called no error), left (reference places not fixed), recall with Wilson CI, agents, wall time (agents of one step run at the same time) and
+the judge called no error), left (reference places not fixed), recall with Wilson CI, runs, wall time (runs of one step run at the same time) and
 summed agent minutes.</li>
 <li>The GPU lane was not used: its pilot has never been granted.</li>
 </ul>
-<table><tr><th>ID</th><th>Schedule</th><th>Steps</th></tr><tr><td>S0</td><td>Current order</td><td>Step 1: the Python flags go to a targeted reader, and a blind checker reads everything; one confirmer; apply. Step 2: a second blind checker (and a targeted reader for flags that are new after the corrections); confirmer; apply.</td></tr><tr><td>S1</td><td>Assistant first</td><td>Step 1: a blind checker; confirmer; apply. Step 2: the Python flags of the corrected text go to a targeted reader, and a second blind checker; confirmer; apply.</td></tr><tr><td>S2</td><td>Guided</td><td>Two passes of one checker each; the checker sees the Python flags inside the text (⚑ lines); confirmer after each pass.</td></tr><tr><td>S3</td><td>Parallel</td><td>One pass: a targeted reader of the Python flags and two independent blind checkers at the same time; one confirmer; apply.</td></tr><tr><td>S4</td><td>Specialists</td><td>One pass: three specialists at the same time, each with only the flags of its own items: X1 sentences and notes (A5-A8), X2 word lines (A1-A4, A14), X3 the printed text on the scan (A15, A16, note slips); one confirmer; apply.</td></tr></table>
+<table><tr><th>ID</th><th>Schedule</th><th>Steps</th></tr><tr><td>S0</td><td>Current order</td><td>Step 1: the Python flags go to a targeted reader, and a blind checker reads everything; one confirmer; apply. Step 2: a second blind checker (and a targeted reader for flags that are new after the corrections); confirmer; apply.</td></tr><tr><td>S1</td><td>Assistant first</td><td>Step 1: a blind checker; confirmer; apply. Step 2: the Python flags of the corrected text go to a targeted reader, and a second blind checker; confirmer; apply.</td></tr><tr><td>S2</td><td>Guided</td><td>Two passes of one checker each; the checker sees the Python flags inside the text (⚑ lines); confirmer after each pass.</td></tr><tr><td>S3</td><td>Parallel</td><td>One pass: a targeted reader of the Python flags and two independent blind checking passes at the same time; one confirmer; apply.</td></tr><tr><td>S4</td><td>Specialists</td><td>One pass: three specialists at the same time, each with only the flags of its own items: X1 sentences and notes (A5-A8), X2 word lines (A1-A4, A14), X3 the printed text on the scan (A15, A16, note slips); one confirmer; apply.</td></tr></table>
 
 <h2>5. Results</h2>
 <table><tr><th>Run</th><th>Schedule</th><th>Guardrails</th><th>found</th><th>confirmed</th><th>fixed</th><th>false alarms</th><th>left</th>
-<th>recall (95 % CI)</th><th>left / 3527 units</th><th>agents</th><th>wall min</th><th>agent min</th></tr><tr><td>S0o</td><td>Current order</td><td>old only</td><td>140</td><td>102</td><td>95</td><td>7</td><td>83</td><td><b>0.534</b> (0.46–0.61)</td><td>2.35 %</td><td>5</td><td>15.5</td><td>19.3</td></tr><tr><td>S0n</td><td>Current order</td><td>with new</td><td>167</td><td>113</td><td>105</td><td>8</td><td>73</td><td><b>0.590</b> (0.52–0.66)</td><td>2.07 %</td><td>6</td><td>17.6</td><td>22.6</td></tr><tr><td>S1o</td><td>Assistant first</td><td>old only</td><td>126</td><td>112</td><td>106</td><td>6</td><td>72</td><td><b>0.596</b> (0.52–0.67)</td><td>2.04 %</td><td>5</td><td>18.4</td><td>21.2</td></tr><tr><td>S1n</td><td>Assistant first</td><td>with new</td><td>134</td><td>117</td><td>110</td><td>7</td><td>68</td><td><b>0.618</b> (0.55–0.69)</td><td>1.93 %</td><td>5</td><td>19.7</td><td>23.2</td></tr><tr><td>S2o</td><td>Guided</td><td>old only</td><td>111</td><td>103</td><td>96</td><td>7</td><td>82</td><td><b>0.539</b> (0.47–0.61)</td><td>2.32 %</td><td>4</td><td>15.8</td><td>15.8</td></tr><tr><td>S2n</td><td>Guided</td><td>with new</td><td>105</td><td>98</td><td>90</td><td>8</td><td>88</td><td><b>0.506</b> (0.43–0.58)</td><td>2.50 %</td><td>4</td><td>17.7</td><td>17.7</td></tr><tr><td>S3o</td><td>Parallel</td><td>old only</td><td>236</td><td>118</td><td>110</td><td>8</td><td>68</td><td><b>0.618</b> (0.55–0.69)</td><td>1.93 %</td><td>4</td><td>11.6</td><td>22.2</td></tr><tr><td>S3n</td><td>Parallel</td><td>with new</td><td>270</td><td>118</td><td>111</td><td>7</td><td>67</td><td><b>0.624</b> (0.55–0.69)</td><td>1.90 %</td><td>4</td><td>15.2</td><td>26.3</td></tr><tr><td>S4o</td><td>Specialists</td><td>old only</td><td>125</td><td>109</td><td>106</td><td>3</td><td>72</td><td><b>0.596</b> (0.52–0.67)</td><td>2.04 %</td><td>4</td><td>17.5</td><td>22.9</td></tr><tr><td>S4n</td><td>Specialists</td><td>with new</td><td>126</td><td>104</td><td>100</td><td>4</td><td>78</td><td><b>0.562</b> (0.49–0.63)</td><td>2.21 %</td><td>4</td><td>14.3</td><td>21.0</td></tr></table>
+<th>recall (95 % CI)</th><th>left / 3527 units</th><th>Runs</th><th>wall min</th><th>run min</th></tr><tr><td>S0o</td><td>Current order</td><td>old only</td><td>140</td><td>102</td><td>95</td><td>7</td><td>83</td><td><b>0.534</b> (0.46–0.61)</td><td>2.35 %</td><td>5</td><td>15.5</td><td>19.3</td></tr><tr><td>S0n</td><td>Current order</td><td>with new</td><td>167</td><td>113</td><td>105</td><td>8</td><td>73</td><td><b>0.590</b> (0.52–0.66)</td><td>2.07 %</td><td>6</td><td>17.6</td><td>22.6</td></tr><tr><td>S1o</td><td>Assistant first</td><td>old only</td><td>126</td><td>112</td><td>106</td><td>6</td><td>72</td><td><b>0.596</b> (0.52–0.67)</td><td>2.04 %</td><td>5</td><td>18.4</td><td>21.2</td></tr><tr><td>S1n</td><td>Assistant first</td><td>with new</td><td>134</td><td>117</td><td>110</td><td>7</td><td>68</td><td><b>0.618</b> (0.55–0.69)</td><td>1.93 %</td><td>5</td><td>19.7</td><td>23.2</td></tr><tr><td>S2o</td><td>Guided</td><td>old only</td><td>111</td><td>103</td><td>96</td><td>7</td><td>82</td><td><b>0.539</b> (0.47–0.61)</td><td>2.32 %</td><td>4</td><td>15.8</td><td>15.8</td></tr><tr><td>S2n</td><td>Guided</td><td>with new</td><td>105</td><td>98</td><td>90</td><td>8</td><td>88</td><td><b>0.506</b> (0.43–0.58)</td><td>2.50 %</td><td>4</td><td>17.7</td><td>17.7</td></tr><tr><td>S3o</td><td>Parallel</td><td>old only</td><td>236</td><td>118</td><td>110</td><td>8</td><td>68</td><td><b>0.618</b> (0.55–0.69)</td><td>1.93 %</td><td>4</td><td>11.6</td><td>22.2</td></tr><tr><td>S3n</td><td>Parallel</td><td>with new</td><td>270</td><td>118</td><td>111</td><td>7</td><td>67</td><td><b>0.624</b> (0.55–0.69)</td><td>1.90 %</td><td>4</td><td>15.2</td><td>26.3</td></tr><tr><td>S4o</td><td>Specialists</td><td>old only</td><td>125</td><td>109</td><td>106</td><td>3</td><td>72</td><td><b>0.596</b> (0.52–0.67)</td><td>2.04 %</td><td>4</td><td>17.5</td><td>22.9</td></tr><tr><td>S4n</td><td>Specialists</td><td>with new</td><td>126</td><td>104</td><td>100</td><td>4</td><td>78</td><td><b>0.562</b> (0.49–0.63)</td><td>2.21 %</td><td>4</td><td>14.3</td><td>21.0</td></tr></table>
 <h3>By kind of item: fixed / reference, and the rate left per unit (95 % CI)</h3>
 <p>Units: sentences 138 (69 × EN, VI), notes 60 (20 × EN, VI + Burmese), word meanings 1228 (614 × EN, VI), literal line, Pāḷi spelling and Burmese fit 614 each,
 completions 259. Completions: no error in the reference (3 claims, all judged no error).</p>
@@ -103,19 +102,19 @@ completions 259. Completions: no error in the reference (3 claims, all judged no
 <h2>6. Better, same or worse with the new guardrails</h2>
 <table><tr><th>Schedule</th><th>fixed (o + n) / 2 × 178</th><th>pooled recall (CI)</th><th>places fixed only with new / only without / both</th></tr><tr><td>S0 Current order</td><td>200 / 356</td><td><b>0.562</b> (0.510–0.612)</td><td>14 / 4 / 91</td></tr><tr><td>S1 Assistant first</td><td>216 / 356</td><td><b>0.607</b> (0.555–0.656)</td><td>10 / 6 / 100</td></tr><tr><td>S2 Guided</td><td>186 / 356</td><td><b>0.522</b> (0.471–0.574)</td><td>7 / 13 / 83</td></tr><tr><td>S3 Parallel</td><td>221 / 356</td><td><b>0.621</b> (0.569–0.670)</td><td>9 / 8 / 102</td></tr><tr><td>S4 Specialists</td><td>206 / 356</td><td><b>0.579</b> (0.527–0.629)</td><td>18 / 24 / 82</td></tr></table>
 <p>Per schedule: S0 better with the new guardrails (+10 places, 14 vs 4 one-sided), S1 slightly better (+4), S3 the same (+1), S2 worse (−6) and S4 worse (−6).
-None of these differences is significant for a single pair of runs; the swings come mostly from single readers (for example S4o's word-line specialist).
+None of these differences is significant for a single pair of runs; the swings come mostly from single reading passes (for example S4o's word-line specialist).
 Over all five schedules: old 513, new 516 of 890 (z = 0.14).</p>
 <table><tr><th>Kind</th><th>fixed, old guardrails (5 runs)</th><th>fixed, new guardrails (5 runs)</th><th>z (new − old)</th></tr><tr><td>sentences</td><td>25 / 55</td><td>21 / 55</td><td>-0.77</td></tr><tr><td>notes</td><td>57 / 100</td><td>66 / 100</td><td>+1.31</td></tr><tr><td>word meanings</td><td>24 / 75</td><td>23 / 75</td><td>-0.18</td></tr><tr><td>literal line</td><td>42 / 190</td><td>26 / 190</td><td>-2.14</td></tr><tr><td>Pāḷi spelling</td><td>272 / 285</td><td>275 / 285</td><td>+0.64</td></tr><tr><td>Burmese fit</td><td>93 / 185</td><td>105 / 185</td><td>+1.25</td></tr></table>
 <p>The literal-line drop (42 → 26) comes from one run (S4o's specialist found 23 of 38); without S4 it is 19 → 26.</p>
 
 <h2>7. Recommendation</h2>
 <ol>
-<li><b>Each of the 7 rounds becomes one S3 pass</b>: Python flags to a targeted reader, two independent blind checkers at the same time, one confirmer,
-apply. One agent fewer than the current order (4 instead of 5-6), shortest wall time (11.6-15.2 min for the passage), highest pooled recall. The second blind checker
-is what catches the most: in every run single readers missed many places that another reader found.</li>
+<li><b>Each of the 7 rounds becomes one S3 pass</b>: Python flags to a targeted reader, two independent blind checking passes at the same time, one confirmer,
+apply. One run fewer than the current order (4 instead of 5-6), shortest wall time (11.6-15.2 min for the passage), highest pooled recall. The second blind checker
+is what catches the most: in every run single reading passes missed many places that another reader found.</li>
 <li><b>Add a literal-line and word-meaning specialist</b> (S4's X2 role) to each pass: the literal line is the largest group left in every run (15-36 of 38).
 In one run the specialist found 23 of 38. Its instructions must be sharpened, since the same role found only 6 in the other run.</li>
-<li><b>Keep the new guardrails as flags for the targeted reader</b>, not inside the checkers' text: S2 Guided (flags inside the text) was the weakest
+<li><b>Keep the new guardrails as flags for the targeted reader</b>, not inside the checking passes' text: S2 Guided (flags inside the text) was the weakest
 schedule; the guided readers followed the flags and reported less Burmese fit. Feed G25 (74 % of its flags on the passage were real errors) and G26
 (R-remark and R-alt rules have high precision); keep G27 and G18b in the report only (low precision), G18b also as the trigger for retranslation.</li>
 <li><b>Targets</b>: after one S3 pass the passage still had about 1.9 % of units wrong; the targets (0.1 % after the first run, 0.01 % after the second)
@@ -128,10 +127,10 @@ need several independent passes plus better rules for literal lines, Burmese fit
 <li>One run per cell: the differences between single runs are within the confidence intervals; only S3 vs S2 is clearly different.</li>
 <li>The reference only holds errors that at least one reader claimed (or that rounds 1-7 recorded); errors no one saw are not counted, so all "left"
 rates are lower bounds.</li>
-<li>The judges are the same model as the readers. Text judges called 58 of 63 claims errors; the scan judge called 17 of 33 errors.</li>
+<li>The judging passes are the same model as the reading passes. Text judging passes called 58 of 63 claims errors; the scan judge called 17 of 33 errors.</li>
 <li>One guided reader looked up two Pāḷi phrases with an outside Pāḷi text search; the checker work was otherwise kept to the brief, the job and the scan.</li>
-<li>A restart of the computer program at about 21:00 stopped the session after the first 7 agents; their outputs were complete and were kept; the other
-41 agents ran after the restart.</li>
+<li>A restart of the computer program at about 21:00 stopped the session after the first 7 runs; their outputs were complete and were kept; the other
+41 runs ran after the restart.</li>
 </ul>
 
 <h2>9. Corrections of the passage applied to the live data</h2>

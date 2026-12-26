@@ -648,6 +648,8 @@ sup.doubt { font-size: .72em; color: #b03a2e; font-weight: 700; margin-left: 1px
 .sh-vagga > summary:hover { background: var(--hover); }
 .sh-vagga .sh-sutta { margin-top: 6px; }
 .sh-flags { display: flex !important; flex-wrap: wrap; gap: 5px 5px; margin: 5px 0 2px; font-size: 0 !important; }
+/* Msg 39: one green tag when every language is there */
+.sh-all { display: inline-block !important; margin: 5px 0 2px; padding: 2px 9px; border-radius: 999px; background: #1e7d32; color: #fff !important; font: 600 12px/1.5 system-ui, sans-serif !important; letter-spacing: .01em; }
 [data-r="books"] > * { flex-shrink: 0; }
 .sh-search input { font-size: 13.5px; }
 
@@ -721,9 +723,10 @@ body[data-theme="night"] .ai-all { background: #22313D; color: #C9D6E2; }
 .ra-go:focus-visible, .ra-stop:focus-visible, .ra-sw:focus-visible, .ra-chk input:focus-visible { outline: 3px solid #E7A86E; outline-offset: 2px; }
 .ra-n { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
 .ra-n:empty { display: none; }
-.page-head:has(.ra-desk) { align-items: center; flex-wrap: wrap; row-gap: 6px; }
 .page-head .ptitle { min-width: 0; }
-.ra-desk { margin-left: auto; }
+/* Msg 39 (Jansen, 25 Dec 2026): on a computer the speaker row stands at the top left of the Text view, right under the page
+   head (as the phone bar does); until then it stood at the right end of the page head (Msg 23 design A) */
+.ra-desk { display: flex; flex-wrap: wrap; row-gap: 6px; width: fit-content; max-width: 100%; margin: -.45em 0 1em; }
 .ra-bar { position: sticky; top: 4px; z-index: 7; display: flex; flex-wrap: nowrap; gap: 8px; margin: -.35em -8px 1em; padding: 6px 8px; overflow: hidden;
   background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.07); }
 .ra-bar .ra-n { margin-left: auto; padding-left: 2px; }
