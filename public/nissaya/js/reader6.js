@@ -76,6 +76,7 @@
         { name: 'Sīlakkhandhavagga', sub: 'DN 1–13', suttas: [
           { n: 0, name: 'Introduction', my: 'နိဒါန်း', parts: [
             { id: 'DN0.1', label: 'Aṭṭhakathā section 1 · Ganthārambhakathā' },
+            { id: 'DNT0.0', label: 'Abhinavaṭīkā section 0 · Ganthārambhakathā (the opening verses)' },   // Msg 41 (build agent)
             { id: 'DNT0.1', label: 'Abhinavaṭīkā section 1 · Ganthārambhakathāvaṇṇanā' },
             { id: 'DN0.2', label: 'Aṭṭhakathā section 2 · Nidānakathā and the First Great Council' },
             { id: 'DNT0.2', label: 'Abhinavaṭīkā section 2 · Nidānakathāvaṇṇanā' },
@@ -87,7 +88,8 @@
             { id: 'DNT1.2', label: 'Abhinavaṭīkā part 2 · Paribbājakakathāvaṇṇanā (the marks of the unshaken one)' },
             { id: 'DN1.3', label: 'Aṭṭhakathā part 3 · Cūḷasīlavaṇṇanā (the short section on virtue)' },
             { id: 'DNT1.3', label: 'Abhinavaṭīkā part 3 · Cūḷasīlavaṇṇanā (the short section on virtue)' },
-            { id: 'DN1.4', label: 'Aṭṭhakathā part 4 · Majjhimasīlavaṇṇanā (the middle section on virtue)' }] }] },
+            { id: 'DN1.4', label: 'Aṭṭhakathā part 4 · Majjhimasīlavaṇṇanā (the middle section on virtue)' },
+            { id: 'DNT1.4', label: 'Abhinavaṭīkā part 4 · Majjhimasīlavaṇṇanā (the middle section on virtue)' }] }] },   // Msg 41: DNT1.4
         { name: 'Mahāvagga', sub: 'DN 14–23', suttas: [
           { n: 16, name: 'Mahāparinibbāna Sutta', my: 'မဟာပရိနိဗ္ဗာနသုတ်', parts: [
             { id: 'DN16.25', label: 'Aṭṭhakathā part 25 · Catusaṃvejanīyaṭṭhāna' },
@@ -195,8 +197,8 @@
     let tnSel = null;
     const TN = () => {                                               // the Ṭīkā Nissaya, where typed
       const a = A(); if (!a || !a.tikN) return null;
+      if (T.layer === 'T') return T;                                 // Msg 41: the open text itself first (DNT0.0 is not DN0.1's tikN)
       if (!a.tikNs) return TEXTS[a.tikN] || null;
-      if (T.layer === 'T') return T;
       if (tnSel && TEXTS[tnSel] && a.tikNs.some(k => k.id === tnSel)) return TEXTS[tnSel];
       const p = T.pages[S.page]; let id = a.tikNs[0].id;
       a.tikNs.forEach(k => { if (p >= k.fromPage && TEXTS[k.id]) id = k.id; });
@@ -265,8 +267,18 @@
       if (t) return '<span class="ai-note' + (l === 'my' ? ' my' : '') + '">' + esc(t) + '</span>';
       return fbSpan('<span class="ai-note">' + esc(n.ai) + '</span>');
     }
+    /* Msg 41 (Jansen D8, 26 Dec 2026: "Notes like this one from the translator should be appearing in the footnotes of
+       the paragraph, not as part of the main Pali text"). The author's bracketed remarks normally sit in the notes column
+       (n.author, a numbered note). Where the typists put the bracket on the meaning line ("meaning [remark]", 5 words in
+       DN 1.1 / DN 1.3), the remark is cut out of the meaning and of the word's translation and becomes a numbered note of
+       its paragraph (kind 'remark'), like n.author. [AI: …] is never a remark. */
+    const RMK = /\s*\[(?!\s*AI:)([^[\]]+)\]\s*/;
+    const remarkOf = w => { const m = w && typeof w.mm === 'string' && w.mm.match(RMK); return m ? m[1].trim() : ''; };
+    const mmMain = w => { const m = (w && w.mm) || ''; return remarkOf(w) ? m.replace(RMK, ' ').trim() : m; };
+    const trMain = (w, t) => (t && remarkOf(w)) ? String(t).replace(RMK, ' ').trim() : t;
+    const trRemark = (w, t) => { if (!t || !remarkOf(w)) return ''; const m = String(t).match(RMK); return m ? m[1].trim() : ''; };
     const TRP = X => { const t = X && (window.NISSAYA_TR || {})[X.id]; return t && t[S.lang]; };
-    const wEn = (X, w) => (S.lang === 'en' && w.en) ? w.en : ((TRP(X) || {}).w || {})[w.i] || '';
+    const wEn = (X, w) => trMain(w, (S.lang === 'en' && w.en) ? w.en : ((TRP(X) || {}).w || {})[w.i] || '');
     const sEn = (X, st) => (S.lang === 'en' && st.en) ? st.en : ((TRP(X) || {}).s || {})[st.id] || '';
     // footnotes are keyed by f.k ("20" = the first footnote on word 20, "20.1" the next one), never by the word alone
     const fEn = (X, f) => (S.lang === 'en' && f.en) ? f.en : ((TRP(X) || {}).f || {})[f.k] || '';
@@ -930,6 +942,7 @@
       const n = w.n || {}, r = [];
       if (n.more && !isOtherWay(w) && !isDoubt(w)) r.push({ k: 'm' + w.i, kind: 'more', w });
       if (n.author) r.push({ k: 'a' + w.i, kind: 'author', w });
+      if (remarkOf(w)) r.push({ k: 'r' + w.i, kind: 'remark', w });   // Msg 41 (D8): a remark typed on the meaning line
       (T.footnotes || []).filter(f => !isFree(f) && fAt(f) === w.i && f.page === w.page).forEach(f => r.push({ k: 'f' + f.id, kind: 'long', w, f }));
       // AI notes ([AI: …]) are shown in the word's popup since Msg 21, in the reader's language (aiNote)
       return r;
@@ -965,7 +978,7 @@
     const fillMark = w => aiFill(w) ? '<span class="fl-mark" title="The book prints only the ending of this meaning; the digital assistant completed it">※</span>'
       : (w && w.n && w.n.ins) ? '<span class="fl-mark" title="Retyped by the digital assistant from the printed book">※</span>' : '';   // Msg 21: words retyped from the scan
     function mmFull(w) {
-      const F = w.fill, m = w.mm || '';
+      const F = w.fill, m = mmMain(w);                               // Msg 41: without an author's remark (a note now)
       if (!F) return (w.cut ? '<span class="cut" title="The book prints only the ending of this meaning">‥</span>' : '') + esc(m);
       if (F.by === 'none') return esc(m);                            // the printed ending is already the whole meaning
       if (F.by === 'tail') return esc(m) + '<span class="fl-ai"><span class="aib">[AI: </span>' + esc(F.e || '') + '<span class="aib">]</span></span>';   // Msg 26: the missing END (ဆက်[AI: ဦးအံ့])
@@ -987,7 +1000,8 @@
     const noteToken = w => { const m = fnMarks(w); return m ? '<span class="nt" title="A note of the author; the book prints no Pāḷi word here">' + m + '</span>' : ''; };
     // a word's translation: in the chosen language; else English, grey; else the book's Burmese meaning, grey
     function wordTr(X, w) {
-      const r = trOf(X, 'w', w.i, w.en);
+      const r = trOf(X, 'w', w.i, w.en); const r0 = r.t; r.t = trMain(w, r.t);       // Msg 41: the remark is a note
+      if (r0 && !r.t) return '<span class="missing">—</span>';      // the line holds only the remark (DN1.3 626: "- [remark]")
       if (r.t) return fillMark(w) + (r.fb ? fbSpan(emph(r.t)) : emph(r.t));
       return (w.mm || w.fill) ? fbSpan(mmOf(w, true, X), true) : '<span class="missing">—</span>';
     }
@@ -1180,9 +1194,13 @@
       else if (x.kind === 'more') { mm = n.more; sec = 'm'; key = x.w.i; e = isAI() ? mEn(T, x.w) : ''; }
       // author's notes: section "a" since tr_sync (22 Dec 2026); older packs kept them in "m" when the word had no other note
       else if (x.kind === 'author') { mm = n.author; sec = 'a'; key = x.w.i; e = isAI() ? (aEn(T, x.w) || (n.more ? '' : mEn(T, x.w))) : ''; if (!e && !n.more && enNote(T, 'm', key)) sec = 'm'; }
+      // Msg 41 (D8): the author's remark from the meaning line; its translation is the bracketed part of the word's translation
+      let rfb = false;
+      if (x.kind === 'remark') { mm = remarkOf(x.w); sec = 'w'; key = x.w.i;   // its translation is part of the word's (section w)
+        if (isAI()) { e = trRemark(x.w, S.lang === 'en' && x.w.en ? x.w.en : (TRL(T, S.lang).w || {})[key]); if (!e && S.lang !== 'en') { e = trRemark(x.w, x.w.en || enNote(T, 'w', key)); rfb = !!e; } } }
       if (x.kind === 'ai') return '<li data-fnr="' + x.k + '"><b class="nc">' + num + '</b><div>' + who + '<span class="ai-note">' + esc(n.ai) + '</span></div></li>';
-      let fb = false;
-      if (isAI() && !e && S.lang !== 'en') { e = enNote(T, sec, key); fb = !!e; }
+      let fb = rfb;
+      if (x.kind !== 'remark' && isAI() && !e && S.lang !== 'en') { e = enNote(T, sec, key); fb = !!e; }
       const useTr = isAI() && e;
       const mmH = corrMark(mm, x.kind === 'long' ? x.f.orig : x.kind === 'more' ? n.origMore : x.kind === 'author' ? n.origAuthor : null);
       const body = useTr
@@ -1389,7 +1407,7 @@
       const good = v => /natural|neural|online|enhanced|premium|wavenet/i.test(v.name || '') ? 3 : /google/i.test(v.name || '') ? 2 : v.localService === false ? 1 : 0;
       return pool.slice().sort((a, b) => good(b) - good(a) || (b.default === true) - (a.default === true))[0];
     }
-    const mmPlain = w => (w.fill && w.fill.by === 'ai' ? w.fill.s || '' : '') + (w.mm || '') + (w.fill && w.fill.by === 'tail' ? w.fill.e || '' : '');
+    const mmPlain = w => (w.fill && w.fill.by === 'ai' ? w.fill.s || '' : '') + mmMain(w) + (w.fill && w.fill.by === 'tail' ? w.fill.e || '' : '');
     const raClean = t => String(t || '').replace(/ ¶ /g, '. ').replace(/\[AI:\s*/g, '').replace(/[*[\]{}※‥]/g, '').replace(/\s+/g, ' ').trim();
     /* s: one sentence piece of this page (groupPage). Burmese: the book's meanings of the words on this page. A translated
        sentence that runs over a page break is read whole on the page where it BEGINS; on the next page only when the
@@ -1402,8 +1420,9 @@
     }
     function raNote(x) {
       const n = (x.w && x.w.n) || {};
-      if (S.lang === 'mm') return x.kind === 'long' ? unbrace(x.f.mm) : x.kind === 'more' ? n.more : x.kind === 'author' ? n.author : '';
+      if (S.lang === 'mm') return x.kind === 'long' ? unbrace(x.f.mm) : x.kind === 'more' ? n.more : x.kind === 'author' ? n.author : x.kind === 'remark' ? remarkOf(x.w) : '';
       if (x.kind === 'long') return fEn(T, x.f);
+      if (x.kind === 'remark') return trRemark(x.w, S.lang === 'en' && x.w.en ? x.w.en : (TRL(T, S.lang).w || {})[x.w.i]);
       if (x.kind === 'more') return mEn(T, x.w);
       if (x.kind === 'author') return aEn(T, x.w) || (n.more ? '' : mEn(T, x.w));
       return '';
@@ -2342,7 +2361,7 @@
       pop.innerHTML = '<button class="x" aria-label="Close">×</button>' +
         '<div class="pp my">' + esc(w.pali) + '</div><div class="pr">' + esc(w.roman) + '</div>' + (S.script !== 'my' && S.script !== 'ro' ? '<div class="pr ' + pcls().slice(2) + '">' + esc(pali(w)) + '</div>' : '') +
         '<dl>' + (S.lang === 'mm' || !isAI() ? '<dt>Burmese</dt><dd class="my">' + (w.mm || w.fill ? (w.add ? '[AI: ' + esc(w.mm) + ']' : mmOf(w)) : '—') + '</dd>' : '') +     // Burmese only when Burmese is the reading language
-        (() => { if (!isAI()) return ''; const e = wEn(T, w); return '<dt>' + flag(S.lang) + ' ' + esc(langName(S.lang)) + '</dt><dd class="lg-' + S.lang + '">' + (e ? fillMark(w) + emph(e) + ' <small class="muted">(AI)</small>' : fbSpan(esc(w.mm || '—'), true)) + '</dd>' +
+        (() => { if (!isAI()) return ''; const e = wEn(T, w); return '<dt>' + flag(S.lang) + ' ' + esc(langName(S.lang)) + '</dt><dd class="lg-' + S.lang + '">' + (e ? fillMark(w) + emph(e) + ' <small class="muted">(AI)</small>' : fbSpan(esc(mmMain(w) || '—'), true)) + '</dd>' +
             /* Msg 20 (Jansen's (1b)): where the nissaya gives a meaning shaped by its context, the translation follows the
                nissaya and a more literal translation of the Pali word stands here */
             (() => { const l = (TRL(T, S.lang).l || {})[w.i]; return l ? '<dt>More literal translation</dt><dd class="lg-' + S.lang + '">' + emph(l) + ' <small class="muted">(AI)</small></dd>' : ''; })(); })() +
@@ -2402,7 +2421,7 @@
     }
     function aboutOf(unit, w) {
       const P = T.paragraphs[w.para];
-      if (unit === 'word') return { tag: 'word “' + w.roman + '”', quote: pali(w) + (S.script === 'ro' ? '' : '  (' + w.roman + ')') + '\n' + (isAI() && wEn(T, w) ? wEn(T, w) : w.mm) };
+      if (unit === 'word') return { tag: 'word “' + w.roman + '”', quote: pali(w) + (S.script === 'ro' ? '' : '  (' + w.roman + ')') + '\n' + (isAI() && wEn(T, w) ? wEn(T, w) : mmMain(w)) };
       if (unit === 'sentence') { const ws = sentWords(w.sent); return { tag: 'sentence', quote: ws.map(pali).join(' ') + '\n' + (isAI() ? sEn(T, T.sentences[w.sent]) : ws.map(x => x.mm).join(' ')) }; }
       if (unit === 'paragraph') { const ws = paraWords(w.para).map(pali); return { tag: 'paragraph ' + (P.num ? '¶ ' + P.num : ''), quote: ws.length <= 6 ? ws.join(' ') : ws.slice(0, 3).join(' ') + ' … ' + ws.slice(-3).join(' ') }; }
       return { tag: 'page ' + w.page, quote: 'Page ' + w.page + ' of ' + T.title };
@@ -2428,14 +2447,124 @@
     let DICT = null, DMAP = null;
     const dLayer = (t, nm) => nm === 'mula' ? 'Mūla' : nm === 'dtd' ? MULATIKA : ((TEXTS[t] || {}).tikaName || MULATIKA);
     const hasTNof = id => Object.values(TEXTS).some(x => x.layer === 'T' && x.att === id);
+    /* Msg 41 (Jansen D6, 26 Dec 2026): "Every corrected variant and every other reading in a popup must also be findable
+       in the Dictionary. The variant's entry links to the place in the text (the main text shows the main reading; the
+       popup there shows the variant)." The variants are read from the word data, so a rebuild of the parts brings new or
+       changed notes in without a change here: n.var (the var field of the corrections file), n.origPali of a corrected Pāḷi word
+       (the book's printed form, shown as "Original book (Pāḷi)"), and the [AI: …] note n.ai: "more usual expression:
+       <Myanmar> (<roman>)", a quoted Roman Pāḷi form right after reads / has / uses / says / gives / divides the words as
+       (not after "this nissaya reads", not after "instead of", not "… as this book does"), and "has: <form>".
+       A form that differs from the word only in spaces or punctuation is not a variant (D5: word division needs no note). */
+    const MYC = { 'က': 'k', 'ခ': 'kh', 'ဂ': 'g', 'ဃ': 'gh', 'င': 'ṅ', 'စ': 'c', 'ဆ': 'ch', 'ဇ': 'j', 'ဈ': 'jh', 'ဉ': 'ñ', 'ည': 'ññ', 'ဋ': 'ṭ', 'ဌ': 'ṭh', 'ဍ': 'ḍ', 'ဎ': 'ḍh', 'ဏ': 'ṇ',
+      'တ': 't', 'ထ': 'th', 'ဒ': 'd', 'ဓ': 'dh', 'န': 'n', 'ပ': 'p', 'ဖ': 'ph', 'ဗ': 'b', 'ဘ': 'bh', 'မ': 'm', 'ယ': 'y', 'ရ': 'r', 'လ': 'l', 'ဝ': 'v', 'သ': 's', 'ဟ': 'h', 'ဠ': 'ḷ', 'အ': '', 'ဿ': 'ss' };
+    const MYI = { 'ဣ': 'i', 'ဤ': 'ī', 'ဥ': 'u', 'ဦ': 'ū', 'ဧ': 'e', 'ဩ': 'o', 'ဪ': 'o' }, MYV = { 'ါ': 'ā', 'ာ': 'ā', 'ိ': 'i', 'ီ': 'ī', 'ု': 'u', 'ူ': 'ū' };
+    function myRo(s) {                                            // Myanmar-script Pāḷi -> Roman (build_mn100.translit)
+      s = String(s || '').normalize('NFC').replace(/ဦ/g, 'ဦ'); let o = '', p = false;
+      for (let i = 0; i < s.length; i++) {
+        const c = s[i], nx = s[i + 1] || '';
+        if (MYC[c] !== undefined) { if (p) o += 'a'; o += MYC[c]; p = true; }
+        else if (MYI[c]) { if (p) o += 'a'; o += MYI[c]; p = false; }
+        else if (c === 'ေ') { if (nx === 'ာ' || nx === 'ါ') { o += 'o'; i++; } else o += 'e'; p = false; }
+        else if (MYV[c]) { o += MYV[c]; p = false; }
+        else if (c === '်' || c === '္') p = false;
+        else if (c === 'ျ') o += 'y'; else if (c === 'ြ') o += 'r'; else if (c === 'ွ') o += 'v'; else if (c === 'ှ') o += 'h';
+        else if (c === 'ံ') { if (p) { o += 'a'; p = false; } o += 'ṃ'; }
+        else if (c === '့' || c === 'း') { /* tone marks: none in Pāḷi */ }
+        else { if (p) { o += 'a'; p = false; } o += c; }
+      }
+      if (p) o += 'a';
+      return o.replace(/ṅṅ/g, 'ṅ');
+    }
+    // Roman Pāḷi -> Myanmar script (build/pali_script.to_myanmar), for a variant the note gives only in Roman letters
+    const RC = { kh: 'ခ', gh: 'ဃ', ch: 'ဆ', jh: 'ဈ', 'ṭh': 'ဌ', 'ḍh': 'ဎ', th: 'ထ', dh: 'ဓ', ph: 'ဖ', bh: 'ဘ', k: 'က', g: 'ဂ', 'ṅ': 'င', c: 'စ', j: 'ဇ', 'ñ': 'ဉ', 'ṭ': 'ဋ', 'ḍ': 'ဍ', 'ṇ': 'ဏ',
+      t: 'တ', d: 'ဒ', n: 'န', p: 'ပ', b: 'ဗ', m: 'မ', y: 'ယ', r: 'ရ', l: 'လ', v: 'ဝ', s: 'သ', h: 'ဟ', 'ḷ': 'ဠ' };
+    const RVS = { a: '', 'ā': 'ာ', i: 'ိ', 'ī': 'ီ', u: 'ု', 'ū': 'ူ', e: 'ေ', o: 'ော' }, RVI = { a: 'အ', 'ā': 'အာ', i: 'ဣ', 'ī': 'ဤ', u: 'ဥ', 'ū': 'ဦ', e: 'ဧ', o: 'ဩ' };
+    const RMED = { y: 'ျ', r: 'ြ', v: 'ွ', h: 'ှ' }, HBASE = 'ñnṇmlḷyv', TALLC = 'ခဂငဒပဝ';
+    const RTOK = /kh|gh|ch|jh|ṭh|ḍh|th|dh|ph|bh|[kgṅcjñṭḍṇtdnpbmyrlvshḷ]|[aāiīuūeo]|ṃ|./g;
+    function rCl(cs) {
+      let out = '', i = 0;
+      while (i < cs.length) {
+        let c = cs[i]; const nx = cs[i + 1];
+        if (c === 'ñ' && nx === 'ñ') { out += 'ည'; i += 2; }
+        else if (c === 's' && nx === 's') { out += 'ဿ'; i += 2; }
+        else if (c === 'ṅ' && nx !== undefined) { out += 'င်္'; i += 1; continue; }
+        else { out += RC[c]; i += 1; }
+        while (i < cs.length && RMED[cs[i]] && !(cs[i] === 'h' && !HBASE.includes(c))) {
+          if (cs[i] === 'y' && i + 1 < cs.length && !RMED[cs[i + 1]]) break;
+          out += RMED[cs[i]]; c = cs[i]; i++;
+        }
+        if (i < cs.length) out += '္';
+      }
+      return out;
+    }
+    function roWord(w) {
+      const toks = w.match(RTOK) || []; let out = '', cl = [];
+      for (const t of toks) {
+        if (RC[t] !== undefined) cl.push(t);
+        else if (RVS[t] !== undefined) {
+          if (cl.length) {
+            const base = rCl(cl), cons = base.match(/[ကခဂဃငစဆဇဈဉညဋဌဍဎဏတထဒဓနပဖဗဘမယရလဝသဟဠဿ]/g) || [], last = cons[cons.length - 1] || '';
+            let sign = RVS[t];
+            if ((t === 'ā' || t === 'o') && (TALLC.includes(last) || base.endsWith('ဒ္ဓ')) && !/[ျြ]/.test(base)) sign = t === 'ā' ? 'ါ' : 'ေါ';
+            out += base + sign; cl = [];
+          } else out += RVI[t];
+        } else if (t === 'ṃ') { if (cl.length) { out += rCl(cl); cl = []; } out += 'ံ'; }
+        else { if (cl.length) { out += rCl(cl) + '်'; cl = []; } out += t; }
+      }
+      if (cl.length) out += rCl(cl) + '်';
+      return out;
+    }
+    const roMy = t => String(t || '').normalize('NFC').replace(/ṁ/g, 'ṃ').split(/([A-Za-zāīūṃṅñṭḍṇḷ]+)/).map(p => /[A-Za-zāīūṃṅñṭḍṇḷ]/.test(p) ? roWord(p.toLowerCase()) : p).join('');
+    const PRO = /^[a-zāīūṃṁṅñṭḍṇḷ’'\- ]+$/i, ENW = /\b(the|with|to|be|that|of|and|is|in|by|for|it|this|which|as)\b/i;
+    function variantsOf(w) {
+      // the same form: equal letters, diacritics included (ā ≠ a), spaces and punctuation left out
+      const ex = t => String(t || '').normalize('NFC').toLowerCase().replace(/ṁ/g, 'ṃ').replace(PUNCT, '').replace(/[\s\-]+/g, '');
+      const n = w.n || {}, out = [], self = new Set([ex(w.roman)].concat(String(w.roman || '').split(/\s+/).map(ex)).filter(Boolean));
+      const add = (ro, my, kind, src) => {
+        ro = String(ro || '').replace(PUNCT, ' ').replace(/\s+/g, ' ').trim(); const k = keyRo(ro);
+        if (!k || k.length < 2 || self.has(ex(ro)) || out.some(v => ex(v.ro) === ex(ro))) return;
+        out.push({ k, ro, my: String(my || '').replace(PUNCT, ' ').replace(/\s+/g, ' ').trim(), kind, src: src || '' });
+      };
+      (Array.isArray(n.var) ? n.var : []).forEach(v => add(v.r || v, v.my, 'var', v.src));
+      if (n.origPali && n.pfix) add(myRo(n.origPali), n.origPali, 'printed');
+      const a = String(n.ai || ''); if (!a) return out;
+      let m; const U = /more usual (?:expression|form|spelling|reading)s?\s*:\s*([^()\]]*?)\s*\(([^)]+)\)/gi;
+      while ((m = U.exec(a))) if (PRO.test(m[2].trim())) add(m[2], m[1].trim(), 'usual');
+      const Q = /[“"]([^”"]{1,80})[”"]/g;
+      while ((m = Q.exec(a))) {
+        const x = m[1].trim(); if (!PRO.test(x) || x.split(' ').length > 5 || (ENW.test(x) && !/\b(ca|vā|pi|hi)\b/.test(x))) continue;
+        const pre = a.slice(Math.max(0, m.index - 70), m.index), post = a.slice(m.index + m[0].length, m.index + m[0].length + 40);
+        if (/instead of\s*$/i.test(pre) || /\bnot\s+(have|has|read|reads|use|uses|give|gives)\s*$/i.test(pre)) continue;
+        if (/\b(this|the) (nissaya|book)(['’]s)?\s+(reads?|has|prints?|gives?)\s*$/i.test(pre)) continue;
+        if (/^\W*(\([^)]*\)\s*)?,?\s*(like|as) (this|the) (nissaya|book)/i.test(post)) continue;
+        if (!/\b(reads?|has|have|uses?|says?|gives?|divides? the words as|reading|readings?|variant|form)\s*:?\s*$/i.test(pre)) continue;
+        add(x, '', 'other');
+      }
+      const H = /\bhas:\s*(?:[\u1000-\u109f][\u1000-\u109f\s]*\(\s*)?([a-zāīūṃṁṅñṭḍṇḷ’' ]+)/gi;
+      while ((m = H.exec(a))) add(m[1], '', 'other');
+      return out;
+    }
+    const VKIND = { printed: 'the book’s printed form; corrected in the text', usual: 'more usual expression', other: 'reading of another edition', var: 'other reading' };
+    // a variant found in the Dictionary: open its place, the word lit and its popup open (the popup names the variant)
+    function jumpVar(t, i) {
+      const X = TEXTS[t]; if (!X) return; let j = i;
+      while (j > 0 && isAlt(X.words[j], X)) j--;                   // a second meaning (ဝါ) shares the box of the word before
+      jump(t, j, [j]);
+      setTimeout(() => { const tx = $('text'), el = tx && tx.querySelector('.w[data-i="' + j + '"]'); if (!el) return; scrollInto(el, null, false); showPopup(j, el); }, 120);
+    }
     function buildDict() {
       const m = new Map();
-      const get = (k, roman, pali) => { if (!m.has(k)) m.set(k, { key: k, pali, roman, gl: new Map(), lr: [], n: 0 }); return m.get(k); };
+      const get = (k, roman, pali) => { if (!m.has(k)) m.set(k, { key: k, pali, roman, gl: new Map(), lr: [], vr: [], n: 0 }); return m.get(k); };
       Object.values(TEXTS).forEach(t => (t.words || []).forEach(w => {
-        const k = keyOf(w); if (!k || !w.mm) return;
+        const k = keyOf(w), mm = mmMain(w); if (!k || !mm) return;      // Msg 41: an author's remark is not part of the meaning
         const e = get(k, w.roman, w.pali); e.n++;
-        if (!e.gl.has(w.mm)) e.gl.set(w.mm, { mm: w.mm, refs: [] });
-        e.gl.get(w.mm).refs.push({ t: t.id, i: w.i, page: w.page });
+        if (!e.gl.has(mm)) e.gl.set(mm, { mm, refs: [] });
+        e.gl.get(mm).refs.push({ t: t.id, i: w.i, page: w.page });
+      }));
+      // Msg 41 (D6): every variant reading (variantsOf): an entry of its own, or a part of the entry of the same form
+      Object.values(TEXTS).forEach(t => (t.words || []).forEach(w => {
+        const n = w.n; if (w.drop || !n || !(n.var || n.ai || (n.origPali && n.pfix))) return;    // about 2,400 of 85,000 words
+        variantsOf(w).forEach(v => { const my = v.my || roMy(v.ro), e = get(v.k, v.ro, my); e.n++; e.vr.push({ t: t.id, i: w.i, page: w.page, ro: v.ro, my, of: w.roman, ofMy: w.pali, kind: v.kind, src: v.src }); });
       }));
       Object.values(TEXTS).filter(t => t.layer === 'A').forEach(t => ['mula', 'dtd', 'tika'].forEach(nm => {
         if (nm === 'tika' && hasTNof(t.id)) return;               // its words are in the Abhinavaṭīkā Nissaya
@@ -2449,7 +2578,7 @@
     }
     const dictEntry = k => { if (!DICT) buildDict(); return DMAP.get(k); };
     const TRX = (t, l) => ((window.NISSAYA_TR || {})[t] || {})[l] || {};
-    const trWord = (t, i, l) => { const w = TEXTS[t].words[i]; return (l === 'en' && w.en) ? w.en : (TRX(t, l).w || {})[i] || ''; };
+    const trWord = (t, i, l) => { const w = TEXTS[t].words[i]; return trMain(w, (l === 'en' && w.en) ? w.en : (TRX(t, l).w || {})[i] || ''); };   // Msg 41: without the author's remark
     // the languages the dictionary can search: Pāḷi, Burmese, and every language some part is translated into
     let DLANGS = null;                                            // Msg 37: asked several times per redraw; the texts do not change
     function dictLangs() {
@@ -2522,7 +2651,7 @@
     const DSENT = {};
     /* Msg 35: the search follows More (moreMatcher: Wildcards, Regex; None = as before) and the Target (tgUnits: only
        the chosen books; null = all texts). It stops after 0.6 s, so no pattern can freeze the page (r.cut). */
-    const inUnits = (e, TS) => !TS || e.lr.some(r => TS.has(r.t + '|' + r.nm)) || Array.from(e.gl.values()).some(g => g.refs.some(r => TS.has(r.t)));
+    const inUnits = (e, TS) => !TS || e.lr.some(r => TS.has(r.t + '|' + r.nm)) || Array.from(e.gl.values()).some(g => g.refs.some(r => TS.has(r.t))) || (e.vr || []).some(r => TS.has(r.t));
     const sentUnit = g => g.nm ? g.t + '|' + g.nm : g.t;
     function search(q, l) {
       if (!DICT) buildDict();
@@ -2614,6 +2743,12 @@
           if (l === 'mm') { const mt = M ? (x => M.test(x) ? 1 : 0) : matcher(q, l), g = Array.from(e.gl.values()).sort((a, b) => mt(b.mm) - mt(a.mm))[0]; if (g) return '<span class="dgl my">' + esc(g.mm) + '</span>'; }
           if (l === 'pali' || l === 'mm') {
             const gs = Array.from(e.gl.values()).sort((a, b) => b.refs.length - a.refs.length);
+            if (!gs.length && e.vr.length) {                         // Msg 41 (D6): a variant reading: "variant of X:" and the meaning of X there
+              const r0 = e.vr[0], vl = '<i class="dvar">' + esc(uiT('variant of {1}').replace('{1}', dLwOf(r0))) + '</i> ';
+              if (gL === 'mm') return '<span class="dgl my">' + vl + esc(mmMain(TEXTS[r0.t].words[r0.i])) + '</span>';
+              let lv = gL, tv = trWord(r0.t, r0.i, gL); if (!tv && gL !== 'en') { lv = 'en'; tv = trWord(r0.t, r0.i, 'en'); }
+              return '<span class="dgl lg-' + lv + '">' + vl + (tv ? emph(tv) : '') + '</span>';
+            }
             if (!gs.length) return noMean(e);
             if (gL === 'mm') return '<span class="dgl my">' + esc(gs[0].mm) + '</span>';
             const pick = x => { for (const g of gs) for (const rf of g.refs) { const t = trWord(rf.t, rf.i, x); if (t) return t; } return ''; };
@@ -2625,7 +2760,7 @@
         };
         // Jansen 24 Dec 22:15: how often each word occurs, "2/25" = in the books chosen in Target / in all texts (Target All: the total only)
         const dNum = e => { if (!TS) return '<span class="dnum" title="' + esc(uiT('Places in all texts')) + '">' + e.n + '</span>';
-          const k = Array.from(e.gl.values()).reduce((s, g) => s + g.refs.filter(x => TS.has(x.t)).length, 0) + e.lr.filter(x => TS.has(x.t + '|' + x.nm)).length;
+          const k = Array.from(e.gl.values()).reduce((s, g) => s + g.refs.filter(x => TS.has(x.t)).length, 0) + e.lr.filter(x => TS.has(x.t + '|' + x.nm)).length + e.vr.filter(x => TS.has(x.t)).length;
           return '<span class="dnum" title="' + esc(uiT('Places in your books / in all texts')) + '">' + k + '/' + e.n + '</span>'; };
         const pw = r.e.length + (r.n > 80 ? '+' : '');
         el.innerHTML = (r.bad ? '<div class="dhint dbad">' + esc(uiT(r.bad)) + '</div>' : '') + (r.bad ? '' : tgtHint) +
@@ -2670,6 +2805,7 @@
     const dRo = s => String(s || '').replace(/\s*၊\s*pe\s*၊\s*/g, ' …pe… ').replace(/\s*၊\s*/g, ', ').replace(/\s*။\s*/g, '. ').trim();
     const dLw = e => S.script === 'my' ? lw(e.roman, e.pali) : lw(dRo(e.roman), e.pali);
     const dSub = e => S.script !== 'ro' ? dRo(e.roman) : S.lang === 'mm' ? e.pali : '';
+    const dLwOf = r => S.script === 'my' ? lw(r.of, r.ofMy) : lw(dRo(r.of), r.ofMy);   // Msg 41: the main reading a variant belongs to
     const trsOf = (g, tl) => { if (!tl) return [];                  // up to 3 meanings of a group in language tl, English where tl has none
       const of = x => Array.from(new Set(g.refs.map(r => trWord(r.t, r.i, x)).filter(Boolean))).slice(0, 3).map(t => [x, t]);
       const a = of(tl); return a.length || tl === 'en' ? a : of('en'); };
@@ -2683,7 +2819,17 @@
       const my = dictMy();
       // Msg 35: with a Target, "Where it is used" lists the places in the chosen books; the others fold away below
       const TS = tgUnits(), inA = r => !TS || TS.has(r.t), inL = r => !TS || TS.has(r.t + '|' + r.nm);
-      const block = (gls, lrs) => {
+      /* Msg 41 (D6): the variant readings of this form: "Variant of <main reading> (kind)", the main reading's meaning, and its
+         places; a place opens the text at the main reading with its popup open (the popup gives the variant) */
+      const vBlock = vrs => {
+        const by = new Map();
+        vrs.forEach(r => { const id = r.ro + '|' + r.of + '|' + r.kind + '|' + r.src; if (!by.has(id)) by.set(id, []); by.get(id).push(r); });
+        return Array.from(by.values()).map(rs => { const r0 = rs[0], w0 = TEXTS[r0.t].words[r0.i], x = tl ? (trWord(r0.t, r0.i, tl) ? [tl, trWord(r0.t, r0.i, tl)] : trWord(r0.t, r0.i, 'en') ? ['en', trWord(r0.t, r0.i, 'en')] : null) : null;
+          return '<div class="de-g de-v"><div class="de-num" title="' + esc(uiT('Variant reading')) + '">≈</div><div><div class="de-vl"><span class="dv-f ' + pcls() + '">' + esc(dLwOf({ of: r0.ro, ofMy: r0.my })) + '</span> = ' + esc(uiT('variant of {1}')).replace('{1}', '<b class="' + pcls() + '">' + esc(dLwOf(r0)) + '</b>') + ' <small class="dv-k">(' + esc(uiT(VKIND[r0.kind] || VKIND.var)) + (r0.src ? ', ' + esc(r0.src) : '') + ')</small></div>' +
+            (my && mmMain(w0) ? '<div class="t my">' + esc(mmMain(w0)) + '</div>' : '') + (x ? '<div class="t en lg-' + x[0] + '">' + emph(x[1]) + '</div>' : '') +
+            '<div class="refs">' + rs.map(r => '<a data-vt="' + r.t + '" data-vi="' + r.i + '" title="' + esc(uiT('Open the text at the main reading; its popup gives the variant')) + '">' + esc(TEXTS[r.t].short.split(' ').slice(0, 2).join(' ')) + ' · p. ' + r.page + '</a>').join('') + '</div></div></div>'; }).join('');
+      };
+      const block = (gls, lrs, vrs) => {
         const byPart = {};
         lrs.forEach(r => { const id = r.t + '|' + r.nm; (byPart[id] = byPart[id] || []).push(r); });
         return gls.map((g, j) => {
@@ -2694,22 +2840,24 @@
         }).join('') +
         Object.keys(byPart).map(id => { const rs = byPart[id], r0 = rs[0];
           return '<div class="de-g de-l"><div class="de-num">·</div><div><div class="de-ln">' + esc(dLayer(r0.t, r0.nm) + ' · ' + TEXTS[r0.t].short.split(' ').slice(0, 2).join(' ')) + ' <small>' + esc(uiT('(Pāḷi with a sentence translation)')) + '</small></div><div class="refs">' +
-            rs.map(r => '<a data-lr="' + r.t + '|' + r.nm + '|' + r.k + '">' + (r.num ? '¶ ' + r.num : '·') + '</a>').join('') + '</div></div></div>'; }).join('');
+            rs.map(r => '<a data-lr="' + r.t + '|' + r.nm + '|' + r.k + '">' + (r.num ? '¶ ' + r.num : '·') + '</a>').join('') + '</div></div></div>'; }).join('') + vBlock(vrs || []);
       };
       const gAll = Array.from(e.gl.values());
       const gIn = gAll.map(g => ({ mm: g.mm, refs: g.refs.filter(inA) })).filter(g => g.refs.length), lIn = e.lr.filter(inL);
       const gOut = TS ? gAll.map(g => ({ mm: g.mm, refs: g.refs.filter(r => !inA(r)) })).filter(g => g.refs.length) : [], lOut = TS ? e.lr.filter(r => !inL(r)) : [];
-      const nIn = gIn.reduce((s, g) => s + g.refs.length, 0) + lIn.length, nOut = gOut.reduce((s, g) => s + g.refs.length, 0) + lOut.length;
+      const vIn = e.vr.filter(inA), vOut = TS ? e.vr.filter(r => !inA(r)) : [];
+      const nIn = gIn.reduce((s, g) => s + g.refs.length, 0) + lIn.length + vIn.length, nOut = gOut.reduce((s, g) => s + g.refs.length, 0) + lOut.length + vOut.length;
       const R = dpdRoot(k);
       const sub = dSub(e);
       v.innerHTML = '<div class="de"><div class="de-h"><div class="pp ' + pcls() + '">' + esc(dLw(e)) + '</div>' + (sub ? '<div class="pr' + (S.script === 'ro' ? ' my' : '') + '">' + esc(sub) + '</div>' : '') +
         (R ? '<div class="de-root" title="' + esc(uiT('Root (Digital Pāḷi Dictionary)')) + '"><span class="notr">' + esc(R.r) + '</span> · ' + esc(R.m) + ' <small class="notr">DPD</small></div>' : '') + '<div class="de-n">' +
         (TS ? esc(uiT('{1} occurrences in your books ({2} in all texts)'.replace('{1}', nIn).replace('{2}', e.n))) : esc(uiT('Places in all texts')) + ': ' + e.n) + '</div></div>' +   // Msg 37: in the interface language (it was English "79 occurrences in this preview")
         (TS ? '<div class="de-wh">' + esc(uiT('Where it is used in your {1}'.replace('{1}', nBooks(S.dt.sel.length)))) + '</div>' : '') +
-        (nIn ? block(gIn, lIn) : '<div class="dhint">' + esc(uiT('Not in your books.')) + '</div>') +
-        (nOut ? '<details class="de-out"><summary>' + esc(uiT('{1} more places outside your books'.replace('{1}', nOut))) + '</summary>' + block(gOut, lOut) + '</details>' : '') + '</div>';
+        (nIn ? block(gIn, lIn, vIn) : '<div class="dhint">' + esc(uiT('Not in your books.')) + '</div>') +
+        (nOut ? '<details class="de-out"><summary>' + esc(uiT('{1} more places outside your books'.replace('{1}', nOut))) + '</summary>' + block(gOut, lOut, vOut) + '</details>' : '') + '</div>';
       v.querySelectorAll('.refs a[data-i]').forEach(a => a.addEventListener('click', () => jump(a.dataset.t, +a.dataset.i, [+a.dataset.i])));
       v.querySelectorAll('.refs a[data-lr]').forEach(a => a.addEventListener('click', () => { const [t, nm, kk] = a.dataset.lr.split('|'); dictGo({ t, nm, ks: [+kk] }); }));
+      v.querySelectorAll('.refs a[data-vt]').forEach(a => a.addEventListener('click', () => jumpVar(a.dataset.vt, +a.dataset.vi)));   // Msg 41 (D6)
     }
     // Msg 32: a Pāḷi word of the Mūla / Purāṇaṭīkā in word mode: its meanings from the dictionary, in a small card
     function showDictCard(k, anchor) {

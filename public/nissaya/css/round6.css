@@ -1091,3 +1091,10 @@ body[data-theme="night"] .tg-pop .grey .tg-row-n, body[data-theme="night"] .tg-p
 /* Msg 37 (Jansen): a grey speaker that opens the voice help is still a button */
 .ra.ra-off.ra-help .ra-go { cursor: pointer; }
 .ra.ra-off.ra-help .ra-go:hover { filter: brightness(1.12); text-decoration: underline; }
+/* Msg 41 (Jansen D6, 26 Dec 2026): a variant reading in the Dictionary: "Variant of <main reading> (kind)" and its places */
+.de-v .de-num { color: #8a5a00; font-weight: 700; }
+.de-v .de-vl { font-weight: 600; }
+.de-v .de-vl b { font-weight: 700; }
+.de-v .dv-k { font-weight: 400; color: var(--muted); }
+.dres .dvar { font-style: italic; color: #8a5a00; margin-right: .3em; }
+.de-v .dv-f { font-weight: 700; }
