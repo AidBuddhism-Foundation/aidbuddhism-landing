@@ -813,6 +813,10 @@
     const partLangs = id => { const X = TEXTS[id]; return X ? LANGS.map(l => l[0]).filter(c => c !== 'none' && has(X, c)) : []; };
     const SAME_FLAG = { hi: 'हि', mr: 'म', ta: 'த' };              // three languages share India's flag: a small letter tells them apart
     const flagT = c => '<span class="sh-fl" title="' + esc(LG[c][1] + ' · ' + LG[c][2]) + '"><img src="flags/' + LG[c][3] + '.svg" alt="' + esc(LG[c][1]) + '">' + (SAME_FLAG[c] ? '<b class="notr">' + SAME_FLAG[c] + '</b>' : '') + '</span>';
+    /* Msg 39 (Jansen, 25 Dec 2026): a part that can be read in every language shows one green tag "All languages" instead of
+       17 flags (too much room, on the computer and on the phone); a part with fewer languages keeps its flags. */
+    const langTag = id => { const ls = partLangs(id), all = LANGS.filter(l => l[0] !== 'none').length;
+      return ls.length >= all ? '<span class="sh-all notr">' + esc(((window.NISSAYA_UI || {}).s || {})['All languages'] || 'All languages') + '</span>' : '<span class="sh-flags">' + ls.map(flagT).join('') + '</span>'; };
     let shelfQ = '', langMenu = false;
     /* Msg 26 (Jansen, 23 Dec 2026): every vagga and chapter fold-out starts CLOSED; the reader opens them. What was opened is
        remembered only while the page is open (not stored), and a typed search opens the matches. */
@@ -855,7 +859,7 @@
           const isOpen = key => q ? true : !!shelfNow[key];
           const partBtn = p => '<button type="button" class="sh-part' + (p.id === S.text ? ' on' : '') + (p.id ? '' : ' na') + (p.missing ? ' missing' : '') + '"' + (p.id ? ' data-id="' + p.id + '"' : ' disabled') +
             (p.missing ? ' title="' + esc('This passage is in no transcript and no available book yet') + '"' : '') + '><span>' + esc(p.label) + '</span>' +
-            (p.missing ? '<small>missing</small>' : '<span class="sh-flags">' + partLangs(p.id).map(flagT).join('') + '</span>') + '</button>';
+            (p.missing ? '<small>missing</small>' : langTag(p.id)) + '</button>';
           const chapter = (s, key) => {                              // a sutta (chapter), and its sub-chapters if it has any
             const k = key + '/' + s.n + (s.name || '');
             const kids = (s.subs || []).map(x => ({ ...x, parts: x.parts.filter(p => shown(book, x, p)) })).filter(x => x.parts.length || (x.subs || []).length);
@@ -1232,8 +1236,23 @@
       const vs = voicesFor('hi'); if (!vs.length) return null;
       const uri = S.hiVoice, chosen = uri && vs.find(v => (v.voiceURI || v.name) === uri);
       // Edge names them in Latin or in Devanagari, by the browser's language ("Microsoft मधुर Online (Natural) - Hindi (India)")
-      return chosen || vs.find(v => /Madhur|मधुर/i.test(v.name || '')) || vs.find(v => /Swara|स्वरा/i.test(v.name || '')) || bestVoice('hi');
+      const h = chosen || vs.find(v => /Madhur|मधुर/i.test(v.name || '')) || vs.find(v => /Swara|स्वरा/i.test(v.name || '')) || bestVoice('hi');
+      // Msg 37 (agent chrome-hindi): Chrome's network voice "Google हिन्दी" did not answer: a Hindi voice of the device instead
+      return hiBad(h) ? vs.find(v => !hiBad(v) && v.localService !== false) || vs.find(v => !hiBad(v)) || h : h;
     }
+    /* Msg 37 (agent chrome-hindi; Jansen: the first Pāḷi words not heard in Vietnamese, "Chrome, Dell 7770"). Chrome's Hindi
+       voice on Windows is "Google हिन्दी", a NETWORK voice (localService false): Chrome's own Google voice extension fetches
+       each utterance from Google when its turn comes and plays it in its own page. Measured in Chrome 149 on the 7770
+       (build/review/msg37/chrome-hindi.md): when Chrome has not used it for a while, the first Hindi part starts up to 3.5 s
+       after its turn (4.8 s as the first utterance); without network the speech queue stops (no end, no error); and when Chrome cannot use the voice
+       it ends the Hindi utterance at once (0-10 ms) without sound, so the reader's voice went on as if the Pāḷi words were
+       not there. NETW: when the network voice last spoke (at); which Hindi voice failed (name), when (bad) and for how
+       long it is avoided (ms). netHi(v): such a network voice. hiBad(v): v failed lately: hindiVoice() takes another
+       Hindi voice of the device, else raPlan() gives the Pāḷi to the reader's own voice (its spelling). */
+    const NETW = { at: 0, bad: 0, ms: 0, name: '' }, NETW_IDLE = 25000, NETW_BAD = 300000, NETW_MS = 9000;
+    const netHi = v => !!v && v.localService === false && /^Google/i.test(v.name || '');
+    const hiBad = v => !!v && NETW.bad > 0 && Date.now() - NETW.bad < NETW.ms && (v.name || '') === NETW.name;
+    const hiFail = (v, ms) => Object.assign(NETW, { bad: Date.now(), ms, name: (v && v.name) || '' });
     /* Msg 37: the voice routing is kept in ONE place: paliRoute() says who reads the Pāḷi, partVoice() gives the voice of a
        part, raPlan() the spelling. 'enin' = one Indian English voice reads the whole English text, Pāḷi included (Set,
        English only, default off; Jansen's decision on GDR question 3); 'plan' = PaliSpeech.plan's choice ("Hindi, final a
@@ -1340,6 +1359,7 @@
       if (P && typeof P.plan === 'function') {
         try {
           const o = { lang: bcp((pali ? paliLang() : S.lang) || S.lang), pali: !!pali, vocab: raVocab(), viTerms: S.viTerms || 'namtong', hindi: paliHindi() };
+          if (hiBad(hindiVoice())) o.hindi = false;                    // Msg 37 (chrome-hindi): the Hindi voice failed and the device has no other
           if (enin) { o.lang = 'en'; if (EN_IN_SPELL === 'respell') o.route = 'respell'; else if (EN_IN_SPELL === 'rom') o.route = 'off'; else o.hindi = true; }
           const clips = !enin && !pbEnin && clipsOn();                // Msg 37: pre-made Pāḷi audio (no Hindi voice / test flag)
           if (clips || pbEnin) { o.hindiStyle = 'roman'; o.route = 'hindi'; }
@@ -1489,7 +1509,8 @@
       /^(my|mm)/.test(lang || '') ? '။ ' : /^ja/.test(lang || '') ? '。' : '. ';
     function raSpeakChain() {
       const gen = ++RA.gen, items = RA.items, raw = [];
-      for (let i = RA.i; i < items.length; i++) raParts(items[i].t, items[i].pali).forEach((p, j, a) => raw.push({ text: p.text, lang: p.lang, pali: p.pali, clip: p.clip, i, iEnd: i, first: j === 0, last: j === a.length - 1, offs: [[0, i]] }));
+      const from = RA.from && RA.from.i === RA.i ? RA.from.j : 0; RA.from = null;   // Msg 37 (chrome-hindi): go on from part j of the first item
+      for (let i = RA.i; i < items.length; i++) raParts(items[i].t, items[i].pali).forEach((p, j, a) => { if (i > RA.i || j >= from) raw.push({ text: p.text, lang: p.lang, pali: p.pali, clip: p.clip, i, j, iEnd: i, first: j === 0, last: j === a.length - 1, offs: [[0, i]] }); });
       if (!raw.length) { RA.i = items.length; return raPageDone(); }   // punctuation only: nothing to say
       const live = () => RA.on && !RA.paused && gen === RA.gen && RA.items === items;
       const show = i => { if (RA.i === i && RA.shownI === gen + ':' + i) return; RA.i = i; RA.shownI = gen + ':' + i; raMark(true); raPaint(); };
@@ -1532,14 +1553,14 @@
         if (flat[k].clip && !noClip && window.PaliClips) return sayClip(k);
         const p = flat[k], v = vs[k], u = new window.SpeechSynthesisUtterance(p.text), cut = end && cutAt(k);
         u.lang = v ? v.lang : bcp(S.lang); if (v) u.voice = v; u.rate = partRate(p, v);
-        let done = false, timer = 0;
+        let done = false, timer = 0, t0 = 0;
         const fin = () => {                                          // this part has ended or was cut
           if (done || !live()) return; done = true; clearTimeout(timer);
           if (k === flat.length - 1) { RA.i = items.length; return raPageDone(); }
           if (p.last) show(flat[k + 1].i);
           if (end) more(k);
         };
-        u.onstart = () => { if (p.lang === 'hi') { const t = Date.now(); if (t - HIW.at >= HIW_IDLE) HIW.n = 0; HIW.n++; HIW.at = t; }   // Msg 37: warm-up count
+        u.onstart = () => { t0 = Date.now(); if (p.lang === 'hi') { const t = Date.now(); if (t - HIW.at >= HIW_IDLE) HIW.n = 0; HIW.n++; HIW.at = t; }   // Msg 37: warm-up count
           if (!live()) return; if (p.first) show(p.i); if (end && !cut && !(flat[k + 1] && flat[k + 1].clip)) more(k); };   // queue ahead (not a clip: it would play at once)
         if (cut || p.offs.length > 1) u.onboundary = e => {
           if (!live() || (e.name && e.name !== 'word')) return;
@@ -1553,11 +1574,27 @@
           clearTimeout(timer);
           timer = setTimeout(() => { if (done || !live()) return; try { window.speechSynthesis.cancel(); } catch (x) {} fin(); }, ms);
         };
-        u.onend = fin;
+        // Msg 37 (chrome-hindi): a Hindi part of Chrome's network voice that ends under HI_SILENT ms after its start was not heard (see hiSilent)
+        u.onend = () => { if (p.lang === 'hi' && netHi(v) && !cut && !done && live() && t0 && Date.now() - t0 < HI_SILENT && /\p{L}/u.test(p.text)) { done = true; return hiSilent(p, v, items); } fin(); };
         u.onerror = e => { if (!/interrupted|cancel/.test((e && e.error) || '')) fin(); };
         RA.utt = u; raSay(u, p.i);                                   // Msg 37: through the watchdog
       };
       show(flat[0].i); more(-1);
+    }
+    /* Msg 37 (chrome-hindi): Chrome ends a Hindi utterance at once (0-10 ms after its start) and without sound when it cannot
+       use the Hindi voice (measured: build/review/msg37/chrome-hindi.md), and the reader's voice went on as if the Pāḷi
+       words were not there; a real part of the network voice "Google हिन्दी" lasts at least about 1 s (its own audio file;
+       measured 1,048-3,412 ms). Only that voice is watched (a local voice, Edge's online voices: as before). Such a part is
+       said again once after HI_RETRY ms, from this part on; if it ends at once again,
+       this Hindi voice is avoided for HI_AVOID ms (another Hindi voice of the device, else the reader's own voice reads the
+       Pāḷi) and the sentence is read again from its start. */
+    const HI_SILENT = 120, HI_RETRY = 700, HI_AVOID = 60000;
+    function hiSilent(p, v, items) {
+      const again = RA.hiRetry && RA.hiRetry.i === p.i && RA.hiRetry.j === p.j && RA.hiRetry.t === p.text && Date.now() - RA.hiRetry.at < 30000;
+      raCancel(); RA.i = Math.min(p.i, RA.items.length);
+      if (again) { RA.hiRetry = null; hiFail(v, HI_AVOID); raSpeak(); return; }
+      RA.hiRetry = { i: p.i, j: p.j, t: p.text, at: Date.now() }; RA.from = { i: p.i, j: p.j || 0 };
+      setTimeout(() => { if (RA.on && !RA.paused && RA.items === items && RA.from) raSpeak(); }, HI_RETRY);
     }
     function raCancel() { RA.gen++; RA.utt = null; if (TTS()) try { window.speechSynthesis.cancel(); } catch (e) {} if (window.PaliClips) try { window.PaliClips.stop(); } catch (e) {} }
     function raWhenReady(fn, tries = 0) {                            // the part's translation file may still be loading
@@ -1595,7 +1632,7 @@
     function raStart() {
       if (!raCan()) return;
       raStop(true);
-      Object.assign(RA, { on: true, paused: false, text: S.text, page: S.page, lang: S.lang, items: [], i: 0, started: true });
+      Object.assign(RA, { on: true, paused: false, text: S.text, page: S.page, lang: S.lang, items: [], i: 0, started: true, from: null, hiRetry: null });   // from, hiRetry: Msg 37 (chrome-hindi)
       // Msg 37: pre-made Pāḷi audio where wanted (no Hindi voice, or the test flag): this part's page index first (at most
       // 1.5 s; without it the reading is as before), audio unlocked by this tap (iPhone)
       // (the wait only with the test flag; without a Hindi voice raPaint has asked for the index already)
@@ -1759,7 +1796,9 @@
       const head = tx.querySelector('.page-head'); if (!head) return;
       const box = document.createElement('div'); box.innerHTML = raHtml(); const el = box.firstChild;
       if (!ok) el.classList.add('ra-off');
-      if (narrow()) head.after(el); else head.insertBefore(el, head.querySelector('.pno'));
+      /* Msg 39 (Jansen, 25 Dec 2026, "(5) B"): on a computer too the speaker stands at the top left of the Text view, in its
+         own row right under the page head, as on a phone (Msg 23 to Msg 37 it stood at the right end of the page head) */
+      head.after(el);
       raPaint();
     }
     document.addEventListener('click', e => {                        // Msg 26: grey controls do nothing but say why
@@ -1924,8 +1963,9 @@
     const raNoVoice = () => S.mode === 'reader' && RA.what !== 'pali' && S.lang !== 'none' && has(T, S.lang) && voicesFor(S.lang).length === 0;
     /* Msg 37 (Jansen, 25 Dec 2026: "only for languages where most devices can easily get a voice ... NOT for Sinhala, Tamil,
        Hungarian, Thai, Marathi, Khmer and similar"): the grey speaker opens the help only for these; the others keep the
-       plain grey speaker that says why (build/review/msg37/voices.md, the table per language) */
-    const VH_LANGS = new Set(['en', 'fr', 'de', 'it', 'cs', 'ru', 'vi', 'hi', 'ja']);
+       plain grey speaker that says why (build/review/msg37/voices.md, the table per language).
+       Msg 39 (Jansen, 25 Dec 2026, "(4) A"): Hungarian and Thai get the help popup too */
+    const VH_LANGS = new Set(['en', 'fr', 'de', 'it', 'cs', 'ru', 'vi', 'hi', 'ja', 'hu', 'th']);
     const raHelpable = () => VH_LANGS.has(S.lang);
     /* Msg 37 watchdog (GDR item 53: "if an utterance does not start within about 3 s, go on"): every utterance goes
        through raSay(u, item). The first one that is waiting must fire onstart within 3 s (6 s before any voice of this
@@ -1935,15 +1975,17 @@
     function raArm() {
       clearTimeout(WD.t);
       const h = WD.q[0]; if (!h || h.started || WD.startless) return;
-      WD.t = setTimeout(() => raStall(h), WD.warm ? WD.ms : WD.first);
+      // Msg 37 (chrome-hindi): Chrome's network Hindi voice, not used for NETW_IDLE ms, may need several seconds (NETW_MS)
+      WD.t = setTimeout(() => raStall(h), netHi(h.u && h.u.voice) && Date.now() - NETW.at > NETW_IDLE ? Math.max(NETW_MS, WD.first) : WD.warm ? WD.ms : WD.first);
     }
     function raSay(u, i) {
       WD.q = WD.q.filter(x => x.gen === RA.gen);                     // older ones ended or were cancelled
       const e = { u, i, gen: RA.gen, started: false }; WD.q.push(e);
       const os = u.onstart, oe = u.onend, oer = u.onerror;
       const gone = () => { const k = WD.q.indexOf(e); if (k >= 0) WD.q.splice(k, 1); raArm(); };
-      u.onstart = ev => { e.started = true; WD.warm = true; WD.stalls = 0; clearTimeout(WD.t); if (os) os.call(u, ev); };
-      u.onend = ev => { if (!e.started && WD.q[0] === e) WD.startless = true; gone(); if (oe) oe.call(u, ev); };
+      const net = netHi(u.voice);                                    // Msg 37 (chrome-hindi): when the network Hindi voice last spoke
+      u.onstart = ev => { if (net) NETW.at = Date.now(); e.started = true; WD.warm = true; WD.stalls = 0; clearTimeout(WD.t); if (os) os.call(u, ev); };
+      u.onend = ev => { if (net) NETW.at = Date.now(); if (!e.started && WD.q[0] === e) WD.startless = true; gone(); if (oe) oe.call(u, ev); };
       u.onerror = ev => { gone(); if (oer) oer.call(u, ev); };
       if (WD.q.length === 1) raArm();
       window.speechSynthesis.speak(u);
@@ -1952,6 +1994,10 @@
       if (h.gen !== RA.gen || !RA.on || RA.paused || h.started || WD.q[0] !== h) return;
       WD.stalls++; WD.total++; WD.q = [];
       if (WD.stalls >= 3) { raStop(); toast(VH.stallStop); return; }
+      /* Msg 37 (chrome-hindi): Chrome's network Hindi voice did not answer (no network, or Google's server too slow): the
+         same sentence again from its start, its Pāḷi now read by a Hindi voice of the device or by the reader's own voice
+         (hiFail; hindiVoice, raPlan), instead of leaving out the rest of the sentence */
+      if (netHi(h.u && h.u.voice)) { hiFail(h.u.voice, NETW_BAD); raCancel(); RA.i = Math.min(h.i != null ? h.i : RA.i, RA.items.length); raSpeak(); return; }
       toast(VH.stall);
       raCancel(); RA.i = Math.min((h.i != null ? h.i : RA.i) + 1, RA.items.length); raSpeak();
     }
@@ -1987,7 +2033,7 @@
     window.NissayaReadAloud = { where: () => ({ text: S.text, page: S.page, lang: S.lang, mode: S.mode }), state: RA, items: () => raItems(), start: raStart, stop: () => raStop(), toggle: raToggle, setMode: raSetMode, setNotes: raSetNotes, voice: c => (c && c !== S.lang ? bestVoice(c) : readerVoice()), next: raNextPart,
       can: () => raCan(), why: () => raWhy(), plan: t => raPlan(t), partVoice: l => partVoice(l), settings: () => ({ rate: S.rate, voices: S.voices, myFont: S.myFont, lh: S.lh, marks: S.marks, resume: S.resume, viTerms: S.viTerms, paliBy: S.paliBy, paliRate: S.paliRate, trim: S.trim, hiVoice: S.hiVoice, wake: S.wake, enIN: S.enIN }),
       parts: (t, pali) => raParts(t, pali), paliBy: () => paliBy(), setWhat: raSetWhat, route: () => paliRoute(), enINVoice: () => enINVoice(), wake: () => RA.wl };   // Msg 37: setWhat, route, wake
-    Object.assign(window.NissayaReadAloud, { voiceHelp: () => vhOpen(), voiceList: () => vhList(), watchdog: WD, noVoice: () => raNoVoice(), hiWarm: HIW });   // Msg 37 (agent voices)
+    Object.assign(window.NissayaReadAloud, { voiceHelp: () => vhOpen(), voiceList: () => vhList(), watchdog: WD, noVoice: () => raNoVoice(), hiWarm: HIW, netHi: NETW, hindiVoice: () => hindiVoice() });   // Msg 37 (agent voices; netHi, hindiVoice: agent chrome-hindi)
 
     /* ---------------- side panel: Mūla, Ṭīkā, or the other nissaya ----------------
        The panel uses the same languages, letters and order as the main view. */
