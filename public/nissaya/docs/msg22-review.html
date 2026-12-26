@@ -15,7 +15,7 @@ td.n{text-align:right;white-space:nowrap}.done{background:#e3f0e6}.todo{backgrou
 a{color:#2f5d4a}img.shot{max-width:100%;border:1px solid #bbb;border-radius:6px;margin:6px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
 small{color:#666}code{background:#eee;padding:0 3px;border-radius:3px}
-</style></head><body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Work report, 22 December 2026. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. Links to internal files that are not published were removed; their names stay as text.</div><main>
+</style></head><body><div style="font:14px/1.45 'Segoe UI',system-ui,sans-serif;background:#eef3ee;border:1px solid #c9d6cb;border-radius:8px;padding:8px 12px;margin:8px auto 14px;max-width:1100px;color:#1d2a22" lang="en" data-docs-note="1"><b>Nissaya Reader · Further Documentation</b> · Work report, 22 December 2026. A working page made for the project lead during the work, published for transparency. Cleaned for the public on 24 December 2026: private details were removed, and the page is written descriptively in the third person: "the user" is the project lead, who gave the instructions, and "the digital assistant" is the program that did the work and wrote the page. Instead of AI, "digital assistant" is used to avoid ambiguity of the AI word; the marks of the reader itself ("[AI: …]" and the "(AI)" after a language name) are quoted as they appear there. The digital assistant is one: where a page names its readers, checkers, confirmers, judges, translators or agents, these are separate passes (runs) of the one digital assistant, each started fresh. Links to internal files that are not published were removed; their names stay as text.</div><main>
 <h1>Msg 22 · what was done</h1>
 <p><small>22 Dec 2026 · local preview, nothing published</small></p>
 
@@ -99,7 +99,7 @@ small{color:#666}code{background:#eee;padding:0 3px;border-radius:3px}
 
 <h2>4 · Links: the user's order rule and the “unfound” link</h2>
 <div class="box">
-<p><b>The user's rule, as now written for the checkers:</b></p>
+<p><b>The user's rule, as now written for the checking passes:</b></p>
 <blockquote>Links follow the order of the text. The Ṭīkā explains the Aṭṭhakathā’s words in the same order the Aṭṭhakathā uses them. So when two links are right, any word the Ṭīkā explains between them must also lie between them.</blockquote>
 <p>It found four DN0.1 links that sat on the wrong one of two glosses of the same word. All four are now moved: 127, 131, 107 and 151–152.</p>
 <p><b>When the place cannot be found</b>, the word is still marked as a link. Its popup gives one of these sentences, chosen to fit the case (word or passage, and which layers):</p>
@@ -108,7 +108,7 @@ small{color:#666}code{background:#eee;padding:0 3px;border-radius:3px}
 <li>“This passage of the Abhinavaṭīkā seems to explain a passage of the Aṭṭhakathā, but the exact place could not be found.”</li>
 <li>“This word of the Aṭṭhakathā seems to explain a word of the Mūla, but the exact place could not be found.”</li>
 </ul>
-<p>Every case has the same form in all 17 languages. No real “unfound” entries are set yet; checkers add them when they cannot find a place.</p>
+<p>Every case has the same form in all 17 languages. No real “unfound” entries are set yet; checking passes add them when they cannot find a place.</p>
 <a href="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-08-unfound-atthakatha-word.jpg"><img class="shot" src="https://huggingface.co/datasets/AidBuddhism/vmc-audio/resolve/main/nissaya-docs/img/msg22-review-08-unfound-atthakatha-word.jpg" alt="unfound"></a>
 </div>
 
@@ -122,7 +122,7 @@ small{color:#666}code{background:#eee;padding:0 3px;border-radius:3px}
 <tr><td>4</td><td class="n">669</td><td class="n">200</td></tr>
 <tr><td>5</td><td class="n">819</td><td class="n">≈173 (+206 were Burmese slips, see below)</td></tr>
 </table>
-<p>52 checkers ran over every text. What they found:</p>
+<p>52 checking passes ran over every text. What they found:</p>
 <ul>
 <li><b>300 typing slips in the book’s Burmese</b> (206 in meanings, 94 inside notes). Each is now corrected as [AI: …]. A slip does not change the meaning, so the 16-language translations were kept.</li>
 <li><b>69 earlier “spelling corrections” withdrawn.</b> They had replaced correct forms of the book with the Chaṭṭha Saṅgāyana spelling (saṃgha/saṅgha, single or double consonants, long or short vowels). The book’s form is back.</li>
