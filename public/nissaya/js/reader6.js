@@ -2067,15 +2067,14 @@
     /* Msg 26 (Jansen, 23 Dec 2026): a Mūla whose data says src "mm-official" is the official Burmese Tipiṭaka translation
        (its Burmese is that book's text, its English our own translation of that Burmese). Header: Burmese = "Official
        Burmese Tipiṭaka Version"; every other language = "Translation of the Official Burmese Tipiṭaka Version" and the
-       language really shown (English without "(AI)" and without the Sujāto credit; other languages are AI translations of it).
-       Without the field, as before (Ven. Sujāto's English). Checked by build/tests/split_tr_test.js (part "label"). */
+       language really shown with "(AI)" (Msg 44, 27 Dec 2026: every Mūla English is the digital assistant's translation from the Pāḷi).
+       Without the field: the same, without the official-version header. Checked by build/tests/split_tr_test.js (part "label"). */
     const mmOfficial = (nm, X) => nm === 'mula' && !X && !!(A() && A().mula && A().mula.src === 'mm-official');
     function langLabel(nm, X) {
       if (S.lang === 'none') return 'Pāḷi';
       const c = shownCode();
-      if (mmOfficial(nm, X)) return c === 'mm' ? 'Official Burmese Tipiṭaka Version' : 'Translation of the Official Burmese Tipiṭaka Version · ' + (c === 'en' ? 'English' : langName(c) + ' (AI)');
+      if (mmOfficial(nm, X)) return c === 'mm' ? 'Official Burmese Tipiṭaka Version' : 'Translation of the Official Burmese Tipiṭaka Version · ' + langName(c) + ' (AI)';
       const name = c === 'mm' ? (X ? 'Burmese' : 'Burmese (AI)')      // a nissaya's Burmese is the book's own; the Mūla's and the Ṭīkā's are AI
-        : c === 'en' && nm === 'mula' ? 'English'                     // Msg 23: Ven. Sujāto's English is not AI
         : langName(c) + ' (AI)';
       return showPP() ? 'Pāḷi with ' + name : name;
     }
@@ -2088,7 +2087,7 @@
       const onPage = new Set(T.layer === 'A' ? T.words.filter(w => w.page === T.pages[S.page]).map(w => w.i) : []);
       const unf = {}; (L.unfound || []).forEach((u, j) => u.b.forEach(k => { if (!(k in unf)) unf[k] = j; }));   // Msg 22
       /* Msg 22 (Jansen): the Mūla and the Purāṇaṭīkā (and a ṭīkā shown without its nissaya) carry AI translations: one line
-         at the top says so. Msg 23: also for Burmese (AI sentences); not for no translation, and not for the Mūla in English (Venerable Sujāto's);
+         at the top says so. Msg 23: also for Burmese (AI sentences); not for no translation (Msg 44: also for the Mūla in English);
          never for a nissaya (the book's own text, nissayaBody). */
       /* Msg 24 (Jansen): the Mūla and the Purāṇaṭīkā follow "Translation after" like the nissayas: sentence = each Pali
          sentence with its translation; paragraph and page = the Pali of a paragraph, then its translation (these texts have
@@ -2158,9 +2157,9 @@
           : ss.map(x => pair(showPP() ? '<div class="' + pcl + '">' + x.words + '</div>' : '', S.lang === 'none' ? '' : '<div class="' + tcl + '">' + x.t + '</div>', 'pw-s')).join('');
         return '<div class="pw-p">' + (p.num ? '<span class="pw-n">¶ ' + p.num + '</span>' : '') + inner + '</div>';
       }).join('');
-      // the AI line names the language really shown (Msg 24); none for Ven. Sujāto's English in the Mūla (Msg 23)
+      // the AI line names the language really shown (Msg 24); Msg 44 (27 Dec 2026): the Mūla English is the digital assistant's too
       const c = shownCode();
-      const aiAll = S.lang !== 'none' && !(name === 'mula' && c === 'en') && !(mmOfficial(name) && c === 'mm') ?   // Msg 23: the Burmese sentences here are AI too (Msg 26: not the official Burmese Tipiṭaka's)
+      const aiAll = S.lang !== 'none' && !(mmOfficial(name) && c === 'mm') ?   // Msg 23: the Burmese sentences here are AI too (Msg 26: not the official Burmese Tipiṭaka's)
         '<div class="ai-all">' + esc((name === 'dtd'   // Msg 35 round 4 (Jansen): one clear line at the top of the Purāṇaṭīkā sidebar, so no "[AI: …]" inside it
           ? 'The {1} translation of the ' + MULATIKA + ' below, sentences and word meanings, was made by the digital assistant.'
           : 'All of the {1} translations below were made by the digital assistant.').replace('{1}', langName(c))) + '</div>' : '';
