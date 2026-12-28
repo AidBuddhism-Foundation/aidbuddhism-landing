@@ -1098,3 +1098,9 @@ body[data-theme="night"] .tg-pop .grey .tg-row-n, body[data-theme="night"] .tg-p
 .de-v .dv-k { font-weight: 400; color: var(--muted); }
 .dres .dvar { font-style: italic; color: #8a5a00; margin-right: .3em; }
 .de-v .dv-f { font-weight: 700; }
+
+/* Msg 45 (28 Dec 2026): the ⓘ of a Mūla sentence opens its other possible translations */
+.mu-alt{border:0;background:none;color:#8a5a14;cursor:pointer;font-size:.95em;padding:0 .15em;vertical-align:baseline}
+.mu-alt:hover{color:#5a3a08}
+.mu-alts{margin:.3em 0 .5em 1.1em;padding:0}.mu-alts li{margin:.25em 0}
+.sc-n{font-size:.85em;color:#666}

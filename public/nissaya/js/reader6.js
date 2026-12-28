@@ -2146,7 +2146,9 @@
         const own = S.lang === 'mm' ? s.bm : (S.lang === 'en' && s.en) ? s.en : (((TRP(A()) || {})[name === 'mula' ? 'mu' : name === 'dtd' ? 'd' : 't'] || {})[s.s] || '');
         const tr = own || (S.lang !== 'mm' ? s.en : ''), fb = !own && !!tr;     // Msg 19: a missing translation is grey English
         if (S.lang !== 'none' && (tr || s.bm)) lblCount({ t: tr, fb });
-        const t = S.lang === 'none' ? '' : tr ? (S.lang === 'mm' ? esc(tr) : fb ? fbSpan(emph(tr)) : emph(tr)) : (s.bm ? fbSpan(esc(s.bm), true) : '');
+        const t0 = S.lang === 'none' ? '' : tr ? (S.lang === 'mm' ? esc(tr) : fb ? fbSpan(emph(tr)) : emph(tr)) : (s.bm ? fbSpan(esc(s.bm), true) : '');
+        // Msg 45 (Jansen, 28 Dec 2026, RULES.md 21): the other possible translations of a Mūla sentence, in a popup
+        const t = t0 && name === 'mula' && s.alt && s.alt.length ? t0 + ' <button type="button" class="mu-alt" data-alt="' + esc(JSON.stringify(s.alt)) + '" title="' + esc(uiT('Other possible translations')) + '" aria-label="' + esc(uiT('Other possible translations')) + '">ⓘ</button>' : t0;
         return { words, t };
         };
         const ss = p.ss.map(one), tcl = 'pw-en' + (S.lang === 'mm' ? ' my' : ' lg-' + S.lang), pcl = 'pw-pali ' + pcls().slice(2);
@@ -2159,7 +2161,9 @@
       }).join('');
       // the AI line names the language really shown (Msg 24); Msg 44 (27 Dec 2026): the Mūla English is the digital assistant's too
       const c = shownCode();
-      const aiAll = S.lang !== 'none' && !(mmOfficial(name) && c === 'mm') ?   // Msg 23: the Burmese sentences here are AI too (Msg 26: not the official Burmese Tipiṭaka's)
+      const aiAll = name === 'mula' && mmOfficial(name) && S.lang !== 'none' && c !== 'mm' ?   // Msg 45 (Jansen, 28 Dec 2026, RULES.md 21)
+        '<div class="ai-all">' + esc(('The {1} translation below was made by the digital assistant directly from the official Burmese translation of the Mūla (Ministry of Religious Affairs), not from the Pāḷi. Other possible translations are in the popups ⓘ.').replace('{1}', langName(c))) + '</div>'
+        : S.lang !== 'none' && !(mmOfficial(name) && c === 'mm') ?   // Msg 23: the Burmese sentences here are AI too (Msg 26: not the official Burmese Tipiṭaka's)
         '<div class="ai-all">' + esc((name === 'dtd'   // Msg 35 round 4 (Jansen): one clear line at the top of the Purāṇaṭīkā sidebar, so no "[AI: …]" inside it
           ? 'The {1} translation of the ' + MULATIKA + ' below, sentences and word meanings, was made by the digital assistant.'
           : 'All of the {1} translations below were made by the digital assistant.').replace('{1}', langName(c))) + '</div>' : '';
@@ -2397,6 +2401,19 @@
       pop.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => { hidePopup(); reportOn(b.dataset.rep, w); });
     }
     function hidePopup() { const p = $('popup'); if (p) { p.classList.remove('show'); p.dataset.dk = ''; } }
+    function showMulaAlt(btn) {                                     // Msg 45: Mūla sentence, other possible translations
+      const pop = $('popup'); if (!pop) return;
+      let alts = []; try { alts = JSON.parse(btn.dataset.alt || '[]'); } catch (e) { alts = []; }
+      pop.innerHTML = '<button class="x" aria-label="Close">×</button><div class="sc-h">' + esc(uiT('Other possible translations')) + '</div>' +
+        '<ul class="mu-alts">' + alts.map(a => '<li>' + emph(a) + '</li>').join('') + '</ul>' +
+        '<div class="sc-n">' + esc(uiT('The translation in the text follows the official Burmese translation of the Mūla.')) + '</div>';
+      pop.classList.add('show');
+      const r = btn.getBoundingClientRect(), pw = Math.min(380, window.innerWidth - 24); pop.style.width = pw + 'px';
+      pop.style.left = Math.min(window.innerWidth - pw - 12, Math.max(12, r.left - pw / 2)) + 'px';
+      let y = r.bottom + 8; if (y + 260 > window.innerHeight) y = Math.max(12, r.top - 270); pop.style.top = y + 'px';
+      pop.querySelector('.x').onclick = hidePopup;
+    }
+    document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('.mu-alt'); if (b) { ev.stopPropagation(); ev.preventDefault(); showMulaAlt(b); } }, true);
     function showSentCard(sid, anchor) {
       const pop = $('popup'); if (!pop) return;
       const ws = sentWords(sid), st = T.sentences[sid];
