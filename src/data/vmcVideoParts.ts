@@ -24,14 +24,14 @@ export function partsToCome(n: number): string[] {
    Checked 21 Dec 2026 with F:/Projects/VMCweb/build/yt_caps.py: run it again after every upload and update this list.
    The table and the player's default subtitle language both follow it. */
 export const videoSubtitles: Record<string, string[]> = {
-  "nobGjfiWrIM": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "fr", "it"],
-  "h3hPrk3Fqc8": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "fr", "it"],
-  "xPD0gR5a9j0": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "it"],
-  "7TprhqZZyKI": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "it"],
-  "JaykCaC3kXU": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "it"],
-  "BVYJ3uxZ46Y": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "it"],
-  "xzeCNkMwW-c": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "it"],
-  "EJKxVh9ly4E": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "it"],
+  "nobGjfiWrIM": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "fr", "ru", "hu", "it"],
+  "h3hPrk3Fqc8": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "fr", "ru", "hu", "it"],
+  "xPD0gR5a9j0": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "fr", "ru", "hu", "it"],
+  "7TprhqZZyKI": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "fr", "ru", "hu", "it"],
+  "JaykCaC3kXU": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "fr", "ru", "hu", "it"],
+  "BVYJ3uxZ46Y": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "fr", "ru", "hu", "it"],
+  "xzeCNkMwW-c": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "fr", "ru", "hu", "it"],
+  "EJKxVh9ly4E": ["en", "my", "vi", "cs", "de", "ja", "km", "mr", "bn", "si", "ta", "hi", "fr", "ru", "it"],
 };
 
 export const hasSubtitles = (videoId: string, lang: string) => !!videoSubtitles[videoId]?.includes(lang);
