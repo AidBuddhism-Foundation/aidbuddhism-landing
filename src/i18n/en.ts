@@ -45,7 +45,7 @@ export const en = {
     "Making essential Buddhist texts, resources, and teachings available in multiple languages for global accessibility.",
   // the lotus pond, its cards and the footer
   pond_consult: "One-on-One Consultations",
-  sub_vmc: "62 kinds of meditation",
+  sub_vmc: "61 kinds of meditation",
   sub_teach: "Talks, meditation, courses",
   sub_consult: "Personal guidance",
   sub_trans: "Teachings | Dictionary",
@@ -58,7 +58,7 @@ export const en = {
   nissaya_text:
     "The Pāḷi commentaries and sub-commentaries with their ancient Burmese word-by-word translations (nissaya), which show how the great Burmese masters understood each Pāḷi word.",
   vmc_short:
-    "All 62 kinds of meditation taught in Theravāda Buddhism, explained step by step, from the very first steps to jhāna, insight and Enlightenment.",
+    "All 61 kinds of meditation taught in Theravāda Buddhism, explained step by step, from the very first steps to jhāna, insight and Enlightenment.",
   under_construction: "Under construction",
   uc_text: "This program’s page is under construction. To ask about it, write to {email}.",
   open_course: "Open the course",
@@ -93,7 +93,7 @@ export const en = {
 
   about_sub: "What the course is, who it is for and how to study it.",
   about_what_h: "What the course is",
-  about_what: "The Video Meditation Course (VMC) teaches all 62 kinds of meditation of Theravāda Buddhism in 25 lectures, step by step, from the very first steps to jhāna, insight and Enlightenment. Lectures 1 to 10 are written; lectures 11 to 25 follow in 2027, and the whole course is to be complete by 31 December 2027.",
+  about_what: "The Video Meditation Course (VMC) teaches all 61 kinds of meditation of Theravāda Buddhism in 25 lectures, step by step, from the very first steps to jhāna, insight and Enlightenment. Lectures 1 to 10 are written; lectures 11 to 25 follow in 2027, and the whole course is to be complete by 31 December 2027.",
   about_who_h: "Who it is for",
   about_who: "For anyone who wants to meditate: complete beginners and experienced meditators, Buddhists and people of other faiths or of none. Nothing has to be believed in advance; every lecture invites you to try the practice and see for yourself whether it helps.",
   about_how_h: "How to study it",
@@ -111,7 +111,7 @@ export const en = {
   about_free: "The whole course is free and without advertising. Gifts are welcome but never required; every gift is used only for the course, and every expense is shown on the page Donations.",
   // VMC course page
   course_intro:
-    "All 62 kinds of meditation taught in Theravāda Buddhism, explained step by step, from the very first steps to jhāna, insight and Enlightenment. Taught by Hsaya Jansen, who lived as the monk Ashin Sarana in the Burmese tradition for 15 years.",
+    "All 61 kinds of meditation taught in Theravāda Buddhism, explained step by step, from the very first steps to jhāna, insight and Enlightenment. Taught by Hsaya Jansen, who lived as the monk Ashin Sarana in the Burmese tradition for 15 years.",
   badge_1_4: "Lectures 1–4 finished",
   badge_5_10: "5–10 being finished",
   badge_11_25: "11–25 in 2027",
