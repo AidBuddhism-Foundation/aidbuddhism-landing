@@ -1271,3 +1271,38 @@ select.pn-pick { text-transform: none; letter-spacing: 0; font: 600 16px Cambria
 /* Msg 47: with the Mūla Nissaya as the main text the first layer button says "Aṭṭhakathā" (longer than "Mūla"); slightly
    tighter spacing keeps the top bar in one row at 1440 px, as with the other main texts */
 @media (min-width: 900px) { body.main-m .topbar { column-gap: 7px; } body.main-m .topbar .pbtn { padding: 7px 10px; } }
+/* Msg 50 (Jansen, 29 Dec 2026): corner marks of the explanation links (reader6.js cmHtml), one per linked layer. Right corners
+   point down to the layers that explain the word (top = the next layer down, bottom = two layers down); left corners point up
+   to the layers the word explains (bottom = the next layer up, top = two layers up). The colour is the other layer's colour:
+   blue = Aṭṭhakathā, teal = Ṭīkā, pink-orange = Mūla. A click on a mark opens the Staircase View. They replace the single
+   Ṭīkā corner (.tl) and the Aṭṭhakathā corner (.xa) of version 2. */
+body.v2 .has-cm { position: relative; }
+body.v2 .w.tl::before, body.v2 .pn-nis .pw-w.tl::before, body.v2 .w.xa::after, body.v2 .pw-k.xa::after, body.v2 .pw-w.xa::after { display: none !important; }
+body.v2 .pb:not(.words) .w.tl { padding-right: 0; }
+body.v2 .pb:not(.words) .w.cm-r, body.v2 .pw-k.cm-r, body.v2 .pn-nis .pw-only.cm-r { padding-right: 8px; }
+body.v2 .pb:not(.words) .w.cm-l, body.v2 .pw-k.cm-l, body.v2 .pn-nis .pw-only.cm-l { padding-left: 8px; }
+.cm { position: absolute; width: 13px; height: 13px; z-index: 2; cursor: pointer; }
+.cm::before, .cmi::before { content: ''; position: absolute; inset: 0; background: var(--cmc); }
+.cm-tr { top: -1px; right: -1px; } .cm-tr::before { clip-path: polygon(0 0, 100% 0, 100% 100%); border-top-right-radius: 7px; }
+.cm-br { bottom: -1px; right: -1px; } .cm-br::before { clip-path: polygon(100% 0, 100% 100%, 0 100%); border-bottom-right-radius: 7px; }
+.cm-tl { top: -1px; left: -1px; } .cm-tl::before { clip-path: polygon(0 0, 100% 0, 0 100%); border-top-left-radius: 7px; }
+.cm-bl { bottom: -1px; left: -1px; } .cm-bl::before { clip-path: polygon(0 0, 0 100%, 100% 100%); border-bottom-left-radius: 7px; }
+.cm-att { --cmc: var(--at-edge); } .cm-tk { --cmc: var(--tk); } .cm-ml { --cmc: #D2804F; }
+.cm:hover::before { filter: brightness(.78); }
+.cm:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+body.hide-tl .cm-tk, body.hide-ml .cm-ml { display: none; }
+/* the legend: a small box with the corner of each kind */
+.cmk { position: relative; display: inline-block; width: 17px; height: 13px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); vertical-align: -2px; margin: 0 3px 0 1px; }
+.cmi { position: absolute; width: 8px; height: 8px; }
+.cmi.cm-tr::before, .cmi.cm-br::before, .cmi.cm-tl::before, .cmi.cm-bl::before { border-radius: 0; }
+.cm-leg { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.cm-leg > span { white-space: nowrap; }
+/* Msg 50: one "Side panel" button in place of "Mūla" and "Abhinavaṭīkā": a small two-pane sign */
+.pbtn.side i { width: 14px; height: 12px; border-radius: 2px; background: linear-gradient(90deg, var(--card) 0 55%, var(--line) 55% 62%, var(--at) 62%); box-shadow: inset 0 0 0 1.5px var(--at-edge); }
+/* Msg 50: the layer dropdown of the main text, the same look as the sidebar's; the key to the corner marks under the page head */
+.page-head.ph-pick { align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.page-head.ph-pick .ptitle { flex: 1; min-width: 0; }
+select.main-pick { flex: none; }
+.main-k { margin: -.7em 0 1em; }
+@media (min-width: 900px) { .pn-b.split .pn-k.cm-k { display: block; } }
+@media (max-width: 899px) { .page-head.ph-pick select.main-pick { max-width: 100%; font-size: 15px; } .main-k .cm-leg { font-size: 11.5px; gap: 1px 8px; } }
