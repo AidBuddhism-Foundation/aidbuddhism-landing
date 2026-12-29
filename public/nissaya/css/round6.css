@@ -1121,3 +1121,153 @@ body[data-theme="night"] .tg-pop .grey .tg-row-n, body[data-theme="night"] .tg-p
   .abf-home-ph small { font: 400 12px "Segoe UI", sans-serif; color: var(--muted); }
 }
 @media (min-width: 900px) and (max-width: 1320px) { .topbar .abf-home small { display: none; } .topbar .abf-home { padding: 6px 10px 6px 6px; } }
+
+/* ======================= Msg 47 (D15, 29 Dec 2026): Mūla Nissaya, split sidebar, three columns, Staircase View ======================= */
+:root { --at: #DCE9F5; --at-edge: #4F86BF; --pt: #EFEBD8; --pt-edge: #9C8C4A; }
+/* a Mūla word or Mūla Nissaya unit explained in the Aṭṭhakathā: a small blue corner at its top right (as the Ṭīkā corner) */
+.w.xa, .pw-k.xa { position: relative; }
+.w.xa::after, .pw-k.xa::after { content: ''; position: absolute; top: -1px; right: -1px; border-top: 9px solid var(--at-edge); border-left: 9px solid transparent; border-top-right-radius: 6px; pointer-events: none; }
+.pw-k.xa { cursor: pointer; }
+.interlinear .w.xa { cursor: pointer; }
+.xa-key { position: relative; padding: 0 9px 0 3px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); }
+.xa-key::after { content: ''; position: absolute; top: -1px; right: -1px; border-top: 7px solid var(--at-edge); border-left: 7px solid transparent; }
+.mn-mtk { font: 700 9.5px "Segoe UI", sans-serif; color: #7A5B12; background: #F3E9CF; border-radius: 4px; padding: 0 3px; margin-left: 3px; vertical-align: super; }
+.mn-i { border: 0; background: none; color: var(--accent); cursor: pointer; font-size: 13px; padding: 0 2px; margin-left: 2px; line-height: 1; vertical-align: super; }
+.mn-i:hover { color: var(--ink); }
+.mn-fixture { margin: 6px 0 10px; padding: 6px 10px; border-radius: 8px; background: #FBE3E0; color: #8A1F12; font: 600 13px/1.45 "Segoe UI", sans-serif; border: 1px solid #E4A59C; }
+.mn-rest { margin: 18px 0 8px; padding: 6px 10px; border-left: 3px solid var(--ml-edge); background: #FBF1EA; font: 13px/1.5 "Segoe UI", sans-serif; color: var(--ink-soft); }
+.mn-info-p { font-size: 17px; margin: 4px 0 6px; color: var(--pali); }
+dl.mn-info dt, [data-r="popup"] dl dt { font-weight: 600; }
+.pbtn.att i { background: var(--at); box-shadow: inset 0 0 0 1.5px var(--at-edge); }
+/* the layer chooser of a pane */
+.pn-pick { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font: 600 11px "Segoe UI", sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.pn-pick select { font: 600 12.5px "Segoe UI", sans-serif; text-transform: none; letter-spacing: 0; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 2px 6px; }
+.pn-sec .pn-h { padding-top: 8px; }
+.follow { outline: 2px solid #E7A86E; outline-offset: 1px; border-radius: 6px; }
+/* computer: two panes in the sidebar, the bar between them can be dragged (Design 2) */
+@media (min-width: 900px) {
+  .pn-b.both.split { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+  .pn-b.split > .pn-sec { min-height: 0; overflow: auto; padding: 0 16px 18px; margin: 0; border: 0; }
+  .pn-b.split > .pn-sec:first-child { flex: 0 0 calc(var(--split, 50%) - 5px); }
+  .pn-b.split > .pn-sec:last-child { flex: 1 1 0; }
+  .pn-b.split > .pn-sec > .pn-h { margin: 0 -16px; }
+  .pn-split { flex: none; height: 10px; cursor: row-resize; background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; touch-action: none; }
+  .pn-split i { width: 46px; height: 4px; border-radius: 2px; background: var(--muted); opacity: .55; }
+  .pn-split:hover i, .pn-split.drag i, .pn-split:focus-visible i { background: var(--accent); opacity: 1; }
+  .pn-split:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+}
+/* Three columns (from 1400 px): Mūla Nissaya | Aṭṭhakathā Nissaya | Abhinavaṭīkā Nissaya */
+.pbtn.tri i { width: 14px; background: linear-gradient(90deg, var(--ml) 0 31%, transparent 31% 36%, var(--at) 36% 64%, transparent 64% 69%, var(--tk-soft) 69%); box-shadow: inset 0 0 0 1px var(--line); }
+@media (max-width: 1399px) { .pbtn.tri { display: none; } }
+body.tri { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); }
+body.tri aside { display: none; }
+body.tri main { grid-column: 2; }
+body.tri [data-r="panel-l"] { grid-column: 1; grid-row: 3; display: flex; flex-direction: column; min-height: 0; background: var(--card); border-right: 1px solid var(--line); }
+body.tri [data-r="panel"] { width: auto !important; }
+body.tri .pn-top, body.tri .pn-h, body.tri .pn-b { min-width: 0 !important; }
+body.tri .pn-b.tri-b { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+body.tri .pn-b.tri-b > .pn-sec { flex: 1; min-height: 0; overflow: auto; padding: 0 16px 18px; }
+body.tri .pn-b.tri-b > .pn-sec > .pn-h { position: sticky; top: 0; z-index: 3; background: var(--card); margin: 0 -16px; padding: 8px 16px 6px; box-shadow: 0 6px 6px -6px rgba(0,0,0,.12); }
+body:not(.tri) [data-r="panel-l"] { display: none; }
+
+/* the small menu of a Mūla word */
+.sc-mh { font-size: 18px; color: var(--pali); margin: 2px 28px 8px 2px; }
+.sc-menu .look { text-align: left; }
+.sc-ic { font-weight: 700; color: var(--at-edge); }
+[data-r="popup"] .look.sc-o, [data-r="popup"] .look.sc-m { border-color: var(--at-edge); color: #22527F; background: var(--at); font-weight: 600; }
+
+/* Staircase View: computer = a popup (can be maximised); phone = a full-screen sheet with "← Back" */
+.sc-wrap { position: fixed; inset: 0; z-index: 80; background: rgba(28,36,31,.42); display: flex; align-items: center; justify-content: center; }
+.sc-wrap[hidden] { display: none; }
+.sc-card { background: var(--card); color: var(--ink); width: min(1000px, 94vw); height: min(88vh, 980px); border-radius: 16px; box-shadow: 0 24px 70px rgba(0,0,0,.35); display: flex; flex-direction: column; overflow: hidden; }
+.sc-card.max { width: calc(100vw - 16px); height: calc(100vh - 16px); border-radius: 10px; }
+.sc-top { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--bar); color: var(--bar-ink); flex-wrap: wrap; }
+.sc-top b { font: 600 17px Cambria, Georgia, serif; }
+.sc-what { color: var(--bar-soft); font-size: 14px; }
+.sc-gap { flex: 1; }
+.sc-btn, .sc-back { border: 1.5px solid rgba(241,239,228,.65); background: transparent; color: var(--bar-ink); border-radius: 9px; padding: 4px 11px; cursor: pointer; font: 600 13px "Segoe UI", sans-serif; }
+.sc-btn:hover, .sc-back:hover { background: rgba(255,255,255,.12); }
+.sc-x { border: 0; background: none; color: var(--bar-ink); font-size: 26px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.sc-back { display: none; }
+.sc-crumb { padding: 7px 16px; background: var(--panel); border-bottom: 1px solid var(--line); font: 13px/1.6 "Segoe UI", sans-serif; color: var(--ink-soft); white-space: nowrap; overflow-x: auto; min-height: 34px; }
+.sc-cl { font-weight: 600; color: var(--muted); }
+.sc-sep { color: var(--muted); margin: 0 2px; }
+.sc-body { flex: 1; min-height: 0; overflow: auto; padding: 14px 18px 40px; outline: none; }
+.sc-none { color: var(--muted); }
+.sc-n { position: relative; margin: 0 0 10px; }
+.sc-row { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; }
+.sc-n.L-mula > .sc-row, .sc-n.L-mn > .sc-row { background: var(--ml); border-color: var(--ml-edge); }
+.sc-n.L-att > .sc-row { background: var(--at); border-color: var(--at-edge); }
+.sc-n.L-abh > .sc-row { background: var(--tk-soft); border-color: var(--tk); }
+.sc-n.L-pur > .sc-row { background: var(--pt); border-color: var(--pt-edge); border-style: dashed; }
+.sc-tri { flex: none; width: 26px; height: 26px; border: 0; border-radius: 6px; background: transparent; color: #111; font-size: 13px; cursor: pointer; line-height: 26px; padding: 0; }
+.sc-tri:hover, .sc-tri:focus-visible { background: rgba(0,0,0,.08); outline: none; }
+.sc-tri:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.sc-hd { flex: 1; min-width: 0; line-height: 1.55; }
+.sc-lay { font: 700 11px "Segoe UI", sans-serif; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
+.sc-lem { font-size: 16.5px; color: var(--pali); font-weight: 600; }
+.sc-lem.my { line-height: 2; }
+.sc-on, .sc-cnt { font: 12.5px "Segoe UI", sans-serif; color: var(--muted); }
+.sc-on .p { font-size: 13.5px; color: var(--pali); }
+.sc-cnt { margin-left: 4px; background: rgba(255,255,255,.7); border-radius: 8px; padding: 0 6px; }
+.sc-prev { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; font: 15px/1.45 Cambria, Georgia, serif; color: var(--ink-soft); }
+.sc-prev.my { font-family: inherit; line-height: 1.9; }
+.sc-go { float: right; margin: 0 0 4px 10px; border: 1px solid var(--accent); background: #fff; color: var(--accent); border-radius: 14px; padding: 2px 10px; font: 600 12px "Segoe UI", sans-serif; cursor: pointer; white-space: nowrap; }
+.sc-go:hover { background: var(--accent); color: #fff; }
+.sc-b { margin: 4px 0 6px 34px; max-height: min(55vh, 560px); overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px 10px; }
+.sc-b[hidden] { display: none; }
+.sc-ss { margin: 0; padding-left: 26px; }
+.sc-ss li { margin: 6px 0 10px; }
+.sc-ss li::marker { color: var(--muted); font: 12px "Segoe UI", sans-serif; }
+.sc-p { color: var(--pali); font-size: 16px; line-height: 1.7; }
+.sc-p.my { line-height: 2.1; }
+.sc-p.ro { font-family: Cambria, Georgia, serif; }
+.sc-t { font: 15.5px/1.55 Cambria, Georgia, serif; color: var(--ink); }
+.sc-t.my { font-family: inherit; line-height: 2; }
+.sc-more, .sc-kmore { display: block; margin: 6px 0 4px; border: 1px dashed var(--accent); background: var(--sel); color: var(--accent); border-radius: 9px; padding: 5px 12px; font: 600 13px "Segoe UI", sans-serif; cursor: pointer; }
+.sc-more:hover, .sc-kmore:hover { background: #fff; }
+/* the steps: each level a little further in, with elbow lines */
+.sc-kids { position: relative; margin: 8px 0 0 24px; padding-left: 18px; border-left: 2px solid var(--line); }
+.sc-kids > .sc-n::before { content: ''; position: absolute; left: -20px; top: 18px; width: 18px; border-top: 2px solid var(--line); }
+.sc-kids > .sc-n:last-of-type::after { content: ''; position: absolute; left: -21px; top: 20px; bottom: -12px; width: 4px; background: var(--card); }
+@media (max-width: 899px) {
+  .sc-wrap { align-items: stretch; background: var(--card); }
+  .sc-card, .sc-card.max { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; }
+  .sc-back { display: inline-block; }
+  .sc-x, .sc-maxb { display: none; }
+  .sc-top { padding: 8px 10px; gap: 6px; }
+  .sc-top b { font-size: 15px; }
+  .sc-body { padding: 10px 10px 40px; }
+  .sc-kids { margin-left: 10px; padding-left: 12px; }
+  .sc-kids > .sc-n::before { left: -14px; width: 12px; }
+  .sc-kids > .sc-n:last-of-type::after { left: -15px; }
+  .sc-b { margin-left: 0; max-height: 62vh; padding: 4px 10px 8px; }
+  .sc-ss { padding-left: 20px; }
+  .sc-go { float: none; display: inline-block; margin: 4px 0 0; }
+}
+body.sc-open { overflow: hidden; }
+body[data-theme="night"] .sc-row, body[data-theme="night"] .sc-b { background: var(--card); color: var(--ink); }
+/* Msg 47: the pane's layer chooser is its title */
+.pn-sec .pn-t > b { display: none; }
+select.pn-pick { text-transform: none; letter-spacing: 0; font: 600 16px Cambria, Georgia, serif; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 2px 6px; max-width: 100%; cursor: pointer; }
+.pn-tri { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 9px; padding: 3px 10px; font: 600 12.5px "Segoe UI", sans-serif; cursor: pointer; white-space: nowrap; }
+.pn-tri:hover { border-color: var(--accent); }
+.pn-tri i { width: 14px; height: 11px; border-radius: 2px; background: linear-gradient(90deg, var(--ml) 0 31%, transparent 31% 36%, var(--at) 36% 64%, transparent 64% 69%, var(--tk-soft) 69%); box-shadow: inset 0 0 0 1px var(--line); }
+.pn-tri + .pn-x { margin-left: 4px; }
+@media (max-width: 1399px) { .pn-tri { display: none; } }
+/* the top row keeps one line: "Three columns" there only on wide screens (the sidebar's top row always has it) */
+@media (max-width: 1799px) { .topbar .pbtn.tri { display: none; } }
+/* Msg 47: in the split sidebar each pane keeps a short heading (chooser, language, buttons); the key to the marks is in the tooltip */
+@media (min-width: 900px) {
+  .pn-b.split .pn-k { display: none; }
+  .pn-b.split .pn-t { gap: 3px 6px; }
+  .pn-b.split .pn-swap { margin-left: 0; padding: 2px 9px; font-size: 11.5px; }
+  .pn-b.split > .pn-sec > .pn-h { padding-bottom: 5px; }
+}
+/* Msg 47: the edition of the Mūla Nissaya after its language line, in the same small grey type */
+.pn-t .pn-ed { color: var(--muted); font-size: .8em; margin-left: 4px; }
+/* Msg 47: MoeThi words put into the Burmese of a Mūla Nissaya unit (the Janakābhivaṃsa book gives no meaning there) */
+.mn-fill { background: rgba(196, 120, 40, .12); border-bottom: 1px dotted var(--muted); border-radius: 3px; padding: 0 2px; }
+/* Msg 47: with the Mūla Nissaya as the main text the first layer button says "Aṭṭhakathā" (longer than "Mūla"); slightly
+   tighter spacing keeps the top bar in one row at 1440 px, as with the other main texts */
+@media (min-width: 900px) { body.main-m .topbar { column-gap: 7px; } body.main-m .topbar .pbtn { padding: 7px 10px; } }

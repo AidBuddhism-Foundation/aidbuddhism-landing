@@ -181,6 +181,11 @@
     S.shelfOpen = undefined;                                         // Msg 26: the shelf remembers its open fold-outs only during one visit
     // Msg 26 (Set, "Open where I stopped" off): every visit starts at the beginning of the first text
     if (S.resume === false && localStorage.getItem(KEY)) Object.assign(S, { mode: 'reader', text: DEF.text, page: 0, sel: null, paraSet: {}, panel: null, hist: [], fwd: [] });
+    /* Msg 47: the Mūla Nissaya parts stand in the contents first in their sutta: "Mūla Nissaya part 1 · ¶ 1–4" */
+    Object.values(TEXTS).filter(X => X.layer === 'M').sort((a, b) => a.id < b.id ? -1 : 1).forEach((X, k, all) => {
+      const su = SHELF[0].books[0].vaggas[0].suttas.find(x => x.n === +X.id.replace(/^DNM(\d+).*/, '$1')); if (!su || su.parts.some(p => p.id === X.id)) return;
+      const ns = X.paragraphs.map(p => p.num); su.parts.splice(su.parts.filter(p => /^Mūla Nissaya/.test(p.label)).length, 0, { id: X.id, label: 'Mūla Nissaya part ' + (k + 1) + ' · ¶ ' + (ns.length > 1 ? ns[0] + '–' + ns[ns.length - 1] : ns[0]) });
+    });
     if (!TEXTS[S.text]) S.text = DEF.text;
     if (narrow()) S.panel = null;
     const save = () => localStorage.setItem(KEY, JSON.stringify(S));
@@ -199,6 +204,7 @@
       const a = A(); if (!a || !a.tikN) return null;
       if (T.layer === 'T') return T;                                 // Msg 41: the open text itself first (DNT0.0 is not DN0.1's tikN)
       if (!a.tikNs) return TEXTS[a.tikN] || null;
+      if (T.layer === 'M') return TEXTS[tnSel && a.tikNs.some(k => k.id === tnSel) ? tnSel : a.tikNs[0].id] || null;   // Msg 47: the book's pages are not the Aṭṭhakathā's
       if (tnSel && TEXTS[tnSel] && a.tikNs.some(k => k.id === tnSel)) return TEXTS[tnSel];
       const p = T.pages[S.page]; let id = a.tikNs[0].id;
       a.tikNs.forEach(k => { if (p >= k.fromPage && TEXTS[k.id]) id = k.id; });
@@ -211,13 +217,25 @@
        (DNTD, A().dtd: Pali with English, no nissaya yet), opened from the word popup like the Mūla. */
     const TK = () => (A() && A().tikaName) || MULATIKA;          // outside the Sīlakkhandhavagga: Dhammapāla's
     const DTD = () => (T.layer === 'A' && A().dtd) ? A().dtd : null;
+    /* Msg 47 (D15, Jansen 29 Dec 2026): the Mūla Nissaya (Janakābhivaṃsa) is a layer of its own (layer "M", build/make_mula_nissaya.py,
+       data/mn_dn1.js): one text per Aṭṭhakathā part (att), one word box per unit of the book (a Pāḷi phrase with its Burmese
+       explanation). w.mula = the keys of the Mūla words of that part (A().mula) the unit covers; the Aṭṭhakathā links to those
+       words (t = "m") make the unit "explained in the Aṭṭhakathā" (a blue corner) and open the Staircase View. */
+    const MNC = {};
+    const MN = () => { const a = A(); if (!a) return null; if (!(a.id in MNC)) MNC[a.id] = Object.values(TEXTS).find(X => X.layer === 'M' && X.att === a.id) || null; return MNC[a.id]; };
+    const KL = new WeakMap();                                        // per Aṭṭhakathā part: Mūla key -> its "m" links
+    const keyLinks = () => { const a = A(); if (!KL.has(a)) { const m = {}; (a.links || []).forEach(l => { if (l.t === 'm') l.b.forEach(k => (m[k] = m[k] || []).push(l)); }); KL.set(a, m); } return KL.get(a); };
+    const mLinksOfKeys = keys => { const m = keyLinks(), out = []; (keys || []).forEach(k => (m[k] || []).forEach(l => { if (!out.includes(l)) out.push(l); })); return out.sort((x, y) => x.a[0] - y.a[0]); };
+    const mnCovered = () => { const M = MN(); return new Set(M ? M.paragraphs.map(p => p.num) : []); };
     function wordLinks(w) {                                          // the links that start (or end) at this word of the open text
+      if (T.layer === 'M') return mLinksOfKeys(w.mula);
       if (T.layer === 'A') return links().filter(l => l.a.includes(w.i));
       return links().filter(l => l.t === 't' && ownTN(l, T.id) && (l.tw || []).includes(w.i));
     }
     let LM = null;                                                   // per open text: word i -> {m: link, t: link}
     function linkMap() {
       LM = {};
+      if (T.layer === 'M') { T.words.forEach(w => { const ls = mLinksOfKeys(w.mula); if (ls.length) LM[w.i] = { x: ls[0], xs: ls }; }); return; }   // Msg 47
       links().forEach(l => {
         const ws = T.layer === 'A' ? l.a : (l.t === 't' && ownTN(l, T.id) ? (l.tw || []) : []);
         ws.forEach(i => { LM[i] = LM[i] || {}; if (!LM[i][l.t]) LM[i][l.t] = l; });
@@ -309,7 +327,7 @@
     const notYet = X => 'Not translated into ' + langName(S.want) + ' yet; shown in Burmese.';
     function ensureLang() {
       if (!isAI()) return;
-      [A(), TN()].forEach(X => {
+      [A(), TN(), MN()].forEach(X => {                                // Msg 47: and the Mūla Nissaya
         if (!X || !X.tr) return;
         // the chosen language, and English beside it for notes not yet translated into that language
         [S.lang, 'en'].filter((l, j, a) => a.indexOf(l) === j && (X.langs || []).includes(l)).forEach(l => {
@@ -390,6 +408,7 @@
       document.addEventListener('keydown', e => {
         if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName || '') || S.mode !== 'reader') return;
         if (document.querySelector('[data-r="guide"].show')) return;
+        if (document.body.classList.contains('sc-open')) return;      // Msg 47: the Staircase View has its own keys
         if (e.key === 'ArrowRight' || e.key === 'PageDown') go(S.page + 1);
         if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(S.page - 1);
         if (e.key === 'Escape') { hidePopup(); if (S.panel && narrow()) setPanel(null); }
@@ -403,6 +422,11 @@
         if (V === 2) { if (S.panel) { if (S.panelFocus === want || !want) setPanel(null); else { S.panelFocus = want; save(); renderPanel(); syncControls(); } } else { S.panelFocus = want; setPanel('both'); } return; }
         setPanel(S.panel === want ? null : want);
       }));
+      /* Msg 47 (D15 (4) A): "Three columns" in the top row of a computer from 1400 px (version 2); the side columns follow the text */
+      const lbs = document.querySelector('.layer-btns');
+      if (V === 2 && lbs && !$('tri-btn')) lbs.insertAdjacentHTML('beforeend', '<button class="pbtn tri" data-r="tri-btn" aria-pressed="false" title="Mūla Nissaya, Aṭṭhakathā Nissaya and Abhinavaṭīkā Nissaya side by side; the side columns follow the text"><i></i>Three columns</button>');
+      $$('tri-btn').forEach(b => b.addEventListener('click', () => setTri(!(triOn() && S.panel))));
+      const scr2 = $('scroll'); if (scr2) scr2.addEventListener('scroll', () => { clearTimeout(followT); followT = setTimeout(followMain, 140); }, { passive: true });
       $$('set-btn').forEach(b => b.addEventListener('click', () => { const on = document.body.classList.toggle('set-open'); b.setAttribute('aria-expanded', on); b.classList.toggle('on', on); }));
       $$('books-btn').forEach(b => b.addEventListener('click', () => document.body.classList.toggle('books-open')));
       $$('aside-x').forEach(b => b.addEventListener('click', () => document.body.classList.remove('books-open')));
@@ -421,7 +445,9 @@
       const g = $('guide'); if (g) g.addEventListener('click', e => { if (e.target === g) showGuide(false); });
       bindWelcome();
       document.addEventListener('click', e => { if (!e.target.closest('[data-r="popup"]') && !e.target.closest('.w') && !e.target.closest('.pw-k')) hidePopup(); });
-      window.addEventListener('resize', () => { document.body.classList.toggle('narrow', narrow()); if (S.mode === 'reader' && RA.wide !== null && RA.wide === narrow()) { raMount(); if (RA.on) raMark(false); } else raFit(); });
+      window.addEventListener('resize', () => { document.body.classList.toggle('narrow', narrow());
+        if (document.body.classList.contains('tri') !== (triOn() && !!S.panel) || !!document.querySelector('.pn-b.split') === narrow()) { syncControls(); renderPanel(); }   // Msg 47
+        if (S.mode === 'reader' && RA.wide !== null && RA.wide === narrow()) { raMount(); if (RA.on) raMark(false); } else raFit(); });
       document.body.classList.toggle('narrow', narrow());
     }
     const applyFs = () => { const tx = $('text'); if (tx) tx.style.setProperty('--fs', S.fs + 'px'); };
@@ -749,8 +775,11 @@
         const on = V === 2 ? (S.panel && (S.panelFocus || 'mula') === b.dataset.p) : S.panel === b.dataset.p;
         b.classList.toggle('on', !!on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
         if (b.dataset.p === 'tika') { const nm = otherName(); b.innerHTML = '<i></i>' + nm; b.classList.toggle('att', nm === 'Aṭṭhakathā'); b.title = 'Show or hide the ' + (T.layer === 'T' ? 'Aṭṭhakathā Nissaya' : (pickD() ? MULATIKA : TN() ? TK() + ' Nissaya' : TK())) + ' beside the text'; }
-        else b.title = 'Show or hide the Mūla beside the text';
+        else { const m = T.layer === 'M'; b.innerHTML = '<i></i>' + (m ? 'Aṭṭhakathā' : 'Mūla'); b.classList.toggle('att', m); b.title = m ? 'Show or hide the Aṭṭhakathā Nissaya beside the text' : MN() ? 'Show or hide the Mūla Nissaya beside the text' : 'Show or hide the Mūla beside the text'; }
       });
+      document.body.classList.toggle('main-m', !!T && T.layer === 'M');   // Msg 47: the top bar keeps one row with the longer "Aṭṭhakathā" button
+      $$('tri-btn').forEach(b => { const on = triOn() && !!S.panel; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });   // Msg 47
+      document.body.classList.toggle('tri', triOn() && !!S.panel);
       document.body.classList.toggle('panel-open', !!S.panel);
       // layer switch and history
       const hasTN = !!TN();
@@ -761,7 +790,7 @@
       $$('navgroup').forEach(g => g.hidden = S.mode !== 'reader' || (!last && !next));
       $$('layerbar').forEach(b => b.hidden = !hasTN && !last);
     }
-    function placeName(h) { const X = TEXTS[h.text]; const w = h.i != null ? X.words[h.i] : null; return (X.layer === 'A' ? 'Aṭṭhakathā' : ((TEXTS[X.att] || {}).tikaName || MULATIKA)) + ' p. ' + X.pages[h.page] + (w ? ' · ' + w.roman : ''); }
+    function placeName(h) { const X = TEXTS[h.text]; const w = h.i != null ? X.words[h.i] : null; return (X.layer === 'M' ? 'Mūla Nissaya' : X.layer === 'A' ? 'Aṭṭhakathā' : ((TEXTS[X.att] || {}).tikaName || MULATIKA)) + ' p. ' + X.pages[h.page] + (w ? ' · ' + w.roman : ''); }
 
     function go(i) {
       if (i < 0 || i >= T.pages.length || i === S.page) { syncControls(); return; }
@@ -796,6 +825,7 @@
     }
     function switchLayer(l) {
       if (l === T.layer) return;
+      if (T.layer === 'M') { toMainA(); if (l === 'T') switchLayer('T'); return; }   // Msg 47
       const withTw = links().filter(x => x.t === 't' && x.tw && x.tw.length && (T.layer === 'A' || ownTN(x, T.id)));
       if (l === 'T') {
         const tn = TN(); if (!tn) { toast('The ' + TK() + ' Nissaya of this part is not typed yet. The ' + TK() + ' is shown beside the text.'); setPanel(V === 2 ? 'both' : 'tika', 'tika'); return; }
@@ -816,6 +846,10 @@
     let panelShown = false;                                        // the panel glides to its word only when it first opens
     function setPanel(p, focus) {
       if (!p || !S.panel) panelShown = false;
+      if (!p) S.tri = false;                                         // Msg 47: closing the sidebar ends the three columns
+      // Msg 47: a link opened from a word chooses the pane it needs (the reader's own choice of that pane gives way)
+      if (S.panes && focus === 'tika') S.panes = [S.panes[0], null];
+      if (S.panes && focus === 'mula') S.panes = [null, S.panes[1]];
       S.panel = p; if (focus) S.panelFocus = focus; save(); syncControls(); renderPanel();
       if (!p) { flash.mula = []; flash.tika = []; }
     }
@@ -842,8 +876,8 @@
          (dropdown: all, Aṭṭhakathā, Ṭīkā), Piṭaka (dropdown), the Nikāya (buttons), then Book (the vagga) and Chapter (the
          sutta) as rows with a black triangle that fold out; a chapter with sub-chapters (s.subs) folds out the same way. */
       // Layer: the interface never says a bare "Ṭīkā" (Msg 22), so the dropdown names the two ṭīkās
-      const lay = ['A', 'abh', 'pur'].includes(S.shelfLayer) ? S.shelfLayer : '';
-      const layerOf = p => /^Aṭṭhakathā/.test(p.label) ? 'A' : /^Abhinavaṭīkā/.test(p.label) ? 'abh' : 'pur';
+      const lay = ['A', 'abh', 'pur', 'M'].includes(S.shelfLayer) ? S.shelfLayer : '';
+      const layerOf = p => /^Aṭṭhakathā/.test(p.label) ? 'A' : /^Abhinavaṭīkā/.test(p.label) ? 'abh' : /^Mūla Nissaya/.test(p.label) ? 'M' : 'pur';
       const shown = (b, s, p) => (p.missing || (p.id && TEXTS[p.id])) && (!lf || (p.id && partLangs(p.id).includes(lf))) && (!lay || layerOf(p) === lay) && hit(b, s, p);
       const curBook = SHELF.flatMap(pi => pi.books).find(b => b.vaggas.some(v => v.suttas.some(s => s.parts.some(p => p.id === S.text))));
       const books = SHELF.map(pi => ({ ...pi, books: pi.books.filter(b => b.vaggas.some(v => v.suttas.some(s => s.parts.some(p => shown(b, s, p))))) }));
@@ -857,7 +891,7 @@
       h += '<div class="sh-lab">Search book</div><form class="pk-search sh-search" autocomplete="off"><input type="search" placeholder="Find a book or sutta…" aria-label="Find a book or sutta" value="' + esc(shelfQ) + '"><button type="submit" title="Search">⌕</button></form>';
       const PITS = [['Sutta', 'Sutta Piṭaka'], ['Vinaya', 'Vinaya Piṭaka'], ['Abhidhamma', 'Abhidhamma Piṭaka'], ['Other', 'Other']];
       h += '<div class="sh-sels"><label class="sh-sel"><span class="sh-lab">Layer</span><select data-r="sh-layer" aria-label="Layer">' +
-        [['', 'All layers'], ['A', 'Aṭṭhakathā'], ['abh', 'Abhinavaṭīkā'], ['pur', MULATIKA]].map(o => '<option value="' + o[0] + '"' + (o[0] === lay ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select></label>' +
+        [['', 'All layers'], ['M', 'Mūla Nissaya'], ['A', 'Aṭṭhakathā'], ['abh', 'Abhinavaṭīkā'], ['pur', MULATIKA]].filter(o => o[0] !== 'M' || Object.values(TEXTS).some(X => X.layer === 'M')).map(o => '<option value="' + o[0] + '"' + (o[0] === lay ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select></label>' +
         '<label class="sh-sel"><span class="sh-lab">Piṭaka</span><select data-r="sh-pit" aria-label="Piṭaka">' +
         PITS.map(o => { const pi = books.find(x => x.short === o[0]), ok = pi && pi.books.length;
           return '<option value="' + o[0] + '"' + (pit && pit.short === o[0] ? ' selected' : '') + (ok ? '' : ' disabled') + '>' + esc(o[1]) + (ok ? '' : ' · ' + 'not yet') + '</option>'; }).join('') + '</select></label></div>';
@@ -977,7 +1011,14 @@
     const aiFill = w => !!(w && (w.fill ? (w.fill.by === 'ai' || w.fill.by === 'tail') : w.cut));   // Msg 26: a tail completion is AI's too
     const fillMark = w => aiFill(w) ? '<span class="fl-mark" title="The book prints only the ending of this meaning; the digital assistant completed it">※</span>'
       : (w && w.n && w.n.ins) ? '<span class="fl-mark" title="Retyped by the digital assistant from the printed book">※</span>' : '';   // Msg 21: words retyped from the scan
+    /* Msg 47 (D15): a unit of the Mūla Nissaya filled in from the MoeThi Mūla Nissaya (the Janakābhivaṃsa book lacks it) gets a
+       small "MT" mark; a unit with other readings (another edition, the Chaṭṭha Saṅgāyana) or other possible translations an ⓘ */
+    const mnMarks = (w, X) => { X = X || T; if (X.layer !== 'M' || !w) return '';
+      return (w.src === 'moethi' ? '<sup class="mn-mtk notr" title="' + esc(uiT('From the MoeThi Mūla Nissaya')) + '">MT</sup>'
+        : w.mnFill ? '<sup class="mn-mtk notr" title="' + esc(uiT('From the MoeThi Mūla Nissaya, p. {1}.'.replace('{1}', w.mnFill[0].page))) + '">MT</sup>' : '') +   // MoeThi words put into this unit
+        (w.alt || w.cst || w.altEn || w.paliSrc || w.mnFill || w.cstN ? '<button type="button" class="mn-i" data-mi="' + w.i + '" data-mx="' + esc(X.id) + '" title="' + esc(uiT('Other readings and translations')) + '" aria-label="' + esc(uiT('Other readings and translations')) + '">ⓘ</button>' : ''); };
     function mmFull(w) {
+      if (w.mnFill || /\[AI:/.test(w.mm || '')) return mnMm(w);      // Msg 47: a Mūla Nissaya unit with MoeThi words put in, or an [AI: …] correction
       const F = w.fill, m = mmMain(w);                               // Msg 41: without an author's remark (a note now)
       if (!F) return (w.cut ? '<span class="cut" title="The book prints only the ending of this meaning">‥</span>' : '') + esc(m);
       if (F.by === 'none') return esc(m);                            // the printed ending is already the whole meaning
@@ -992,7 +1033,7 @@
     }
     function wcls(w) {
       const L = LM[w.i] || {};
-      return 'w' + (L.m ? ' ml' : '') + (L.t ? ' tl' : '') + (L.u && !L.m && !L.t ? ufCls(L.u) : '') + (w.fix ? ' fx' : '') + (flash.words.includes(w.i) ? ' flash' : '');
+      return 'w' + (L.m ? ' ml' : '') + (L.t ? ' tl' : '') + (L.x ? ' xa' : '') + (w.src === 'moethi' ? ' mn-mt' : '') + (L.u && !L.m && !L.t ? ufCls(L.u) : '') + (w.fix ? ' fx' : '') + (flash.words.includes(w.i) ? ' flash' : '');
     }
     const tikMark = w => (LM[w.i] && LM[w.i].t && V === 3) ? '<sup class="tik">ṭī</sup>' : '';
     const pfx = (w, h) => (w.n && w.n.pfix) ? '<span class="aib">[AI: </span>' + h + '<span class="aib">]</span>' : h;   // a Pali word corrected after the scan (Msg 18); Msg 26: .aib can be hidden
@@ -1009,11 +1050,11 @@
       if (w.drop) return '';                                          // a line the book does not print (corrections, Msg 18)
       if (bare(w) && !w.mm) return noteToken(w);
       if (foldAlt() && isAlt(w)) return '';                         // shown in the word box of the word before
-      const P = isAlt(w) ? '<span class="p my alt-p" title="ဝါ = or: a second meaning of the word before">ဝါ</span>' : '<span class="' + pcls() + '">' + otherWay(w) + (w.n && w.n.paren ? '(' : '') + pfx(w, esc(shy(pali(w)))) + (w.n && w.n.paren ? ')' : '') + tikMark(w) + '</span>';
+      const P = isAlt(w) ? '<span class="p my alt-p" title="ဝါ = or: a second meaning of the word before">ဝါ</span>' : T.layer === 'M' && w.role === 'remark' ? mnRemark() : '<span class="' + pcls() + '">' + otherWay(w) + (w.n && w.n.paren ? '(' : '') + pfx(w, esc(shy(pali(w)))) + (w.n && w.n.paren ? ')' : '') + tikMark(w) + '</span>';
       let Tt = '';
-      if (S.lang === 'mm') Tt = '<span class="' + tcls() + '">' + br(w, 'open') + (w.mm || w.fill ? mmOf(w, true) : '<span class="missing">—</span>') + br(w, 'close') + altMark(w) + fnMarks(w) + '</span>';
-      else if (isAI()) Tt = '<span class="' + tcls() + '">' + wordTr(T, w) + altMark(w) + fnMarks(w) + '</span>';
-      else Tt = '<span class="t">' + altMark(w) + fnMarks(w) + '</span>';
+      if (S.lang === 'mm') Tt = '<span class="' + tcls() + '">' + br(w, 'open') + (w.mm || w.fill ? mmOf(w, true) : '<span class="missing">—</span>') + br(w, 'close') + altMark(w) + fnMarks(w) + mnMarks(w) + '</span>';
+      else if (isAI()) Tt = '<span class="' + tcls() + '">' + wordTr(T, w) + altMark(w) + fnMarks(w) + mnMarks(w) + '</span>';
+      else Tt = '<span class="t">' + altMark(w) + fnMarks(w) + mnMarks(w) + '</span>';
       return '<span class="' + wcls(w) + (isAlt(w) ? ' w-alt' : '') + '" data-i="' + w.i + '">' + (order === 'PT' ? P + Tt : Tt + P) + '</span>';
     }
     // soft hyphens in long Roman Pali words, between syllables (aspirates kh, gh … stay together)
@@ -1034,7 +1075,7 @@
         return o;
       }).join(' ');
     }
-    const paliRun = words => words.filter(w => !isAlt(w) && !w.drop).map(w => bare(w) && !w.mm ? noteToken(w) : '<span class="' + wcls(w) + '" data-i="' + w.i + '"><span class="' + pcls() + '">' + pfx(w, esc(pali(w))) + tikMark(w) + '</span>' + altMark(w) + fnMarks(w) + '</span>').join(' ');
+    const paliRun = words => words.filter(w => !isAlt(w) && !w.drop).map(w => bare(w) && !w.mm ? noteToken(w) : '<span class="' + wcls(w) + '" data-i="' + w.i + '">' + (T.layer === 'M' && w.role === 'remark' ? mnRemark() : (T.layer === 'M' ? otherWay(w) : '') + '<span class="' + pcls() + '">' + pfx(w, esc(pali(w))) + tikMark(w) + '</span>') + altMark(w) + fnMarks(w) + mnMarks(w) + '</span>').join(' ');   // Msg 47: the Mūla Nissaya's "another way" and remark units say so
     function sentTr(piece) {
       if (S.lang === 'mm') {
         const h = piece.words.filter(w => !isAlt(w) && !w.drop).map(w => br(w, 'open') + mmFull(w) + br(w, 'close')).join(' ');
@@ -1074,7 +1115,7 @@
       return '<button class="topic tk" data-a="' + l.a[0] + '" title="Go to these words in the Aṭṭhakathā Nissaya">' + HOW(tp.how) + ' · <b>Aṭṭhakathā</b> <span class="' + pcls() + '">' + esc(l.a.map(i => pali(AW[i])).join(' ')) + (tp.what === 'passage' ? ' …' : '') + '</span></button>';
     }
 
-    const layerName = X => X.layer === 'T' ? ((TEXTS[X.att] || {}).tikaName || MULATIKA) + ' Nissaya' : 'Aṭṭhakathā Nissaya';
+    const layerName = X => X.layer === 'M' ? 'Mūla Nissaya' : X.layer === 'T' ? ((TEXTS[X.att] || {}).tikaName || MULATIKA) + ' Nissaya' : 'Aṭṭhakathā Nissaya';
     function renderReader() {
       const tx = $('text'); if (!tx) return;
       linkMap();
@@ -1112,7 +1153,7 @@
           return '<section class="para' + (sel ? ' sel' : '') + '" data-p="' + p.id + '">' + h.badge + body + (h.goesOn ? '<div class="goes">continues on p. ' + (pageNo + 1) + ' →</div>' : '') + pnotes(p) + '</section>';
         }).join('');
       }
-      tx.innerHTML = '<div class="page-head"><span class="ptitle">' + esc(layerName(T) + ': ' + T.short) + '</span><span class="pno">page ' + pageNo + '</span></div>' + pgBox + html + freeBox;
+      tx.innerHTML = '<div class="page-head"><span class="ptitle">' + esc(layerName(T) + ': ' + T.short) + '</span><span class="pno">page ' + pageNo + '</span></div>' + (T.layer === 'M' ? mnTop(T) : '') + pgBox + html + freeBox;
       tx.classList.add('interlinear');
       tx.querySelectorAll('.para').forEach(sec => sec.addEventListener('click', () => {
         if (S.scope !== 'paragraph' || pageWide()) return;
@@ -1122,7 +1163,7 @@
       // one click or tap: the word box with its choices; a second one on the same word within 350 ms: straight to the
       // first sidebar choice of that box (Jansen, 22 Dec 2026)
       tx.querySelectorAll('.w').forEach(el => el.addEventListener('click', ev => {
-        if (ev.target.closest('.fn')) return; ev.stopPropagation();
+        if (ev.target.closest('.fn, .mn-i')) return; ev.stopPropagation();
         const i = +el.dataset.i, now = ev.timeStamp;        // the event's own time: a slow first click does not eat the gap
         if (lastTap.i === i && now - lastTap.t < 350 && quickSide(i)) { lastTap = { i: -1, t: 0 }; const sel = window.getSelection && window.getSelection(); if (sel) sel.removeAllRanges(); return; }
         lastTap = { i, t: now };
@@ -1300,7 +1341,7 @@
       return CLIPS.flag || !voicesFor('hi').length;
     }
     function clipsPrep() {                                           // paliclips.js and this part's page index (a Promise)
-      const id = T && T.id;
+      const id = T && T.layer !== 'M' && T.id;                     // Msg 47: the Mūla Nissaya has no pre-made Pāḷi audio (yet)
       if (!CLIPS.js) CLIPS.js = window.PaliClips ? Promise.resolve() : new Promise(res => {
         const el = document.createElement('script'); el.src = 'js/paliclips.js';
         el.onload = () => { try { const b = localStorage.getItem('nissaya-clips-base'); if (b && window.PaliClips) window.PaliClips.base = b; } catch (e) {} res(); };
@@ -2078,7 +2119,7 @@
         : langName(c) + ' (AI)';
       return showPP() ? 'Pāḷi with ' + name : name;
     }
-    function layerHtml(name) {                                       // Mūla, or a Ṭīkā without nissaya: Pali sentences with their translation
+    function layerHtml(name, only) {                                 // Msg 47: only = which paragraphs (the Mūla beside a Mūla Nissaya)                                       // Mūla, or a Ṭīkā without nissaya: Pali sentences with their translation
       LBL.own = LBL.en = LBL.mm = 0;
       const L = A()[name], mark = name === 'mula' ? 'ml' : 'tk';
       const hit = new Set(flash[name]);
@@ -2114,7 +2155,7 @@
       const bookName = name === 'mula' ? 'The Mūla' : name === 'dtd' ? 'The ' + MULATIKA : 'The ' + TK();
       const wordNote = S.lang === 'none' || wm ? '' : wordMode ? '<div class="lg-not">' + esc(bookName + ' has no word-by-word meanings: no nissaya of it is available. Click a Pāḷi word for its meanings in the dictionary; the translation follows each sentence.') + '</div>'
         : place === 'page' ? '<div class="lg-not">' + esc(bookName + ' has no page breaks here; the translation follows each paragraph.') + '</div>' : '';
-      const body = L.paras.map(p => {
+      const body = L.paras.filter(p => !only || only(p)).map(p => {
         const one = s => {
         const hs = s.ro.map((ro, j) => {
           const k = s.k + j, l = linked[k], x = lw(ro, s.my[j]);
@@ -2123,7 +2164,7 @@
           else if (!l) h = hit.has(k) ? '<span class="pw-fl flash">' + esc(x) + '</span>' : esc(x);     // Msg 32: a place opened from the dictionary
           else {
             const here = l.a.some(i => onPage.has(i));
-            h = '<span class="pw-k ' + mark + (here ? ' here' : '') + (hit.has(k) ? ' flash' : '') + '" data-' + (name === 'dtd' ? 'd' : 'l') + '="' + l.id + '" title="Click to find it in the nissaya">' + esc(x) + '</span>';
+            h = '<span class="pw-k ' + mark + (name === 'mula' ? ' xa' : '') + (here ? ' here' : '') + (hit.has(k) ? ' flash' : '') + '" data-' + (name === 'dtd' ? 'd' : 'l') + '="' + l.id + '" title="Click to find it in the nissaya">' + esc(x) + '</span>';
           }
           return h;
         });
@@ -2183,7 +2224,10 @@
         else l.a.forEach(i => { if (l.t === 't' && l.tw && ownTN(l, T.id)) mapT[i] = mapT[i] || l; if (l.t === 'm') mapM[i] = mapM[i] || l; });
       });
       const onPage = new Set(T.words.filter(w => w.page === T.pages[S.page]).map(w => w.i));
-      const here = l => X.layer === 'T' ? l.a.some(i => onPage.has(i)) : ownTN(l, T.id) && (l.tw || []).some(i => onPage.has(i));
+      // Msg 47: the Mūla Nissaya in the sidebar (X.layer M), or the Mūla Nissaya as the main text (mKeys = the Mūla words of its page)
+      const mKeys = T.layer === 'M' ? new Set(T.words.filter(w => w.page === T.pages[S.page]).flatMap(w => w.mula || [])) : null;
+      const here = l => mKeys ? (X.layer === 'A' && l.t === 'm' && l.b.some(k => mKeys.has(k))) : X.layer === 'M' ? (T.layer === 'A' && l.a.some(i => onPage.has(i)))
+        : X.layer === 'T' ? l.a.some(i => onPage.has(i)) : ownTN(l, T.id) && (l.tw || []).some(i => onPage.has(i));
       const hit = new Set(flash.nis || []);
       const ufX = {}; (X.unfound || []).forEach(u => u.w.forEach(i => { ufX[i] = ufX[i] || u; }));      // Msg 22
       const wordMode = place === 'word' && S.lang !== 'none';
@@ -2214,21 +2258,23 @@
         if (w.page !== pg) { flushPara(); html += '<div class="pn-pg">page ' + w.page + '</div>'; pg = w.page; para = w.para; }
         else if (w.para !== para) { flushPara(); para = w.para; }
         if (!bufS.includes(w.sent)) bufS.push(w.sent);
-        const lt = mapT[w.i], lm = mapM[w.i], l = lt || lm;
+        const lx = X.layer === 'M' ? mLinksOfKeys(w.mula) : null;     // Msg 47: a Mūla Nissaya unit explained in the Aṭṭhakathā
+        const lt = mapT[w.i], lm = mapM[w.i], l = lx ? lx[0] : (lt || lm);
         const alt = isAlt(w, X);
         if (alt && foldAlt()) return;                               // its meaning is in the word box of the word before
         if (w.drop) return;
         const nextW = X.words[w.i + 1], lastOfSent = !nextW || nextW.sent !== w.sent;
-        const P = !showPP() ? '' : '<span class="' + pcls() + '">' + otherWay(w) + (w.n && w.n.paren ? '(' : '') + esc(pali(w)) + (w.n && w.n.paren ? ')' : '') + '</span>';
+        const P = !showPP() ? '' : X.layer === 'M' && w.role === 'remark' ? mnRemark()   // Msg 47: the book's "အမှာ" (remark) has no Pāḷi of its own
+          : '<span class="' + pcls() + '">' + otherWay(w) + (w.n && w.n.paren ? '(' : '') + esc(pali(w)) + (w.n && w.n.paren ? ')' : '') + '</span>';
         let Tt = '';
         if (wordMode) {
           const add = w.add === 'mm';
           Tt = S.lang === 'mm' ? '<span class="t my">' + (add ? '<span class="br">[</span>' : '') + (w.mm || w.fill ? mmOf(w, true, X) : '<span class="missing">—</span>') + (add ? '<span class="br">]</span>' : '') + altMark(w, X) + '</span>'
             : '<span class="t en lg-' + S.lang + '">' + wordTr(X, w) + altMark(w, X) + '</span>';
         }
-        const cls = 'w pw-w' + (lm ? ' ml' : '') + (lt ? ' tl' : '') + (!l && ufX[w.i] ? ufCls(ufX[w.i]) : '') + (l && here(l) ? ' here' : '') + (hit.has(w.i) ? ' flash' : '') + (wordMode ? '' : ' pw-only');
+        const cls = 'w pw-w' + (lm ? ' ml' : '') + (lt ? ' tl' : '') + (lx && lx.length ? ' xa' : '') + (X.layer === 'M' && w.src === 'moethi' ? ' mn-mt' : '') + (!l && ufX[w.i] ? ufCls(ufX[w.i]) : '') + (l && here(l) ? ' here' : '') + (hit.has(w.i) ? ' flash' : '') + (wordMode ? '' : ' pw-only');
         if (sbS !== w.sent) { endSent(); sbS = w.sent; }
-        sb += '<span class="' + cls + '" data-i="' + w.i + '"' + (l ? ' data-l="' + l.id + '" title="Click to find it in the main text"' : ufX[w.i] ? ' title="' + esc(unfoundText(ufX[w.i], X.layer === 'A' ? 'Aṭṭhakathā' : TK())) + '"' : '') + '>' + (order === 'PT' ? P + Tt : Tt + P) + '</span> ';
+        sb += '<span class="' + cls + '" data-i="' + w.i + '"' + (lx && l ? ' data-mx="' + esc(X.id) + '" data-l="' + l.id + '" data-ls=" ' + lx.map(z => z.id).join(' ') + ' " title="' + esc(uiT('Click: Staircase View, or find it in the Aṭṭhakathā Nissaya')) + '"' : l ? ' data-l="' + l.id + '" title="Click to find it in the main text"' : ufX[w.i] ? ' title="' + esc(unfoundText(ufX[w.i], X.layer === 'A' ? 'Aṭṭhakathā' : TK())) + '"' : '') + '>' + (order === 'PT' ? P + Tt : Tt + P) + mnMarks(w, X) + '</span> ';
         if (lastOfSent) endSent();
       });
       flushPara();
@@ -2254,7 +2300,7 @@
     }
     function section(name) {                                         // name: 'mula' or 'tika' (the second place: Ṭīkā, or the other nissaya)
       // Msg 24: the body first, then the header, so that the header names the language the body really shows (LBL)
-      const put = (nm, body, X) => { const h = panelHead(nm, X); return h + '<div class="pn-sb">' + body + '</div>'; };
+      const put = (nm, body, X) => { const h = panelHead(nm, X); return h + '<div class="pn-sb">' + (X ? body.replace(/<\/div>$/, '') : body) + '</div>'; };   // Msg 47: nissayaBody ends with one </div> too many
       LBL.own = LBL.en = LBL.mm = 0;
       if (name === 'mula') return put('mula', A().mula.paras.length ? layerHtml('mula') : '<p class="pn-none">' + esc(A().mula.none || 'No Mūla for this part.') + '</p>');
       if (pickD()) return put('dtd', layerHtml('dtd'));
@@ -2265,60 +2311,494 @@
     }
     function renderPanel() {
       const el = $('panel'); if (!el) return;
+      const left = triLeft();                                        // Msg 47: the left column of "Three columns"
+      document.body.classList.toggle('tri', !!left);
       if (!S.panel) { el.innerHTML = ''; return; }
       let body;
       if (V === 1) {
         const tab = S.panel;
         body = '<div class="pn-tabs">' + ['mula', 'tika'].map(n => '<button data-tab="' + n + '"' + (tab === n ? ' class="on"' : '') + '>' + (n === 'mula' ? 'Mūla' : otherName()) + '</button>').join('') + '</div><div class="pn-b">' + section(tab) + '</div>';
       } else if (V === 2) {
-        body = '<div class="pn-b both">' + ['mula', 'tika'].map(n => '<section class="pn-sec" data-sec="' + n + '">' + section(n) + '</section>').join('') + '</div>';
+        /* Msg 47 (D15 (4) A, Design 2): two panes, each with its own layer; on a computer a bar between them shares the room
+           (drag it); in "Three columns" the first pane is the left column. On a phone the two stand one under the other, as before. */
+        const pk = paneKinds(), split = !narrow() && !left;
+        if (left) { left.innerHTML = '<div class="pn-top"><span class="pn-lg">Same languages as the main text</span></div><div class="pn-b tri-b">' + paneSec(0, pk) + '</div>'; body = '<div class="pn-b tri-b">' + paneSec(1, pk) + '</div>'; }
+        else body = '<div class="pn-b both' + (split ? ' split" style="--split:' + (S.split || 50) + '%' : '') + '">' + paneSec(0, pk) +
+          (split ? '<div class="pn-split" role="separator" aria-orientation="horizontal" tabindex="0" title="Drag to share the room between the two panes" aria-label="Drag to share the room between the two panes"><i></i></div>' : '') + paneSec(1, pk) + '</div>';
       } else {
         body = '<div class="pn-b">' + section(S.panel) + '</div>';
       }
-      el.innerHTML = '<div class="pn-top"><span class="pn-grab" aria-hidden="true"></span><span class="pn-lg">Same languages as the main text</span><button class="pn-x" aria-label="Close">×</button></div>' + body;
+      const triB = V === 2 ? '<button type="button" class="pn-tri" data-r="tri-btn2" aria-pressed="' + !!left + '" title="' + (left ? 'Back to the text with the sidebar' : 'Mūla Nissaya, Aṭṭhakathā Nissaya and Abhinavaṭīkā Nissaya side by side; the side columns follow the text') + '"><i></i>' + (left ? 'Two panes' : 'Three columns') + '</button>' : '';   // Msg 47
+      el.innerHTML = '<div class="pn-top"><span class="pn-grab" aria-hidden="true"></span><span class="pn-lg">Same languages as the main text</span>' + triB + '<button class="pn-x" aria-label="Close">×</button></div>' + body;
+      const tb2 = el.querySelector('.pn-tri'); if (tb2) tb2.onclick = () => setTri(!left);
+      const qa = sel => Array.from(el.querySelectorAll(sel)).concat(left ? Array.from(left.querySelectorAll(sel)) : []);   // Msg 47: both columns
       el.querySelector('.pn-x').onclick = () => setPanel(null);
-      el.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { S.panel = b.dataset.tab; save(); syncControls(); renderPanel(); });
-      el.querySelectorAll('[data-swap]').forEach(b => b.onclick = ev => { ev.stopPropagation(); S.panelFocus = 'tika'; switchLayer(T.layer === 'A' ? 'T' : 'A'); });
-      el.querySelectorAll('[data-pick]').forEach(b => b.onclick = ev => { ev.stopPropagation(); S.tikaPick = b.dataset.pick; save(); syncControls(); renderPanel(); });
-      el.querySelectorAll('.pw-k[data-u]').forEach(x => x.addEventListener('click', ev => {   // Msg 22: the place could not be found
+      bindSplit(el);
+      qa('[data-pane]').forEach(x => x.onchange = () => {            // Msg 47: the layer of a pane
+        const i = +x.dataset.pane, P = (S.panes || [null, null]).slice(); P[i] = x.value;
+        if (paneKinds().k[1 - i] === x.value) P[1 - i] = null;
+        if (i === 1 && (x.value === 'dtd' || x.value === 'abh')) S.tikaPick = x.value;
+        S.panes = P; save(); panelShown = false; syncControls(); renderPanel();
+      });
+      qa('[data-mnswap]').forEach(b => b.onclick = ev => { ev.stopPropagation(); toMainM(); });
+      qa('.pw-w.xa[data-mx]').forEach(x => x.addEventListener('click', ev => { ev.stopPropagation(); scMenu({ kind: 'mn', x: x.dataset.mx, i: +x.dataset.i }, x); }));
+      qa('[data-tab]').forEach(b => b.onclick = () => { S.panel = b.dataset.tab; save(); syncControls(); renderPanel(); });
+      qa('[data-swap]').forEach(b => b.onclick = ev => { ev.stopPropagation(); S.panelFocus = 'tika'; switchLayer(T.layer === 'A' ? 'T' : 'A'); });
+      qa('[data-pick]').forEach(b => b.onclick = ev => { ev.stopPropagation(); S.tikaPick = b.dataset.pick; if (S.panes) S.panes = [S.panes[0], null]; save(); syncControls(); renderPanel(); });
+      qa('.pw-k[data-u]').forEach(x => x.addEventListener('click', ev => {   // Msg 22: the place could not be found
         ev.stopPropagation(); const [nm, j] = x.dataset.u.split(':');
         showUnfoundCard(unfoundText((A()[nm].unfound || [])[+j] || {}, nm === 'mula' ? 'Mūla' : nm === 'dtd' ? MULATIKA : TK()), x);
       }));
-      el.querySelectorAll('.pw-k[data-d]').forEach(x => x.addEventListener('click', ev => {   // Dhammapāla's Ṭīkā -> its Aṭṭhakathā words
+      qa('.pw-k[data-d]').forEach(x => x.addEventListener('click', ev => {   // Dhammapāla's Ṭīkā -> its Aṭṭhakathā words
         ev.stopPropagation(); const l = A().dtd.links[+x.dataset.d]; jump(A().id, l.a[0], l.a, A().id !== T.id); if (narrow()) setPanel(null);
       }));
-      el.querySelectorAll('.pw-k[data-l]').forEach(x => x.addEventListener('click', ev => {
+      qa('.pw-k[data-l]').forEach(x => x.addEventListener('click', ev => {
         ev.stopPropagation();
         const l = links()[+x.dataset.l];
+        if (l.t === 'm') { scMenu({ kind: 'mula', keys: l.b, l }, x); return; }   // Msg 47: a Mūla word explained in the Aṭṭhakathā: the small menu
         if (T.layer === 'T' && l.t === 't' && l.tw) { jump(T.id, l.tw[0], l.tw, false); }
         else { jump(A().id, l.a[0], l.a, A().id !== T.id); }
         if (narrow()) setPanel(null);
       }));
-      el.querySelectorAll('.pw-w[data-l]').forEach(x => x.addEventListener('click', ev => {
+      qa('.pw-w[data-l]:not(.xa)').forEach(x => x.addEventListener('click', ev => {
         ev.stopPropagation();
         const l = links()[+x.dataset.l];
+        if (T.layer === 'M') {                                       // Msg 47: main = Mūla Nissaya: to its unit, or to the Aṭṭhakathā
+          const u = l.t === 'm' && T.words.find(w => (w.mula || []).some(k => l.b.includes(k)));
+          if (u) jump(T.id, u.i, [u.i], false); else jump(A().id, l.a[0], l.a);
+          if (narrow()) setPanel(null); return;
+        }
         if (T.layer === 'A') { flash.nis = l.tw; jump(T.id, l.a[0], l.a, false); }
         else if (l.t === 't' && l.tw) { flash.nis = l.a; jump(T.id, l.tw[0], l.tw, false); }
         else { flash.mula = l.b; S.panelFocus = 'mula'; save(); renderPanel(); return; }
         if (narrow()) setPanel(null);
       }));
-      const box = el.querySelector('.pn-b'), sec2 = el.querySelector('[data-sec="tika"]');
-      el.querySelectorAll('.pw-wd[data-dk], .pw-dw[data-dk]').forEach(x => x.addEventListener('click', ev => {   // Msg 32: word mode of the Mūla / Purāṇaṭīkā (Msg 35: .pw-dw = a Purāṇaṭīkā box with its meaning)
+      const box = el.querySelector('.pn-b'), sec2 = qa('[data-sec="tika"]')[0];
+      qa('.pw-wd[data-dk], .pw-dw[data-dk]').forEach(x => x.addEventListener('click', ev => {   // Msg 32: word mode of the Mūla / Purāṇaṭīkā (Msg 35: .pw-dw = a Purāṇaṭīkā box with its meaning)
         if (ev.target.closest('.pw-k')) return;
         ev.stopPropagation(); showDictCard(x.dataset.dk, x);
       }));
+      if (V === 2 && !narrow()) {                                    // Msg 47: every pane scrolls on its own, each to its own place
+        const glide = !panelShown;
+        qa('.pn-sec').forEach(sec => { const t = sec.querySelector('.pw-k.flash, .pw-w.flash, .pw-fl.flash') || sec.querySelector('.here'); if (t) setTimeout(() => scrollInto(t, sec, glide), 40); });
+      } else {
       const tgt = el.querySelector('.pw-k.flash, .pw-w.flash, .pw-fl.flash') || (V === 2 && S.panelFocus === 'tika' && sec2 ? (sec2.querySelector('.here') || sec2) : null) || el.querySelector('.here');
       if (tgt && box) { const glide = !panelShown; setTimeout(() => scrollInto(tgt, box, glide), 40); }
+      }
       panelShown = true;
-      setTimeout(() => el.querySelectorAll('.pw-k.flash, .pw-w.flash, .pw-fl.flash').forEach(x => x.classList.remove('flash')), 2800);
+      setTimeout(() => qa('.pw-k.flash, .pw-w.flash, .pw-fl.flash').forEach(x => x.classList.remove('flash')), 2800);
       flash.mula = []; flash.tika = []; flash.nis = []; flash.dtd = [];
     }
+
+    /* ======================= Msg 47 (D15, Jansen 29 Dec 2026): Mūla Nissaya, split sidebar, three columns, Staircase View =======================
+       Design: build/review/msg46/plan/index.html Parts 2-3; decisions: build/review/msg41/JANSEN_DECISIONS_261226.md D15.
+       - The Mūla Nissaya (layer M) is shown in the Mūla pane where it exists (DN 1 ¶ 1-7); the paragraphs it does not cover yet keep
+         the official Burmese translation of the Mūla (D15 plan (3) C).
+       - Computer (version 2): the sidebar is split into two panes, one above the other, with a bar between them that can be dragged;
+         each pane has its own layer (D15 (4) A, Design 2). "Three columns" (from 1400 px): Mūla Nissaya | Aṭṭhakathā Nissaya |
+         Abhinavaṭīkā Nissaya side by side; the side columns follow the main text as it scrolls (follow only, by the link map).
+       - Staircase View (D15 (5) C): Mūla -> its Aṭṭhakathā explanations -> their Ṭīkā explanations, indented step by step; every
+         point unfolds with a black triangle; long explanations come 15 sentences at a time in their own scroll area. */
+    const MN_ED = X => (X && X.edition) || 'Janakābhivaṃsa';
+    /* the Burmese of a Mūla Nissaya unit: MoeThi words put in where the Janakābhivaṃsa book gives no meaning (D15: "replacement
+       in the main text for missing parts"), marked MT; an [AI: …] correction of a misprint with its AI marks */
+    function mnMm(w) {
+      let h = esc(w.mm || '');
+      (w.mnFill || []).forEach(f => {
+        const b = esc(f.before || ''), k = b ? h.indexOf(b) : -1;
+        const span = '<span class="mn-fill" title="' + esc(uiT('From the MoeThi Mūla Nissaya, p. {1}.'.replace('{1}', f.page))) + '">' + esc(f.my) + '<sup class="mn-mtk">MT</sup></span> ';
+        h = k >= 0 ? h.slice(0, k) + span + h.slice(k) : h + ' ' + span;
+      });
+      return h.replace(/\[AI: ([^\]]*)\]/g, '<span class="aib">[AI: </span>$1<span class="aib">]</span>');
+    }
+    // the book's "အမှာ" (remark) unit: its label in place of a Pāḷi word (Burmese readers see the book's own word)
+    const mnRemark = () => S.lang === 'mm' ? '<span class="my alt-p ow" title="အမှာ = remark of the author">(အမှာ)</span>' : '<span class="alt-p ow" title="A remark of the author in the book">(remark)</span>';
+    const mnAiLine = c => 'The {1} translation of the Mūla Nissaya below was made by the digital assistant directly from the Burmese of the Mūla Nissaya (Janakābhivaṃsa, Mahāgandhayone Sayadaw), not from the Pāḷi. Other possible translations are in the popups ⓘ.'.replace('{1}', langName(c));
+    const mnFixture = X => X && X.fixture ? '<div class="mn-fixture">' + esc('TEST FIXTURE: placeholder units, not the text of the book. This build is never published.') + '</div>' : '';
+    function mnTop(X) { return mnFixture(X) + (S.lang !== 'none' && S.lang !== 'mm' ? '<div class="ai-all">' + esc(mnAiLine(shownCode())) + '</div>' : ''); }
+    const SRC_NAME = s => s === 'moethi' ? 'MoeThi Mūla Nissaya' : s === 'jb' ? 'Janakābhivaṃsa Mūla Nissaya' : s === 'cst' ? 'Chaṭṭha Saṅgāyana Tipiṭaka version 4.0.0.15' : String(s || '');
+    // ⓘ: the other readings of a unit (another edition, the Chaṭṭha Saṅgāyana) and its other possible translations
+    // a popup text of a unit in the chosen language; else the English in grey; '' in Burmese or Pāḷi only (the Burmese is shown)
+    const mnTx = (X, l, k, key) => { if (!l) return ''; const t = (TRL(X, l)[k] || {})[key]; if (t) return '<span class="lg-' + l + '">' + esc(t) + '</span>';
+      const e = (TRL(X, 'en')[k] || {})[key]; return e ? fbSpan(esc(e)) : ''; };
+    function mnInfoHtml(X, w) {
+      const l = S.lang === 'mm' || S.lang === 'none' ? null : S.lang, ae = l ? (TRL(X, l).ae || {}) : {}, aeEn = TRL(X, 'en').ae || {};
+      let h = '';
+      if (w.src === 'moethi') h += '<dt>Source</dt><dd>' + esc('From the MoeThi Mūla Nissaya, p. {1}.'.replace('{1}', w.page)) + '</dd>';
+      if (w.paliSrc === 'cst') h += '<dt>' + esc('Pāḷi line') + '</dt><dd>' + esc('Chaṭṭha Saṅgāyana text; the book gives the Pāḷi word by word inside its explanation.') + '</dd>';
+      (w.mnFill || []).forEach((f, j) => {
+        const t = mnTx(X, l, 'fp', w.i + '.' + j);
+        h += '<dt>' + esc('From the MoeThi Mūla Nissaya') + '</dt><dd><span class="my">' + esc(f.my) + '</span>' +
+          (t ? '<br>' + t : f.pm ? '<br><span class="my">' + esc(f.pm) + '</span>' : '<br>' + esc('From the MoeThi Mūla Nissaya, p. {1}.'.replace('{1}', f.page))) + '</dd>';
+      });
+      if (w.cstN && w.cstN.length) w.cstN.forEach((my, j) => {
+        const t = mnTx(X, l, 'cn', w.i + '.' + j);
+        h += '<dt>Chaṭṭha Saṅgāyana</dt><dd>' + (t ? t : esc('Chaṭṭha Saṅgāyana Tipiṭaka version 4.0.0.15 has:') + ' <span class="' + pcls() + '">' + esc(S.script === 'ro' ? w.cst : PS(w.cst, S.script)) + '</span>' + (my ? ' <span class="my">' + esc(my) + '</span>' : '')) + '</dd>';
+      });
+      else if (w.cst) h += '<dt>Chaṭṭha Saṅgāyana</dt><dd>' + esc('Chaṭṭha Saṅgāyana Tipiṭaka version 4.0.0.15 has:') + ' <span class="' + pcls() + '">' + esc(S.script === 'ro' ? w.cst : PS(w.cst, S.script)) + '</span></dd>';
+      (w.alt || []).forEach((a, j) => {
+        const t = ae[w.i + '.' + j] || '', te = aeEn[w.i + '.' + j] || '';
+        h += '<dt>' + esc('Another edition') + '</dt><dd>' + esc((a.book_page ? '{1}, p. {2}, has:' : '{1} has:').replace('{1}', SRC_NAME(a.src)).replace('{2}', a.book_page)) +
+          (a.my ? ' <span class="my">' + esc(a.my) + '</span>' : '') + (l && (t || te) ? '<br><span class="lg-' + l + '">' + (t ? emph(t) : fbSpan(emph(te))) + '</span>' : '') +
+          (a.why ? '<br><small class="muted">' + esc(a.why) + '</small>' : '') + '</dd>';
+      });
+      if ((w.altEn || []).length && l) h += '<dt>' + esc(uiT('Other possible translations')) + '</dt><dd><ul class="mu-alts">' + w.altEn.map(a => '<li class="lg-en">' + (l === 'en' ? emph(a) : fbSpan(emph(a))) + '</li>').join('') + '</ul></dd>';
+      return h;
+    }
+    function showMnInfo(btn) {
+      const X = TEXTS[btn.dataset.mx], w = X && X.words[+btn.dataset.mi]; const pop = $('popup'); if (!w || !pop) return;
+      pop.innerHTML = '<button class="x" aria-label="Close">×</button><div class="sc-h">' + esc(uiT('Other readings and translations')) + '</div>' +
+        '<div class="mn-info-p ' + pcls() + '">' + esc(pali(w)) + '</div><dl class="mn-info">' + mnInfoHtml(X, w) + '</dl>' +
+        '<div class="sc-n">' + esc('The translation in the text follows the Burmese of the Mūla Nissaya (Janakābhivaṃsa).') + '</div>';
+      pop.classList.add('show');
+      const r = btn.getBoundingClientRect(), pw = Math.min(420, window.innerWidth - 24); pop.style.width = pw + 'px';
+      pop.style.left = Math.min(window.innerWidth - pw - 12, Math.max(12, r.left - pw / 2)) + 'px';
+      const hgt = pop.offsetHeight; let y = r.bottom + 8; if (y + hgt > window.innerHeight - 8) y = Math.max(8, r.top - hgt - 8); pop.style.top = y + 'px';
+      pop.querySelector('.x').onclick = hidePopup;
+    }
+    document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('.mn-i'); if (b) { ev.stopPropagation(); ev.preventDefault(); showMnInfo(b); } }, true);
+
+    /* ---- the panes of the sidebar ---- */
+    const KIND_NAME = k => k === 'mula' ? (MN() ? 'Mūla Nissaya' : 'Mūla') : k === 'att' ? 'Aṭṭhakathā Nissaya' : k === 'abh' ? (TN() && T.layer !== 'T' ? TK() + ' Nissaya' : TK()) : MULATIKA;
+    function paneKinds() {
+      const a = A(), avail = ['mula', 'att', 'abh', 'dtd'].filter(k => k === 'mula' ? T.layer !== 'M' && !!a.mula : k === 'att' ? T.layer !== 'A' : k === 'abh' ? T.layer !== 'T' : !!a.dtd);
+      const P = S.panes || [];
+      const def0 = T.layer === 'M' ? 'att' : 'mula', def1 = T.layer === 'T' ? 'att' : (S.tikaPick === 'dtd' && a.dtd) ? 'dtd' : 'abh';
+      let k0 = avail.includes(P[0]) ? P[0] : def0, k1 = avail.includes(P[1]) ? P[1] : def1;
+      if (!avail.includes(k0)) k0 = avail[0];
+      if (k1 === k0 || !avail.includes(k1)) k1 = avail.find(k => k !== k0) || k0;
+      return { k: [k0, k1], avail };
+    }
+    const mnLabel = () => S.lang === 'none' ? 'Pāḷi' : S.lang === 'mm' ? 'Burmese of the book' : 'Translation of the Mūla Nissaya · ' + langName(shownCode()) + ' (AI)';
+    function paneSection(kind) {
+      LBL.own = LBL.en = LBL.mm = 0;
+      const put = (nm, body, X) => { const h = panelHead(nm, X); return h + '<div class="pn-sb">' + (X ? body.replace(/<\/div>$/, '') : body) + '</div>'; };   // Msg 47: nissayaBody ends with one </div> too many
+      if (kind === 'mula') {
+        const M = MN();
+        if (!M || T.layer === 'M') return section('mula');
+        const cov = mnCovered(), body = nissayaBody(M).replace(/<\/div>$/, ''), rest = A().mula.paras.filter(p => !cov.has(p.num));
+        const head = '<div class="pn-h"><div class="pn-t"><b>Mūla Nissaya</b> <small>' + esc(mnLabel()) + '</small> <span class="notr pn-ed">· ' + esc(MN_ED(M)) + '</span>' +
+          '<button class="pn-swap" data-mnswap="1" title="Put the Mūla Nissaya in the main window">⇄ Swap with the main text</button></div>' +
+          '<div class="pn-k"><span class="xa-key">marked</span> = explained in the Aṭṭhakathā · click a marked word for the Staircase View</div></div>';
+        const restH = rest.length ? '<div class="mn-rest">' + esc('¶ {1}: the Mūla Nissaya does not cover these paragraphs yet; the official Burmese translation of the Mūla is shown.'.replace('{1}', rest.map(p => p.num).join(', '))) + '</div>' + layerHtml('mula', p => !cov.has(p.num)) : '';
+        return head + '<div class="pn-sb">' + mnFixture(M) + (S.lang !== 'none' && S.lang !== 'mm' ? '<div class="ai-all">' + esc(mnAiLine(shownCode())) + '</div>' : '') + body + restH + '</div>';
+      }
+      if (kind === 'dtd') return put('dtd', layerHtml('dtd'));
+      if (kind === 'att') return put('tika', nissayaHtml(A()), A());
+      const X = TN();
+      if (X && T.layer !== 'T') return put('tika', nissayaHtml(X), X);
+      if (!A().tika.paras.length) return put('tika', '<p class="pn-none">' + esc('The ' + TK() + ' of this section comes later: first the whole printed book in the Aṭṭhakathā, then its ' + TK() + '.') + '</p>');
+      return put('tika', layerHtml('tika'));
+    }
+    // the chooser stands in place of the pane's title (the title names the same layer)
+    const paneSel = (i, k, avail) => { const nm = triOn() ? (i ? 'Right column' : 'Left column') : (i ? 'Lower pane' : 'Upper pane');
+      return '<select class="pn-pick" data-pane="' + i + '" title="' + esc(nm + ': choose its layer') + '" aria-label="' + esc(nm + ': choose its layer') + '">' +
+        avail.map(a => '<option value="' + a + '"' + (a === k ? ' selected' : '') + '>' + esc(KIND_NAME(a)) + '</option>').join('') + '</select>'; };
+    function paneSec(i, pk) {
+      const k = pk.k[i], h = paneSection(k), sel = paneSel(i, k, pk.avail);
+      const key0 = plainOf((h.match(/<div class="pn-k">([\s\S]*?)<\/div>/) || [])[1] || '');   // the key to the marks, as a tooltip of the pane's heading
+      const km = key0.match(/^(marked) (=.*)$/), key = km ? uiT(km[1]) + ' ' + uiT(km[2]) : uiT(key0);   // in the interface language: "marked" + "= …" are keys of their own
+      const h2 = key ? h.replace('<div class="pn-h">', '<div class="pn-h" title="' + esc(key) + '">') : h;
+      return '<section class="pn-sec" data-sec="' + (i ? 'tika' : 'mula') + '" data-kind="' + k + '">' + (h2.includes('<div class="pn-t">') ? h2.replace('<div class="pn-t">', '<div class="pn-t">' + sel) : sel + h2) + '</section>';
+    }
+    // the bar between the two panes: drag it (or arrow keys on it) to give one pane more room; remembered (S.split, per cent)
+    function bindSplit(el) {
+      const bar = el.querySelector('.pn-split'), box = el.querySelector('.pn-b.split'); if (!bar || !box) return;
+      const set = v => { S.split = Math.max(15, Math.min(85, Math.round(v))); box.style.setProperty('--split', S.split + '%'); bar.setAttribute('aria-valuenow', S.split); };
+      bar.setAttribute('aria-valuemin', 15); bar.setAttribute('aria-valuemax', 85); bar.setAttribute('aria-valuenow', S.split || 50);
+      bar.addEventListener('pointerdown', e => {
+        e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add('drag');
+        const mv = ev => { const r = box.getBoundingClientRect(); set((ev.clientY - r.top) / r.height * 100); };
+        const up = () => { bar.classList.remove('drag'); bar.removeEventListener('pointermove', mv); bar.removeEventListener('pointerup', up); save(); };
+        bar.addEventListener('pointermove', mv); bar.addEventListener('pointerup', up);
+      });
+      bar.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); set((S.split || 50) + (e.key === 'ArrowUp' ? -5 : 5)); save(); } });
+    }
+    /* ---- Three columns (from 1400 px): the left column is a second sidebar on the left of the main text ---- */
+    const TRI_MIN = 1400;
+    const triOn = () => V === 2 && !!S.tri && window.innerWidth >= TRI_MIN && S.mode === 'reader';
+    function triLeft() {
+      let l = $('panel-l');
+      if (!triOn() || !S.panel) { if (l) l.innerHTML = ''; return null; }
+      if (!l) { l = document.createElement('div'); l.dataset.r = 'panel-l'; const m = document.querySelector('main'); m.parentNode.insertBefore(l, m); }
+      return l;
+    }
+    function toMainA() {                                             // from the Mūla Nissaya or the Ṭīkā Nissaya to the Aṭṭhakathā Nissaya, at the place read
+      if (T.layer === 'A') return false;
+      if (T.layer === 'M') { const w = T.words.find(u => u.page === T.pages[S.page] && LM[u.i] && LM[u.i].x), x = w && LM[w.i].x; jump(A().id, x ? x.a[0] : 0, x ? x.a : []); return true; }
+      switchLayer('A'); return true;
+    }
+    function toMainM() {                                             // the Mūla Nissaya into the main window, at the Mūla words of the page read
+      const M = MN(); if (!M) return;
+      const keys = new Set(); T.words.filter(w => w.page === T.pages[S.page]).forEach(w => (LM[w.i] && LM[w.i].m ? LM[w.i].m.b : []).forEach(k => keys.add(k)));
+      const u = M.words.find(w => (w.mula || []).some(k => keys.has(k))) || M.words[0];
+      S.panes = null; jump(M.id, u.i, [u.i]);
+    }
+    function setTri(on) {
+      S.tri = !!on;
+      if (on) { S.panel = 'both'; S.panes = ['mula', 'abh']; panelShown = false; }
+      save();
+      if (!(on && toMainA())) render();
+    }
+    /* ---- the side panes follow the main text (follow only, by the link map; Design 1/2) ---- */
+    let followT = 0;
+    function followMain() {
+      if (!S.panel || narrow() || V !== 2 || S.mode !== 'reader') return;
+      const sc = $('scroll'), tx = $('text'); if (!sc || !tx) return;
+      const box = sc.getBoundingClientRect();
+      const ws = Array.from(tx.querySelectorAll('.w.ml, .w.tl, .w.xa'));
+      // the first linked word in view; with none in view (a long note), the last one above it: the place being read
+      const w = ws.find(e => { const r = e.getBoundingClientRect(); return r.bottom > box.top + 30 && r.top < box.bottom; }) || ws.filter(e => e.getBoundingClientRect().bottom <= box.top + 30).pop();
+      if (!w) return;
+      const L = LM[+w.dataset.i] || {}, ids = [L.m, L.t, L.x].filter(Boolean).map(l => l.id); if (!ids.length) return;
+      document.querySelectorAll('[data-r="panel"] .pn-sec, [data-r="panel-l"] .pn-sec').forEach(sec => {
+        for (const id of ids) {
+          const t = sec.querySelector('[data-l="' + id + '"], [data-ls~="' + id + '"]'); if (!t) continue;
+          sec.querySelectorAll('.follow').forEach(x => x.classList.remove('follow')); t.classList.add('follow');
+          const r = t.getBoundingClientRect(), sr = sec.getBoundingClientRect();
+          if (r.top < sr.top + 70 || r.bottom > sr.bottom - 20) scrollInto(t, sec, true);
+          break;
+        }
+      });
+    }
+
+    /* ---- the small menu of a Mūla word with Aṭṭhakathā explanations ---- */
+    function scMenu(spec, anchor) {
+      const pop = $('popup'); if (!pop) return;
+      let head, l0;
+      if (spec.kind === 'mn') { const X = TEXTS[spec.x], w = X.words[spec.i]; head = esc(pali(w)); l0 = mLinksOfKeys(w.mula)[0]; }
+      else { const MW = layerWords('mula'); head = esc(spec.keys.map(k => MW[k] ? lw(MW[k].ro, MW[k].my) : '').join(' ')); l0 = spec.l || mLinksOfKeys(spec.keys)[0]; }
+      pop.innerHTML = '<button class="x" aria-label="Close">×</button><div class="sc-mh ' + pcls() + '">' + head + '</div><div class="pop-btns sc-menu">' +
+        ['word', 'sentence', 'paragraph'].map(s => '<button class="look sc-o" data-scope="' + s + '"><span class="sc-ic" aria-hidden="true">⤷</span> ' + esc('Staircase View: this ' + s) + '</button>').join('') +
+        (l0 ? '<button class="look go-am">Find it in the Aṭṭhakathā Nissaya</button>' : '') + '</div>';
+      pop.classList.add('show');
+      const r = anchor.getBoundingClientRect(), pw = Math.min(330, window.innerWidth - 24); pop.style.width = pw + 'px';
+      pop.style.left = Math.min(window.innerWidth - pw - 12, Math.max(12, r.left)) + 'px';
+      const hgt = pop.offsetHeight; let y = r.bottom + 8; if (y + hgt > window.innerHeight - 8) y = Math.max(8, r.top - hgt - 8); pop.style.top = y + 'px';
+      pop.querySelector('.x').onclick = hidePopup;
+      pop.querySelectorAll('.sc-o').forEach(b => b.onclick = () => { hidePopup(); scOpen(spec, b.dataset.scope, anchor); });
+      const g = pop.querySelector('.go-am'); if (g) g.onclick = () => { hidePopup(); if (narrow()) setPanel(null); jump(A().id, l0.a[0], l0.a, A().id !== T.id); };
+      const f = pop.querySelector('.sc-o'); if (f) f.focus();
+    }
+
+    /* ---- Staircase View ---- */
+    const SC_CHUNK = 15;
+    let SCV = null;
+    const bySent = X => { if (!X._bs) { X._bs = []; X.words.forEach(w => (X._bs[w.sent] = X._bs[w.sent] || []).push(w)); } return X._bs; };
+    const roPali = ro => S.script === 'ro' ? ro : PS(ro, S.script);
+    function keySent(L) {                                            // a Pāḷi layer (Mūla, Abhinavaṭīkā, Purāṇaṭīkā): key -> sentence index
+      if (!L._ks) { const ks = {}, sents = []; L.paras.forEach(p => p.ss.forEach(s => { sents.push({ s, p }); s.ro.forEach((_, j) => { ks[s.k + j] = sents.length - 1; }); })); L._ks = { ks, sents }; }
+      return L._ks;
+    }
+    function nisSent(X, sid) {                                       // a sentence of a nissaya: the Pāḷi, and the translation (Burmese: the book's meanings)
+      const st = X.sentences[sid] || {}, ws = (bySent(X)[sid] || []).filter(w => !w.drop && !isAlt(w, X) && !(bare(w) && !w.mm));
+      const p = S.script === 'my' ? ws.map(w => w.pali).join(' ') : roPali(st.pali || ws.map(w => w.roman).join(' '));
+      const my = ws.filter(w => w.mm || w.fill).map(w => mmFull(w)).join(' ');
+      let t = '';
+      if (S.lang === 'mm') t = '<span class="my">' + my + '</span>';
+      else if (S.lang !== 'none') { const r = trOf(X, 's', sid, st.en); t = r.t ? (r.fb ? fbSpan(emph(r.t)) : emph(r.t)) : (my ? fbSpan(my, true) : ''); }
+      return { p, t };
+    }
+    function pSent(L, nm, idx) {                                     // a sentence of a Pāḷi layer with its translation (as in the sidebar)
+      const s = keySent(L).sents[idx].s, sec = nm === 'mula' ? 'mu' : nm === 'dtd' ? 'd' : 't';
+      const p = s.ro.map((ro, j) => lw(ro, s.my[j])).join(' ');
+      const own = S.lang === 'mm' ? s.bm : (S.lang === 'en' && s.en) ? s.en : (((TRP(A()) || {})[sec] || {})[s.s] || '');
+      const tr = own || (S.lang !== 'mm' ? s.en : ''), fb = !own && !!tr;
+      return { p, t: S.lang === 'none' ? '' : tr ? (S.lang === 'mm' ? '<span class="my">' + esc(tr) + '</span>' : fb ? fbSpan(emph(tr)) : emph(tr)) : (s.bm ? fbSpan(esc(s.bm), true) : '') };
+    }
+    const uniqSorted = xs => [...new Set(xs)].sort((x, y) => x - y);
+    const aStarts = a => a._ast || (a._ast = uniqSorted((a.links || []).filter(l => l.t === 'm').map(l => l.a[0])));
+    const tStarts = (a, X) => { a._tst = a._tst || {}; return a._tst[X.id] || (a._tst[X.id] = uniqSorted((a.links || []).filter(l => l.t === 't' && l.tw && l.tw.length && (l.tn || a.tikN) === X.id).map(l => l.tw[0]))); };
+    const pStarts = (a, nm) => { a._pst = a._pst || {}; return a._pst[nm] || (a._pst[nm] = uniqSorted((nm === 'dtd' ? a.dtd.links : (a.links || []).filter(l => l.t === 't' && l.b && l.b.length)).map(l => l.b[0]))); };
+    // an explanation opens at its lemma and runs to the sentence before the next explanation of the same text (build/explains.py)
+    function sentRange(X, w0, starts) { const s0 = X.words[w0].sent, nx = starts.find(i => X.words[i] && X.words[i].sent > s0); return [s0, nx != null ? X.words[nx].sent - 1 : X.sentences.length - 1]; }
+    function pRange(L, k0, starts) { const ks = keySent(L), i0 = ks.ks[k0], nx = starts.find(k => ks.ks[k] > i0); return [i0, nx != null ? ks.ks[nx] - 1 : ks.sents.length - 1]; }
+    const scLayName = n => n.lay === 'abh' ? TK() + (n.nis ? ' Nissaya' : '') : n.lay === 'att' ? 'Aṭṭhakathā Nissaya' : n.lay === 'mn' ? 'Mūla Nissaya' : n.lay === 'pur' ? MULATIKA : 'Mūla';
+    const scGoA = (X, l) => () => { jump(X.id, l.a[0], l.a); };
+    function attNode(a, l) {
+      const [s0, s1] = sentRange(a, l.a[0], aStarts(a)), bs = bySent(a);
+      const lo = ((bs[s0] || [])[0] || { i: l.a[0] }).i, hi = ((bs[s1] || []).slice(-1)[0] || { i: l.a[l.a.length - 1] }).i;
+      return { key: 'a' + a.id + '.' + s0, lay: 'att', X: a, lemTxt: l.a.map(i => pali(a.words[i])).join(' '), n: s1 - s0 + 1, sent: j => nisSent(a, s0 + j), go: scGoA(a, l), kidsF: () => tikaNodes(a, lo, hi) };
+    }
+    function tikaNodes(a, lo, hi) {
+      const out = [], seen = new Set(), on = l => l.a.map(i => pali(a.words[i])).join(' ');
+      (a.links || []).filter(l => l.t === 't' && l.a[0] >= lo && l.a[0] <= hi).forEach(l => {
+        const X = l.tw && l.tw.length ? TEXTS[l.tn || a.tikN] : null;
+        if (X && X.words[l.tw[0]]) {
+          const [s0, s1] = sentRange(X, l.tw[0], tStarts(a, X)), key = 't' + X.id + '.' + s0; if (seen.has(key)) return; seen.add(key);
+          out.push({ key, lay: 'abh', nis: true, X, at: l.a[0], on: on(l), lemTxt: l.tw.map(i => pali(X.words[i])).join(' '), n: s1 - s0 + 1, sent: j => nisSent(X, s0 + j), go: () => { useTN(l); jump(X.id, l.tw[0], l.tw); } });
+        } else if (a.tika && a.tika.paras.length && l.b && l.b.length && keySent(a.tika).ks[l.b[0]] != null) {
+          const L = a.tika, [i0, i1] = pRange(L, l.b[0], pStarts(a, 'tika')), key = 'p' + a.id + '.' + i0; if (seen.has(key)) return; seen.add(key);
+          const s = keySent(L).sents[i0].s;
+          out.push({ key, lay: 'abh', X: a, at: l.a[0], on: on(l), lemTxt: l.b.map(k => lw(s.ro[k - s.k] || '', s.my[k - s.k])).join(' '), n: i1 - i0 + 1, sent: j => pSent(L, 'tika', i0 + j), go: () => { flash.tika = l.b; S.tikaPick = 'abh'; panelShown = false; setPanel('both', 'tika'); } });
+        }
+      });
+      if (a.dtd) a.dtd.links.filter(d => d.a[0] >= lo && d.a[0] <= hi && keySent(a.dtd).ks[d.b[0]] != null).forEach(d => {
+        const L = a.dtd, [i0, i1] = pRange(L, d.b[0], pStarts(a, 'dtd')), key = 'd' + a.id + '.' + i0; if (seen.has(key)) return; seen.add(key);
+        const s = keySent(L).sents[i0].s;
+        out.push({ key, lay: 'pur', X: a, at: d.a[0], on: on(d), lemTxt: d.b.map(k => lw(s.ro[k - s.k] || '', s.my[k - s.k])).join(' '), n: i1 - i0 + 1, sent: j => pSent(L, 'dtd', i0 + j), go: () => { S.tikaPick = 'dtd'; flash.dtd = d.b; panelShown = false; setPanel('both', 'tika'); } });
+      });
+      return out.sort((x, y) => x.at - y.at || (x.lay === 'pur') - (y.lay === 'pur'));
+    }
+    function attNodes(ls) { const a = A(), seen = new Set(); return ls.map(l => attNode(a, l)).filter(n => !seen.has(n.key) && seen.add(n.key)); }
+    function mulaRoot(keys) {
+      const L = A().mula, ks = keySent(L), idx = ks.ks[keys[0]], MW = layerWords('mula');
+      return { key: 'm' + keys.join('-'), lay: 'mula', X: A(), lemTxt: keys.map(k => MW[k] ? lw(MW[k].ro, MW[k].my) : '').join(' '), n: 1, sent: () => pSent(L, 'mula', idx),
+        go: () => { if (T.layer === 'M') toMainA(); showInMula({ b: keys }); }, kidsF: () => attNodes(mLinksOfKeys(keys)) };
+    }
+    function mnRoot(X, w) {
+      return { key: 'u' + X.id + '.' + w.i, lay: 'mn', X, lemTxt: pali(w), n: 1,
+        sent: () => ({ p: pali(w), t: S.lang === 'none' ? '' : S.lang === 'mm' ? '<span class="my">' + mmFull(w) + '</span>' : wordTr(X, w) }),
+        go: () => jump(X.id, w.i, [w.i]), kidsF: () => attNodes(mLinksOfKeys(w.mula)) };
+    }
+    function scRoots(spec, scope) {
+      if (spec.kind === 'mn') {
+        const X = TEXTS[spec.x], w = X.words[spec.i];
+        const ws = scope === 'word' ? [w] : X.words.filter(u => scope === 'sentence' ? u.sent === w.sent : u.para === w.para);
+        return ws.filter(u => mLinksOfKeys(u.mula).length).map(u => mnRoot(X, u));
+      }
+      if (scope === 'word') return [mulaRoot(spec.keys)];
+      const ks = keySent(A().mula), idx = ks.ks[spec.keys[0]], cur = ks.sents[idx], keys = [];
+      ks.sents.forEach((x, j) => { if (scope === 'sentence' ? j === idx : x.p === cur.p) x.s.ro.forEach((_, q) => keys.push(x.s.k + q)); });
+      const groups = new Map(); mLinksOfKeys(keys).forEach(l => { const b = l.b.filter(k => keys.includes(k)); if (b.length && !groups.has(b.join('-'))) groups.set(b.join('-'), b); });
+      return [...groups.values()].sort((x, y) => x[0] - y[0]).map(mulaRoot);
+    }
+    const scKids = n => n.kids || (n.kids = n.kidsF ? n.kidsF() : []);
+    const plainOf = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return d.textContent.replace(/\s+/g, ' ').trim(); };
+    function scNodeHtml(n, path, depth) {
+      n.path = path.concat([[scLayName(n), n.lemTxt]]);
+      n.id = 'sc' + (SCV.seq++); SCV.nodes[n.id] = n;
+      const open = SCV.open.has(n.key), kids = scKids(n), sh = SCV.kshown[n.key] || SC_CHUNK;
+      const head = '<div class="sc-row"><button type="button" class="sc-tri" aria-expanded="' + open + '" aria-controls="' + n.id + '-b" title="Unfold the full explanation">' + (open ? '▼' : '▶') + '</button>' +
+        '<div class="sc-hd"><span class="sc-lay">' + esc(scLayName(n)) + '</span> <span class="sc-lem ' + pcls() + '">' + esc(n.lemTxt) + '</span>' +
+        (n.on ? ' <span class="sc-on">' + esc('on the Aṭṭhakathā words') + ' <span class="' + pcls() + '">' + esc(n.on) + '</span></span>' : '') +
+        (n.n > 1 ? ' <span class="sc-cnt">' + esc('{1} sentences'.replace('{1}', n.n)) + '</span>' : '') +
+        (n.go ? '<button type="button" class="sc-go" title="Close the Staircase View and open this place in the text">➜ open in the text</button>' : '') +
+        '<div class="sc-prev notr ' + tcls() + '"' + (open ? ' hidden' : '') + '>' + esc(n.n ? plainOf(n.sent(0).t) || n.sent(0).p : '') + '</div></div></div>';
+      const body = '<div class="sc-b" id="' + n.id + '-b"' + (open ? '' : ' hidden') + '>' + (open ? scBody(n) : '') + '</div>';
+      const kh = kids.length ? '<div class="sc-kids">' + kids.slice(0, sh).map(k => scNodeHtml(k, n.path, depth + 1)).join('') +
+        (kids.length > sh ? '<button type="button" class="sc-kmore" data-k="' + esc(n.key) + '">' + esc('Show the next {1} explanations ({2}–{3} of {4})'.replace('{1}', Math.min(SC_CHUNK, kids.length - sh)).replace('{2}', sh + 1).replace('{3}', Math.min(sh + SC_CHUNK, kids.length)).replace('{4}', kids.length)) + '</button>' : '') + '</div>' : '';
+      return '<div class="sc-n L-' + n.lay + '" data-n="' + n.id + '" data-cnt="' + n.n + '" data-depth="' + depth + '">' + head + body + kh + '</div>';
+    }
+    function scBody(n) {
+      const m = Math.min(SCV.shown[n.key] || SC_CHUNK, n.n);
+      let h = '<ol class="sc-ss notr">';
+      for (let j = 0; j < m; j++) { const x = n.sent(j); h += '<li>' + (showPP() && x.p ? '<div class="sc-p ' + pcls() + '">' + esc(x.p) + '</div>' : '') + (x.t ? '<div class="sc-t ' + tcls() + '">' + x.t + '</div>' : '') + '</li>'; }
+      h += '</ol>';
+      if (n.n > m) h += '<button type="button" class="sc-more">' + esc('Show the next {1} ({2}–{3} of {4})'.replace('{1}', Math.min(SC_CHUNK, n.n - m)).replace('{2}', m + 1).replace('{3}', Math.min(m + SC_CHUNK, n.n)).replace('{4}', n.n)) + '</button>';
+      return h;
+    }
+    function scShell() {
+      let w = $('stair'); if (w) return w;
+      document.body.insertAdjacentHTML('beforeend', '<div class="sc-wrap" data-r="stair" hidden><div class="sc-card" role="dialog" aria-modal="true" aria-labelledby="sc-title">' +
+        '<div class="sc-top"><button type="button" class="sc-back" data-sc="close">← Back</button><b id="sc-title">Staircase View</b><span class="sc-what"></span><span class="sc-gap"></span>' +
+        '<button type="button" class="sc-btn" data-sc="unfold">Unfold all</button><button type="button" class="sc-btn" data-sc="fold">Fold all</button>' +
+        '<button type="button" class="sc-btn sc-maxb" data-sc="max" title="Maximise" aria-pressed="false">⤢</button><button type="button" class="sc-x" data-sc="close" aria-label="Close">×</button></div>' +
+        '<nav class="sc-crumb" aria-label="Where you are in the Staircase View"></nav><div class="sc-body" tabindex="-1"></div></div></div>');
+      w = $('stair');
+      const body = w.querySelector('.sc-body');
+      w.addEventListener('click', e => {
+        if (e.target === w) { scClose(); return; }
+        const c = e.target.closest('[data-sc]'); if (c) { const k = c.dataset.sc;
+          if (k === 'close') scClose(); else if (k === 'max') { const on = w.querySelector('.sc-card').classList.toggle('max'); c.setAttribute('aria-pressed', on); c.title = on ? 'Restore' : 'Maximise'; }
+          else { SCV.open = new Set(); if (k === 'unfold') Object.values(SCV.nodes).forEach(n => SCV.open.add(n.key)); scRender(true); }
+          return; }
+        const card = e.target.closest('.sc-n'); if (!card) return; const n = SCV.nodes[card.dataset.n];
+        if (e.target.closest('.sc-kmore')) { SCV.kshown[n.key] = (SCV.kshown[n.key] || SC_CHUNK) + SC_CHUNK; scRender(true); return; }
+        if (e.target.closest('.sc-more') && e.target.closest('.sc-n') === card) { const b = card.querySelector(':scope > .sc-b'), st = b.scrollTop; SCV.shown[n.key] = (SCV.shown[n.key] || SC_CHUNK) + SC_CHUNK; b.innerHTML = scBody(n); b.scrollTop = st; const li = b.querySelectorAll('li')[(SCV.shown[n.key] - SC_CHUNK)]; if (li) scrollInto(li, b, true); (b.querySelector('.sc-more') || card.querySelector('.sc-tri')).focus({ preventScroll: true }); return; }
+        if (e.target.closest('.sc-go')) { scClose(true); n.go(); return; }
+        if (e.target.closest('.sc-tri')) scToggle(card, n);
+      });
+      w.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { e.stopPropagation(); scClose(); return; }
+        if (e.key === 'Tab') {                                       // focus stays inside the dialog
+          const f = Array.from(w.querySelectorAll('button:not([hidden]), [tabindex="-1"].sc-body')).filter(x => x.offsetParent !== null); if (!f.length) return;
+          const i = f.indexOf(document.activeElement);
+          if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+        }
+        e.stopPropagation();                                         // the arrow keys do not turn the page behind the dialog
+      });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !w.hidden) { e.stopPropagation(); scClose(); } });   // Esc also when the focus has left the dialog
+      let raf = 0; body.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; scCrumb(); }); }, { passive: true });
+      return w;
+    }
+    function scToggle(card, n) {
+      const on = !SCV.open.has(n.key); if (on) SCV.open.add(n.key); else SCV.open.delete(n.key);
+      const tri = card.querySelector(':scope > .sc-row .sc-tri'), b = card.querySelector(':scope > .sc-b'), pv = card.querySelector(':scope > .sc-row .sc-prev');
+      tri.setAttribute('aria-expanded', on); tri.textContent = on ? '▼' : '▶'; if (pv) pv.hidden = on;
+      b.hidden = !on; b.innerHTML = on ? scBody(n) : '';
+      scCrumb(n);
+    }
+    function scCrumb(n) {
+      const w = $('stair'); if (!w || !SCV) return;
+      if (!n) { const top = w.querySelector('.sc-body').getBoundingClientRect().top + 6; let best = null;
+        w.querySelectorAll('.sc-n').forEach(c => { if (c.getBoundingClientRect().top <= top) best = c; }); n = SCV.nodes[(best || w.querySelector('.sc-n') || {}).dataset ? (best || w.querySelector('.sc-n')).dataset.n : ''] || null; }
+      const cr = w.querySelector('.sc-crumb'); if (!n) { cr.innerHTML = ''; return; }
+      cr.innerHTML = n.path.map(([ly, t]) => '<span class="sc-ci"><span class="sc-cl">' + esc(ly) + '</span> <span class="notr ' + pcls() + '">' + esc(t.length > 44 ? t.slice(0, 42) + '…' : t) + '</span></span>').join('<span class="sc-sep" aria-hidden="true"> › </span>');
+    }
+    function scRender(keep) {
+      const w = scShell(), body = w.querySelector('.sc-body'), st = keep ? body.scrollTop : 0;
+      SCV.nodes = {}; SCV.seq = 0;
+      w.querySelector('.sc-what').innerHTML = SCV.what ? '· <span>' + esc(SCV.what) + '</span>' : '';
+      body.innerHTML = SCV.roots.length ? '<div class="sc-tree">' + SCV.roots.map(r => scNodeHtml(r, [], 0)).join('') + '</div>'
+        : '<p class="sc-none">' + esc('No Aṭṭhakathā explanation of these words is linked yet.') + '</p>';
+      body.scrollTop = st; scCrumb();
+    }
+    function scNeed() {                                              // the translations of every text in the tree, loaded only now (Msg 47)
+      const seen = new Set(), walk = n => { if (n.X) seen.add(n.X); scKids(n).forEach(walk); };
+      SCV.roots.forEach(walk); [A(), MN()].forEach(X => X && seen.add(X));
+      seen.forEach(X => ensureTr(X, () => { if (SCV && $('stair') && !$('stair').hidden) scRender(true); }));
+    }
+    function ensureTr(X, done) {
+      if (!X || !X.tr || !isAI()) return;
+      [S.lang, 'en'].filter((l, j, a) => a.indexOf(l) === j && (X.langs || []).includes(l)).forEach(l => {
+        const t = (window.NISSAYA_TR || {})[X.id]; if (t && t[l]) return;
+        const id = 'tr-' + X.id + '-' + l; let sc = document.getElementById(id);
+        if (sc) { if (done) sc.addEventListener('load', done); return; }
+        sc = document.createElement('script'); sc.id = id; sc.src = 'data/' + X.tr + '.' + l + '.js'; sc.onload = () => { render(); if (done) done(); }; document.head.appendChild(sc);
+      });
+    }
+    function scOpen(spec, scope, anchor) {
+      const what = { word: 'this word', sentence: 'this sentence', paragraph: 'this paragraph' }[scope] || '';
+      SCV = { spec, scope, what, roots: scRoots(spec, scope), open: new Set(), shown: {}, kshown: {}, nodes: {}, seq: 0, back: anchor || document.activeElement };
+      if (scope === 'word') SCV.roots.forEach(r => SCV.open.add(r.key));   // one word: its own text is open at once
+      scShow();
+    }
+    function scShow() {
+      const w = scShell(); w.querySelector('.sc-card').classList.toggle('phone', narrow());
+      scNeed(); scRender(false); w.hidden = false; document.body.classList.add('sc-open'); scCrumb();
+      const f = w.querySelector('.sc-tri') || w.querySelector('.sc-x'); if (f) f.focus();
+    }
+    function scClose(leaving) {
+      const w = $('stair'); if (!w || w.hidden) return;
+      w.hidden = true; document.body.classList.remove('sc-open');
+      const b = SCV && SCV.back; if (!leaving && b && b.focus && document.contains(b)) try { b.focus(); } catch (e) {}
+    }
+    // tests and the help: the longest explanations of the parts in the reader, and a model of one's own (build/tests/staircase_test.js)
+    function scLongest() {
+      let att = null, abh = null;
+      Object.values(TEXTS).filter(a => a.layer === 'A' && a.mula && a.mula.paras.length).forEach(a => {
+        const st = aStarts(a), mls = (a.links || []).filter(l => l.t === 'm');
+        mls.forEach(l => { const [s0, s1] = sentRange(a, l.a[0], st), n = s1 - s0 + 1; if (!att || n > att.n) att = { part: a.id, keys: l.b, n, link: l.id }; });
+        (a.links || []).filter(l => l.t === 't' && l.tw && l.tw.length && TEXTS[l.tn || a.tikN]).forEach(l => {
+          const X = TEXTS[l.tn || a.tikN]; if (!X.words[l.tw[0]]) return; const [s0, s1] = sentRange(X, l.tw[0], tStarts(a, X)), n = s1 - s0 + 1;
+          if (!abh || n > abh.n) { const ml = mls.filter(m => m.a[0] <= l.a[0]).pop(); if (ml) abh = { part: a.id, keys: ml.b, n, link: l.id, tn: X.id }; }
+        });
+      });
+      return { att, abh };
+    }
+    window.NissayaStaircase = {
+      open: (spec, scope) => { if (spec.part && spec.part !== A().id) { S.text = spec.part; T = TEXTS[spec.part]; S.page = 0; S.mode = 'reader'; save(); render(); } scOpen(spec, scope || 'word'); },
+      openModel: m => { SCV = { spec: null, scope: 'model', what: m.what || '', roots: m.roots, open: new Set(m.open || []), shown: {}, kshown: {}, nodes: {}, seq: 0 }; scShow(); },
+      close: () => scClose(), longest: scLongest, state: () => SCV, chunk: SC_CHUNK
+    };
 
     /* ---------------- word popup ---------------- */
     let lastTap = { i: -1, t: 0 };
     // the first sidebar choice of the word box, in its order: Mūla, then Ṭīkā (Nissaya), then Aṭṭhakathā Nissaya
     function quickSide(i) {
       const L = LM[i] || {};
+      if (L.x && T.layer === 'M') { hidePopup(); S.panes = ['att', null]; flash.nis = L.x.a; panelShown = false; setPanel('both'); return true; }   // Msg 47
       if (L.m) { hidePopup(); showInMula(L.m); return true; }
       if (L.t && T.layer === 'A') { hidePopup(); useTN(L.t); if (TN() && L.t.tw) { flash.nis = L.t.tw; setPanel(V === 2 ? 'both' : 'tika', 'tika'); } else openInTika(L.t); return true; }
       if (L.t && T.layer === 'T') { hidePopup(); flash.nis = L.t.a; setPanel(V === 2 ? 'both' : 'tika', 'tika'); return true; }
@@ -2353,6 +2833,11 @@
         (w.fix.pali ? '<div><span class="k">Pāḷi</span> <span class="my p">' + esc(w.fix.pali) + '</span></div>' : '') + (w.fix.mm ? '<div><span class="k">Burmese</span> <span class="my t">' + esc(w.fix.mm) + '</span></div>' : '') +
         '<div class="why">' + esc(w.fix.why || '') + '</div></div>';
       const btn = [];
+      /* Msg 47 (D15 (5) C): a Mūla Nissaya unit explained in the Aṭṭhakathā: the Staircase View (word, sentence, paragraph) and the
+         Aṭṭhakathā Nissaya beside the text or in the main window; an Aṭṭhakathā word that quotes the Mūla: its Staircase View */
+      if (T.layer === 'M' && L.x) btn.push(['word', 'sentence', 'paragraph'].map(s => '<button class="look sc-o" data-scope="' + s + '"><span class="sc-ic" aria-hidden="true">⤷</span> ' + esc('Staircase View: this ' + s) + '</button>').join('') +
+        '<button class="look go-as" title="Open the Aṭṭhakathā Nissaya in the sidebar, at its explanation; the text stays">' + (narrow() ? 'Aṭṭhakathā Nissaya Panel' : 'Aṭṭhakathā Nissaya Sidebar') + '</button><button class="look go-aa" title="Read the Aṭṭhakathā Nissaya in the main screen; Back returns here">Aṭṭhakathā Nissaya Screen →</button>');
+      if (T.layer === 'A' && L.m) btn.push('<button class="look sc-m"><span class="sc-ic" aria-hidden="true">⤷</span> Staircase View of this Mūla word</button>');
       if (L.m) btn.push('<button class="look go-m" title="Open the Mūla in the sidebar, at this word">' + (narrow() ? 'Mūla Panel' : 'Mūla Sidebar') + '</button>');
       if (L.t && T.layer === 'A') btn.push(TN() && L.t.tw
         ? '<button class="look go-ts" title="Open the ' + TK() + ' Nissaya in the sidebar, at its explanation; the text stays">' + TK() + (narrow() ? ' Nissaya Panel' : ' Nissaya Sidebar') + '</button><button class="look go-t" title="Read the ' + TK() + ' Nissaya in the main screen; Back returns here">' + TK() + ' Nissaya Screen →</button>'
@@ -2380,7 +2865,7 @@
           return (al.length ? '<dt>Other meanings</dt><dd>' + al.map(a => '<span class="alt-ast">' + stars(++k) + '</span> ' + one(a)).join('<br>') + '</dd>' : '') +
             (vs.length ? '<dt>Other readings</dt><dd>' + vs.map(v => '<span class="alt-ast">' + stars(++k) + '</span> <span class="' + pcls() + '">' + esc(S.script === 'my' && v.my ? v.my : (v.r || v)) + '</span>' + (v.src ? ' <small class="muted">' + esc('(' + v.src + ')') + '</small>' : '')).join('<br>') + '</dd>' : '');
         })() +
-        (notes.length ? '<dt>About this word</dt><dd>' + notes.join('<br>') + '</dd>' : '') +
+        (notes.length ? '<dt>About this word</dt><dd>' + notes.join('<br>') + '</dd>' : '') + (T.layer === 'M' ? mnInfoHtml(T, w) : '') +
         '<dt>Where</dt><dd>p. ' + w.page + ' · ' + (P.num ? '¶ ' + P.num : 'paragraph') + ' · sentence ' + (w.sent + 1) + '</dd></dl>' + ai +
         '<div class="pop-btns">' + btn.join('') + '<button class="look dict">Look up in the dictionary</button>' + rep + '</div>';
       pop.classList.add('show');
@@ -2392,6 +2877,10 @@
       pop.querySelector('.x').onclick = hidePopup;
       const q = c => pop.querySelector(c);
       if (q('.go-m')) q('.go-m').onclick = () => { hidePopup(); showInMula(L.m); };
+      pop.querySelectorAll('.sc-o').forEach(b => b.onclick = () => { hidePopup(); scOpen({ kind: 'mn', x: T.id, i }, b.dataset.scope, anchor); });   // Msg 47
+      if (q('.sc-m')) q('.sc-m').onclick = () => { hidePopup(); scOpen({ kind: 'mula', keys: L.m.b, l: L.m }, 'word', anchor); };
+      if (q('.go-as')) q('.go-as').onclick = () => { hidePopup(); S.panes = ['att', null]; flash.nis = L.x.a; panelShown = false; setPanel('both'); };
+      if (q('.go-aa')) q('.go-aa').onclick = () => { hidePopup(); jump(A().id, L.x.a[0], L.x.a); };
       if (q('.go-t')) q('.go-t').onclick = () => { hidePopup(); S.tikaPick = 'abh'; openInTika(L.t); };
       if (q('.go-d')) q('.go-d').onclick = () => { hidePopup(); S.tikaPick = 'dtd'; flash.dtd = L.d.b; panelShown = false; setPanel(V === 2 ? 'both' : 'tika', 'tika'); };
       if (q('.go-ts')) q('.go-ts').onclick = () => { hidePopup(); S.tikaPick = 'abh'; useTN(L.t); flash.nis = L.t.tw; setPanel(V === 2 ? 'both' : 'tika', 'tika'); };
