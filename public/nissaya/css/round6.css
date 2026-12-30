@@ -1306,3 +1306,9 @@ select.main-pick { flex: none; }
 .main-k { margin: -.7em 0 1em; }
 @media (min-width: 900px) { .pn-b.split .pn-k.cm-k { display: block; } }
 @media (max-width: 899px) { .page-head.ph-pick select.main-pick { max-width: 100%; font-size: 15px; } .main-k .cm-leg { font-size: 11.5px; gap: 1px 8px; } }
+/* Msg 51 (Jansen D16 (4), 29 Dec 2026): a word that quotes the Mūla (or, in the Mūla, is quoted) keeps ONLY its corner mark (.cm-ml);
+   the pink-orange background of version 1 is gone. "Set → Mūla color" still hides the corner. Flash and "here" keep their own look. */
+.w.ml:not(.flash), .pw-k.ml:not(.flash) { background: transparent !important; box-shadow: none !important; }
+.interlinear .words .w.ml:not(.flash), .pn-nis .pw-w.ml:not(.flash):not(.here) { background: var(--card) !important; border-color: var(--line) !important; box-shadow: none !important; }
+.pn-nis .pw-w.ml.here:not(.flash) { background: var(--card) !important; border-color: var(--line) !important; }
+body.v1:not(.hide-tl) .pb:not(.words) .w.ml.tl:not(.flash) { box-shadow: inset 0 -3px 0 var(--tk) !important; }
